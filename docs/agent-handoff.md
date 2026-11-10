@@ -1,5 +1,28 @@
 # Current Agent Handoff
 
+## November 9 city expansion (current)
+
+Branch `codex/reviewed-city-expansion`, based on `1eb6005`. Added reviewed Seattle
+land-use and Cincinnati commercial application intakes to the regional worker.
+Live canaries: Seattle 3 records/3 valid samples; Cincinnati 316 records/10 valid
+samples. Daily tasks revision 2 enabled using the existing pinned regional image;
+both first scheduled runs completed, exit 0: Cincinnati inserted/stored316,
+Seattle inserted/stored3, zero failed, before/seen/after reconciled. Task code and
+production tenant verified. Cincinnati pagination gets a unique ID
+tie-breaker. See `docs/releases/2026-11-09-city-ingestion-expansion.md`.
+Existing November 8 jobs are running, but Arlington issued/Dallas freshness,
+Miami-Dade provider count and Texas registration budget checks failed. Do not
+relax gates or repeat October 24 counts as current inventory. Arlington raw
+geometry suppression needs a derived-point privacy path; Orlando parser is not
+shown defective. Older-application reconciliation and production parcel population
+remain separate work. Prior untracked tests and `:memory:*` files preserved.
+Final scoped regional/provisioning/catalog tests: 214 passed in 3.10s; Ruff and
+whitespace passed. No full suite/browser or all-source live inventory audit.
+Next: verify new records/coordinates in authenticated map; split Texas's 2,264
+registration rows into bounded reconciled windows; investigate Miami-Dade's count
+contract; retain publisher-freshness holds for Dallas/Arlington issued. No held
+source activation, migrations, API/frontend deployment, or paid model calls.
+
 Last updated: 2026-10-24 (America/Los_Angeles). This is a dated snapshot;
 inspect Git and reverify production before acting. No credentials belong here.
 

@@ -29,6 +29,8 @@ from app.utils.org_scope import (
 
 # Only reviewed production entries. Date fields retain their source event meaning.
 SOURCES = {
+    "seattle_wa_land_use_permits": ("applieddate", "application"),
+    "cincinnati_oh_building_permits": ("applieddate", "application"),
     "fort_worth_tx_civic_commercial_permits": ("File_Date", "application"),
     "arlington_tx_commercial_permit_applications": ("InDate", "application"),
     "arlington_tx_commercial_issued_permits": ("ISSUEDATE", "issuance"),
@@ -70,6 +72,8 @@ def regional_entry(key: str, *, now: datetime | None = None):
     elif entry.adapter == "socrata":
         query = connector.setdefault("query", {})
         query["$where"] = f"({query.get('$where', '1=1')}) AND {field} >= '{start}T00:00:00' AND {field} < '{end}T00:00:00'"
+        if key == "cincinnati_oh_building_permits":
+            connector["order_by"] = "applieddate DESC, :id ASC"
     elif entry.adapter in {"rss", "civicplus_newsflash", "legistar"} and field is None:
         connector["max_records"] = min(connector.get("max_records", 100), 100)
         if entry.adapter == "legistar":

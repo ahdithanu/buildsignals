@@ -75,6 +75,12 @@ nearby parcels -> saved opportunity/export. Keep the acquisition use case visibl
 
 ## Commands and Verification
 
+November 9 city expansion: Seattle land-use and Cincinnati commercial application
+intakes are in the bounded recurring worker; see
+`docs/releases/2026-11-09-city-ingestion-expansion.md` for activation and acceptance.
+These application-date windows do not reconcile older lifecycle changes. Do not
+equate enabled schedules with successful collections or reuse October 24 counts.
+
 Operational acceptance tooling (2026-10-24, local implementation):
 `scripts/verify_ingestion_runs.py` performs explicit-workspace/source, read-only
 API acceptance; schedules alone do not pass it. Supply its bearer credential via

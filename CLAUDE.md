@@ -2,6 +2,10 @@
 
 @AGENTS.md
 
+November 9 city expansion and scheduled-run acceptance are documented in
+`docs/releases/2026-11-09-city-ingestion-expansion.md`. Preserve the bounded
+application-intake and older-lifecycle reconciliation distinction.
+
 Read `docs/agent-handoff.md` before taking the next task. Use
 `docs/agent-onboarding.md` for setup. Update the shared handoff when stopping;
 keep durable project instructions in AGENTS.md rather than duplicating them here.

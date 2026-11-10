@@ -4,7 +4,25 @@ from types import SimpleNamespace
 import pytest
 
 from app.services.demo_access import DEMO_ORG_ID
+from app.services.ingestion.catalog import load_catalog
 from scripts import recurring_regions as worker
+
+
+@pytest.mark.parametrize("key", [
+    "seattle_wa_land_use_permits", "cincinnati_oh_building_permits",
+])
+def test_new_city_scopes_preserve_commercial_filters_and_coordinates(key):
+    entry = worker.regional_entry(key, now=datetime(2026, 11, 9, tzinfo=timezone.utc))
+    query = entry.settings["connector"]["query"]
+    assert "applieddate >= '2026-10-10T00:00:00'" in query["$where"]
+    assert "applieddate < '2026-11-10T00:00:00'" in query["$where"]
+    assert "permitclass" in query["$where"]
+    original = next(e for e in load_catalog() if e.key == key)
+    assert query["$where"].startswith("(" + original.settings["connector"]["query"]["$where"] + ") AND ")
+    assert entry.settings["connector"]["order_by"] == "applieddate DESC, :id ASC"
+    assert "latitude" in query["$select"] and "longitude" in query["$select"]
+    assert entry.settings["reconciliation_mode"] == "incremental"
+    assert worker.SOURCES[key] == ("applieddate", "application")
 
 
 def test_quarantined_source_is_not_silently_reactivated():
@@ -49,6 +67,30 @@ def test_unreviewed_sources_and_demo_tenant_are_not_accepted():
         worker.regional_entry("diberville_ms_council_planning_agendas")
     with pytest.raises(ValueError, match="non-demo"):
         worker.refresh(next(iter(worker.SOURCES)), DEMO_ORG_ID)
+
+
+def test_cincinnati_sort_is_sent_on_every_page():
+    from app.services.ingestion.connectors.socrata import SocrataConnector
+
+    calls = []
+
+    def get_json(url, *, params, headers=None):
+        calls.append(params)
+        offset = params["$offset"]
+        return [{":id": str(i)} for i in range(offset, min(offset + 250, 316))]
+
+    entry = worker.regional_entry("cincinnati_oh_building_permits")
+    config = entry.settings["connector"]
+    connector = SocrataConnector(entry.base_url, page_size=250,
+        order_by=config["order_by"], query=config["query"],
+        http_client=SimpleNamespace(get_json=get_json))
+    first = connector.fetch()
+    second = connector.fetch(first.checkpoint)
+    assert len(first.records) + len(second.records) == 316
+    assert len({r[":id"] for r in (*first.records, *second.records)}) == 316
+    assert not second.has_more
+    assert [p["$offset"] for p in calls] == [0, 250]
+    assert all(p["$order"] == "applieddate DESC, :id ASC" for p in calls)
 
 
 @pytest.mark.parametrize("count", [0, 1001])
