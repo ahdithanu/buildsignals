@@ -170,4 +170,3 @@ def test_factory_guard_is_source_specific_and_restored_on_error(monkeypatch):
     assert service.build_connector is original
     with worker.context_connector_guard(SimpleNamespace(key="other")):
         assert service.build_connector is original
-
