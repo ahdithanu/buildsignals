@@ -1,0 +1,68 @@
+{
+  "design": "within-year cross-sectional rank IC (mean Spearman over years)",
+  "baseline_years": 3,
+  "momentum_lag_years": 2,
+  "min_metros_per_year": 30,
+  "horizons": {
+    "1yr": {
+      "n_years": 7,
+      "median_metros_per_year": 313,
+      "permit_surge_rankIC_mean": 0.388,
+      "permit_surge_rankIC_pos_years": "7/7",
+      "momentum_rankIC_mean": 0.65,
+      "momentum_rankIC_pos_years": "7/7",
+      "permit_PARTIAL_rankIC_given_momentum": 0.216,
+      "permit_partial_pos_years": "7/7",
+      "permit_momentum_corr_mean": 0.342,
+      "years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ]
+    },
+    "2yr": {
+      "n_years": 7,
+      "median_metros_per_year": 313,
+      "permit_surge_rankIC_mean": 0.388,
+      "permit_surge_rankIC_pos_years": "7/7",
+      "momentum_rankIC_mean": 0.619,
+      "momentum_rankIC_pos_years": "6/7",
+      "permit_PARTIAL_rankIC_given_momentum": 0.224,
+      "permit_partial_pos_years": "7/7",
+      "permit_momentum_corr_mean": 0.342,
+      "years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ]
+    },
+    "3yr": {
+      "n_years": 7,
+      "median_metros_per_year": 313,
+      "permit_surge_rankIC_mean": 0.386,
+      "permit_surge_rankIC_pos_years": "7/7",
+      "momentum_rankIC_mean": 0.591,
+      "momentum_rankIC_pos_years": "6/7",
+      "permit_PARTIAL_rankIC_given_momentum": 0.225,
+      "permit_partial_pos_years": "7/7",
+      "permit_momentum_corr_mean": 0.342,
+      "years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ]
+    }
+  }
+}

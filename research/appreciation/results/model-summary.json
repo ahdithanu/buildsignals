@@ -1,0 +1,70 @@
+{
+  "model": "BuildSignals Appreciation Model v0.1 (metro, cross-sectional)",
+  "components": {
+    "price_momentum_weight": 0.7,
+    "permit_surge_weight": 0.3,
+    "note": "transparent fixed weights, not fitted to outcome"
+  },
+  "validation_out_of_sample": [
+    {
+      "as_of": 2012,
+      "n": 313,
+      "top_decile_fwd3yr": 0.1473,
+      "bottom_decile_fwd3yr": 0.1013,
+      "long_short_spread": 0.046,
+      "score_rankIC_vs_fwd3yr": 0.048
+    },
+    {
+      "as_of": 2013,
+      "n": 314,
+      "top_decile_fwd3yr": 0.2814,
+      "bottom_decile_fwd3yr": 0.0437,
+      "long_short_spread": 0.2377,
+      "score_rankIC_vs_fwd3yr": 0.659
+    },
+    {
+      "as_of": 2014,
+      "n": 309,
+      "top_decile_fwd3yr": 0.2697,
+      "bottom_decile_fwd3yr": 0.0563,
+      "long_short_spread": 0.2135,
+      "score_rankIC_vs_fwd3yr": 0.722
+    },
+    {
+      "as_of": 2015,
+      "n": 309,
+      "top_decile_fwd3yr": 0.2777,
+      "bottom_decile_fwd3yr": 0.0673,
+      "long_short_spread": 0.2104,
+      "score_rankIC_vs_fwd3yr": 0.769
+    },
+    {
+      "as_of": 2016,
+      "n": 309,
+      "top_decile_fwd3yr": 0.259,
+      "bottom_decile_fwd3yr": 0.08,
+      "long_short_spread": 0.179,
+      "score_rankIC_vs_fwd3yr": 0.755
+    },
+    {
+      "as_of": 2017,
+      "n": 335,
+      "top_decile_fwd3yr": 0.2439,
+      "bottom_decile_fwd3yr": 0.0987,
+      "long_short_spread": 0.1452,
+      "score_rankIC_vs_fwd3yr": 0.681
+    },
+    {
+      "as_of": 2018,
+      "n": 335,
+      "top_decile_fwd3yr": 0.3484,
+      "bottom_decile_fwd3yr": 0.173,
+      "long_short_spread": 0.1754,
+      "score_rankIC_vs_fwd3yr": 0.675
+    }
+  ],
+  "validation_mean_long_short_spread": 0.1725,
+  "validation_mean_rankIC": 0.616,
+  "as_of_demo_year": 2018,
+  "n_metros_scored_2018": 335
+}

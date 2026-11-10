@@ -1,0 +1,56 @@
+{
+  "metro": "Bend, OR",
+  "horizon_quarters": 4,
+  "n_cutoffs": 162,
+  "median_fwd_appr": 0.0744,
+  "base_rate": 0.5,
+  "mean_fwd_appr_all": 0.0835,
+  "signals": {
+    "dv_fires": {
+      "n_fires": 21,
+      "hits": 13,
+      "precision": 0.619,
+      "wilson95": [
+        0.409,
+        0.792
+      ],
+      "lift": 1.24,
+      "mean_fwd": 0.1371
+    },
+    "trailing_2x_fires": {
+      "n_fires": 10,
+      "hits": 8,
+      "precision": 0.8,
+      "wilson95": [
+        0.49,
+        0.943
+      ],
+      "lift": 1.6,
+      "mean_fwd": 0.212
+    },
+    "reference_125_fires": {
+      "n_fires": 34,
+      "hits": 23,
+      "precision": 0.676,
+      "wilson95": [
+        0.508,
+        0.809
+      ],
+      "lift": 1.35,
+      "mean_fwd": 0.1368
+    },
+    "MOMENTUM_baseline(top-half recent trend)": {
+      "n_fires": 83,
+      "hits": 65,
+      "precision": 0.783,
+      "wilson95": [
+        0.683,
+        0.858
+      ],
+      "lift": 1.57,
+      "mean_fwd": 0.1124
+    }
+  },
+  "spearman_permit_ratio_vs_fwd_appr": 0.218,
+  "spearman_momentum_vs_fwd_appr": 0.49
+}

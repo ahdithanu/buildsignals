@@ -1,0 +1,111 @@
+{
+  "design": "within-year cross-sectional, controls = momentum + total_surge",
+  "big_baseline_floor_units": 10,
+  "horizons": {
+    "1yr": {
+      "n_years": 7,
+      "total_surge_raw_IC": {
+        "mean": 0.39,
+        "pos_years": "7/7"
+      },
+      "big_surge": {
+        "raw": {
+          "mean": 0.147,
+          "pos_years": "7/7"
+        },
+        "p_mom": {
+          "mean": 0.052,
+          "pos_years": "6/7"
+        },
+        "p_mom_tot": {
+          "mean": -0.161,
+          "pos_years": "0/7"
+        }
+      },
+      "big_share_chg": {
+        "raw": {
+          "mean": 0.063,
+          "pos_years": "5/7"
+        },
+        "p_mom": {
+          "mean": 0.032,
+          "pos_years": "6/7"
+        },
+        "p_mom_tot": {
+          "mean": -0.156,
+          "pos_years": "0/7"
+        }
+      }
+    },
+    "2yr": {
+      "n_years": 7,
+      "total_surge_raw_IC": {
+        "mean": 0.392,
+        "pos_years": "7/7"
+      },
+      "big_surge": {
+        "raw": {
+          "mean": 0.142,
+          "pos_years": "6/7"
+        },
+        "p_mom": {
+          "mean": 0.048,
+          "pos_years": "6/7"
+        },
+        "p_mom_tot": {
+          "mean": -0.18,
+          "pos_years": "0/7"
+        }
+      },
+      "big_share_chg": {
+        "raw": {
+          "mean": 0.058,
+          "pos_years": "6/7"
+        },
+        "p_mom": {
+          "mean": 0.025,
+          "pos_years": "6/7"
+        },
+        "p_mom_tot": {
+          "mean": -0.173,
+          "pos_years": "0/7"
+        }
+      }
+    },
+    "3yr": {
+      "n_years": 7,
+      "total_surge_raw_IC": {
+        "mean": 0.383,
+        "pos_years": "7/7"
+      },
+      "big_surge": {
+        "raw": {
+          "mean": 0.139,
+          "pos_years": "7/7"
+        },
+        "p_mom": {
+          "mean": 0.048,
+          "pos_years": "5/7"
+        },
+        "p_mom_tot": {
+          "mean": -0.173,
+          "pos_years": "0/7"
+        }
+      },
+      "big_share_chg": {
+        "raw": {
+          "mean": 0.055,
+          "pos_years": "6/7"
+        },
+        "p_mom": {
+          "mean": 0.024,
+          "pos_years": "5/7"
+        },
+        "p_mom_tot": {
+          "mean": -0.176,
+          "pos_years": "0/7"
+        }
+      }
+    }
+  }
+}
