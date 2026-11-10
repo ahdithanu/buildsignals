@@ -34,6 +34,11 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+User-requested aviation/FBO targets are recorded in
+`docs/aviation-expansion-watchlist.md`: Atlantic Aviation and Signature Aviation
+across nine named markets. This is a separate proposed cohort, not deployed
+retailer detection or verified projects. Preserve airport/lease/site distinctions.
+
 BuildSignals connects public planning/permit evidence, companies, locations and
 parcels to help investors investigate development and acquisition opportunities.
 The immediate workflow is signal -> source evidence -> project timeline ->

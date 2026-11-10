@@ -1,5 +1,15 @@
 # Current Agent Handoff
 
+## New Aviation/FBO Targets
+
+User added Atlantic Aviation and Signature Aviation across Denver, Arapahoe
+County, Salt Lake City, Tampa airport, Santa Fe, Milwaukee, Fort Lauderdale,
+Boston and New York. Recorded in `docs/aviation-expansion-watchlist.md` as
+unverified targets, not actual expansion assertions. Need a distinct aviation
+cohort, exact airport/operator/lease identity and reviewed source evidence before
+production activation. No source research, source activation, geocoding, paid
+calls or deployment in this documentation increment; no product tests needed.
+
 ## November 9 coverage wave 2 and brand inventory
 
 Detroit/Cary/Raleigh passed canaries and first actual scheduled runs, exit 0,

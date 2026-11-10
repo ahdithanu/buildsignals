@@ -2,6 +2,9 @@
 
 @AGENTS.md
 
+Aviation/FBO scope and nine market acceptance targets are in
+`docs/aviation-expansion-watchlist.md`; none is claimed as live project coverage.
+
 Coverage wave 2 receipts and held-city/parcel gates are in
 `docs/releases/2026-11-09-coverage-wave2.md`. Catalog mentions and stored brand
 matches are different; zero profiles does not establish zero retailer mentions.
