@@ -16,6 +16,7 @@ from .ercot_mis import ErcotMisXlsxConnector
 from .html_document_index import HTMLDocumentIndexConnector
 from .json_array import JSONArrayConnector
 from .legistar import LegistarPlanningConnector
+from .ocala_reports import OcalaPermitReportsConnector
 from .opendatasoft import OpenDataSoftConnector
 from .planning_documents import PlanningDocumentsConnector
 from .rss import RSSConnector
@@ -51,6 +52,11 @@ def build_connector(connector_type: str, config: Mapping[str, Any]) -> Connector
         ),
     }
 
+    if connector_type == "ocala_issued_reports":
+        return OcalaPermitReportsConnector(
+            _required(config, "endpoint"),
+            **{**common, "page_size": int(config.get("page_size", 100))},
+        )
     if connector_type == "socrata":
         return SocrataConnector(
             _required(config, "endpoint"),

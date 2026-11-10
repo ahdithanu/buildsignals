@@ -1044,6 +1044,7 @@ def test_ingestion_candidates_endpoint_returns_structured_queue(client):
     assert response.status_code == 200, response.text
     body = response.json()
     assert {row["key"] for row in body} == {
+        "ocala_fl_weekly_permit_reports",
         "ercot_tx_interconnection_queue",
         "census_bps_south_region_place",
         "loudoun_va_lola_land_applications",

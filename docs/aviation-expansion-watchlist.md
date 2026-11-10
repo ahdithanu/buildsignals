@@ -5,6 +5,15 @@ verified expansion projects, enabled feeds, production records or customers.
 
 ## Companies And Markets
 
+Scope clarification: Atlantic Aviation and Signature Aviation are examples, NOT
+a closed company allowlist. The same applies to the retailer examples supplied
+earlier. Discover relevant company/project entities from admitted source records,
+then resolve identities, parents, banners and operator roles. Known-company
+catalogs prioritize and disambiguate; they must not suppress unknown companies.
+Unknown entities remain visible as unresolved, evidence-backed candidates rather
+than being silently omitted or assigned a guessed brand. The named markets are
+priority acceptance examples, not proof of complete geographic coverage.
+
 Target companies: Atlantic Aviation; Signature Aviation. Exact legal entities,
 subsidiaries, historical names and operator changes require sourced resolution;
 do not match the generic words Atlantic or Signature alone.

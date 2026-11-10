@@ -2,8 +2,16 @@
 
 @AGENTS.md
 
+Ocala report qualification and privacy/jurisdiction limits are recorded in
+`docs/releases/2026-11-09-ocala-permit-report-qualification.md`; not a live feed.
+All 116 headers in the sampled week parse locally; unattended index/PDF access
+still returns 403. Candidate remains held, with no production schedule enabled.
+New Port Richey FL was added to source qualification, not live coverage; see the
+November 9 New Port Richey qualification note before selecting City/Pasco sources.
+
 Aviation/FBO scope and nine market acceptance targets are in
 `docs/aviation-expansion-watchlist.md`; none is claimed as live project coverage.
+Named retailers and aviation operators are examples, not detection limits.
 
 Coverage wave 2 receipts and held-city/parcel gates are in
 `docs/releases/2026-11-09-coverage-wave2.md`. Catalog mentions and stored brand

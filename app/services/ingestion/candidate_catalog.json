@@ -1,5 +1,24 @@
 [
   {
+    "key": "ocala_fl_weekly_permit_reports",
+    "name": "Ocala Weekly Permit Reports",
+    "adapter": "ocala_issued_reports",
+    "record_type": "permit",
+    "jurisdiction": "Ocala, FL",
+    "base_url": "https://www.ocalafl.gov/government/city-departments-a-h/growth-management/building/permit-reports",
+    "official_landing_page": "https://www.ocalafl.gov/government/city-departments-a-h/growth-management/building/permit-reports",
+    "license": "Official public report; source-specific automated access and reuse review pending",
+    "status": "technical_hold",
+    "blocker_summary": "Standard ingestion HTTP client returns 403 on index and PDF. Browser download establishes local availability only. Source-specific privacy/reuse review and a new worker image are required before activation.",
+    "early_warning_value": "Weekly report observations with filed and issued dates, native status, type, parcel references and valuation. Issuance-selected corpus is not a complete pending-application feed.",
+    "candidate_source_fields": ["source_record_id", "permit_number", "permit_type", "permit_subtype", "filed_at", "issued_at", "address", "parcel_id", "valuation", "status", "source_url"],
+    "production_page_size": 100,
+    "can_run_canary": false,
+    "last_checked_on": "2026-11-09",
+    "next_audit_on": "2026-11-16",
+    "notes": "Local November 1-7 PDF: 116 declared IDs, 116 normalized, zero rejected or duplicate IDs. No raw contact sections or project/contact names retained. Preserve HOLD/IN REVIEW/native wrapped statuses; missing site fields remain unknown. Incremental overlapping report refresh only; never retire older permits from a weekly subset. No activation or scheduled-run receipt exists. Separate from Ocala Legistar source. See docs/releases/2026-11-09-ocala-permit-report-qualification.md."
+  },
+  {
     "key": "savannah_ga_commercial_building_permits",
     "name": "Savannah Commercial Building Permit Tracker",
     "adapter": "arcgis",

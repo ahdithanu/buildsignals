@@ -1,5 +1,49 @@
 # Current Agent Handoff
 
+Newest requested market: New Port Richey FL. Official City Building Division and
+portal guide identified; no permit rows retrieved, connector or schedule activated.
+See `docs/releases/2026-11-09-new-port-richey-source-qualification.md`. Keep City
+of New Port Richey, Port Richey and unincorporated Pasco jurisdiction distinct.
+
+Latest source qualification: user supplied Ocala CentralSquare portal (live404)
+then official Permit Reports page (browserworks despite directweb403). Browser
+index329documents; latest weekly issued report11/1..11/7/2026 downloaded and
+read offline:35pages,116distinctpermitIDs=declaredtotal116, text extractable.
+No BJ's wording/knownaddress in that ONE week; not archive-wide absence.
+Contact sections require suppression. See
+`docs/releases/2026-11-09-ocala-permit-report-qualification.md`.
+Parser now lives in `app/services/ingestion/ocala_reports.py`, with an offline
+CLI at `scripts/qualify_ocala_permit_report.py`: all 116 normalized, zero rejects
+or duplicate IDs. Native HOLD/IN REVIEW/wrapped statuses remain explicit, missing
+site fields remain unknown. Source candidate `ocala_fl_weekly_permit_reports`
+is held. Both index/PDF returned 403 via standard RetryingHttpClient (two bounded
+GETs, no cookies or bypass). No source activation, image release or schedule.
+Factory adapter, bounded latest-two-report connector and hash-bound checkpoint
+tests implemented. Local synthetic index/PDF -> real parsing -> ingestion/SQLite
+test covers idempotency, revisions, evidence/privacy and tenant isolation.
+Focused Ocala/catalog/connector suite: 283 passed including opt-in real local PDF;
+scoped Ruff passed. PostgreSQL RLS/live Scheduler/API/map acceptance remain unverified.
+Full backend run before final manifest/test synchronization: 2211 passed, 70
+skipped, 10 failed (candidate-key assertion and stale candidate fingerprint/
+manifest pins). Regenerated the local manifest, updated three render.yaml digest
+pins only, and updated the candidate endpoint assertion. All affected health/
+onboarding/rollout suites then passed: 65 passed. Full suite not rerun after that
+correction; do not claim an all-green full-suite receipt. No cloud config changed.
+
+Latest concrete BJ's examples: Ocala FL and Foley AL official company pages say
+open; Port St. Lucie FL and Portage IN pages announce winter opening. Verified
+and documented in `docs/releases/2026-11-09-bjs-coverage-check.md`. This is NOT
+production ingestion. Portage lists a membership-center address, not established
+club/parcel geometry. Ocala/PSL municipal sources are held candidates; no direct
+Foley/Portage catalog entry found. Treat these as failing known-project coverage
+checks for the broader discovery requirement, not another exclusive watchlist.
+
+Latest scope correction: ALL named companies are examples, not an exhaustive
+watchlist or detection allowlist. Build evidence-first company/project discovery
+across admitted sources, with catalogs for prioritization and resolution only.
+Keep uncatalogued companies visible as unresolved candidates. Current alias-driven
+retail detector is not claimed to implement this broader discovery requirement.
+
 ## New Aviation/FBO Targets
 
 User added Atlantic Aviation and Signature Aviation across Denver, Arapahoe

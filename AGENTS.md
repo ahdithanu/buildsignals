@@ -38,6 +38,9 @@ User-requested aviation/FBO targets are recorded in
 `docs/aviation-expansion-watchlist.md`: Atlantic Aviation and Signature Aviation
 across nine named markets. This is a separate proposed cohort, not deployed
 retailer detection or verified projects. Preserve airport/lease/site distinctions.
+The named companies are examples, not a closed detection allowlist. Source-backed
+company discovery must precede optional catalog/watchlist resolution; preserve
+unresolved entities instead of silently hiding companies outside the catalog.
 
 BuildSignals connects public planning/permit evidence, companies, locations and
 parcels to help investors investigate development and acquisition opportunities.
@@ -79,6 +82,19 @@ nearby parcels -> saved opportunity/export. Keep the acquisition use case visibl
   `app/services/eval_workflows.py` is the tenant-scoped product evaluation path.
 
 ## Commands and Verification
+
+Ocala weekly issued-permit reports have a bounded local qualification receipt in
+`docs/releases/2026-11-09-ocala-permit-report-qualification.md`. Treat issuance
+reports separately from pre-approval coverage; suppress contact sections and do
+not infer city jurisdiction from a postal address. No production activation yet.
+The local parser now reconciles 116/116 rows in the November 1-7 PDF, including
+wrapped statuses and explicit missing locations. This is one-document acceptance,
+not corpus-wide acceptance. `ocala_fl_weekly_permit_reports` remains a technical
+hold: ordinary ingestion-client index/PDF GETs returned 403 on November 9.
+Never bypass that restriction or label an offline replay a scheduled live run.
+New Port Richey, FL is a requested qualification target, not active coverage;
+see `docs/releases/2026-11-09-new-port-richey-source-qualification.md` for official
+City entry points and the City/Port Richey/Pasco jurisdiction distinction.
 
 November 9 wave 2: Detroit, Cary and Raleigh daily jobs passed first scheduled
 reconciliation (394 source rows combined). Bend failed freshness; Tacoma requires

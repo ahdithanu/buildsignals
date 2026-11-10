@@ -299,6 +299,7 @@ def test_candidate_catalog_tracks_retry_and_hold_sources_without_production_over
     entries = load_candidate_catalog()
 
     assert {entry.key for entry in entries} == {
+        "ocala_fl_weekly_permit_reports",
         "ercot_tx_interconnection_queue",
         "census_bps_south_region_place",
         "loudoun_va_lola_land_applications",
