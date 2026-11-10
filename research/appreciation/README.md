@@ -61,6 +61,23 @@ This is the metro-signal -> hot area -> WHERE-is-igniting step. Turning a hotspo
 into a ranked list of actual parcels needs parcel boundaries + assessed land values
 (empty) — the moat layer.
 
+## Parcel finder (acquisition candidates near a hotspot)
+`scripts/parcel_finder.py` queries REAL parcels near an ignition hotspot from
+Deschutes County's public taxlot/assessor GIS (ArcGIS REST:
+`maps.deschutes.org/arcgis/rest/services/Dial2_Taxlots/MapServer/0`) and ranks
+acquisition targets by lot size + proximity to the cluster + owner type
+(entity/LLC vs individual, a developability proxy). For each it builds deep-links
+to the county record (`dial.deschutes.org`), Zillow, Realtor and Google Maps.
+```sh
+python3 scripts/parcel_finder.py   # -> results/parcel-candidates-27thSt.json
+```
+Honest limits: candidates to investigate, NOT confirmed for-sale. Zillow/Redfin
+have no free public API and are not scraped (against their terms); production uses
+a licensed listings feed (ATTOM / Regrid / MLS-RESO / Zillow Bridge) for actual
+for-sale + price, and an assessor land-value / land-use join (public, by account
+id) to sharpen "vacant/underdeveloped". Owner names are public assessor records;
+the ranked output keeps owner TYPE only, with full detail behind the county link.
+
 ## Honest bounds
 Metro-level only (the wedge, not the moat); one broad era for the panel; FHFA HPI is
 appraisal-based and lags true prices; permits stop at 2018 (a live model needs a
