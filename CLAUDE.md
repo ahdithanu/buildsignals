@@ -2,6 +2,10 @@
 
 @AGENTS.md
 
+Coverage wave 2 receipts and held-city/parcel gates are in
+`docs/releases/2026-11-09-coverage-wave2.md`. Catalog mentions and stored brand
+matches are different; zero profiles does not establish zero retailer mentions.
+
 Regional worker ceiling is now 100,000, deployed to the 16 regional task commands.
 Chunks stay within the shared 100-page service limit; see the November 9 release
 receipt for Texas scheduled-run acceptance. Columbus workers are unchanged.

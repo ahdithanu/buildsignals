@@ -39,8 +39,12 @@ def upgrade(*, run_soon_source=None):
     cmd = base["containerDefinitions"][0]["command"]
     org = cmd[cmd.index("--organization-id") + 1]
     plans = []
+    existing_names = {s["Name"] for s in aws("scheduler", "list-schedules", "--group-name", GROUP).get("Schedules", [])}
+    keys = [key for key in sorted(SOURCES) if job_name(key) in existing_names]
+    if not keys or (run_soon_source and run_soon_source not in keys):
+        raise ValueError("No existing regional schedules or expedited source is not scheduled")
     # Validate every target before registering or changing anything.
-    for key in sorted(SOURCES):
+    for key in keys:
         schedule = aws("scheduler", "get-schedule", "--group-name", GROUP, "--name", job_name(key))
         task = aws("ecs", "describe-task-definition", "--task-definition",
                    schedule["Target"]["EcsParameters"]["TaskDefinitionArn"])["taskDefinition"]

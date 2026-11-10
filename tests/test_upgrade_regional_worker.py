@@ -38,6 +38,8 @@ def test_upgrade_rejects_unsafe_targets_before_any_cloud_write(monkeypatch, haza
     def aws(service, action, *args):
         if action == "get-caller-identity":
             return {"Account": upgrader.ACCOUNT}
+        if action == "list-schedules":
+            return {"Schedules": [{"Name": upgrader.job_name(key)}]}
         if action == "get-schedule":
             baseline = "columbus-production-daily" in args
             target = {"Arn": upgrader.CLUSTER, "EcsParameters": {"TaskDefinitionArn": "baseline" if baseline else "regional"}}

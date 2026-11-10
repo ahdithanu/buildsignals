@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
 import pytest
@@ -6,6 +6,71 @@ import pytest
 from app.services.demo_access import DEMO_ORG_ID
 from app.services.ingestion.catalog import load_catalog
 from scripts import recurring_regions as worker
+
+
+@pytest.mark.parametrize("key,update_field", sorted(worker.UPDATE_WINDOW_FIELDS.items()))
+def test_expansion_windows_preserve_scope_and_include_recent_lifecycle_updates(key, update_field):
+    original = next(e for e in load_catalog() if e.key == key)
+    entry = worker.regional_entry(key, now=datetime(2026, 11, 9, tzinfo=timezone.utc))
+    config = entry.settings["connector"]
+    assert config["where"].startswith("(" + original.settings["connector"]["where"] + ") AND ")
+    assert " OR " in config["where"] and update_field in config["where"]
+    assert "2026-10-10" in config["where"] and "2026-11-10" in config["where"]
+    assert config["out_fields"] == original.settings["connector"]["out_fields"]
+    assert config["keyset_field"]
+    if key.startswith("detroit"):
+        assert "TIMESTAMP" not in config["where"]
+        assert "DATE '2026-10-10'" in config["where"]
+
+
+def test_arcgis_count_uses_query_endpoint_for_bend_layer_url(monkeypatch):
+    calls = []
+    monkeypatch.setattr(worker, "RetryingHttpClient", lambda **kw:
+        SimpleNamespace(get_json=lambda url, **kwargs: calls.append(url) or {"count": 5}))
+    assert worker.count_source(worker.regional_entry("bend_or_permit_applications_point")) == 5
+    assert calls[0].endswith("/FeatureServer/0/query")
+
+
+def test_arcgis_auth_error_is_an_explicit_gate_without_echoing_provider_text(monkeypatch):
+    monkeypatch.setattr(worker, "RetryingHttpClient", lambda **kw:
+        SimpleNamespace(get_json=lambda *a, **kwargs: {"error": {"code": 499, "message": "untrusted"}}))
+    with pytest.raises(ValueError, match="requires authorized credentials") as exc:
+        worker.count_source(worker.regional_entry("tacoma_wa_commercial_permit_lifecycle"))
+    assert "untrusted" not in str(exc.value)
+
+
+def test_expansion_windows_use_utc_day_across_local_midnight():
+    local = datetime(2026, 11, 10, 0, 30, tzinfo=timezone(timedelta(hours=9)))
+    key = "detroit_mi_bseed_building_plan_reviews"
+    local_scope = worker.regional_entry(key, now=local)
+    utc_scope = worker.regional_entry(key, now=local.astimezone(timezone.utc))
+    assert local_scope.model_dump() == utc_scope.model_dump()
+    assert "DATE '2026-10-10'" in local_scope.settings["connector"]["where"]
+
+
+def test_bend_keyset_cursor_keeps_order_and_progresses():
+    from app.services.ingestion.connectors.arcgis import ArcGISFeatureServerConnector
+
+    calls = []
+
+    def get_json(url, *, params, **kwargs):
+        calls.append(params)
+        ids = range(1, 251) if len(calls) == 1 else [251]
+        return {"features": [{"attributes": {"OBJECTID": i}} for i in ids],
+                "exceededTransferLimit": len(calls) == 1}
+
+    entry = worker.regional_entry("bend_or_permit_applications_point")
+    config = entry.settings["connector"]
+    connector = ArcGISFeatureServerConnector(entry.base_url, page_size=250,
+        where=config["where"], keyset_field=config["keyset_field"],
+        order_by_fields=config["order_by_fields"], http_client=SimpleNamespace(get_json=get_json))
+    first = connector.fetch()
+    second = connector.fetch(first.checkpoint)
+    assert first.checkpoint == {"keyset": {"OBJECTID": 250}}
+    assert "OBJECTID > 250" in calls[1]["where"]
+    assert all(p["orderByFields"] == "OBJECTID ASC" for p in calls)
+    assert not second.has_more
+    assert len({r["OBJECTID"] for r in (*first.records, *second.records)}) == 251
 
 
 @pytest.mark.parametrize("key", [

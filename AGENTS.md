@@ -75,6 +75,11 @@ nearby parcels -> saved opportunity/export. Keep the acquisition use case visibl
 
 ## Commands and Verification
 
+November 9 wave 2: Detroit, Cary and Raleigh daily jobs passed first scheduled
+reconciliation (394 source rows combined). Bend failed freshness; Tacoma requires
+authorized access and is unscheduled. See `docs/releases/2026-11-09-coverage-wave2.md`.
+The new recent-update windows are not status-exit/deletion reconciliation.
+
 November 9 regional upgrade raises the ceiling to 100,000, with 401 total
 250-row pages including an exhaustion probe. The worker resumes chunks of at
 most 100 pages to respect the shared service contract. All 16 regional task

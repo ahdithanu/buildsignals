@@ -34,6 +34,11 @@ MAX_PAGES_PER_RUN = MAX_RECORDS_PER_RUN // PAGE_SIZE + 1
 
 # Only reviewed production entries. Date fields retain their source event meaning.
 SOURCES = {
+    "bend_or_permit_applications_point": ("ApplicationDate", "application_or_update"),
+    "detroit_mi_bseed_building_plan_reviews": ("submitted_date", "application_or_status_change"),
+    "cary_nc_development_applications": ("ApplicationDate", "application_or_action"),
+    "raleigh_nc_development_plans": ("submitted", "application_or_update"),
+    "tacoma_wa_commercial_permit_lifecycle": ("application_date", "application"),
     "seattle_wa_land_use_permits": ("applieddate", "application"),
     "cincinnati_oh_building_permits": ("applieddate", "application"),
     "fort_worth_tx_civic_commercial_permits": ("File_Date", "application"),
@@ -50,6 +55,13 @@ SOURCES = {
     "san_marcos_tx_planning_application_notices": (None, "planning_notice"),
     "taylor_tx_development_notices": (None, "development_notice"),
     "austin_tx_site_plan_cases": ("application_start_date", "site_plan_application"),
+}
+
+UPDATE_WINDOW_FIELDS = {
+    "bend_or_permit_applications_point": "LASTUPDATE",
+    "detroit_mi_bseed_building_plan_reviews": "task_status_date",
+    "cary_nc_development_applications": "ActionDate",
+    "raleigh_nc_development_plans": "updated",
 }
 
 
@@ -72,8 +84,18 @@ def regional_entry(key: str, *, now: datetime | None = None):
             # Official schema: IssuedDate is text, observed as MM/DD/YYYY.
             dates = ",".join("'" + (start + timedelta(days=day)).strftime("%m/%d/%Y") + "'" for day in range(31))
             connector["where"] = f"({predicate}) AND IssuedDate IN ({dates})"
+        elif key in UPDATE_WINDOW_FIELDS:
+            fields = (field, UPDATE_WINDOW_FIELDS[key])
+            def window(name):
+                if key == "detroit_mi_bseed_building_plan_reviews":
+                    return f"({name} >= DATE '{start}' AND {name} < DATE '{end}')"
+                return f"({name} >= TIMESTAMP '{start} 00:00:00' AND {name} < TIMESTAMP '{end} 00:00:00')"
+            connector["where"] = f"({predicate}) AND (" + " OR ".join(window(name) for name in fields) + ")"
+            entry.settings["regional_window_fields"] = list(fields)
         else:
             connector["where"] = f"({predicate}) AND {field} >= TIMESTAMP '{start} 00:00:00' AND {field} < TIMESTAMP '{end} 00:00:00'"
+        if key == "bend_or_permit_applications_point":
+            connector.update(keyset_field="OBJECTID", order_by_fields="OBJECTID ASC")
     elif entry.adapter == "socrata":
         query = connector.setdefault("query", {})
         query["$where"] = f"({query.get('$where', '1=1')}) AND {field} >= '{start}T00:00:00' AND {field} < '{end}T00:00:00'"
@@ -98,8 +120,16 @@ def count_source(entry):
     if entry.adapter not in {"arcgis", "socrata"}:
         return None  # Archive connectors have no authoritative count endpoint.
     if entry.adapter == "arcgis":
-        result = client.get_json(entry.base_url, params={"f": "json", "where": config["where"],
+        endpoint = entry.base_url.rstrip("/")
+        if not endpoint.lower().endswith("/query"):
+            endpoint += "/query"
+        result = client.get_json(endpoint, params={"f": "json", "where": config["where"],
                                  "returnCountOnly": "true", "returnGeometry": "false"})
+        if isinstance(result, dict) and isinstance(result.get("error"), dict):
+            code = result["error"].get("code")
+            if code in (498, 499):
+                raise ValueError("ArcGIS source requires authorized credentials")
+            raise ValueError("ArcGIS provider returned an error instead of a count")
         count = result.get("count") if isinstance(result, dict) else None
     else:
         result = client.get_json(entry.base_url, params={"$select": "count(*) AS count", "$where": config["query"]["$where"]})
