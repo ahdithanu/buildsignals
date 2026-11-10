@@ -1,5 +1,23 @@
 # Reviewed city ingestion expansion
 
+Follow-up: user authorized a 100,000-record regional-run ceiling and production
+schedule updates. All 16 regional task definitions now embed the upgraded worker
+hash `0d6d2ace3f9791be067eb8ddb652cf6cb90d4ab36fec51354dcb79dff5e6eee5`.
+The worker uses 401 total 250-row pages, including an exhaustion probe, in resumed
+chunks of <=100 pages (the shared service's per-call ceiling). Canary, quarantine
+and count reconciliation remain; a post-run count outage now fails closed.
+224 focused tests and scoped Ruff pass. Independent read-back verified all 16
+task command hashes match the tested local worker bytes. Original first-city-run bounds below are
+historical; Columbus production/demo task definitions are unchanged.
+
+Upgrader preserves existing task image, command arguments, secret references,
+network, role, retries, cadence and enabled/disabled state. It rejects scheduler
+input overrides and mismatched source/tenant identities before writes. Existing
+IAM task grants are retained; new revision grants precede target switching.
+Texas revision 4 is expedited to November 9, 18:59:29 PST, then repeats daily.
+Fresh Texas canary: 2,264 provider records, 10 valid samples, zero failures.
+Scheduled-run acceptance pending below; a canary does not establish ingestion.
+
 Date: November 9, 2026, America/Los_Angeles.
 
 ## Scope

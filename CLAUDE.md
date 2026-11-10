@@ -2,6 +2,10 @@
 
 @AGENTS.md
 
+Regional worker ceiling is now 100,000, deployed to the 16 regional task commands.
+Chunks stay within the shared 100-page service limit; see the November 9 release
+receipt for Texas scheduled-run acceptance. Columbus workers are unchanged.
+
 November 9 city expansion and scheduled-run acceptance are documented in
 `docs/releases/2026-11-09-city-ingestion-expansion.md`. Preserve the bounded
 application-intake and older-lifecycle reconciliation distinction.

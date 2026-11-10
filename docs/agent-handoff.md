@@ -1,5 +1,23 @@
 # Current Agent Handoff
 
+## Regional count-limit follow-up
+
+User authorized 100,000 records/run and updating production schedules. Worker
+uses 250-row pages, 401 total pages including exhaustion, resumed in <=100-page
+service calls. Review caught the initial invalid 401-page direct call before any
+production upgrade; this is fixed. Aggregate receipts include chunk run IDs.
+Post-run count outages now persist failed reconciliation and quarantine.
+`scripts/upgrade_regional_worker.py` validates all existing targets before writes,
+rejects scheduler input overrides, preserves image/tenant/source/network/cadence/
+disabled state, grants the new revisions before switching targets, and can
+explicitly expedite an already-enabled daily job. All 16 regional tasks were
+updated with worker hash `0d6d2ace3f9791be067eb8ddb652cf6cb90d4ab36fec51354dcb79dff5e6eee5`.
+Texas fresh canary: 2,264 records, 10 valid samples. Texas revision 4 scheduled
+for November 9 at 18:59:29 PST, then daily. Actual run acceptance pending.
+Independent read-back verified all 16 task command hashes match the tested code.
+Final scoped tests: 224 passed in 3.25s; Ruff passed. No API/frontend release,
+Columbus task changes, migrations, paid plan upgrades or paid model calls.
+
 ## November 9 city expansion (current)
 
 Branch `codex/reviewed-city-expansion`, based on `1eb6005`. Added reviewed Seattle

@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 from sqlalchemy import text
 
 from app.db import SessionLocal
-from app.models.ingestion import IngestionSource, PermitRecord
+from app.models.ingestion import IngestionRun, IngestionSource, PermitRecord
 from app.models.organization import Organization
 from app.models.planning import PlanningRecord
 from app.schemas.ingestion import IngestionSourceUpdate
@@ -26,6 +26,11 @@ from app.utils.org_scope import (
     reset_current_context,
     set_current_context,
 )
+
+MAX_RECORDS_PER_RUN = 100_000
+PAGE_SIZE = 250
+# One extra page establishes exhaustion when the final data page is full.
+MAX_PAGES_PER_RUN = MAX_RECORDS_PER_RUN // PAGE_SIZE + 1
 
 # Only reviewed production entries. Date fields retain their source event meaning.
 SOURCES = {
@@ -80,7 +85,7 @@ def regional_entry(key: str, *, now: datetime | None = None):
             connector.update(max_events=5, max_items_per_event=150, max_records=250)
     else:
         raise ValueError("Regional worker supports reviewed ArcGIS/Socrata feeds only")
-    connector.update(page_size=250, timeout=30, max_retries=1)
+    connector.update(page_size=PAGE_SIZE, timeout=30, max_retries=1)
     entry.settings.update(schedule_mode="manual", reconciliation_mode="incremental",
                           rolling_window_days=days if field else None, regional_event_kind=event)
     return entry
@@ -106,8 +111,8 @@ def count_source(entry):
 
 def verify(entry):
     count = count_source(entry)
-    if count is not None and not 0 < count <= 1000:
-        raise ValueError("Recent scope is empty or exceeds the 1000-record budget")
+    if count is not None and not 0 < count <= MAX_RECORDS_PER_RUN:
+        raise ValueError(f"Recent scope is empty or exceeds the {MAX_RECORDS_PER_RUN}-record budget")
     source = SimpleNamespace(**entry.model_dump(exclude={"field_mappings"}), id="verification",
                              field_mappings=entry.field_mappings)
     result = validate_source_canary(source, sample_size=10)
@@ -136,6 +141,38 @@ def run_reconciled(run, before, after):
         before is None or before == after == run.records_seen)
 
 
+def execute_regional_refresh(db, source):
+    """Resume bounded chunks without exceeding the shared 100-page call limit."""
+    checkpoint = None
+    remaining = MAX_PAGES_PER_RUN
+    totals = dict(records_seen=0, records_inserted=0, records_updated=0, records_failed=0)
+    run_ids = []
+    while remaining:
+        pages = min(100, remaining)
+        run = execute_source_run(db, source, max_pages=pages,
+                                 checkpoint=checkpoint, trigger="scheduled")
+        run_ids.append(run.id)
+        for key in totals:
+            totals[key] += getattr(run, key)
+        remaining -= pages
+        if (run.status != "partial" or run.records_failed
+                or not run.checkpoint or run.checkpoint == checkpoint
+                or not run.records_seen or totals["records_seen"] > MAX_RECORDS_PER_RUN):
+            break
+        checkpoint = run.checkpoint
+    return SimpleNamespace(id=run.id, status=run.status, error_message=run.error_message,
+                           checkpoint=run.checkpoint, run_ids=run_ids, **totals)
+
+
+def reconcile_after_refresh(entry, run, before):
+    try:
+        after = count_source(entry)
+    except Exception:
+        run.error_message = "Post-refresh provider count unavailable; reconciliation failed"
+        return None, False
+    return after, run_reconciled(run, before, after)
+
+
 def refresh(key: str, organization_id: str):
     if not organization_id or organization_id == DEMO_ORG_ID:
         raise ValueError("Explicit non-demo organization required")
@@ -161,16 +198,18 @@ def refresh(key: str, organization_id: str):
                     else:
                         source = create_source(db, entry)
                     db.commit()
-                    run = execute_source_run(db, source, max_pages=4, trigger="scheduled")
-                    after = count_source(entry)
-                    passed = run_reconciled(run, before, after)
+                    run = execute_regional_refresh(db, source)
+                    after, passed = reconcile_after_refresh(entry, run, before)
                     if not passed:
                         run.status = "partial_with_errors"
                         run.error_message = run.error_message or "Regional refresh did not reconcile; source quarantined"
+                        persisted_run = db.get(IngestionRun, run.id)
+                        persisted_run.status = run.status
+                        persisted_run.error_message = run.error_message
                         source.is_active = False
                         db.commit()
                     model = PlanningRecord if entry.record_type == "planning" else PermitRecord
-                    receipt.update(status=run.status, run_id=run.id, seen=run.records_seen,
+                    receipt.update(status=run.status, run_id=run.id, run_ids=run.run_ids, seen=run.records_seen,
                                    inserted=run.records_inserted, updated=run.records_updated, failed=run.records_failed,
                                    provider_after=after, stored=db.query(model).filter_by(organization_id=organization_id, source_id=source.id).count())
                     print(json.dumps(receipt), flush=True)

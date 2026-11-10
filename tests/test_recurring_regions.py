@@ -93,12 +93,22 @@ def test_cincinnati_sort_is_sent_on_every_page():
     assert all(p["$order"] == "applieddate DESC, :id ASC" for p in calls)
 
 
-@pytest.mark.parametrize("count", [0, 1001])
+@pytest.mark.parametrize("count", [0, 100001])
 def test_empty_and_oversize_scopes_fail_before_canary(monkeypatch, count):
     monkeypatch.setattr(worker, "count_source", lambda entry: count)
     monkeypatch.setattr(worker, "validate_source_canary", lambda *a, **k: pytest.fail("No fetch expected"))
     with pytest.raises(ValueError, match="budget"):
         worker.verify(worker.regional_entry(next(iter(worker.SOURCES))))
+
+
+@pytest.mark.parametrize("count", [2264, 100000])
+def test_increased_record_budget_accepts_counts_after_canary(monkeypatch, count):
+    monkeypatch.setattr(worker, "count_source", lambda entry: count)
+    monkeypatch.setattr(worker, "validate_source_canary", lambda *a, **k:
+        SimpleNamespace(ok=True, records_valid=10, records_failed=0))
+    assert worker.verify(worker.regional_entry(next(iter(worker.SOURCES))))[0] == count
+    assert worker.MAX_PAGES_PER_RUN == 401
+    assert (worker.MAX_PAGES_PER_RUN - 1) * worker.PAGE_SIZE == worker.MAX_RECORDS_PER_RUN
 
 
 def test_completed_keyset_cursor_is_not_mistaken_for_partial_ingestion():
@@ -112,3 +122,52 @@ def test_completed_keyset_cursor_is_not_mistaken_for_partial_ingestion():
     assert not worker.run_reconciled(run, 43, 43)
     run.status, run.records_failed = "completed", 1
     assert not worker.run_reconciled(run, 43, 43)
+
+
+def test_100k_refresh_resumes_four_chunks_and_terminal_probe(monkeypatch):
+    calls = []
+
+    def execute(db, source, *, max_pages, checkpoint, trigger):
+        index = len(calls)
+        calls.append((max_pages, checkpoint))
+        return SimpleNamespace(id=str(index), status="completed" if index == 4 else "partial",
+            records_seen=0 if index == 4 else 25000, records_inserted=0 if index == 4 else 25000,
+            records_updated=0, records_failed=0, error_message=None,
+            checkpoint=None if index == 4 else {"offset": (index + 1) * 25000})
+
+    monkeypatch.setattr(worker, "execute_source_run", execute)
+    run = worker.execute_regional_refresh(None, None)
+    assert [c[0] for c in calls] == [100, 100, 100, 100, 1]
+    assert calls[-1][1] == {"offset": 100000}
+    assert run.records_seen == run.records_inserted == 100000
+    assert worker.run_reconciled(run, 100000, 100000)
+
+
+def test_count_outage_does_not_mark_refresh_reconciled(monkeypatch):
+    def unavailable(entry):
+        raise TimeoutError("untrusted provider text")
+    monkeypatch.setattr(worker, "count_source", unavailable)
+    run = SimpleNamespace(status="completed", records_failed=0, records_seen=10, error_message=None)
+    assert worker.reconcile_after_refresh(None, run, 10) == (None, False)
+    assert "reconciliation failed" in run.error_message
+    assert "untrusted" not in run.error_message
+
+
+@pytest.mark.parametrize("status,failed,checkpoint", [
+    ("partial_with_errors", 1, {"offset": 10}),
+    ("partial", 0, None),
+    ("failed", 0, None),
+])
+def test_chunk_failure_does_not_resume(monkeypatch, status, failed, checkpoint):
+    calls = []
+
+    def execute(*a, **kw):
+        calls.append(kw)
+        return SimpleNamespace(id="failed", status=status, records_seen=10,
+            records_inserted=9, records_updated=0, records_failed=failed,
+            error_message="failure", checkpoint=checkpoint)
+
+    monkeypatch.setattr(worker, "execute_source_run", execute)
+    result = worker.execute_regional_refresh(None, None)
+    assert len(calls) == 1
+    assert not worker.run_reconciled(result, 10, 10)

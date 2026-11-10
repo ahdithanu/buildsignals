@@ -75,6 +75,12 @@ nearby parcels -> saved opportunity/export. Keep the acquisition use case visibl
 
 ## Commands and Verification
 
+November 9 regional upgrade raises the ceiling to 100,000, with 401 total
+250-row pages including an exhaustion probe. The worker resumes chunks of at
+most 100 pages to respect the shared service contract. All 16 regional task
+definitions were upgraded; see the release receipt for Texas run acceptance.
+Columbus production/demo workers are separate and unchanged.
+
 November 9 city expansion: Seattle land-use and Cincinnati commercial application
 intakes are in the bounded recurring worker; see
 `docs/releases/2026-11-09-city-ingestion-expansion.md` for activation and acceptance.
