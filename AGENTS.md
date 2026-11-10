@@ -95,6 +95,11 @@ Never bypass that restriction or label an offline replay a scheduled live run.
 New Port Richey, FL is a requested qualification target, not active coverage;
 see `docs/releases/2026-11-09-new-port-richey-source-qualification.md` for official
 City entry points and the City/Port Richey/Pasco jurisdiction distinction.
+Anonymous Tyler CSS search was verified (two bounded Commercial New filings);
+an export artifact and recurring integration remain unverified. Ocala's separate
+GrowthManagement GIS building layer returned 61 in a worker-network count check,
+exit 0; the report index/PDF still returned 403 there. This was access-only, not
+ingestion or scheduled acceptance. See the November 9 supported-access note.
 
 November 9 wave 2: Detroit, Cary and Raleigh daily jobs passed first scheduled
 reconciliation (394 source rows combined). Bend failed freshness; Tacoma requires

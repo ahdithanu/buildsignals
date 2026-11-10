@@ -8,6 +8,10 @@ All 116 headers in the sampled week parse locally; unattended index/PDF access
 still returns 403. Candidate remains held, with no production schedule enabled.
 New Port Richey FL was added to source qualification, not live coverage; see the
 November 9 New Port Richey qualification note before selecting City/Pasco sources.
+Anonymous NPR search now verified; export artifact and unattended integration not
+verified. Ocala GIS count works from worker network (61), but PDF site still403;
+do not equate that read-only access task with live ingestion. Supported-access
+findings and unsent City export inquiries are in the November 9 release notes.
 
 Aviation/FBO scope and nine market acceptance targets are in
 `docs/aviation-expansion-watchlist.md`; none is claimed as live project coverage.
