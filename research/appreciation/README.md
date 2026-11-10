@@ -46,6 +46,21 @@ per-cutoff file from the permit backtest to FHFA Bend HPI. Optional.
 - `model-summary.json` — out-of-sample validation summary
 - `metro-replication-result.json`, `big-project-result.json`, `bend-overlay-*.json`
 
+## Parcel bridge (where-to-look) + map
+`scripts/parcel_bridge.py` turns geolocated filings into ranked ignition hotspots —
+~1 km grid cells whose permitting is recent and accelerating vs their own past —
+separating built-up core (high volume) from frontier edges (high acceleration).
+`scripts/export_map.py` writes `map/map_data.json`; `map/index.html` is a
+self-contained map (open locally; also published as an artifact). Runs on the local
+`dealsignal.db` (Bend has 10,500 geolocated permits):
+```sh
+python -I scripts/parcel_bridge.py dealsignal.db results/parcel-bridge-bend.json
+python -I scripts/export_map.py     dealsignal.db map/map_data.json
+```
+This is the metro-signal -> hot area -> WHERE-is-igniting step. Turning a hotspot
+into a ranked list of actual parcels needs parcel boundaries + assessed land values
+(empty) — the moat layer.
+
 ## Honest bounds
 Metro-level only (the wedge, not the moat); one broad era for the panel; FHFA HPI is
 appraisal-based and lags true prices; permits stop at 2018 (a live model needs a

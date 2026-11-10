@@ -1,0 +1,151 @@
+<title>Bend Ignition Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a wide map panel with a ranked side list that stacks under it on phones. */
+  :root{
+    --bg:#f4f5f7; --panel:#ffffff; --fg:#1a1d24; --muted:#5b6472; --line:#e2e6ec;
+    --dot-old:#9aa4b2; --dot-new:#64748b; --accent:#0f766e;
+    --cool:#2563eb; --mid:#eab308; --hot:#ef4444;
+    --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --head:"Space Grotesk",Inter,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0e1116; --panel:#161b22; --fg:#e7ebf0; --muted:#9aa4b2; --line:#263040;
+    --dot-old:#3a4150; --dot-new:#8b97a7; --accent:#2dd4bf; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0e1116; --panel:#161b22; --fg:#e7ebf0; --muted:#9aa4b2; --line:#263040;
+    --dot-old:#3a4150; --dot-new:#8b97a7; --accent:#2dd4bf; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.5}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px;max-width:1120px;margin:0 auto}
+  h1{font-family:var(--head);font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 4px;letter-spacing:-.02em;text-wrap:balance}
+  .sub{color:var(--muted);margin:0 0 20px;max-width:65ch}
+  .sub b{color:var(--fg);font-weight:600}
+  .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .maphead{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted);align-items:center}
+  .ramp{width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--cool),var(--mid),var(--hot))}
+  .key{display:inline-flex;align-items:center;gap:6px}
+  .kd{width:9px;height:9px;border-radius:50%}
+  svg{width:100%;height:auto;display:block;border-radius:10px}
+  .pt{transition:opacity .2s}
+  .hs{cursor:pointer;stroke:var(--panel);stroke-width:1.2}
+  .hs:hover{stroke:var(--fg)}
+  .lbl{font-family:var(--font);font-size:11px;fill:var(--fg);paint-order:stroke;stroke:var(--panel);stroke-width:3px;font-weight:600}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.78rem}
+  .toggle button{border:0;background:transparent;color:var(--muted);padding:5px 12px;cursor:pointer;font:inherit}
+  .toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  h2{font-family:var(--head);font-size:1rem;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.78rem;box-shadow:0 6px 24px rgba(0,0,0,.18);opacity:0;transition:opacity .12s;z-index:20;max-width:230px}
+  .tip b{font-family:var(--head)}
+  .foot{color:var(--muted);font-size:.76rem;margin-top:18px;max-width:72ch}
+</style>
+
+<div class="wrap">
+  <h1>Bend Ignition Map</h1>
+  <p class="sub">Every point is a real building-permit filing in Bend, OR. Circles mark sub-areas where filing is <b>accelerating</b> -<b style="color:var(--hot)">red = igniting fast</b> (the frontier edge, where raw land flips to lots), <b style="color:var(--cool)">blue = steady core</b> (downtown infill). This is the "where to look" step between the metro signal and actual parcels.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="maphead">
+        <div class="legend">
+          <span class="key"><span class="kd" style="background:var(--dot-old)"></span>older filing</span>
+          <span class="key"><span class="kd" style="background:var(--dot-new)"></span>recent (2023-25)</span>
+          <span class="key">slow<span class="ramp"></span>fast ignition</span>
+        </div>
+      </div>
+      <svg id="map" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of Bend permit ignition hotspots"></svg>
+    </div>
+
+    <div class="card">
+      <div class="maphead">
+        <h2 id="listhead">Top igniting sub-areas</h2>
+        <div class="toggle" role="group" aria-label="sort">
+          <button id="byScore" aria-pressed="true">Volume</button>
+          <button id="byAccel" aria-pressed="false">Acceleration</button>
+        </div>
+      </div>
+      <table><thead><tr><th>Area</th><th>Recent</th><th>Prior</th><th>Accel</th></tr></thead>
+      <tbody id="rows"></tbody></table>
+      <p class="foot" style="margin-top:10px">Acceleration = recent filings /prior filings. The <b>acceleration</b> view surfaces the frontier edges; the <b>volume</b> view surfaces the built-up core.</p>
+    </div>
+  </div>
+
+  <p class="foot">Real data: 10,500 geolocated Bend filings. Turning a hotspot into a ranked list of actual parcels needs parcel boundaries and assessed land values (not yet loaded) -that is the moat layer. ~1&nbsp;km cells; Bend is largely developed, so "frontier" here means edge-growth, not raw land.</p>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+function lerp(a,b,t){return a+(b-a)*t}
+function hex(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+const COOL=hex("#2563eb"),MID=hex("#eab308"),HOT=hex("#ef4444");
+function accelColor(a){
+  let t=Math.max(0,Math.min(1,(a-1)/3)); // 1x->0, 4x+->1
+  let c=t<.5?COOL.map((v,i)=>lerp(v,MID[i],t/.5)):MID.map((v,i)=>lerp(v,HOT[i],(t-.5)/.5));
+  return`rgb(${c.map(Math.round).join(",")})`;
+}
+let DATA,SORT="score";
+const tip=$("#tip");
+function showTip(e,h){tip.innerHTML=`<b>${h.addr||"area"}</b><br>recent ${h.recent}, prior ${h.prior}<br>accel ${h.accel.toFixed(1)}x, score ${h.score.toFixed(0)}`;tip.style.opacity=1;moveTip(e)}
+function moveTip(e){const x=Math.min(e.clientX+14,innerWidth-240);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"}
+function hideTip(){tip.style.opacity=0}
+
+function render(){
+  const pts=DATA.pts_old.concat(DATA.pts_recent), lats=pts.map(p=>p[0]),lons=pts.map(p=>p[1]);
+  const latMin=Math.min(...lats),latMax=Math.max(...lats),lonMin=Math.min(...lons),lonMax=Math.max(...lons);
+  const cosLat=Math.cos((latMin+latMax)/2*Math.PI/180);
+  const W=900,H=640,M=40;
+  const dw=(lonMax-lonMin)*cosLat, dh=(latMax-latMin);
+  const sc=Math.min((W-2*M)/dw,(H-2*M)/dh);
+  const px=lon=>M+(lon-lonMin)*cosLat*sc + (W-2*M-dw*sc)/2;
+  const py=lat=>M+(latMax-lat)*sc + (H-2*M-dh*sc)/2;
+  const esc=s=>(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let s="";
+  for(const p of DATA.pts_old) s+=`<circle class="pt" cx="${px(p[1]).toFixed(1)}" cy="${py(p[0]).toFixed(1)}" r="1.5" fill="var(--dot-old)" opacity="0.5"/>`;
+  for(const p of DATA.pts_recent) s+=`<circle class="pt" cx="${px(p[1]).toFixed(1)}" cy="${py(p[0]).toFixed(1)}" r="1.7" fill="var(--dot-new)" opacity="0.75"/>`;
+  // hotspots on top, biggest drawn first so small sit above
+  const hs=[...DATA.hotspots].sort((a,b)=>b.recent-a.recent);
+  for(const h of hs){
+    const r=4+Math.sqrt(h.recent)*1.7;
+    s+=`<circle class="hs" data-k="${h.lat},${h.lon}" cx="${px(h.lon).toFixed(1)}" cy="${py(h.lat).toFixed(1)}" r="${r.toFixed(1)}" fill="${accelColor(h.accel)}" fill-opacity="0.82"/>`;
+  }
+  // label the 5 fastest-accelerating with room
+  [...DATA.hotspots].sort((a,b)=>b.accel-a.accel).slice(0,5).forEach(h=>{
+    const x=px(h.lon),y=py(h.lat);const left=x>W-150;
+    s+=`<text class="lbl" x="${(left?x-10:x+10).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${left?'end':'start'}">${esc((h.addr||'').replace(/^\d+\s*/,'').split(' ').slice(0,2).join(' '))} ${h.accel.toFixed(1)}x</text>`;
+  });
+  const map=$("#map");map.innerHTML=s;
+  map.querySelectorAll(".hs").forEach(c=>{
+    const h=DATA.hotspots.find(x=>x.lat+","+x.lon===c.dataset.k);
+    c.addEventListener("mousemove",e=>showTip(e,h));c.addEventListener("mouseleave",hideTip);
+  });
+}
+function renderList(){
+  const sorted=[...DATA.hotspots].sort((a,b)=> SORT==="score"?b.score-a.score:b.accel-a.accel).slice(0,10);
+  $("#rows").innerHTML=sorted.map(h=>`<tr data-k="${h.lat},${h.lon}"><td><span class="swatch" style="background:${accelColor(h.accel)}"></span>${(h.addr||"area").replace(/,.*/,"")}</td><td>${h.recent}</td><td>${h.prior}</td><td>${h.accel.toFixed(1)}x</td></tr>`).join("");
+  $("#rows").querySelectorAll("tr").forEach(tr=>{
+    const h=DATA.hotspots.find(x=>x.lat+","+x.lon===tr.dataset.k);
+    tr.addEventListener("mousemove",e=>showTip(e,h));tr.addEventListener("mouseleave",hideTip);
+  });
+}
+function setSort(mode){SORT=mode;$("#byScore").setAttribute("aria-pressed",mode==="score");$("#byAccel").setAttribute("aria-pressed",mode==="accel");$("#listhead").textContent=mode==="score"?"Top igniting sub-areas":"Fastest-accelerating edges";renderList();}
+$("#byScore").onclick=()=>setSort("score");$("#byAccel").onclick=()=>setSort("accel");
+addEventListener("scroll",hideTip,{passive:true});
+
+fetch("map_data.json").then(r=>r.json()).then(d=>{DATA=d;render();renderList();}).catch(e=>{
+  $("#map").outerHTML='<p class="foot">Could not load map data.</p>';
+});
+</script>

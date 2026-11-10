@@ -74,6 +74,15 @@ HIGH going into the crash). That coarseness is honest: in real time 2009/2011/20
 were indistinguishable, so "the post-crash regime is low-confidence" is the most the
 data supports.
 
+### 8. Parcel bridge (prototype)
+On Bend's 10,500 geolocated filings, a hotspot engine ranks ~1 km sub-areas by
+ignition (recent + accelerating permitting), separating downtown infill (high
+volume, low acceleration) from frontier edges igniting fast (27th St 5.5x, Stevens
+Rd 3.8x) — where undeveloped parcels would be pulled. This is the metro -> area ->
+WHERE step on real data; mapping a hotspot to actual ranked parcels still needs
+parcel boundaries + assessed land values. Code: `research/appreciation/scripts/
+parcel_bridge.py`; a self-contained Bend ignition map is in `research/appreciation/map/`.
+
 ## Verdict
 A validated, honestly-bounded metro ranker — good enough to be the enterprise wedge,
 not defensible on its own (momentum is free; permits add +0.22). The moat is the

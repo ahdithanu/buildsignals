@@ -1,0 +1,1809 @@
+{
+  "metro": "Bend, OR",
+  "n_permits": 10500,
+  "n_active_cells": 106,
+  "hotspots": [
+    {
+      "cell": [
+        44.06,
+        -121.31
+      ],
+      "center": [
+        44.05879,
+        -121.31099
+      ],
+      "recent_permits": 114,
+      "prior_permits": 82,
+      "acceleration": 1.39,
+      "dev_type_share": 0.16,
+      "dominant_type": "HIS",
+      "ignition_score": 171.0,
+      "sample_address": "67 NW GREENWOOD AVE, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.1,
+        -121.3
+      ],
+      "center": [
+        44.10004,
+        -121.29965
+      ],
+      "recent_permits": 49,
+      "prior_permits": 20,
+      "acceleration": 2.45,
+      "dev_type_share": 0.18,
+      "dominant_type": "PRE",
+      "ignition_score": 131.1,
+      "sample_address": "63255 JAMISON ST, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.31
+      ],
+      "center": [
+        44.06834,
+        -121.30924
+      ],
+      "recent_permits": 89,
+      "prior_permits": 66,
+      "acceleration": 1.35,
+      "dev_type_share": 0.06,
+      "dominant_type": "STR",
+      "ignition_score": 123.4,
+      "sample_address": "No Primary"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.33
+      ],
+      "center": [
+        44.05067,
+        -121.32919
+      ],
+      "recent_permits": 63,
+      "prior_permits": 36,
+      "acceleration": 1.75,
+      "dev_type_share": 0.19,
+      "dominant_type": "PRE",
+      "ignition_score": 120.8,
+      "sample_address": "30 SW CENTURY DR, STE:160, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.31
+      ],
+      "center": [
+        44.0517,
+        -121.3113
+      ],
+      "recent_permits": 85,
+      "prior_permits": 75,
+      "acceleration": 1.13,
+      "dev_type_share": 0.2,
+      "dominant_type": "MISC",
+      "ignition_score": 106.0,
+      "sample_address": "355 NE 2ND ST, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.32
+      ],
+      "center": [
+        44.05958,
+        -121.31958
+      ],
+      "recent_permits": 66,
+      "prior_permits": 45,
+      "acceleration": 1.47,
+      "dev_type_share": 0.09,
+      "dominant_type": "HIS",
+      "ignition_score": 101.2,
+      "sample_address": "1415 NW 4TH ST, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.26
+      ],
+      "center": [
+        44.03051,
+        -121.2579
+      ],
+      "recent_permits": 19,
+      "prior_permits": 5,
+      "acceleration": 3.8,
+      "dev_type_share": 0.26,
+      "dominant_type": "MISC",
+      "ignition_score": 81.7,
+      "sample_address": "21425 STEVENS RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.33
+      ],
+      "center": [
+        44.05972,
+        -121.3294
+      ],
+      "recent_permits": 58,
+      "prior_permits": 54,
+      "acceleration": 1.07,
+      "dev_type_share": 0.26,
+      "dominant_type": "PRE",
+      "ignition_score": 70.4,
+      "sample_address": "1366 NW GALVESTON AVE, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.09,
+        -121.29
+      ],
+      "center": [
+        44.08898,
+        -121.28976
+      ],
+      "recent_permits": 41,
+      "prior_permits": 30,
+      "acceleration": 1.37,
+      "dev_type_share": 0.29,
+      "dominant_type": "MISC",
+      "ignition_score": 64.2,
+      "sample_address": "63040 LOWER MEADOW DR, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.11,
+        -121.28
+      ],
+      "center": [
+        44.11069,
+        -121.27966
+      ],
+      "recent_permits": 27,
+      "prior_permits": 13,
+      "acceleration": 2.08,
+      "dev_type_share": 0.26,
+      "dominant_type": "PRE",
+      "ignition_score": 63.3,
+      "sample_address": "20835 COOLEY RD, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.01,
+        -121.27
+      ],
+      "center": [
+        44.01187,
+        -121.27107
+      ],
+      "recent_permits": 11,
+      "prior_permits": 2,
+      "acceleration": 5.5,
+      "dev_type_share": 0.27,
+      "dominant_type": "CPMA",
+      "ignition_score": 62.5,
+      "sample_address": "60885 27TH ST, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.3
+      ],
+      "center": [
+        44.06877,
+        -121.30004
+      ],
+      "recent_permits": 57,
+      "prior_permits": 59,
+      "acceleration": 0.97,
+      "dev_type_share": 0.23,
+      "dominant_type": "PRE",
+      "ignition_score": 61.3,
+      "sample_address": "502 NE REVERE AVE, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.37
+      ],
+      "center": [
+        44.05396,
+        -121.36864
+      ],
+      "recent_permits": 10,
+      "prior_permits": 0,
+      "acceleration": 10.0,
+      "dev_type_share": 0.4,
+      "dominant_type": "PRE",
+      "ignition_score": 60.0,
+      "sample_address": "0 NW SULLIVAN AVE, LOT:245, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.25
+      ],
+      "center": [
+        44.02868,
+        -121.248
+      ],
+      "recent_permits": 11,
+      "prior_permits": 0,
+      "acceleration": 11.0,
+      "dev_type_share": 0.09,
+      "dominant_type": "CPMA",
+      "ignition_score": 57.5,
+      "sample_address": "No Primary"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.32
+      ],
+      "center": [
+        44.05175,
+        -121.31941
+      ],
+      "recent_permits": 68,
+      "prior_permits": 91,
+      "acceleration": 0.75,
+      "dev_type_share": 0.18,
+      "dominant_type": "PRE",
+      "ignition_score": 55.3,
+      "sample_address": "315 NW BOND ST, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.11,
+        -121.27
+      ],
+      "center": [
+        44.1108,
+        -121.27201
+      ],
+      "recent_permits": 10,
+      "prior_permits": 2,
+      "acceleration": 5.0,
+      "dev_type_share": 0.2,
+      "dominant_type": "PRE",
+      "ignition_score": 55.0,
+      "sample_address": "0 COOLEY RD, LOT:8, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.3
+      ],
+      "center": [
+        44.05,
+        -121.29997
+      ],
+      "recent_permits": 45,
+      "prior_permits": 42,
+      "acceleration": 1.07,
+      "dev_type_share": 0.18,
+      "dominant_type": "PRE",
+      "ignition_score": 52.5,
+      "sample_address": "230 NE 6TH ST, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.3
+      ],
+      "center": [
+        44.06006,
+        -121.30081
+      ],
+      "recent_permits": 53,
+      "prior_permits": 61,
+      "acceleration": 0.87,
+      "dev_type_share": 0.26,
+      "dominant_type": "PRE",
+      "ignition_score": 52.1,
+      "sample_address": "600 NE GREENWOOD AVE, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.09,
+        -121.25
+      ],
+      "center": [
+        44.09026,
+        -121.25096
+      ],
+      "recent_permits": 23,
+      "prior_permits": 12,
+      "acceleration": 1.92,
+      "dev_type_share": 0.09,
+      "dominant_type": "PLAM",
+      "ignition_score": 46.0,
+      "sample_address": "No Primary"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.32
+      ],
+      "center": [
+        44.02064,
+        -121.31935
+      ],
+      "recent_permits": 31,
+      "prior_permits": 23,
+      "acceleration": 1.35,
+      "dev_type_share": 0.16,
+      "dominant_type": "PRE",
+      "ignition_score": 45.2,
+      "sample_address": "20110 BADGER RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.01,
+        -121.33
+      ],
+      "center": [
+        44.01044,
+        -121.32907
+      ],
+      "recent_permits": 24,
+      "prior_permits": 14,
+      "acceleration": 1.71,
+      "dev_type_share": 0.17,
+      "dominant_type": "PRE",
+      "ignition_score": 44.6,
+      "sample_address": "19888 ROCKING HORSE RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.37
+      ],
+      "center": [
+        44.05892,
+        -121.36915
+      ],
+      "recent_permits": 27,
+      "prior_permits": 17,
+      "acceleration": 1.59,
+      "dev_type_share": 0.0,
+      "dominant_type": "STR",
+      "ignition_score": 42.9,
+      "sample_address": "No Primary"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.29
+      ],
+      "center": [
+        44.03973,
+        -121.28998
+      ],
+      "recent_permits": 36,
+      "prior_permits": 34,
+      "acceleration": 1.06,
+      "dev_type_share": 0.19,
+      "dominant_type": "MISC",
+      "ignition_score": 41.8,
+      "sample_address": "1080 SE CENTENNIAL ST, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.27
+      ],
+      "center": [
+        44.01968,
+        -121.27004
+      ],
+      "recent_permits": 22,
+      "prior_permits": 14,
+      "acceleration": 1.57,
+      "dev_type_share": 0.32,
+      "dominant_type": "LD",
+      "ignition_score": 40.1,
+      "sample_address": "61150 CABIN LN, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.1,
+        -121.32
+      ],
+      "center": [
+        44.09729,
+        -121.31718
+      ],
+      "recent_permits": 8,
+      "prior_permits": 1,
+      "acceleration": 8.0,
+      "dev_type_share": 0.0,
+      "dominant_type": "MISC",
+      "ignition_score": 40.0,
+      "sample_address": "63322 NW THOROUGHBRED PL, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.3
+      ],
+      "center": [
+        44.03943,
+        -121.30084
+      ],
+      "recent_permits": 48,
+      "prior_permits": 65,
+      "acceleration": 0.74,
+      "dev_type_share": 0.23,
+      "dominant_type": "MISC",
+      "ignition_score": 39.5,
+      "sample_address": "222 SE REED MARKET RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.31
+      ],
+      "center": [
+        44.07926,
+        -121.30798
+      ],
+      "recent_permits": 17,
+      "prior_permits": 8,
+      "acceleration": 2.12,
+      "dev_type_share": 0.12,
+      "dominant_type": "MISC",
+      "ignition_score": 38.2,
+      "sample_address": "3105 NW OB RILEY RD, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.11,
+        -121.3
+      ],
+      "center": [
+        44.10825,
+        -121.30023
+      ],
+      "recent_permits": 18,
+      "prior_permits": 10,
+      "acceleration": 1.8,
+      "dev_type_share": 0.28,
+      "dominant_type": "PRE",
+      "ignition_score": 36.9,
+      "sample_address": "63545 HUNNELL RD, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.29
+      ],
+      "center": [
+        44.04888,
+        -121.2902
+      ],
+      "recent_permits": 26,
+      "prior_permits": 21,
+      "acceleration": 1.24,
+      "dev_type_share": 0.19,
+      "dominant_type": "MISC",
+      "ignition_score": 35.3,
+      "sample_address": "438 NE 9TH ST, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.31
+      ],
+      "center": [
+        44.04124,
+        -121.30933
+      ],
+      "recent_permits": 32,
+      "prior_permits": 34,
+      "acceleration": 0.94,
+      "dev_type_share": 0.34,
+      "dominant_type": "PRE",
+      "ignition_score": 35.3,
+      "sample_address": "111 SW MCKINLEY AVE, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.09,
+        -121.26
+      ],
+      "center": [
+        44.08853,
+        -121.25945
+      ],
+      "recent_permits": 17,
+      "prior_permits": 10,
+      "acceleration": 1.7,
+      "dev_type_share": 0.29,
+      "dominant_type": "PLAM",
+      "ignition_score": 33.1,
+      "sample_address": "21380 BUTLER MARKET RD, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.26
+      ],
+      "center": [
+        44.06942,
+        -121.26063
+      ],
+      "recent_permits": 22,
+      "prior_permits": 16,
+      "acceleration": 1.38,
+      "dev_type_share": 0.14,
+      "dominant_type": "MISC",
+      "ignition_score": 32.3,
+      "sample_address": "2100 NE WYATT CT, STE:101, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.01,
+        -121.28
+      ],
+      "center": [
+        44.01058,
+        -121.27999
+      ],
+      "recent_permits": 20,
+      "prior_permits": 13,
+      "acceleration": 1.54,
+      "dev_type_share": 0.1,
+      "dominant_type": "MISC",
+      "ignition_score": 32.3,
+      "sample_address": "60931 SE AMBASSADOR DR, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.1,
+        -121.31
+      ],
+      "center": [
+        44.09824,
+        -121.30914
+      ],
+      "recent_permits": 28,
+      "prior_permits": 31,
+      "acceleration": 0.9,
+      "dev_type_share": 0.18,
+      "dominant_type": "PRE",
+      "ignition_score": 27.5,
+      "sample_address": "63226 BRITTA ST, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.35
+      ],
+      "center": [
+        44.03943,
+        -121.34867
+      ],
+      "recent_permits": 5,
+      "prior_permits": 1,
+      "acceleration": 5.0,
+      "dev_type_share": 0.2,
+      "dominant_type": "PRE",
+      "ignition_score": 27.5,
+      "sample_address": "62000 BROKEN TOP DR, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.0,
+        -121.29
+      ],
+      "center": [
+        44.00453,
+        -121.28944
+      ],
+      "recent_permits": 5,
+      "prior_permits": 0,
+      "acceleration": 5.0,
+      "dev_type_share": 0.0,
+      "dominant_type": "PRE",
+      "ignition_score": 25.0,
+      "sample_address": "60650 WOODSIDE RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.32
+      ],
+      "center": [
+        44.04008,
+        -121.32008
+      ],
+      "recent_permits": 30,
+      "prior_permits": 41,
+      "acceleration": 0.73,
+      "dev_type_share": 0.23,
+      "dominant_type": "LD",
+      "ignition_score": 24.5,
+      "sample_address": "874 SW CRESTLINE DR, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.33
+      ],
+      "center": [
+        44.04008,
+        -121.32942
+      ],
+      "recent_permits": 29,
+      "prior_permits": 40,
+      "acceleration": 0.72,
+      "dev_type_share": 0.21,
+      "dominant_type": "MISC",
+      "ignition_score": 23.2,
+      "sample_address": "1010 SW YATES DR, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.31
+      ],
+      "center": [
+        44.02123,
+        -121.31089
+      ],
+      "recent_permits": 22,
+      "prior_permits": 22,
+      "acceleration": 1.0,
+      "dev_type_share": 0.09,
+      "dominant_type": "PRE",
+      "ignition_score": 23.0,
+      "sample_address": "20360 SILVER SAGE ST, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.27
+      ],
+      "center": [
+        44.03944,
+        -121.2688
+      ],
+      "recent_permits": 23,
+      "prior_permits": 25,
+      "acceleration": 0.92,
+      "dev_type_share": 0.17,
+      "dominant_type": "PRE",
+      "ignition_score": 23.0,
+      "sample_address": "21036 AZALIA AVE, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.26
+      ],
+      "center": [
+        44.04036,
+        -121.26221
+      ],
+      "recent_permits": 16,
+      "prior_permits": 12,
+      "acceleration": 1.33,
+      "dev_type_share": 0.06,
+      "dominant_type": "STR",
+      "ignition_score": 22.0,
+      "sample_address": "0 CAMELLIA ST, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.27
+      ],
+      "center": [
+        44.06069,
+        -121.26893
+      ],
+      "recent_permits": 22,
+      "prior_permits": 26,
+      "acceleration": 0.85,
+      "dev_type_share": 0.09,
+      "dominant_type": "MISC",
+      "ignition_score": 19.5,
+      "sample_address": "1125 NE WATT WAY, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.29
+      ],
+      "center": [
+        44.06026,
+        -121.29057
+      ],
+      "recent_permits": 20,
+      "prior_permits": 23,
+      "acceleration": 0.87,
+      "dev_type_share": 0.1,
+      "dominant_type": "PRE",
+      "ignition_score": 18.3,
+      "sample_address": "608 NE 10TH ST, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.09,
+        -121.28
+      ],
+      "center": [
+        44.08915,
+        -121.28118
+      ],
+      "recent_permits": 19,
+      "prior_permits": 23,
+      "acceleration": 0.83,
+      "dev_type_share": 0.32,
+      "dominant_type": "MISC",
+      "ignition_score": 18.2,
+      "sample_address": "20845 SOCKEYE PL, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.29
+      ],
+      "center": [
+        44.06936,
+        -121.29142
+      ],
+      "recent_permits": 18,
+      "prior_permits": 19,
+      "acceleration": 0.95,
+      "dev_type_share": 0.0,
+      "dominant_type": "PRE",
+      "ignition_score": 17.1,
+      "sample_address": "1740 NE 11TH ST, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.3
+      ],
+      "center": [
+        44.03112,
+        -121.29986
+      ],
+      "recent_permits": 26,
+      "prior_permits": 43,
+      "acceleration": 0.6,
+      "dev_type_share": 0.15,
+      "dominant_type": "PRE",
+      "ignition_score": 16.9,
+      "sample_address": "61425 BROSTERHOUS RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.36
+      ],
+      "center": [
+        44.02006,
+        -121.35936
+      ],
+      "recent_permits": 18,
+      "prior_permits": 20,
+      "acceleration": 0.9,
+      "dev_type_share": 0.06,
+      "dominant_type": "FP",
+      "ignition_score": 16.6,
+      "sample_address": "61135 BACHELOR VIEW RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.28
+      ],
+      "center": [
+        44.03952,
+        -121.28135
+      ],
+      "recent_permits": 14,
+      "prior_permits": 14,
+      "acceleration": 1.0,
+      "dev_type_share": 0.36,
+      "dominant_type": "PRE",
+      "ignition_score": 16.5,
+      "sample_address": "750 SE 15TH ST, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.34
+      ],
+      "center": [
+        44.04921,
+        -121.34023
+      ],
+      "recent_permits": 20,
+      "prior_permits": 28,
+      "acceleration": 0.71,
+      "dev_type_share": 0.25,
+      "dominant_type": "FP",
+      "ignition_score": 16.1,
+      "sample_address": "61560 SE STONE CREEK LN, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.09,
+        -121.3
+      ],
+      "center": [
+        44.08924,
+        -121.30009
+      ],
+      "recent_permits": 18,
+      "prior_permits": 22,
+      "acceleration": 0.82,
+      "dev_type_share": 0.17,
+      "dominant_type": "PRE",
+      "ignition_score": 16.0,
+      "sample_address": "63030 NELS ANDERSON RD, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.34
+      ],
+      "center": [
+        44.02168,
+        -121.33896
+      ],
+      "recent_permits": 13,
+      "prior_permits": 13,
+      "acceleration": 1.0,
+      "dev_type_share": 0.31,
+      "dominant_type": "LD",
+      "ignition_score": 15.0,
+      "sample_address": "61125 PARKWOOD CT, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.09,
+        -121.31
+      ],
+      "center": [
+        44.09061,
+        -121.30944
+      ],
+      "recent_permits": 18,
+      "prior_permits": 26,
+      "acceleration": 0.69,
+      "dev_type_share": 0.39,
+      "dominant_type": "MDS",
+      "ignition_score": 14.9,
+      "sample_address": "63031 OB RILEY RD, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.36
+      ],
+      "center": [
+        44.05951,
+        -121.35901
+      ],
+      "recent_permits": 12,
+      "prior_permits": 12,
+      "acceleration": 1.0,
+      "dev_type_share": 0.33,
+      "dominant_type": "STR",
+      "ignition_score": 14.0,
+      "sample_address": "875 NW FORT CLATSOP ST, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.32
+      ],
+      "center": [
+        44.07959,
+        -121.31805
+      ],
+      "recent_permits": 6,
+      "prior_permits": 3,
+      "acceleration": 2.0,
+      "dev_type_share": 0.33,
+      "dominant_type": "PRE",
+      "ignition_score": 14.0,
+      "sample_address": "400 NW PRO SHOP DR, UNIT:PRO, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.25
+      ],
+      "center": [
+        44.05325,
+        -121.25145
+      ],
+      "recent_permits": 10,
+      "prior_permits": 8,
+      "acceleration": 1.25,
+      "dev_type_share": 0.2,
+      "dominant_type": "MISC",
+      "ignition_score": 13.8,
+      "sample_address": "21446 LIVINGSTON DR, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.01,
+        -121.3
+      ],
+      "center": [
+        44.01116,
+        -121.29841
+      ],
+      "recent_permits": 8,
+      "prior_permits": 5,
+      "acceleration": 1.6,
+      "dev_type_share": 0.12,
+      "dominant_type": "MISC",
+      "ignition_score": 13.6,
+      "sample_address": "60998 COUNTRY CLUB DR, UNIT:PMPHS, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.34
+      ],
+      "center": [
+        44.06797,
+        -121.34047
+      ],
+      "recent_permits": 14,
+      "prior_permits": 16,
+      "acceleration": 0.88,
+      "dev_type_share": 0.07,
+      "dominant_type": "MISC",
+      "ignition_score": 12.7,
+      "sample_address": "2020 NW GLASSOW DR, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.29
+      ],
+      "center": [
+        44.08025,
+        -121.29004
+      ],
+      "recent_permits": 20,
+      "prior_permits": 38,
+      "acceleration": 0.53,
+      "dev_type_share": 0.2,
+      "dominant_type": "PRE",
+      "ignition_score": 11.6,
+      "sample_address": "62885 MERCURY PL, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.32
+      ],
+      "center": [
+        44.06976,
+        -121.31877
+      ],
+      "recent_permits": 19,
+      "prior_permits": 33,
+      "acceleration": 0.58,
+      "dev_type_share": 0.11,
+      "dominant_type": "PRE",
+      "ignition_score": 11.5,
+      "sample_address": "2431 NW AWBREY RD, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.3
+      ],
+      "center": [
+        44.07903,
+        -121.30039
+      ],
+      "recent_permits": 13,
+      "prior_permits": 18,
+      "acceleration": 0.72,
+      "dev_type_share": 0.23,
+      "dominant_type": "MISC",
+      "ignition_score": 10.5,
+      "sample_address": "2755 NE BOYD ACRES RD, UNIT:1, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.26
+      ],
+      "center": [
+        44.05252,
+        -121.26201
+      ],
+      "recent_permits": 9,
+      "prior_permits": 8,
+      "acceleration": 1.12,
+      "dev_type_share": 0.0,
+      "dominant_type": "PRE",
+      "ignition_score": 10.1,
+      "sample_address": "62010 27TH ST, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.11,
+        -121.31
+      ],
+      "center": [
+        44.10677,
+        -121.30742
+      ],
+      "recent_permits": 9,
+      "prior_permits": 9,
+      "acceleration": 1.0,
+      "dev_type_share": 0.22,
+      "dominant_type": "MISC",
+      "ignition_score": 10.0,
+      "sample_address": "20785 NW HENRY AVE, STE:150, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.31
+      ],
+      "center": [
+        44.02984,
+        -121.31098
+      ],
+      "recent_permits": 15,
+      "prior_permits": 27,
+      "acceleration": 0.56,
+      "dev_type_share": 0.33,
+      "dominant_type": "PRE",
+      "ignition_score": 9.7,
+      "sample_address": "20185 REED LN, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.32
+      ],
+      "center": [
+        44.03053,
+        -121.3186
+      ],
+      "recent_permits": 17,
+      "prior_permits": 34,
+      "acceleration": 0.5,
+      "dev_type_share": 0.18,
+      "dominant_type": "STR",
+      "ignition_score": 9.2,
+      "sample_address": "61521 SUNNY BREEZE LN, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.01,
+        -121.36
+      ],
+      "center": [
+        44.01169,
+        -121.35997
+      ],
+      "recent_permits": 3,
+      "prior_permits": 1,
+      "acceleration": 3.0,
+      "dev_type_share": 0.0,
+      "dominant_type": "PRE",
+      "ignition_score": 9.0,
+      "sample_address": "60778 RIVER BEND DR, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.26
+      ],
+      "center": [
+        44.08125,
+        -121.25965
+      ],
+      "recent_permits": 14,
+      "prior_permits": 22,
+      "acceleration": 0.64,
+      "dev_type_share": 0.0,
+      "dominant_type": "STR",
+      "ignition_score": 8.9,
+      "sample_address": "2625 NE BUTLER MARKET RD, UNIT:A, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.26
+      ],
+      "center": [
+        44.05968,
+        -121.26103
+      ],
+      "recent_permits": 12,
+      "prior_permits": 18,
+      "acceleration": 0.67,
+      "dev_type_share": 0.17,
+      "dominant_type": "MISC",
+      "ignition_score": 8.7,
+      "sample_address": "2768 NE FORUM DR, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.28
+      ],
+      "center": [
+        44.05976,
+        -121.27891
+      ],
+      "recent_permits": 8,
+      "prior_permits": 8,
+      "acceleration": 1.0,
+      "dev_type_share": 0.12,
+      "dominant_type": "MISC",
+      "ignition_score": 8.5,
+      "sample_address": "1000 NE HWY 20 , BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.36
+      ],
+      "center": [
+        44.07676,
+        -121.36001
+      ],
+      "recent_permits": 8,
+      "prior_permits": 8,
+      "acceleration": 1.0,
+      "dev_type_share": 0.12,
+      "dominant_type": "FP",
+      "ignition_score": 8.5,
+      "sample_address": "No Primary"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.35
+      ],
+      "center": [
+        44.02052,
+        -121.34961
+      ],
+      "recent_permits": 5,
+      "prior_permits": 3,
+      "acceleration": 1.67,
+      "dev_type_share": 0.0,
+      "dominant_type": "PRE",
+      "ignition_score": 8.3,
+      "sample_address": "19472 PINE DR, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.27
+      ],
+      "center": [
+        44.06991,
+        -121.26993
+      ],
+      "recent_permits": 14,
+      "prior_permits": 29,
+      "acceleration": 0.48,
+      "dev_type_share": 0.36,
+      "dominant_type": "MDS",
+      "ignition_score": 8.0,
+      "sample_address": "2363 NE CONNERS AVE, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.1,
+        -121.29
+      ],
+      "center": [
+        44.0998,
+        -121.28966
+      ],
+      "recent_permits": 11,
+      "prior_permits": 16,
+      "acceleration": 0.69,
+      "dev_type_share": 0.09,
+      "dominant_type": "MISC",
+      "ignition_score": 7.9,
+      "sample_address": "63302 BOYD ACRES RD, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.01,
+        -121.32
+      ],
+      "center": [
+        44.01112,
+        -121.32046
+      ],
+      "recent_permits": 10,
+      "prior_permits": 14,
+      "acceleration": 0.71,
+      "dev_type_share": 0.2,
+      "dominant_type": "PRE",
+      "ignition_score": 7.9,
+      "sample_address": "60957 S HWY 97 , BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.34
+      ],
+      "center": [
+        44.03065,
+        -121.34002
+      ],
+      "recent_permits": 9,
+      "prior_permits": 11,
+      "acceleration": 0.82,
+      "dev_type_share": 0.11,
+      "dominant_type": "PRE",
+      "ignition_score": 7.8,
+      "sample_address": "61355 AUGUST LN, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.09,
+        -121.27
+      ],
+      "center": [
+        44.08685,
+        -121.2676
+      ],
+      "recent_permits": 7,
+      "prior_permits": 9,
+      "acceleration": 0.78,
+      "dev_type_share": 0.57,
+      "dominant_type": "SPR",
+      "ignition_score": 7.0,
+      "sample_address": "2550 NE BUTLER MARKET RD, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.12,
+        -121.28
+      ],
+      "center": [
+        44.11656,
+        -121.27822
+      ],
+      "recent_permits": 5,
+      "prior_permits": 4,
+      "acceleration": 1.25,
+      "dev_type_share": 0.2,
+      "dominant_type": "PRE",
+      "ignition_score": 6.9,
+      "sample_address": "0 NE TALUS PL, LOT:5, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.28
+      ],
+      "center": [
+        44.03051,
+        -121.27985
+      ],
+      "recent_permits": 9,
+      "prior_permits": 12,
+      "acceleration": 0.75,
+      "dev_type_share": 0.0,
+      "dominant_type": "STR",
+      "ignition_score": 6.8,
+      "sample_address": "20874 GREENMONT DR, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.25
+      ],
+      "center": [
+        44.08081,
+        -121.25417
+      ],
+      "recent_permits": 7,
+      "prior_permits": 8,
+      "acceleration": 0.88,
+      "dev_type_share": 0.14,
+      "dominant_type": "PRE",
+      "ignition_score": 6.6,
+      "sample_address": "62895 EAGLE RD, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.34
+      ],
+      "center": [
+        44.06063,
+        -121.33964
+      ],
+      "recent_permits": 10,
+      "prior_permits": 19,
+      "acceleration": 0.53,
+      "dev_type_share": 0.4,
+      "dominant_type": "PRE",
+      "ignition_score": 6.3,
+      "sample_address": "1698 NW PORTLAND AVE, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.28
+      ],
+      "center": [
+        44.08034,
+        -121.2809
+      ],
+      "recent_permits": 12,
+      "prior_permits": 27,
+      "acceleration": 0.44,
+      "dev_type_share": 0.08,
+      "dominant_type": "MISC",
+      "ignition_score": 5.6,
+      "sample_address": "2827 NE SHEPARD RD, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.27
+      ],
+      "center": [
+        44.05217,
+        -121.27048
+      ],
+      "recent_permits": 12,
+      "prior_permits": 31,
+      "acceleration": 0.39,
+      "dev_type_share": 0.0,
+      "dominant_type": "MISC",
+      "ignition_score": 4.6,
+      "sample_address": "61915 PETTIGREW RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.01,
+        -121.34
+      ],
+      "center": [
+        44.01133,
+        -121.34047
+      ],
+      "recent_permits": 6,
+      "prior_permits": 8,
+      "acceleration": 0.75,
+      "dev_type_share": 0.0,
+      "dominant_type": "STR",
+      "ignition_score": 4.5,
+      "sample_address": "60838 BROOKSWOOD BLVD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.26
+      ],
+      "center": [
+        44.0206,
+        -121.26203
+      ],
+      "recent_permits": 4,
+      "prior_permits": 4,
+      "acceleration": 1.0,
+      "dev_type_share": 0.25,
+      "dominant_type": "PRE",
+      "ignition_score": 4.5,
+      "sample_address": "61000 DIAMONDBACK LN, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.35
+      ],
+      "center": [
+        44.06921,
+        -121.34982
+      ],
+      "recent_permits": 6,
+      "prior_permits": 9,
+      "acceleration": 0.67,
+      "dev_type_share": 0.17,
+      "dominant_type": "WBF",
+      "ignition_score": 4.3,
+      "sample_address": "2455 NW SHEVLIN PARK RD, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.33
+      ],
+      "center": [
+        44.06758,
+        -121.32898
+      ],
+      "recent_permits": 5,
+      "prior_permits": 7,
+      "acceleration": 0.71,
+      "dev_type_share": 0.2,
+      "dominant_type": "MDS",
+      "ignition_score": 3.9,
+      "sample_address": "2819 NW THREE SISTERS DR, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.33
+      ],
+      "center": [
+        44.02125,
+        -121.33044
+      ],
+      "recent_permits": 6,
+      "prior_permits": 11,
+      "acceleration": 0.55,
+      "dev_type_share": 0.33,
+      "dominant_type": "LD",
+      "ignition_score": 3.8,
+      "sample_address": "19937 PINEBROOK BLVD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.36
+      ],
+      "center": [
+        44.07005,
+        -121.35921
+      ],
+      "recent_permits": 10,
+      "prior_permits": 28,
+      "acceleration": 0.36,
+      "dev_type_share": 0.0,
+      "dominant_type": "STR",
+      "ignition_score": 3.6,
+      "sample_address": "2625 NW SHEVLIN PARK RD, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.35
+      ],
+      "center": [
+        44.05083,
+        -121.34901
+      ],
+      "recent_permits": 3,
+      "prior_permits": 3,
+      "acceleration": 1.0,
+      "dev_type_share": 0.33,
+      "dominant_type": "STR",
+      "ignition_score": 3.5,
+      "sample_address": "No Primary"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.29
+      ],
+      "center": [
+        44.03109,
+        -121.29113
+      ],
+      "recent_permits": 9,
+      "prior_permits": 27,
+      "acceleration": 0.33,
+      "dev_type_share": 0.33,
+      "dominant_type": "MISC",
+      "ignition_score": 3.5,
+      "sample_address": "61505 AMERICAN LN, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.04,
+        -121.34
+      ],
+      "center": [
+        44.04041,
+        -121.33844
+      ],
+      "recent_permits": 7,
+      "prior_permits": 18,
+      "acceleration": 0.39,
+      "dev_type_share": 0.29,
+      "dominant_type": "MDS",
+      "ignition_score": 3.1,
+      "sample_address": "1510 SW NANCY WAY, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.09,
+        -121.32
+      ],
+      "center": [
+        44.09094,
+        -121.31815
+      ],
+      "recent_permits": 3,
+      "prior_permits": 3,
+      "acceleration": 1.0,
+      "dev_type_share": 0.0,
+      "dominant_type": "DR",
+      "ignition_score": 3.0,
+      "sample_address": "659 NW SILVER BUCKLE , BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.33
+      ],
+      "center": [
+        44.07802,
+        -121.33129
+      ],
+      "recent_permits": 3,
+      "prior_permits": 3,
+      "acceleration": 1.0,
+      "dev_type_share": 0.0,
+      "dominant_type": "WBF",
+      "ignition_score": 3.0,
+      "sample_address": "62700 AWBREY BUTTE , BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.12,
+        -121.27
+      ],
+      "center": [
+        44.11702,
+        -121.27295
+      ],
+      "recent_permits": 4,
+      "prior_permits": 7,
+      "acceleration": 0.57,
+      "dev_type_share": 0.5,
+      "dominant_type": "SPR",
+      "ignition_score": 2.9,
+      "sample_address": "63600 NE 18TH ST, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.01,
+        -121.29
+      ],
+      "center": [
+        44.01238,
+        -121.29186
+      ],
+      "recent_permits": 5,
+      "prior_permits": 9,
+      "acceleration": 0.56,
+      "dev_type_share": 0.0,
+      "dominant_type": "STR",
+      "ignition_score": 2.8,
+      "sample_address": "61000 BROSTERHOUS RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.3
+      ],
+      "center": [
+        44.0193,
+        -121.29707
+      ],
+      "recent_permits": 7,
+      "prior_permits": 18,
+      "acceleration": 0.39,
+      "dev_type_share": 0.0,
+      "dominant_type": "MISC",
+      "ignition_score": 2.7,
+      "sample_address": "61095 BROSTERHOUS RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.35
+      ],
+      "center": [
+        44.0281,
+        -121.34948
+      ],
+      "recent_permits": 6,
+      "prior_permits": 14,
+      "acceleration": 0.43,
+      "dev_type_share": 0.0,
+      "dominant_type": "STR",
+      "ignition_score": 2.6,
+      "sample_address": "19458 WEST CAMPBELL RD, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.33
+      ],
+      "center": [
+        44.0289,
+        -121.33089
+      ],
+      "recent_permits": 5,
+      "prior_permits": 10,
+      "acceleration": 0.5,
+      "dev_type_share": 0.0,
+      "dominant_type": "WBF",
+      "ignition_score": 2.5,
+      "sample_address": "No Primary"
+    },
+    {
+      "cell": [
+        44.05,
+        -121.28
+      ],
+      "center": [
+        44.05032,
+        -121.27936
+      ],
+      "recent_permits": 8,
+      "prior_permits": 26,
+      "acceleration": 0.31,
+      "dev_type_share": 0.0,
+      "dominant_type": "PRE",
+      "ignition_score": 2.5,
+      "sample_address": "1749 SE TEMPEST DR, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.02,
+        -121.29
+      ],
+      "center": [
+        44.01969,
+        -121.29204
+      ],
+      "recent_permits": 8,
+      "prior_permits": 26,
+      "acceleration": 0.31,
+      "dev_type_share": 0.0,
+      "dominant_type": "STR",
+      "ignition_score": 2.5,
+      "sample_address": "61181 LARKSPUR LOOP, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.08,
+        -121.27
+      ],
+      "center": [
+        44.07935,
+        -121.27073
+      ],
+      "recent_permits": 6,
+      "prior_permits": 17,
+      "acceleration": 0.35,
+      "dev_type_share": 0.17,
+      "dominant_type": "STR",
+      "ignition_score": 2.3,
+      "sample_address": "2002 NE MONROE LN, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.11,
+        -121.29
+      ],
+      "center": [
+        44.11007,
+        -121.29096
+      ],
+      "recent_permits": 4,
+      "prior_permits": 9,
+      "acceleration": 0.44,
+      "dev_type_share": 0.25,
+      "dominant_type": "STR",
+      "ignition_score": 2.0,
+      "sample_address": "20661 BEAUMONT DR, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.1,
+        -121.28
+      ],
+      "center": [
+        44.09958,
+        -121.28187
+      ],
+      "recent_permits": 4,
+      "prior_permits": 8,
+      "acceleration": 0.5,
+      "dev_type_share": 0.0,
+      "dominant_type": "PLAM",
+      "ignition_score": 2.0,
+      "sample_address": "63337 STONEWOOD DR, BEND, OR 97701"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.37
+      ],
+      "center": [
+        44.07162,
+        -121.36721
+      ],
+      "recent_permits": 3,
+      "prior_permits": 10,
+      "acceleration": 0.3,
+      "dev_type_share": 0.33,
+      "dominant_type": "FP",
+      "ignition_score": 1.1,
+      "sample_address": "62628 MCCLAIN DR, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.03,
+        -121.27
+      ],
+      "center": [
+        44.0311,
+        -121.26931
+      ],
+      "recent_permits": 3,
+      "prior_permits": 8,
+      "acceleration": 0.38,
+      "dev_type_share": 0.0,
+      "dominant_type": "MISC",
+      "ignition_score": 1.1,
+      "sample_address": "21186 CHARITY LN, BEND, OR 97702"
+    },
+    {
+      "cell": [
+        44.06,
+        -121.35
+      ],
+      "center": [
+        44.06163,
+        -121.34852
+      ],
+      "recent_permits": 3,
+      "prior_permits": 11,
+      "acceleration": 0.27,
+      "dev_type_share": 0.0,
+      "dominant_type": "MISC",
+      "ignition_score": 0.8,
+      "sample_address": "2601 NW CROSSING DR, BEND, OR 97703"
+    },
+    {
+      "cell": [
+        44.07,
+        -121.28
+      ],
+      "center": [
+        44.06932,
+        -121.27977
+      ],
+      "recent_permits": 4,
+      "prior_permits": 23,
+      "acceleration": 0.17,
+      "dev_type_share": 0.0,
+      "dominant_type": "MOD",
+      "ignition_score": 0.7,
+      "sample_address": "1800 NE KADEN CT, BEND, OR 97701"
+    }
+  ]
+}
