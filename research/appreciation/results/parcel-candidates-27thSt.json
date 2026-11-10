@@ -3,6 +3,7 @@
     44.012,
     -121.271
   ],
+  "listings_feed": "none (no_feed_configured)",
   "n_parcels_in_area": 300,
   "n_candidates": 102,
   "fields_note": "RMV_* are public assessor Real Market Values ($); impr_ratio=RMV_Impr/RMV_Total (0=raw land, 1=built-out); undeveloped=1-impr_ratio drives the ranking.",
@@ -36,6 +37,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/60901%2027TH%20ST%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/205968",
         "map": "https://www.google.com/maps/search/?api=1&query=44.01388888930281,-121.2659222210447"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -67,6 +72,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/60850%20RAINTREE%20DR%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/109967",
         "map": "https://www.google.com/maps/search/?api=1&query=44.01103636351499,-121.27165909043767"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -98,6 +107,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/60895%2027TH%20ST%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/109954",
         "map": "https://www.google.com/maps/search/?api=1&query=44.0091999998161,-121.26077187488166"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -129,6 +142,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/21120%20KNOTT%20RD%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/109984",
         "map": "https://www.google.com/maps/search/?api=1&query=44.0098124993965,-121.26786250015721"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -160,6 +177,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/61090%2027TH%20ST%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/164719",
         "map": "https://www.google.com/maps/search/?api=1&query=44.01576724198872,-121.25896206954172"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -191,6 +212,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/%20Bend%20OR%20",
         "county_record": "https://dial.deschutes.org/Real/Index/202538",
         "map": "https://www.google.com/maps/search/?api=1&query=44.009213332583506,-121.2729933326443"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -222,6 +247,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/21140%20KNOTT%20RD%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/172887",
         "map": "https://www.google.com/maps/search/?api=1&query=44.009119998663664,-121.26513999998569"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -253,6 +282,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/60675%20BOBCAT%20RD%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/112120",
         "map": "https://www.google.com/maps/search/?api=1&query=44.00308333275219,-121.26294999942183"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -284,6 +317,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/60885%2027TH%20ST%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/172886",
         "map": "https://www.google.com/maps/search/?api=1&query=44.01081999987364,-121.2651000007987"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -315,6 +352,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/60909%2027TH%20ST%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/109946",
         "map": "https://www.google.com/maps/search/?api=1&query=44.01416000053287,-121.26535999849439"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -346,6 +387,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/61155%20CABIN%20LN%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/109958",
         "map": "https://www.google.com/maps/search/?api=1&query=44.01865999959409,-121.27298000007868"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -377,6 +422,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/61141%20CABIN%20LN%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/149728",
         "map": "https://www.google.com/maps/search/?api=1&query=44.01666000038385,-121.27328000031412"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -408,6 +457,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/61145%20CABIN%20LN%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/109959",
         "map": "https://www.google.com/maps/search/?api=1&query=44.017628570752485,-121.27297142893076"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -439,6 +492,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/61135%20CABIN%20LN%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/109960",
         "map": "https://www.google.com/maps/search/?api=1&query=44.015766666995155,-121.27289999980066"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {
@@ -470,6 +527,10 @@
         "realtor": "https://www.realtor.com/realestateandhomes-search/60660%20BOBCAT%20RD%20Bend%20OR%2097702",
         "county_record": "https://dial.deschutes.org/Real/Index/112121",
         "map": "https://www.google.com/maps/search/?api=1&query=44.00285999923945,-121.26010000035167"
+      },
+      "listing": {
+        "status": "no_feed_configured",
+        "note": "set RESO_*, BRIDGE_* or ATTOM_API_KEY to enrich"
       }
     },
     {

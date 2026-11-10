@@ -82,11 +82,25 @@ python3 scripts/parcel_finder.py   # -> results/parcel-candidates-27thSt.json
 ```
 Top candidate near the 27th St igniting edge: **60901 27TH ST, 28 ac, zone UA
 (inside Bend's UGB), 100% undeveloped raw land, ~$0.59M land RMV, 0.46 km out.**
-Honest limits: candidates to investigate, NOT confirmed for-sale. Zillow/Redfin
-have no free public API and are not scraped (against their terms); production uses
-a licensed listings feed (ATTOM / Regrid / MLS-RESO / Zillow Bridge) for actual
-for-sale + price. Owner names are public assessor records; the ranked output keeps
-owner TYPE only, with full detail behind the county link.
+
+### Listings feed (for-sale + price)
+`scripts/listings_feed.py` is a pluggable adapter the finder calls to enrich its
+top candidates with live for-sale status and list price. For-sale/price is only
+available from a **licensed** feed - there is no free public API and we never
+scrape Zillow / Redfin / Realtor (against their terms, bot-blocked). Adapters:
+- **RESO Web API** (an MLS board) and **Zillow Bridge Data Output** - the real
+  for-sale + list-price sources.
+- **ATTOM** property detail - assessed/AVM **value context only**, not MLS
+  for-sale status (the adapter says so rather than overclaiming).
+
+Credentials are read **only from environment variables** (`RESO_BASE_URL`/`RESO_TOKEN`,
+`BRIDGE_DATASET`/`BRIDGE_TOKEN`, or `ATTOM_API_KEY`) - never hard-coded or logged.
+With **no feed configured** every row is marked `no_feed_configured` and the
+county-record + search deep-links still carry the human; the finder never
+fabricates a for-sale. Only the top `TOP_N_ENRICH` (15) candidates are looked up,
+to bound paid-API credits. Adapters follow each provider's documented request
+shape but are **unverified against a live key in this repo** - MLS field mappings
+vary, so confirm against your own key. Owner names stay TYPE-only in the output.
 
 ## Honest bounds
 Metro-level only (the wedge, not the moat); one broad era for the panel; FHFA HPI is

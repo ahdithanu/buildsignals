@@ -22,6 +22,9 @@ Run: python3 parcel_finder.py
 """
 from __future__ import annotations
 import json, math, urllib.parse, urllib.request
+import listings_feed   # pluggable licensed listings adapter (honest no-feed fallback)
+
+TOP_N_ENRICH = 15      # only hit the paid listings feed for the top candidates
 
 BASE = "https://maps.deschutes.org/arcgis/rest/services"
 TAXLOTS = f"{BASE}/Dial2_Taxlots/MapServer/0/query"
@@ -156,14 +159,26 @@ def main():
             "lat": round(lat, 5), "lon": round(lon, 5),
             "links": links(a.get(P+"Address") or "", a.get(P+"Zip") or "", a.get(M+"ACCOUNT_ID"), lat, lon)})
     cands.sort(key=lambda x: x["score"], reverse=True)
-    json.dump({"hotspot": [HOT_LAT, HOT_LON], "n_parcels_in_area": len(feats),
+
+    # enrich the top candidates with a licensed listings feed (for-sale + price).
+    # Degrades honestly: with no feed configured every row is marked
+    # "no_feed_configured" and the county/search deep-links still carry the human.
+    provider = listings_feed.get_provider()
+    feed_name = provider.name if provider else "none (no_feed_configured)"
+    for c in cands[:TOP_N_ENRICH]:
+        street = (c["address"].split(" ", 1)[1] if " " in c["address"] else c["address"])
+        c["listing"] = listings_feed.lookup(provider, c["address"], c.get("zip") or "", street_name=street)
+
+    json.dump({"hotspot": [HOT_LAT, HOT_LON], "listings_feed": feed_name,
+               "n_parcels_in_area": len(feats),
                "n_candidates": len(cands),
                "fields_note": "RMV_* are public assessor Real Market Values ($); "
                               "impr_ratio=RMV_Impr/RMV_Total (0=raw land, 1=built-out); "
                               "undeveloped=1-impr_ratio drives the ranking.",
                "candidates": cands}, open("parcel-candidates-27thSt.json", "w"), indent=2)
 
-    print(f"Parcels in area: {len(feats)} | candidates (>=0.5 ac): {len(cands)}\n")
+    print(f"Parcels in area: {len(feats)} | candidates (>=0.5 ac): {len(cands)}")
+    print(f"Listings feed: {feed_name} (top {TOP_N_ENRICH} enriched)\n")
     hdr = f"{'score':>6} {'acres':>6} {'undev':>5} {'land$':>10} {'dist':>5} {'zone':>6} {'owner':>11}  address"
     print(hdr); print("-"*len(hdr))
     for c in cands[:14]:
@@ -173,8 +188,11 @@ def main():
               f"{c['address']:<26} {('[vacant]' if c['likely_vacant'] else '')}")
     if cands:
         t = cands[0]
+        lst = t.get("listing", {})
         print(f"\nTop candidate ({t['address']}, {t['acres']} ac, zone {t['zone'] or '?'}, "
               f"undeveloped {t['undeveloped']:.0%}, land RMV ${t['rmv_land']:,}):")
+        print(f"  listing        {lst.get('status')}"
+              + (f" @ ${lst['list_price']:,.0f} ({lst.get('source')})" if lst.get('list_price') else ""))
         for k, v in t["links"].items():
             if v: print(f"  {k:14} {v}")
 
