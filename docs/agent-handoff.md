@@ -1,5 +1,47 @@
 # Current Agent Handoff
 
+## November 9 coverage wave 2 and brand inventory
+
+Detroit/Cary/Raleigh passed canaries and first actual scheduled runs, exit 0,
+before/seen/after reconciled, zero failed; 254/27/113 records inserted. All three
+daily schedules enabled, task revision 1, prior regional image retained. Bend
+failed publisher freshness and Tacoma returned ArcGIS authentication error 499;
+neither activated. See `docs/releases/2026-11-09-coverage-wave2.md` for exact IDs,
+window semantics and lifecycle/status-exit limitations. Existing-schedule upgrader
+now skips canary-only sources rather than trying to create/upgrade absent jobs.
+Current scoped worker/catalog/connector suite: 301 passed before final timezone/
+cursor tests and other parallel tooling; run final combined checks before closing.
+
+Fresh production aggregate audit: brand profiles0, matches0, parcels0. Miami-Dade
+295/295 stored/geocoded; Orlando1443/0. Read-only big-box mention inventory found
+12 brands in 41 filing rows (22 geocoded), scanning10,466 active filings and31
+catalog brands. See `docs/releases/2026-11-09-big-box-inventory.md` for method,
+counts and exclusions; do not equate mentions with confirmed
+accounts, store count, or new openings. No production brand seed/backfill or parcel
+activation performed in this wave. Parallel preparation/qualification tooling is
+local until explicitly run; pre-existing user files remain untouched.
+
+Newest user supplied BJ's official new-clubs page and targets Lecanto/Sebring FL,
+Irving TX, NC and MS, then the PG100 overview. Track these as acceptance cases;
+do not substitute nearby cities or treat the 31-big-box scan as full retailer
+coverage. Official page verifies selected named clubs (Lecanto separately, Selma
+NC and several TX cities), not every supplied target. PG100 publisher overview
+verified via search; full page403, complete100-row list NOT imported. See report.
+
+Latest user challenge: BJ's known-city leads were omitted. Saved evidence is in
+source-onboarding notes for D'Iberville MS and Mesquite TX; both planning feeds
+remain held, not live. The permit-only big-box audit is not a count of those
+known planning leads. Reproduced missing alias for `BJ's Wholesale and Fueling`;
+added wholesale-only variants locally and a restaurant-negative regression.
+Corrected read-only production audit confirmed neither target source registered
+and zero BJ's matches in permits or planning even with broader wholesale aliases.
+Audit task `ae0495a26ab64fa2960cc1cf804d4f83`; deployed planning model lacks local
+is_active attribute, so the corrected audit used all tenant planning rows.
+Do not claim the alias is deployed, catalog seeded, held feeds activated, or leads
+confirmed. Latest combined scoped checks: 385 passed in 9.86s; scoped Ruff passes.
+Parcel builder/qualifier and bounded brand preparation CLI are implemented/tested
+locally only; no production parcel or brand preparation operation was run.
+
 ## Regional count-limit follow-up
 
 User authorized 100,000 records/run and updating production schedules. Worker
