@@ -6,7 +6,9 @@ hash `0d6d2ace3f9791be067eb8ddb652cf6cb90d4ab36fec51354dcb79dff5e6eee5`.
 The worker uses 401 total 250-row pages, including an exhaustion probe, in resumed
 chunks of <=100 pages (the shared service's per-call ceiling). Canary, quarantine
 and count reconciliation remain; a post-run count outage now fails closed.
-224 focused tests and scoped Ruff pass. Independent read-back verified all 16
+290 focused tests and scoped Ruff pass, including real SQLite checkpoint resume,
+normalization and aggregate receipts. This is not a 100,000-row live load test.
+Independent read-back verified all 16
 task command hashes match the tested local worker bytes. Original first-city-run bounds below are
 historical; Columbus production/demo task definitions are unchanged.
 
@@ -16,7 +18,29 @@ input overrides and mismatched source/tenant identities before writes. Existing
 IAM task grants are retained; new revision grants precede target switching.
 Texas revision 4 is expedited to November 9, 18:59:29 PST, then repeats daily.
 Fresh Texas canary: 2,264 provider records, 10 valid samples, zero failures.
-Scheduled-run acceptance pending below; a canary does not establish ingestion.
+The actual expedited scheduled run passed:
+
+| Check | Result |
+|---|---|
+| ECS task | `3205e9c70c2047bfae9682f6fb5b0beb` |
+| Invocation | `chronos-schedule/region-texas_comptr`, task revision 4 |
+| Container | STOPPED, exit 0 |
+| Ingestion run | `b5c2181c-d360-4526-940e-c2279a7dd759`, completed |
+| Provider before / seen / after | 2,264 / 2,264 / 2,264 |
+| Inserted / updated / failed | 2,264 / 0 / 0 |
+| Stored source records | 3,340, including earlier inventory |
+
+Exact receipt log: `/ecs/buildsignals-ingestion`, stream
+`region-texas_comptroller_sales_tax_locations-bfbdec33/worker/3205e9c70c2047bfae9682f6fb5b0beb`.
+Two independent aggregate-only read-only database tasks
+`8a0b3d92e6cf4efcae2115e45115336c` and `75f70b8c225549f08d2aeb9247c33ff5`
+observed the active source, same scheduled run, recent heartbeat and zero failures
+at 828 and 2,000 processed rows respectively. Both audit tasks exited 0.
+
+These source records describe sales-tax-location registrations, not construction
+permits, unique development projects or verified for-sale parcels. Success proves
+this 2,264-record refresh, not a 100,000-row load test or complete statewide
+coverage. No authenticated map/browser verification was performed in this rollout.
 
 Date: November 9, 2026, America/Los_Angeles.
 

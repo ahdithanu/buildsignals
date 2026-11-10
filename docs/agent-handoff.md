@@ -13,10 +13,23 @@ disabled state, grants the new revisions before switching targets, and can
 explicitly expedite an already-enabled daily job. All 16 regional tasks were
 updated with worker hash `0d6d2ace3f9791be067eb8ddb652cf6cb90d4ab36fec51354dcb79dff5e6eee5`.
 Texas fresh canary: 2,264 records, 10 valid samples. Texas revision 4 scheduled
-for November 9 at 18:59:29 PST, then daily. Actual run acceptance pending.
+for November 9 at 18:59:29 PST, then daily. Its actual Scheduler-launched task
+`3205e9c70c2047bfae9682f6fb5b0beb` completed, exit 0. Run
+`b5c2181c-d360-4526-940e-c2279a7dd759`: before/seen/after 2,264/2,264/2,264,
+inserted 2,264, updated 0, failed 0, stored source total 3,340. Two aggregate-only
+read-only DB audits independently confirmed active source, scheduled trigger,
+recent heartbeat and zero failures during processing; both audit tasks exited 0.
+These are sales-tax-location registrations, not building permits or sale listings.
 Independent read-back verified all 16 task command hashes match the tested code.
-Final scoped tests: 224 passed in 3.25s; Ruff passed. No API/frontend release,
+Expanded scoped tests: 290 passed in 10.18s; Ruff passed. Includes a real local
+SQLite/CSV partial-to-completed checkpoint integration test, service ingestion
+and connector regressions; this is not a 100,000-row production load test.
+No API/frontend release,
 Columbus task changes, migrations, paid plan upgrades or paid model calls.
+Worker/upgrader checkpoint `505229c`; final integration test and run receipts
+follow in the next local checkpoint. No push/merge is claimed. Next unblocked
+work is separate: Miami-Dade count contract, publisher-freshness gates, and
+authenticated map/parcel workflows. Do not infer those passed from Texas success.
 
 ## November 9 city expansion (current)
 
