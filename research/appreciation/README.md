@@ -63,20 +63,30 @@ into a ranked list of actual parcels needs parcel boundaries + assessed land val
 
 ## Parcel finder (acquisition candidates near a hotspot)
 `scripts/parcel_finder.py` queries REAL parcels near an ignition hotspot from
-Deschutes County's public taxlot/assessor GIS (ArcGIS REST:
-`maps.deschutes.org/arcgis/rest/services/Dial2_Taxlots/MapServer/0`) and ranks
-acquisition targets by lot size + proximity to the cluster + owner type
-(entity/LLC vs individual, a developability proxy). For each it builds deep-links
-to the county record (`dial.deschutes.org`), Zillow, Realtor and Google Maps.
+Deschutes County's public taxlot/assessor GIS (ArcGIS REST) and ranks acquisition
+targets. It batch-joins the county's public assessor tables by taxlot:
+- **Roll Values** (`TablesFD/3`): `RMV_Land` / `RMV_Impr` / `RMV_Total`. The
+  **improvement ratio** `RMV_Impr/RMV_Total` is the vacant/underdeveloped signal -
+  ~0 is raw land, ~1 is a built-out lot - and `undeveloped = 1 - ratio` is now the
+  lead term in the score, so the ranking favors large, cheap-structure land on the
+  frontier edge instead of just big lots.
+- **Improvements** (`TablesFD/2`): assessor acreage, `Year_Built`, property class,
+  `Total_Sqft` -> a `likely_vacant` flag.
+- **Zoning / UGB** (`Summary_Information/0`): `ZONE` + `URBAN_GROWTH_BOUNDARY`.
+  Land inside a city UGB (e.g. `UA` urbanizable) is the land that actually converts;
+  farm/forest `EFU` land carries entitlement risk and gets a mild score penalty
+  (tilt, not a hard filter - EFU lots still appear with their zone shown).
+- **Sales** (`TablesFD/9`): last sale price, for hold-time / turnover context.
 ```sh
 python3 scripts/parcel_finder.py   # -> results/parcel-candidates-27thSt.json
 ```
+Top candidate near the 27th St igniting edge: **60901 27TH ST, 28 ac, zone UA
+(inside Bend's UGB), 100% undeveloped raw land, ~$0.59M land RMV, 0.46 km out.**
 Honest limits: candidates to investigate, NOT confirmed for-sale. Zillow/Redfin
 have no free public API and are not scraped (against their terms); production uses
 a licensed listings feed (ATTOM / Regrid / MLS-RESO / Zillow Bridge) for actual
-for-sale + price, and an assessor land-value / land-use join (public, by account
-id) to sharpen "vacant/underdeveloped". Owner names are public assessor records;
-the ranked output keeps owner TYPE only, with full detail behind the county link.
+for-sale + price. Owner names are public assessor records; the ranked output keeps
+owner TYPE only, with full detail behind the county link.
 
 ## Honest bounds
 Metro-level only (the wedge, not the moat); one broad era for the panel; FHFA HPI is
