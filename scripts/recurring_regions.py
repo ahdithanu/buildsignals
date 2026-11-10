@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from urllib.parse import urlparse
@@ -14,7 +16,7 @@ from app.db import SessionLocal
 from app.models.ingestion import IngestionRun, IngestionSource, PermitRecord
 from app.models.organization import Organization
 from app.models.planning import PlanningRecord
-from app.schemas.ingestion import IngestionSourceUpdate
+from app.schemas.ingestion import FieldMappingCreate, IngestionSourceCreate, IngestionSourceUpdate
 from app.services.demo_access import DEMO_ORG_ID
 from app.services.ingestion.catalog import load_catalog
 from app.services.ingestion.connectors.base import RetryingHttpClient
@@ -34,6 +36,7 @@ MAX_PAGES_PER_RUN = MAX_RECORDS_PER_RUN // PAGE_SIZE + 1
 
 # Only reviewed production entries. Date fields retain their source event meaning.
 SOURCES = {
+    "ocala_fl_gis_new_building_projects": (None, "curated_project_context"),
     "bend_or_permit_applications_point": ("ApplicationDate", "application_or_update"),
     "detroit_mi_bseed_building_plan_reviews": ("submitted_date", "application_or_status_change"),
     "cary_nc_development_applications": ("ApplicationDate", "application_or_action"),
@@ -57,6 +60,98 @@ SOURCES = {
     "austin_tx_site_plan_cases": ("application_start_date", "site_plan_application"),
 }
 
+OCALA_CONTEXT_KEY = "ocala_fl_gis_new_building_projects"
+CONTEXT_RECORD_LIMIT = 1000
+
+
+class ContextConnectorGuard:
+    """Reject an unsafe page before the persistence service can see any row."""
+
+    def __init__(self, connector):
+        self.connector = connector
+        self.identities = set()
+
+    def fetch_page(self, checkpoint=None):
+        page = self.connector.fetch_page(checkpoint)
+        identities = set(self.identities)
+        allowed = {"OBJECTID", "PermitNo", "Applied", "Subtype", "Status", "APN", "Issued", "Expired", "centroid"}
+        for row in page.records:
+            identity = row.get("PermitNo")
+            centroid = row.get("centroid") or {}
+            sr = centroid.get("spatialReference") or page.metadata.get("spatial_reference") or {}
+            x, y = centroid.get("x"), centroid.get("y")
+            if (set(row) - allowed or not isinstance(identity, str) or not identity.strip()
+                    or identity in identities or sr.get("wkid") != 4326
+                    or type(x) not in {int, float} or type(y) not in {int, float}
+                    or not math.isfinite(x) or not math.isfinite(y)
+                    or not -90 <= x <= -75 or not 20 <= y <= 35):
+                raise ValueError("Ocala context page failed identity, privacy or coordinate validation")
+            identities.add(identity)
+        if len(identities) > CONTEXT_RECORD_LIMIT:
+            raise ValueError("Ocala context exceeds reviewed record ceiling")
+        self.identities = identities
+        return page
+
+
+@contextmanager
+def context_connector_guard(source):
+    # Workers execute one source in one process. Scope the factory override and
+    # restore it even on failure; other source profiles never use this wrapper.
+    from app.services.ingestion import service
+
+    original = service.build_connector
+    if source.key != OCALA_CONTEXT_KEY:
+        yield
+        return
+
+    def guarded(adapter, config):
+        if adapter != "arcgis" or config.get("endpoint") != source.base_url:
+            raise ValueError("Unexpected context connector identity")
+        return ContextConnectorGuard(original(adapter, config))
+
+    service.build_connector = guarded
+    try:
+        yield
+    finally:
+        service.build_connector = original
+
+
+def ocala_context_entry():
+    """Versioned worker scope; delivered with this script, not a new API release."""
+    fields = {
+        "PermitNo": "permit_number", "Applied": "filed_at",
+        "Subtype": "permit_subtype", "Status": "status", "APN": "parcel_id",
+        "Issued": "issued_at", "Expired": "expires_at",
+    }
+    mappings = [FieldMappingCreate(source_field=k, canonical_field=v,
+                                  is_required=k == "PermitNo") for k, v in fields.items()]
+    mappings.append(FieldMappingCreate(source_field="__source_record_id", canonical_field="source_record_id",
+                    transform="join_fields", transform_options={"fields": ["PermitNo"]}, is_required=True))
+    for axis, canonical in (("x", "longitude"), ("y", "latitude")):
+        mappings.append(FieldMappingCreate(source_field="__" + canonical, canonical_field=canonical,
+                        transform="object_path", transform_options={"source_field": "centroid", "path": [axis]}))
+    url = "https://gis.ocalafl.org/arcgis/rest/services/Public/GrowthManagement/FeatureServer/19"
+    return IngestionSourceCreate(
+        key=OCALA_CONTEXT_KEY, name="Ocala GIS building projects (context; publisher currentness unknown)",
+        adapter="arcgis", record_type="permit", jurisdiction="Ocala, FL", base_url=url,
+        is_active=True, field_mappings=mappings,
+        settings={
+            "rights_basis": "BuildSignals owner authorized narrow public-data context ingestion on 2026-11-09; publisher commercial license not independently verified. No contact fields or hosted-model transmission authorized by this scope.",
+            "license": "Public City GIS; publisher reuse terms unverified",
+            "attribution_required": True, "attribution": "City of Ocala Planning Department",
+            "official_landing_page": url, "context_only": True,
+            "publisher_currentness": "unknown", "signal_stage": "curated_project_context",
+            "freshness_semantics": "ingestion_observed_at", "collection_sla_hours": 36,
+            "export_policy": "derived_context_only_no_raw_bulk_resale",
+            "coordinate_semantics": "project_polygon_centroid_not_verified_parcel",
+            "defaults": {"city": "Ocala", "state": "FL", "jurisdiction": "Ocala, FL", "source_url": url},
+            "canary_required_fields": ["PermitNo", "centroid"],
+            "connector": {"where": "1=1", "out_fields": "OBJECTID,PermitNo,Applied,Subtype,Status,APN,Issued,Expired",
+                          "keyset_field": "OBJECTID", "order_by_fields": "OBJECTID ASC",
+                          "include_geometry": False, "include_centroid": True, "query": {"outSR": 4326}},
+        },
+    )
+
 UPDATE_WINDOW_FIELDS = {
     "bend_or_permit_applications_point": "LASTUPDATE",
     "detroit_mi_bseed_building_plan_reviews": "task_status_date",
@@ -67,7 +162,8 @@ UPDATE_WINDOW_FIELDS = {
 
 def regional_entry(key: str, *, now: datetime | None = None):
     field, event = SOURCES[key]
-    entry = next(row for row in load_catalog() if row.key == key).model_copy(deep=True)
+    entry = (ocala_context_entry() if key == OCALA_CONTEXT_KEY else
+             next(row for row in load_catalog() if row.key == key).model_copy(deep=True))
     if key == "austin_tx_site_plan_cases" and entry.settings.get("license") == "Public Domain":
         # Official dataset metadata /api/views/mavg-96ck.json: PUBLIC_DOMAIN,
         # verified 2026-10-16. Retain the catalog's reviewed field/suppression scope.
@@ -78,7 +174,9 @@ def regional_entry(key: str, *, now: datetime | None = None):
     days = 7 if event == "sales_tax_registration" else 31
     start, end = today - timedelta(days=days - 1), today + timedelta(days=1)
     connector = entry.settings["connector"]
-    if entry.adapter == "arcgis":
+    if key == OCALA_CONTEXT_KEY:
+        pass  # A curated context inventory is not a rolling application feed.
+    elif entry.adapter == "arcgis":
         predicate = connector.get("where", "1=1")
         if key == "savannah_ga_commercial_building_permits":
             # Official schema: IssuedDate is text, observed as MM/DD/YYYY.
@@ -141,8 +239,9 @@ def count_source(entry):
 
 def verify(entry):
     count = count_source(entry)
-    if count is not None and not 0 < count <= MAX_RECORDS_PER_RUN:
-        raise ValueError(f"Recent scope is empty or exceeds the {MAX_RECORDS_PER_RUN}-record budget")
+    limit = CONTEXT_RECORD_LIMIT if entry.key == OCALA_CONTEXT_KEY else MAX_RECORDS_PER_RUN
+    if count is not None and not 0 < count <= limit:
+        raise ValueError(f"Scope is empty or exceeds the {limit}-record budget")
     source = SimpleNamespace(**entry.model_dump(exclude={"field_mappings"}), id="verification",
                              field_mappings=entry.field_mappings)
     result = validate_source_canary(source, sample_size=10)
@@ -174,7 +273,8 @@ def run_reconciled(run, before, after):
 def execute_regional_refresh(db, source):
     """Resume bounded chunks without exceeding the shared 100-page call limit."""
     checkpoint = None
-    remaining = MAX_PAGES_PER_RUN
+    remaining = (CONTEXT_RECORD_LIMIT // PAGE_SIZE + 1 if source.key == OCALA_CONTEXT_KEY
+                 else MAX_PAGES_PER_RUN)
     totals = dict(records_seen=0, records_inserted=0, records_updated=0, records_failed=0)
     run_ids = []
     while remaining:
@@ -228,7 +328,8 @@ def refresh(key: str, organization_id: str):
                     else:
                         source = create_source(db, entry)
                     db.commit()
-                    run = execute_regional_refresh(db, source)
+                    with context_connector_guard(source):
+                        run = execute_regional_refresh(db, source)
                     after, passed = reconcile_after_refresh(entry, run, before)
                     if not passed:
                         run.status = "partial_with_errors"

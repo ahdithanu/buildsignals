@@ -2,6 +2,15 @@
 
 @AGENTS.md
 
+November 9 scope: public data feeds the broader investment-area model, not
+permit-only recommendations. Ocala GIS has an authorized context-only worker;
+use `docs/releases/2026-11-09-ocala-context-ingestion.md` for acceptance receipts.
+NPR/PDF transport and unsent City inquiries remain separate. Do not claim that
+research model weights or investment rankings are deployed by this ingestion.
+Ocala revision3 daily context ingestion passed an actual scheduled run, replay
+and production data/map-service audit (61 rows). Browser rendering is unverified;
+publisher currentness remains unknown. NPR and PDF automation are not live.
+
 Ocala report qualification and privacy/jurisdiction limits are recorded in
 `docs/releases/2026-11-09-ocala-permit-report-qualification.md`; not a live feed.
 All 116 headers in the sampled week parse locally; unattended index/PDF access

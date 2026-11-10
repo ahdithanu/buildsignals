@@ -34,6 +34,17 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+Investment-area model context (owner clarification November 9): public permits,
+planning and property records are evidence inputs, not permit-only investment
+recommendations. Keep appreciation and investment quality distinct; research
+model results do not establish a deployed scoring model. Ocala GIS context
+ingestion was authorized separately from its blocked PDF source; see the new
+context-ingestion receipt for actual execution state. City inquiries stay drafts.
+Ocala GIS context now has a successful revision3 actual Scheduler run (61 inserted,
+0 failed), idempotent replay (0 inserts/updates) and production DB/map-service
+audit (61 distinct geocoded evidence-linked rows). Daily refresh enabled; no recent
+filing coverage or model predictions inferred. NPR/PDF remain transport-blocked.
+
 User-requested aviation/FBO targets are recorded in
 `docs/aviation-expansion-watchlist.md`: Atlantic Aviation and Signature Aviation
 across nine named markets. This is a separate proposed cohort, not deployed

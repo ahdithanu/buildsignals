@@ -113,7 +113,11 @@ def test_regional_scope_keeps_reviewed_bounds_and_rights(key):
         assert config["max_records"] <= (250 if entry.adapter == "legistar" else 100)
         return
     predicate = config.get("where") if entry.adapter == "arcgis" else config["query"]["$where"]
-    if key == "savannah_ga_commercial_building_permits":
+    if key == worker.OCALA_CONTEXT_KEY:
+        assert predicate == "1=1"
+        assert entry.settings["context_only"] is True
+        assert entry.settings["rolling_window_days"] is None
+    elif key == "savannah_ga_commercial_building_permits":
         assert "09/16/2026" in predicate and "10/16/2026" in predicate
         assert "TIMESTAMP" not in predicate
     elif key == "texas_comptroller_sales_tax_locations":
@@ -124,7 +128,8 @@ def test_regional_scope_keeps_reviewed_bounds_and_rights(key):
     assert entry.settings["reconciliation_mode"] == "incremental"
     assert config["page_size"] == 250
     assert config["max_retries"] == 1
-    assert worker.SOURCES[key][0] in predicate
+    if worker.SOURCES[key][0] is not None:
+        assert worker.SOURCES[key][0] in predicate
 
 
 def test_unreviewed_sources_and_demo_tenant_are_not_accepted():
@@ -171,7 +176,7 @@ def test_increased_record_budget_accepts_counts_after_canary(monkeypatch, count)
     monkeypatch.setattr(worker, "count_source", lambda entry: count)
     monkeypatch.setattr(worker, "validate_source_canary", lambda *a, **k:
         SimpleNamespace(ok=True, records_valid=10, records_failed=0))
-    assert worker.verify(worker.regional_entry(next(iter(worker.SOURCES))))[0] == count
+    assert worker.verify(worker.regional_entry("texas_comptroller_sales_tax_locations"))[0] == count
     assert worker.MAX_PAGES_PER_RUN == 401
     assert (worker.MAX_PAGES_PER_RUN - 1) * worker.PAGE_SIZE == worker.MAX_RECORDS_PER_RUN
 
@@ -201,7 +206,7 @@ def test_100k_refresh_resumes_four_chunks_and_terminal_probe(monkeypatch):
             checkpoint=None if index == 4 else {"offset": (index + 1) * 25000})
 
     monkeypatch.setattr(worker, "execute_source_run", execute)
-    run = worker.execute_regional_refresh(None, None)
+    run = worker.execute_regional_refresh(None, SimpleNamespace(key="test"))
     assert [c[0] for c in calls] == [100, 100, 100, 100, 1]
     assert calls[-1][1] == {"offset": 100000}
     assert run.records_seen == run.records_inserted == 100000
@@ -233,6 +238,6 @@ def test_chunk_failure_does_not_resume(monkeypatch, status, failed, checkpoint):
             error_message="failure", checkpoint=checkpoint)
 
     monkeypatch.setattr(worker, "execute_source_run", execute)
-    result = worker.execute_regional_refresh(None, None)
+    result = worker.execute_regional_refresh(None, SimpleNamespace(key="test"))
     assert len(calls) == 1
     assert not worker.run_reconciled(result, 10, 10)
