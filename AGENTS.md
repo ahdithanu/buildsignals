@@ -43,7 +43,10 @@ is historical (2023), not current expansion; one-mile scope exceeded the 2,000-r
 cap. Quarter-mile source verification reconciled 161 distinct parcel rows, zero
 duplicates, without DB writes. Profiles accept 0.25..3 miles; the 2,000-row cap
 is unchanged. No production records repaired or new market activated. Clean integration
-is being prepared in `.worktrees/requested-market-release` on the privacy base;
+`86c8ee1` is prepared in `.worktrees/requested-market-release` on privacy base5ff111f;
+destination tests passed 2,472/69 skipped, distinct from root 2,453/70 skipped.
+Parent reviewed protected-file/runtime comparisons; PR-only publishing approval
+is pending. Do not push, deploy or activate sources on that basis alone;
 preserve root research and existing release worktrees.
 
 November10 additional market requests are recorded in

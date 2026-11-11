@@ -1,5 +1,23 @@
 # Current Agent Handoff
 
+## November 11 Clean Integration Ready
+
+Local integration checkpoint `86c8ee1` on `codex/requested-market-release` is
+clean at `.worktrees/requested-market-release`, based on privacy checkpoint
+`5ff111f`. Its runtime matches root source checkpoint `3d8c7fd`; no frontier
+research, auth/routes/frontend/schema/conftest or candidate-catalog changes
+were imported. Full destination suite: 2,472 passed/69 skipped; targeted398.
+Ruff, regenerated manifest and whitespace checks passed. Root's separate
+receipt remains 2,453 passed/70 skipped. Skips are not database/browser acceptance.
+
+Parent reviewed the final commit and protected-file/runtime comparisons.
+PR-only publishing approval was requested asynchronously and is still pending;
+no push, PR, merge, deployment, source activation or production data repair.
+Next: approved PR publication/hosted checks, then separately scoped production
+audit and release/activation approval. Keep historical-anchor/current-status
+limits and all source gates. See the integration worktree's
+`docs/releases/2026-11-11-requested-market-release.md` and root integration plan.
+
 ## November 11 NJ Retail Radius and Privacy
 
 Root work is on `codex/reviewed-city-expansion`, based on `4669af1`. Do not deploy

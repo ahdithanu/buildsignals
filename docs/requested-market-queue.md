@@ -79,9 +79,12 @@ November11 correction supersedes the initial NJ address projection. Read
 PROP_LOC only, owner mail/unverified postal fields are suppressed, and strict
 projection is enforced before raw persistence and in canaries. A real historical
 Cherry Hill retail reference resolved to one current parcel; a quarter-mile
-public check reconciled161 distinct parcel rows with zero duplicates. It did
+public check reconciled 161 distinct parcel rows with zero duplicates. It did
 not activate a source or verify current expansion, parcel continuity or sale.
-One-mile scope exceeded the2,000-row cap; maximum3miles and the row cap remain.
+One-mile scope exceeded the 2,000-row cap; maximum 3 miles and the row cap remain.
+Clean local integration86c8ee1 is prepared on privacy base5ff111f with 2,472
+passed/69 skipped, without research or protected application changes. PR-only
+publication approval is pending; no production activation or inventory inferred.
 
 Read the dated receipts before continuing:
 

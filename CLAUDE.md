@@ -8,6 +8,9 @@ guards supersede the initial profile. The retail evidence is historical; no
 production activation/data repair or live investment recommendation is implied.
 Quarter-mile public verification reconciled 161 distinct nearby parcels; this is
 not tenant inventory or for-sale evidence. The 2,000-row maximum is unchanged.
+Clean local integration `86c8ee1` is at `.worktrees/requested-market-release`,
+based on5ff111f, with 2,472 passed/69 skipped. Root receipt is 2,453/70 skipped.
+PR-only publication approval is pending; no push, merge, deployment or activation.
 
 Additional November10 markets: read `docs/requested-market-queue.md` and the
 `docs/source-qualification/2026-11-10-*.md` receipts. SF building's bounded profile
