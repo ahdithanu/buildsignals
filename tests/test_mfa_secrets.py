@@ -87,7 +87,7 @@ def test_failed_backfill_can_roll_back_all_rows(keys, db):
     assert db.get(User, "a").totp_secret_ciphertext is None
 
 
-def test_new_enrollment_without_keys_is_not_stored(client, db, monkeypatch):
+def test_new_enrollment_without_keys_is_not_stored(client, db, monkeypatch, isolated_auth_limiter):
     monkeypatch.delenv("MFA_ENCRYPTION_KEYS", raising=False)
     response = client.post("/auth/register", json={"email": "no-key@example.com", "password": "CorrectHorseBattery42", "full_name": "Test", "organization_name": "No Key Test"})
     assert response.status_code == 201, response.text

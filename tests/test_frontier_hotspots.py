@@ -1,7 +1,6 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from app import config
 from app.models.ingestion import IngestionSource, PermitRecord
 from app.services import frontier_hotspots as fh
 from app.services import investment_areas as areas
@@ -55,6 +54,8 @@ def _seed(db, org, key, coords_years):
 
 
 def test_frontier_disabled_by_default_but_keeps_parcel_preview(db, monkeypatch):
+    from app import config
+
     monkeypatch.setattr(config, "FRONTIER_HOTSPOTS_ENABLED", False)
     token = set_current_context(RequestContext(str(uuid4()), SYSTEM_USER_ID))
     try:
@@ -66,6 +67,8 @@ def test_frontier_disabled_by_default_but_keeps_parcel_preview(db, monkeypatch):
 
 
 def test_frontier_enabled_ranks_tenant_evidence_and_is_org_scoped(db, monkeypatch):
+    from app import config
+
     monkeypatch.setattr(config, "FRONTIER_HOTSPOTS_ENABLED", True)
     org_a, org_b = str(uuid4()), str(uuid4())
     recent = [(44.012, -121.271, y, "New Subdivision") for y in (2023, 2024, 2024, 2025)]

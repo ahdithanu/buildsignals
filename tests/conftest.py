@@ -17,6 +17,17 @@ from app.main import app
 
 
 @pytest.fixture()
+def isolated_auth_limiter(monkeypatch):
+    """Keep auth workflow tests independent without clearing a shared backend."""
+    from app.routes import auth
+    from app.services.rate_limiter import InMemoryRateLimiter
+
+    limiter = InMemoryRateLimiter()
+    monkeypatch.setattr(auth, "limiter", limiter)
+    return limiter
+
+
+@pytest.fixture()
 def client(tmp_path):
     """FastAPI TestClient with isolated DB per test."""
     db_path = str(tmp_path / f"test_{uuid.uuid4().hex[:8]}.db")

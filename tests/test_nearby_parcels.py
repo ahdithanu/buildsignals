@@ -581,7 +581,7 @@ def test_nearby_parcel_export_requires_editor_or_admin(client, db):
 
 
 def test_parcel_acquisition_case_tracks_provenance_status_and_outreach(
-    client, db, tmp_path
+    client, db, tmp_path, isolated_auth_limiter
 ):
     headers = _admin_headers(db)
     deal, source_data, match = _setup_confirmed_signal(
