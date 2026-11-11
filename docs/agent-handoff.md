@@ -1,5 +1,51 @@
 # Current Agent Handoff
 
+## November 11 Frontier Hotspots Productization (research only)
+
+Root research checkout `codex/reviewed-city-expansion`. Do NOT deploy. This is
+concurrent frontier research, separate from the Investment Areas release worktree
+(`.worktrees/investment-area-live`, PR #271). No push, merge, deploy, source
+activation or production change.
+
+Commit `e9ef590` "feat: gated frontier hotspots in the investment-area product".
+Adds a gated "where to look" layer to the existing `/investment-areas` endpoint:
+
+- `app/services/frontier_hotspots.py`: pure `rank_hotspots()` + org-scoped
+  `metro_hotspots(db, cbsa, source_keys)`. Ranks ~1km ignition cells (recent vs
+  prior permit filing, acceleration, dev-share) from the tenant's OWN geocoded,
+  dated `PermitRecord` evidence via `active_query`. No external calls at request
+  time; read-only; demo-safe. A hotspot is a research signal of where land is
+  converting, NOT a verified project, parcel or for-sale listing.
+- `app/services/investment_areas.py`: new `frontier` block in the response;
+  config flag `FRONTIER_HOTSPOTS_ENABLED` (default **False**) ships it dark. The
+  ranked-parcel + for-sale step stays an honest `research_preview` (needs external
+  county parcel GIS + a licensed listings feed; computed offline, not served live).
+- UI: `InvestmentAreaPanel.tsx` renders a flagged "Frontier hotspots / Research
+  locator" section (hidden when status `disabled`); `investmentAreas.ts` types +
+  panel test updated.
+- Offline research under `research/appreciation/` (commits 8c92839, f02ff71,
+  4ceea6a): parcel finder joining Deschutes public assessor values/zoning, and a
+  pluggable licensed listings adapter (`listings_feed.py`, RESO/Bridge/ATTOM; env
+  keys only; honest no-feed fallback; NO Zillow/Redfin scraping).
+
+State: implemented + locally tested; NOT merged, NOT deployed, NOT
+production-verified. `tests/test_frontier_hotspots.py` (+ investment-area suite,
+57 passed) and panel vitest (7 passed) pass; ruff + `npm run typecheck` clean.
+Full root pytest suite not re-run in this session.
+
+Demo (ephemeral, torn down): verified end-to-end in a DISPOSABLE SQLite workspace
+with the flag on — registered a demo org, seeded geocoded Ocala (CBSA 36100)
+evidence, and the live `/signals` panel rendered Ocala research rank (0.251, live
+FHFA/Census snapshot) plus one frontier hotspot (1230 NW 27TH AVE, 6 recent vs 2
+prior, 3.0x). Disposable DB removed; servers stopped; nothing persisted or
+deployed. The root `dealsignal.db` was never written.
+
+Next: if this ships, port behind `FRONTIER_HOTSPOTS_ENABLED` into the release
+worktree under review (keep it off until a workspace opts in); otherwise it
+remains research. Preserve all source gates and the appreciation/investment
+distinction. `docs/agent-handoff.md` had pre-existing uncommitted edits before
+this section was added.
+
 ## November 11 Clean Integration Ready
 
 Local integration checkpoint `86c8ee1` on `codex/requested-market-release` is
@@ -127,10 +173,82 @@ acceptance. Final production receipts are recorded there; this root research
 checkout still must not be deployed. Preserve concurrent research work.
 City inquiries remain drafts; NPR supported recurring permit export still blocked.
 
-Newest requested market: New Port Richey FL. Official City Building Division and
-portal guide identified; no permit rows retrieved, connector or schedule activated.
+## Current Ocala Production Scope
+
+Owner now authorizes proceeding with public-data ingestion, while City inquiries
+remain drafts. Public data supports a broader investment-area model, not permit-
+only recommendations; research results are not deployed model claims.
+Ocala GIS layer19 full scope reconciled61/61/61, IDs unique and centroids present;
+standard canary10valid/0failed. A source-specific context profile is embedded in
+the regional worker script, preserving native statuses and labeling publisher
+currentness unknown. Other feed freshness gates unchanged. Strict pre-persistence
+geometry/privacy/identity/1000-row guards added after review; revision1 paused
+before running. Revision2 was attempted and failed registration; revision3 is
+the accepted daily target, with receipts below. See
+`docs/releases/2026-11-09-ocala-context-ingestion.md`. NPR/PDF not activated;
+inquiries unsent; no model calls.
+
+Acceptance update: revision2 actual Scheduler task746ef511d1794259b0325775c1b986cb
+failed IntegrityError; duplicate source_field profile names corrected using
+synthetic aliases and regression-tested against real disposable DB constraints.
+Guarded revision3 codeSHA56171a7d2d9fdff950561d591efac1137d5ef64939409040e6887387cf16105b
+actual Scheduler task99bb2164d2f64951b8049f316fbbffad STOPPED/exit0, run
+663896fb-eefd-469d-a774-8023d9cf71ff completed,61before/seen/after/stored,
+61inserted/0failed. Manual replay628828af0f814539a34e978c6b7b5d0d STOPPED/exit0,
+run384aa2f9-436a-45ba-bf9d-6647ce6e2ff9 completed,0inserts/updates,61stored.
+Read-only audit a7b58aa4d9ab467882c107994c951a85:61unique/geocoded/evidence rows,
+rawscopevalid,61graphentities and61productionmapserviceitems. Dailycontextfeed
+accepted, not recentPDF/applications or deployed model. BrowserUI notverified.
+Final scopedtests193passed/Ruffpassed; fullsuite notrerun. Detailed receipt in
+docs/releases/2026-11-09-ocala-context-ingestion.md. Inquiries remain drafts.
+Local implementation/production receipt checkpoint:339c227. Shared handoff stays
+uncommitted with concurrent research additions preserved; no push/merge/API release.
+
+## Appreciation model research (Nov 9) — offline, prototype, NOT production
+Empirical pass on whether permit signals predict real estate appreciation and
+whether a metro "wedge" model is justified. Code/results in `research/appreciation/`;
+findings in `docs/signals/2026-11-09-appreciation-model-v0-findings.md`; signal
+taxonomy in `docs/signals/2026-11-09-appreciation-signal-stack.md`. Built on FREE
+PUBLIC data only (FHFA HPI + Census Building Permits, joined on CBSA); no source
+activation, paid calls, ingestion or deployment. Key results: permit surge predicts
+appreciation across 342 metros (rank-IC ~0.39, ~0.22 INDEPENDENT of price momentum,
+7/7 years); combined v0.2 model (0.70 momentum + 0.30 permit-surge) validated
+out-of-sample at +17-19% decile spread, IC ~0.6, front-ran 2018-2021; held up
+through the 2008 crash but is pro-cyclical at turns and is NOT downside protection;
+an overfit regime overlay was REJECTED in favor of an honest turn-risk confidence
+flag. Metro-level only = the wedge, not the moat; the moat is the frontier/local
+layer (anchor/entitlement events, parcel land-value — `parcel_records.land_value`
+is empty). Not live: needs a current permit feed. Nothing here changes product
+live/gated state. Large public datasets are NOT committed; see the README to fetch.
+
+Newest requested market: New Port Richey FL. Anonymous Tyler CSS search verified;
+Commercial New applied January 1-November 9 returned two issued filings. Export
+Current View dialog closed but no file receipt verified. No ingestion or schedule.
 See `docs/releases/2026-11-09-new-port-richey-source-qualification.md`. Keep City
 of New Port Richey, Port Richey and unincorporated Pasco jurisdiction distinct.
+
+Ocala supported-access follow-up: standalone read-only ECS task
+`cf89066b9b31417db0b36e5873ab4343` used the current Texas worker definition revision
+4, current image `sha256:de6dcaad61014d4702b62c532a638a1fba060fa949ea561cdb7f00c961ba8854`,
+and existing network. STOPPED/exit0; GIS layer19 count HTTP200/61/no error,
+report index403/PDF403. No DB connection/writes, schedule changes, registrations
+or permissions changed. First launch request rejected before launch because
+Scheduler network keys needed ECS casing; corrected without changing values.
+Earlier local DNS failures were environment-specific, not publisher-down proof.
+GIS is a separate source subset, not an unblocked 116-row PDF feed. New source
+use/field review, freshness, canary, production ingestion and scheduled acceptance
+still required. Draft City inquiries are unsent; no fees/accounts/subscriptions.
+The inactive GIS qualifier and 12 tests were added: five-row sample had five
+unique permit IDs/APNs and five valid WGS84 centroids. Aggregate Applied/Issued
+counts for October 10-November 9 were both zero. This is not a recent-feed pass;
+City confirmation needed. Operator approval requested for the two narrow no-fee
+inquiries in `docs/releases/2026-11-09-city-export-inquiries.md`; nothing sent.
+Local checkpoint `9a0218a`: inactive GIS qualifier, access receipts and NPR public
+search findings. Combined parser/connector/persistence/GIS tests with the real
+local PDF opt-in: 66 passed; scoped Ruff and whitespace passed. No full-suite
+rerun for this qualification-only increment. Concurrent appreciation-research
+handoff additions are preserved; this shared handoff remains uncommitted to avoid
+bundling the other writer's work into the source-qualification checkpoint.
 
 Latest source qualification: user supplied Ocala CentralSquare portal (live404)
 then official Permit Reports page (browserworks despite directweb403). Browser
