@@ -3,8 +3,8 @@
 ## November 10 Requested-Market Follow-Through
 
 Current work is local on `codex/reviewed-city-expansion`; do not deploy the root
-research checkout. Test-isolation checkpoint: `8ec18e1`. Source changes and
-dated receipts are the next local checkpoint, not pushed/merged/deployed.
+research checkout. Test-isolation checkpoint: `8ec18e1`; source/receipt checkpoint:
+`ac34876`. Neither is pushed, merged or deployed.
 
 - SF: canonical `data.sf.gov` URLs preserve dataset IDs and strict host policy.
   Bounded building changed-row profile passed two real read-only canaries:
