@@ -1,5 +1,40 @@
 # Current Agent Handoff
 
+## November 10 Additional Market Intake
+
+Added `docs/requested-market-queue.md` for Swedesboro, Deptford, Cherry Hill,
+Apache Junction/TCO, La Prada, Freehold, Vero Beach, East Lansing and San
+Francisco. Cherry Hill deduplicated. Owner confirmed Los Angeles CA replaces
+La Prada and Maricopa County AZ replaces Apache Junction/TCO: nine unique markets.
+Freehold's exact authority remains unresolved. Offline catalog inspection found
+existing SF/LA entries and a held Maricopa planning candidate; reuse rather than
+duplicate and retain separate parcel/source-rights gates. No source/API/model
+calls, activation, schedule, production write or deployment. This is an intake
+document, not new live coverage. Next: clarify labels, qualify unambiguous
+municipal sources, and verify existing-source live receipts before any live claim.
+Preserve root research, source files and prior dirty handoff changes.
+
+## November 10 Release Coordination
+
+Release source of truth is `.worktrees/investment-area-live`, branch
+`codex/investment-area-live`, PR #271, based on main2307b92. Root research and
+unrelated changes are preserved and not released. First API deployment exposed
+App Runner VPC no-NAT egress failure (sanitized503); frontend restored to prior
+production. Correction packages verified annual2025 reference inputs and keeps
+tenant evidence live. User approved hiding source diagnostics from customers/demo
+and retaining access only for the owner; exact active owner membership verified
+read-only. API operation94b738facdec4ea2af519bd8ab164eb3 SUCCEEDED14:32:19-14:36:56PST.
+Final e1b6e30 frontend21rm923bj promoted; actual owner console and annual-reference
+panel verified,61local61geocoded Ocala rows; anonymous operations401/demo403.
+No migration/network/source/schedule changes. Local backend2,217passed/69skipped;
+separate PostGIS91passed includes all69; hosted backend2,286passed/91%coverage;
+frontend418passed/fullE2E19passed. PR271 open/notmerged; redundant latest backend
+rerun may remain pending. Read the release worktree's
+`docs/releases/2026-11-10-investment-areas.md` and handoff for current tests and
+acceptance. Final production receipts are recorded there; this root research
+checkout still must not be deployed. Preserve concurrent research work.
+City inquiries remain drafts; NPR supported recurring permit export still blocked.
+
 Newest requested market: New Port Richey FL. Official City Building Division and
 portal guide identified; no permit rows retrieved, connector or schedule activated.
 See `docs/releases/2026-11-09-new-port-richey-source-qualification.md`. Keep City

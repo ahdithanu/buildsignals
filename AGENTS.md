@@ -34,6 +34,26 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November10 additional market requests are recorded in
+`docs/requested-market-queue.md`. Nine unique targets after deduplicating Cherry
+Hill. Owner confirmed Los Angeles CA replaces La Prada, and Maricopa County AZ
+replaces Apache Junction/TCO; former labels are history, not extra markets.
+Freehold's state/borough-versus-township authority still needs confirmation.
+Reuse existing SF/LA catalog entries and preserve Maricopa's existing rights
+holds. These requests are qualification priorities, not live coverage or source
+activation. No production changes are authorized merely by this queue.
+
+November 10 release work is isolated in `.worktrees/investment-area-live`, branch
+`codex/investment-area-live`, PR #271, based on main 2307b92. Do not deploy this
+root research checkout. Initial Investment Areas web-fetch API returned 503
+because App Runner VPC egress lacks NAT; frontend was restored. Correction uses
+a dated, validated annual reference plus live tenant evidence. The correction is
+now production-verified: owner-only operations, demo/anonymous denials and61Ocala
+context rows with the annual reference. Final frontend e1b6e30; API image
+investment-private-3a814ee. Read the release worktree's handoff/receipt for exact
+tests/deployments; PR271 is open, not merged. Required attribution stays.
+Preserve this checkout's concurrent frontier research and dirty files.
+
 Investment-area model context (owner clarification November 9): public permits,
 planning and property records are evidence inputs, not permit-only investment
 recommendations. Keep appreciation and investment quality distinct; research

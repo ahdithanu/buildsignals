@@ -2,6 +2,17 @@
 
 @AGENTS.md
 
+Additional November10 markets: read `docs/requested-market-queue.md`. Preserve
+ambiguous place labels and city/county distinctions; no catalog activation,
+live-coverage claim or release is implied. SF/LA are existing entries; Maricopa
+keeps its recorded source-rights gates.
+
+November 10 release work continues separately in `.worktrees/investment-area-live`
+(PR #271); do not deploy this root research branch. The first panel rollout failed
+API egress and its frontend was restored. Corrected annual-reference and owner-only
+operations are now production-verified in that worktree's receipt (e1b6e30 frontend,
+investment-private-3a814ee API); PR271 remains open. No broader egress fix is claimed.
+
 November 9 scope: public data feeds the broader investment-area model, not
 permit-only recommendations. Ocala GIS has an authorized context-only worker;
 use `docs/releases/2026-11-09-ocala-context-ingestion.md` for acceptance receipts.
