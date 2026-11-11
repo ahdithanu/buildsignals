@@ -134,6 +134,12 @@ def test_point_and_polygon_normalize_with_existing_transforms(key):
                                          [-81.39, 28.51], [-81.41, 28.51],
                                          [-81.41, 28.49]]],
                             "spatialReference": {"wkid": 4326}}}
+    elif key.startswith("new_jersey"):
+        row = {"attributes": {"OBJECTID": 1, "PIN_NODUP": "0817_TEST_1"},
+               "geometry": {"rings": [[[-81.41, 28.49], [-81.39, 28.49],
+                                         [-81.39, 28.51], [-81.41, 28.51],
+                                         [-81.41, 28.49]]],
+                            "spatialReference": {"wkid": 4326}}}
     else:
         row = {"attributes": {"OBJECTID": 1, "FOLIO": "0000000000001"},
                "geometry": {"x": -81.4, "y": 28.5, "spatialReference": {"wkid": 4326}}}

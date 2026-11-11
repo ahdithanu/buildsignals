@@ -2,8 +2,15 @@
 
 @AGENTS.md
 
-Additional November10 markets: read `docs/requested-market-queue.md`. Preserve
-ambiguous place labels and city/county distinctions; no catalog activation,
+Additional November10 markets: read `docs/requested-market-queue.md` and the
+`docs/source-qualification/2026-11-10-*.md` receipts. SF building's bounded profile
+passed a read-only canary after canonical-host correction; production activation
+has not occurred. LA freshness and SF planning change-watermark holds remain.
+NJGIN direct qualification counted 41,391 publisher rows/nine valid samples;
+not deployed inventory. GUID is present in direct metadata; municipality codes
+are not zoning. Full-catalog canaries passed; the nearby profile remains inactive,
+with live radius/retail-anchor/run acceptance pending. Wire counts are unmeasured.
+Preserve ambiguous place labels and city/county distinctions; no catalog activation,
 live-coverage claim or release is implied. SF/LA are existing entries; Maricopa
 keeps its recorded source-rights gates.
 

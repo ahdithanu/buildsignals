@@ -161,7 +161,13 @@ context.**
   redaction policy, shape metrics, raw polygon export, and raw source export.
 - The admitted slice keeps PAMS/PIN identity, municipality/county, property
   class, situs address, ZIP, land-description text, acreage-derived land area,
-  publication/update dates, GUID, and derived centroid.
+  publication/update dates, GUID and derived centroid. November 10 direct JSON
+  metadata confirms `PCL_GUID` is present; an earlier web extraction omitted it.
+  The original optional GUID context is retained without replacing `PIN_NODUP`.
+  `PCL_MUN` is a municipality code, never a zoning district; the erroneous zoning
+  mapping is removed locally. Existing stored rows need a separately reviewed
+  correction before claiming their zoning field is clean. No production rows
+  or schedules were changed by these local contract fixes.
 - Live canary on July 18, 2026 fetched 35 rows with 35 valid, 0 failed, and 35
   `parcel_snapshot` records.
 

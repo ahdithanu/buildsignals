@@ -32,6 +32,24 @@ def test_held_source_is_not_accepted():
         worker.scoped_entry("maricopa_az_parcels", anchor_id="x", latitude=33.4, longitude=-111.9, radius_miles=1)
 
 
+def test_njgin_nearby_profile_keeps_native_identity_and_remains_inactive():
+    key = "new_jersey_njgin_statewide_parcels_nearby_narrow"
+    entry = worker.scoped_entry(key, anchor_id="verified-signal-required",
+                               latitude=39.74, longitude=-75.31, radius_miles=1)
+    assert entry.is_active is False
+    assert entry.settings["parent_source_key"] == key
+    assert entry.settings["publisher_freshness"] == "unknown"
+    assert entry.settings["connector"]["include_geometry"] is True
+    fields = set(entry.settings["connector"]["out_fields"].split(","))
+    assert fields == {"OBJECTID", "PIN_NODUP", "PAMS_PIN", "ST_ADDRESS", "PROP_LOC",
+                      "MUN_NAME", "ZIP5", "CALC_ACRE"}
+    identity = next(m for m in entry.field_mappings if m.canonical_field == "source_record_id")
+    assert identity.source_field == "PIN_NODUP" and identity.is_required
+    assert not any(m.canonical_field in {"owner_name", "zoning_code", "last_sale_price"}
+                   for m in entry.field_mappings)
+    assert entry.settings["export_policy"] == "derived_nearby_parcel_context_only_no_raw_polygon_or_source_replacement_export"
+
+
 def test_each_fixed_scope_has_stable_distinct_identity():
     args = dict(anchor_id="anchor-1", latitude=25.8, longitude=-80.2, radius_miles=1)
     first = worker.scoped_entry("miami_dade_fl_property_appraiser_parcels", **args)

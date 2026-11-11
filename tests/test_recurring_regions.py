@@ -8,6 +8,62 @@ from app.services.ingestion.catalog import load_catalog
 from scripts import recurring_regions as worker
 
 
+def test_sf_refresh_uses_changed_rows_and_preserves_identity_freshness_and_privacy():
+    key = "san_francisco_ca_building_permits_primary_address"
+    original = next(e for e in load_catalog() if e.key == key).model_dump()
+    entry = worker.regional_entry(key, now=datetime(2026, 11, 11, tzinfo=timezone.utc))
+    config = entry.settings["connector"]
+    query = config["query"]
+    assert query["$where"] == (
+        "(primary_address_flag = 'Y') AND data_loaded_at >= '2026-10-12T00:00:00' "
+        "AND data_loaded_at < '2026-11-12T00:00:00'"
+    )
+    assert config["keyset_fields"] == ["data_loaded_at", "record_id"]
+    fields = set(query["$select"].split(","))
+    assert {"permit_number", "record_id", "data_loaded_at", "status_date", "block", "lot"} <= fields
+    assert fields == set(entry.settings["field_allowlist"])
+    for mapping in entry.field_mappings:
+        if not mapping.source_field.startswith("__"):
+            assert mapping.source_field in fields
+        assert set((mapping.transform_options or {}).get("fields", [])) <= fields
+    assert not fields & {"applicant", "owner", "contact", "phone", "email"}
+    assert entry.settings["freshness_field"] == "data_loaded_at"
+    assert entry.settings["freshness_semantics"] == "record_updated_at"
+    assert entry.settings["freshness_sla_hours"] == 36
+    assert entry.settings["attribution_required"] is True
+    assert entry.settings["regional_event_kind"] == "publisher_row_update_not_new_filing"
+    assert entry.settings["rights_basis"]
+    assert next(e for e in load_catalog() if e.key == key).model_dump() == original
+
+
+@pytest.mark.parametrize("change", ["license", "host"])
+def test_sf_profile_fails_closed_if_reviewed_source_contract_changes(monkeypatch, change):
+    entries = load_catalog()
+    entry = next(e for e in entries if e.key == worker.SF_BUILDING_KEY)
+    if change == "license":
+        entry.settings["license"] = "Unreviewed terms"
+    else:
+        entry.base_url = "https://other.example/resource/i98e-djp9.json"
+    monkeypatch.setattr(worker, "load_catalog", lambda: entries)
+    with pytest.raises(ValueError, match="reviewed canonical PDDL"):
+        worker.regional_entry(worker.SF_BUILDING_KEY)
+
+
+def test_sf_legacy_host_source_requires_explicit_migration_not_silent_rebinding():
+    entry = worker.regional_entry("san_francisco_ca_building_permits_primary_address")
+    legacy = SimpleNamespace(base_url="https://data.sfgov.org/resource/i98e-djp9.json",
+                             record_type="permit", is_active=True)
+    with pytest.raises(ValueError, match="identity differs"):
+        worker.ensure_reactivatable(legacy, entry)
+
+
+def test_california_held_profiles_are_not_silently_scheduled():
+    for key in ("los_angeles_ca_building_permits_submitted",
+                "san_francisco_ca_planning_department_non_project_records"):
+        with pytest.raises(KeyError):
+            worker.regional_entry(key)
+
+
 @pytest.mark.parametrize("key,update_field", sorted(worker.UPDATE_WINDOW_FIELDS.items()))
 def test_expansion_windows_preserve_scope_and_include_recent_lifecycle_updates(key, update_field):
     original = next(e for e in load_catalog() if e.key == key)

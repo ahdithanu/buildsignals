@@ -1032,9 +1032,9 @@
     "adapter": "socrata",
     "record_type": "permit",
     "jurisdiction": "San Francisco, CA",
-    "base_url": "https://data.sfgov.org/resource/i98e-djp9.json",
+    "base_url": "https://data.sf.gov/resource/i98e-djp9.json",
     "settings": {
-      "official_landing_page": "https://data.sfgov.org/d/i98e-djp9",
+      "official_landing_page": "https://data.sf.gov/d/i98e-djp9",
       "license": "Open Data Commons Public Domain Dedication and License",
       "refresh_frequency": "daily",
       "collection_interval_minutes": 1440,
@@ -1062,7 +1062,7 @@
       "defaults": {
         "city": "San Francisco",
         "state": "CA",
-        "source_url": "https://data.sfgov.org/d/i98e-djp9"
+        "source_url": "https://data.sf.gov/d/i98e-djp9"
       }
     },
     "field_mappings": [
@@ -1094,9 +1094,9 @@
     "adapter": "socrata",
     "record_type": "permit",
     "jurisdiction": "San Francisco, CA",
-    "base_url": "https://data.sfgov.org/resource/y673-d69b.json",
+    "base_url": "https://data.sf.gov/resource/y673-d69b.json",
     "settings": {
-      "official_landing_page": "https://data.sfgov.org/d/y673-d69b",
+      "official_landing_page": "https://data.sf.gov/d/y673-d69b",
       "license": "Public Domain U.S. Government",
       "license_url": "https://www.usa.gov/government-works",
       "rights_basis": "San Francisco Planning Department publishes this Accela-derived non-project and child-record dataset as Public Domain U.S. Government work with Planning Department attribution. The source is updated nightly and covers supplemental planning applications required to review development projects. Narrow production admission keeps entitlement/review record identity, type, status, project/address text, parcel block/lot, open/close dates, applicant organization, and PIM evidence URL for derived pre-approval retailer/development intelligence, with attribution, currentness/no-endorsement/no-warranty caveats, and no raw source-replacement resale.",
@@ -1156,7 +1156,7 @@
         "state": "CA",
         "jurisdiction": "San Francisco Planning Department",
         "permit_type": "Planning entitlement / review record",
-        "source_url": "https://data.sfgov.org/d/y673-d69b"
+        "source_url": "https://data.sf.gov/d/y673-d69b"
       }
     },
     "field_mappings": [
@@ -5523,7 +5523,6 @@
       {"source_field": "__longitude", "canonical_field": "longitude", "transform": "arcgis_polygon_centroid", "transform_options": {"source_field": "geometry", "axis": "x"}},
       {"source_field": "CALC_ACRE", "canonical_field": "land_area_sq_ft", "transform": "multiply", "transform_options": {"factor": 43560}},
       {"source_field": "__land_use", "canonical_field": "land_use", "transform": "join_fields", "transform_options": {"fields": ["PROP_CLASS", "LAND_DESC"], "separator": " | "}},
-      {"source_field": "PCL_MUN", "canonical_field": "zoning_code"},
       {"source_field": "PCL_PBDATE", "canonical_field": "observed_at", "transform": "unix_milliseconds"}
     ]
   },

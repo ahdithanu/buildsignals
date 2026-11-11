@@ -43,6 +43,21 @@ Reuse existing SF/LA catalog entries and preserve Maricopa's existing rights
 holds. These requests are qualification priorities, not live coverage or source
 activation. No production changes are authorized merely by this queue.
 
+November10 follow-through: see `docs/source-qualification/2026-11-10-california-refresh.md`.
+SF canonical API host is `data.sf.gov` (same datasets, no redirect-policy bypass).
+A bounded SF building changed-row worker profile passed read-only canaries;
+no production schedule/image/host-policy change yet. LA publisher freshness is
+still beyond its 96-hour SLA; SF planning's change watermark remains unqualified.
+South Jersey and Vero Beach/East Lansing qualification receipts are alongside it.
+NJGIN's seven-logical-operation direct pass counted 41,391 publisher rows in the three NJ
+municipalities and normalized nine samples; no production inventory inferred.
+Direct JSON includes PCL_GUID despite its omission from an earlier web extraction.
+The incorrect PCL_MUN-to-zoning mapping is removed locally; stored rows are not
+silently corrected. Full-catalog canaries passed 3/3 per municipality; an inactive
+nearby profile retains the 3-mile/2,000-row caps. Live radius/retail-anchor/scheduled
+acceptance remains separate; wire request counts were not measured.
+Do not confuse publisher counts or metadata availability with live tenant inventory.
+
 November 10 release work is isolated in `.worktrees/investment-area-live`, branch
 `codex/investment-area-live`, PR #271, based on main 2307b92. Do not deploy this
 root research checkout. Initial Investment Areas web-fetch API returned 503

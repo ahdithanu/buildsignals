@@ -1,5 +1,41 @@
 # Current Agent Handoff
 
+## November 10 Requested-Market Follow-Through
+
+Current work is local on `codex/reviewed-city-expansion`; do not deploy the root
+research checkout. Test-isolation checkpoint: `8ec18e1`. Source changes and
+dated receipts are the next local checkpoint, not pushed/merged/deployed.
+
+- SF: canonical `data.sf.gov` URLs preserve dataset IDs and strict host policy.
+  Bounded building changed-row profile passed two real read-only canaries:
+  6,544 publisher rows, 13 valid/zero failed samples each. No SF schedule enabled.
+  LA refresh exceeds its 96-hour SLA; SF planning has no qualified update watermark.
+- NJGIN: direct municipal probe counted 41,391 publisher rows (Swedesboro 1,046,
+  Deptford 13,298, Cherry Hill 27,047), nine valid WGS84 samples. These are not
+  production parcels or corpus-wide uniqueness/currentness. Direct JSON confirms
+  GUID present; the earlier web-extraction omission was corrected, not shipped
+  as a schema removal. PIN_NODUP stays canonical; PCL_MUN is not zoning.
+  Full-catalog canaries passed three samples/municipality, zero failed. Inactive
+  nearby profile preserves the 3-mile/2,000-row cap; live radius, real retail
+  anchor, ingestion/idempotency and tenant map acceptance are still unverified.
+  Logical-operation counters do not measure actual wire requests.
+- Vero Beach/East Lansing official leads, rights/schema/currentness and export
+  gaps are documented. Freehold authority and Maricopa permissions remain held.
+- Final frozen-code check: `OPENROUTER_API_KEY= DATABASE_URL=sqlite:// .venv/bin/python
+  -m pytest tests -q`: 2,440 passed, 70 skipped (266.68s). Scoped Ruff, manifest
+  freshness and whitespace checks passed. No new PostgreSQL/RLS or browser E2E
+  acceptance. Earlier full runs exposed test-state leakage (fixed in 8ec18e1)
+  and an overlapping edit/collection iteration; neither is the final receipt.
+
+Read `docs/requested-market-queue.md` and the three November10 documents in
+`docs/source-qualification/`. Next: verify NJ radius/real-anchor behavior, move
+only reviewed patches to a clean release base, obtain scoped release/source
+activation approval, and verify actual scheduled reconciliation plus tenant map
+behavior. No production config/DB writes, paid calls, push/merge/deploy, or city
+inquiries were made in this slice. Preserve all prior dirty handoff/research
+and `src/pages/MarketSignals.tsx` changes. Existing-source zoning rows have not
+been audited/repaired; do not imply the local mapping fix cleans stored data.
+
 ## November 10 Additional Market Intake
 
 Added `docs/requested-market-queue.md` for Swedesboro, Deptford, Cherry Hill,

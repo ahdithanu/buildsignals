@@ -36,6 +36,7 @@ MAX_PAGES_PER_RUN = MAX_RECORDS_PER_RUN // PAGE_SIZE + 1
 
 # Only reviewed production entries. Date fields retain their source event meaning.
 SOURCES = {
+    "san_francisco_ca_building_permits_primary_address": ("data_loaded_at", "publisher_row_update_not_new_filing"),
     "ocala_fl_gis_new_building_projects": (None, "curated_project_context"),
     "bend_or_permit_applications_point": ("ApplicationDate", "application_or_update"),
     "detroit_mi_bseed_building_plan_reviews": ("submitted_date", "application_or_status_change"),
@@ -62,6 +63,15 @@ SOURCES = {
 
 OCALA_CONTEXT_KEY = "ocala_fl_gis_new_building_projects"
 CONTEXT_RECORD_LIMIT = 1000
+SF_BUILDING_KEY = "san_francisco_ca_building_permits_primary_address"
+SF_BUILDING_FIELDS = (
+    "record_id", "permit_number", "primary_address_flag", "data_as_of", "data_loaded_at",
+    "permit_type_definition", "application_submission_method", "proposed_occupancy",
+    "proposed_use", "status", "status_date", "description", "street_number",
+    "street_number_suffix", "street_name", "street_suffix", "unit", "unit_suffix",
+    "zipcode", "block", "lot", "revised_cost", "estimated_cost", "proposed_units",
+    "permit_creation_date", "approved_date", "issued_date", "completed_date",
+)
 
 
 class ContextConnectorGuard:
@@ -168,6 +178,20 @@ def regional_entry(key: str, *, now: datetime | None = None):
         # Official dataset metadata /api/views/mavg-96ck.json: PUBLIC_DOMAIN,
         # verified 2026-10-16. Retain the catalog's reviewed field/suppression scope.
         entry.settings["rights_basis"] = "City of Austin Site Plan Cases official metadata declares PUBLIC_DOMAIN; attributed derived intelligence within existing field allowlist and suppression scope."
+    if key == SF_BUILDING_KEY:
+        if (entry.base_url != "https://data.sf.gov/resource/i98e-djp9.json"
+                or entry.settings.get("license") != "Open Data Commons Public Domain Dedication and License"):
+            raise ValueError("SF profile requires the reviewed canonical PDDL source contract")
+        # Canonical publisher metadata declares PDDL, verified 2026-11-10 PST.
+        # The rolling window captures changed rows, not just newly filed permits.
+        entry.settings.update(
+            rights_basis="San Francisco DBI Building Permits official dataset i98e-djp9 declares PDDL. This reviewed profile retains attributed permit, address, parcel-reference and lifecycle context only; no contact fields or source-replacement export.",
+            attribution_required=True,
+            freshness_semantics="record_updated_at",
+            field_allowlist=list(SF_BUILDING_FIELDS),
+            export_policy="derived_development_context_no_raw_source_replacement_export",
+        )
+        entry.settings["connector"]["query"]["$select"] = ",".join(SF_BUILDING_FIELDS)
     if not entry.is_active or not entry.settings.get("rights_basis") or entry.record_type not in {"permit", "planning"}:
         raise ValueError("Feed lacks reviewed active permit scope")
     today = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()

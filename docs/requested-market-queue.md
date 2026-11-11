@@ -15,14 +15,14 @@ eleven. Preserve the former labels as intake history, not separate active target
 
 | ID | Requested market | Intake status | Next qualification action |
 |---|---|---|---|
-| swedesboro_nj | Swedesboro, NJ | qualification_requested | Verify the permitting authority and parcel boundaries; a nearby postal address is not sufficient. |
-| deptford_nj | Deptford, NJ | qualification_requested | Resolve the municipal authority; do not substitute West Deptford or countywide inventory. |
-| cherry_hill_nj | Cherry Hill, NJ | qualification_requested | One deduplicated market request; qualify planning, commercial filings and parcel evidence. |
+| swedesboro_nj | Swedesboro, NJ | parcel_sample_passed | NJGIN code0817: 1,046 publisher rows, three valid samples. Full catalog/radius/run acceptance and a supported municipal permit export remain pending. |
+| deptford_nj | Deptford, NJ | parcel_sample_passed | NJGIN code0802: 13,298 publisher rows, three valid samples. Keep distinct from West Deptford; permit export and production parcel acceptance remain pending. |
+| cherry_hill_nj | Cherry Hill, NJ | parcel_sample_passed | NJGIN code0409: 27,047 publisher rows, three valid samples. Planning-document connector is a lead, not live permit coverage. |
 | freehold_unresolved | Freehold | identity_pending | Confirm state and governing municipality; if New Jersey, distinguish Borough from Township. |
-| vero_beach_fl | Vero Beach, FL | qualification_requested | State-normalized intake; verify city versus county authority and parcel jurisdiction before sourcing. |
-| east_lansing_mi | East Lansing, MI | qualification_requested | State-normalized intake; qualify the actual municipal sources, not a metro research proxy. |
-| san_francisco_ca | San Francisco, CA | configured_live_unverified | Reuse existing permit/planning entries; verify actual tenant inventory, freshness and scheduled runs. Parcel gates remain separate. |
-| los_angeles_ca | Los Angeles, CA | configured_live_unverified | Owner-confirmed replacement for La Prada. Reuse the submitted-building-permit entry; recheck publisher freshness and distinguish City from County. |
+| vero_beach_fl | Vero Beach, FL | supported_export_unqualified | Official City and Indian River parcel-distribution leads documented; recurring record contract, jurisdiction and reuse remain unqualified. |
+| east_lansing_mi | East Lansing, MI | parcel_contract_hold | Official City parcel metadata found; durable identity, currentness, query execution and reuse remain unverified. No qualified permit export. |
+| san_francisco_ca | San Francisco, CA | building_canary_passed_release_pending | Canonical hostname corrected locally; bounded building refresh profile passed a real read-only canary. No SF schedule enabled; planning and parcels remain separate. |
+| los_angeles_ca | Los Angeles, CA | publisher_freshness_hold | Owner-confirmed replacement for La Prada. Existing submitted-permit source responds, but latest refresh exceeds its 96-hour SLA; not added to worker. City is not County. |
 | maricopa_county_az | Maricopa County, AZ | existing_candidate_hold | Owner-confirmed replacement for Apache Junction/TCO. Preserve existing planning and parcel use-rights gates; county scope does not establish municipal coverage. |
 
 Vero Beach and East Lansing are normalized market labels, not a claim of verified
@@ -51,7 +51,7 @@ Offline inspection of `codex/reviewed-city-expansion` at e9ef590 found:
   labels. Existing metro research containing Vero Beach or East Lansing does
   not establish city filings, parcel coverage or current production ingestion.
 
-No production/API/source request was made for this intake. A catalog match is not
+No production/API/source request was made for the initial intake. A catalog match is not
 a live-coverage measurement. Current counts and run/freshness receipts must be
 verified separately in the authorized workspace.
 
@@ -72,6 +72,32 @@ verified separately in the authorized workspace.
    inventory. Investment quality still needs rents, vacancy, leases, capex and
    parcel economics; counts alone are not an investment recommendation.
 
-Next: resolve the Freehold authority, then qualify
-unambiguous markets. Existing internal source diagnostics remain owner-only;
-preserve mandatory attribution and honest customer-facing coverage labels.
+## November 10 Qualification Progress
+
+Read the dated receipts before continuing:
+
+- `docs/source-qualification/2026-11-10-california-refresh.md`: three canonical
+  metadata responses and six aggregate checks. SF building changed-row scope has
+  6,544 publisher rows and passed two bounded read-only canaries (13 valid / zero
+  failed each). These are not inserted inventory or unique projects. Local catalog,
+  worker and manifest changes do not enable a production schedule. SF planning is
+  held pending a qualified change-watermark strategy; LA remains stale.
+- `docs/source-qualification/2026-11-10-south-jersey-markets.md`: official municipal
+  identities and source leads, including existing NJGIN narrow parcel admission.
+  Direct-client qualification passed seven bounded logical operations/nine samples, counting
+  41,391 publisher rows across three municipalities, not deployed parcels. Direct
+  metadata shows optional GUID present; an earlier web omission was corrected.
+  Separate full-catalog canaries also passed 3/3 samples per municipality; an
+  inactive nearby profile is implemented. Its live radius/retail-anchor/run
+  acceptance is still pending, and actual wire attempts were not measured.
+  Do not substitute a municipality code for zoning or a transport OID for a parcel ID.
+- `docs/source-qualification/2026-11-10-vero-beach-east-lansing.md`: actual bounded
+  observations and remaining supported-export, schema, identity/currentness and
+  rights dependencies. No sample/ingestion success inferred from metadata alone.
+
+Next: verify NJGIN's bounded radius/retail-anchor contract, prepare reviewed SF building
+changes on an appropriate release base, then obtain activation/release approval
+and verify actual scheduled reconciliation and tenant map behavior. Continue
+other qualified work while Freehold identity and Maricopa permissions are pending.
+Existing internal source diagnostics remain owner-only; preserve mandatory
+attribution and honest customer-facing coverage labels.

@@ -21,6 +21,9 @@ from app.services.ingestion.normalization import (  # noqa: E402
 )
 
 FIELDS = {
+    "new_jersey_njgin_statewide_parcels_nearby_narrow": (
+        "OBJECTID,PIN_NODUP,PAMS_PIN,ST_ADDRESS,PROP_LOC,MUN_NAME,ZIP5,CALC_ACRE", True,
+    ),
     "collin_county_tx_parcels_nearby_narrow": (
         "OBJECTID,PROP_ID,propID,geoID,gisPropID,situsConcat,situsConcatShort,"
         "situsCity,situsZip,landSizeSqft", True,
