@@ -9,8 +9,8 @@
     "required_hosts": [],
     "sample_size": 10
   },
-  "catalog_fingerprint": "afeebe6fa7893b4cfc6608819342098041cd50ab29005cb917a6fa12609e736e",
-  "manifest_digest": "7dd806c77f61adc208c94c291b78b0b2fba3792b79c3a436878f7c0309286b3f",
+  "catalog_fingerprint": "29836418e30265a54d8700fbd32e529b8b4ce4b32a93e2c8bf84b73d236745ff",
+  "manifest_digest": "7bd15ea17d95e5418f5a4348cc01c623b7af6ff195796a329d63e10001cb79d5",
   "policy_digest": "e4ca4bfee762a4104de1e4bc1c7823afe12d3f86c8828f712378b7d759018854",
   "required_hosts": [
     "anrmaps.vermont.gov",

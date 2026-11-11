@@ -4722,6 +4722,9 @@ def test_new_jersey_njgin_parcels_are_derived_proximity_context():
     assert "owner redaction" in entry.settings["license"]
     assert "PIN_NODUP <> 'XXXNLL'" in entry.settings["connector"]["where"]
     assert "PCL_MUN" in out_fields  # Municipality identity, not zoning.
+    assert {"ST_ADDRESS", "CITY_STATE", "ZIP5", "ZIP_CODE", "ZIP_PLUS4"} <= suppressed
+    assert not {"ST_ADDRESS", "CITY_STATE", "ZIP5", "ZIP_CODE", "ZIP_PLUS4"} & out_fields
+    assert entry.settings["enforce_field_allowlist"] is True
     assert not any(mapping.canonical_field == "zoning_code" for mapping in entry.field_mappings)
     assert "OWNER_NAME" not in out_fields
     assert "SALE_PRICE" not in out_fields
@@ -4772,7 +4775,7 @@ def test_new_jersey_njgin_parcels_are_derived_proximity_context():
     assert normalized.values["address"] == "35 HILLSIDE AVE"
     assert normalized.values["city"] == "CALDWELL BORO TWP"
     assert normalized.values["county"] == "ESSEX"
-    assert normalized.values["postal_code"] == "07006"
+    assert not normalized.values.get("postal_code")
     assert normalized.values["land_area_sq_ft"] == Decimal("15002.064")
     assert normalized.values["land_use"] == "2 | 75X200"
     assert not normalized.values.get("zoning_code")
@@ -4781,6 +4784,10 @@ def test_new_jersey_njgin_parcels_are_derived_proximity_context():
     assert normalized.values["longitude"].quantize(Decimal("0.000001")) == Decimal("-74.269058")
     assert "owner_name" not in normalized.values
     assert "last_sale_price" not in normalized.values
+    record["PROP_LOC"] = None
+    prepared, field_mapping = prepare_mapped_record(record, mappings)
+    missing_situs = normalize_parcel(prepared, field_mapping, defaults=entry.settings["defaults"])
+    assert not missing_situs.values.get("address")
 
 
 def test_florida_fdor_statewide_cadastral_parcels_are_statewide_proximity_spine():

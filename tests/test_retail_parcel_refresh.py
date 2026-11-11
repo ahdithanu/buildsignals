@@ -41,8 +41,9 @@ def test_njgin_nearby_profile_keeps_native_identity_and_remains_inactive():
     assert entry.settings["publisher_freshness"] == "unknown"
     assert entry.settings["connector"]["include_geometry"] is True
     fields = set(entry.settings["connector"]["out_fields"].split(","))
-    assert fields == {"OBJECTID", "PIN_NODUP", "PAMS_PIN", "ST_ADDRESS", "PROP_LOC",
-                      "MUN_NAME", "ZIP5", "CALC_ACRE"}
+    assert fields == {"OBJECTID", "PIN_NODUP", "PAMS_PIN", "PROP_LOC",
+                      "MUN_NAME", "CALC_ACRE"}
+    assert entry.settings["enforce_field_allowlist"] is True
     identity = next(m for m in entry.field_mappings if m.canonical_field == "source_record_id")
     assert identity.source_field == "PIN_NODUP" and identity.is_required
     assert not any(m.canonical_field in {"owner_name", "zoning_code", "last_sale_price"}
@@ -56,3 +57,16 @@ def test_each_fixed_scope_has_stable_distinct_identity():
     assert first.key == worker.scoped_entry("miami_dade_fl_property_appraiser_parcels", **args).key
     assert first.key != worker.scoped_entry("miami_dade_fl_property_appraiser_parcels", **{**args, "radius_miles": 2}).key
     assert first.key != worker.scoped_entry("miami_dade_fl_property_appraiser_parcels", **{**args, "latitude": 25.9}).key
+
+
+def test_quarter_mile_scope_is_inactive_distinct_and_keeps_upper_bounds():
+    key = "new_jersey_njgin_statewide_parcels_nearby_narrow"
+    args = dict(anchor_id="historical-reference-not-live-approval", latitude=39.92, longitude=-75.03)
+    entry = worker.scoped_entry(key, **args, radius_miles=0.25)
+    assert not entry.is_active
+    assert entry.settings["connector"]["query"]["distance"] == 0.25
+    assert entry.key != worker.scoped_entry(key, **args, radius_miles=1).key
+    assert worker.MAX_RECORDS == 2000
+    for invalid in (0.249, 3.001):
+        with pytest.raises(ValueError):
+            worker.scoped_entry(key, **args, radius_miles=invalid)

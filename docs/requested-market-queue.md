@@ -74,6 +74,15 @@ verified separately in the authorized workspace.
 
 ## November 10 Qualification Progress
 
+November11 correction supersedes the initial NJ address projection. Read
+`docs/source-qualification/2026-11-11-nj-retail-radius.md`: property situs uses
+PROP_LOC only, owner mail/unverified postal fields are suppressed, and strict
+projection is enforced before raw persistence and in canaries. A real historical
+Cherry Hill retail reference resolved to one current parcel; a quarter-mile
+public check reconciled161 distinct parcel rows with zero duplicates. It did
+not activate a source or verify current expansion, parcel continuity or sale.
+One-mile scope exceeded the2,000-row cap; maximum3miles and the row cap remain.
+
 Read the dated receipts before continuing:
 
 - `docs/source-qualification/2026-11-10-california-refresh.md`: three canonical

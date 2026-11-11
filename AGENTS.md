@@ -34,6 +34,18 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November11 NJ correction: read `docs/source-qualification/2026-11-11-nj-retail-radius.md`.
+MOD-IV ST_ADDRESS/CITY_STATE are owner mail, not situs; ZIP5 is not verified as
+site postal code. NJ uses PROP_LOC only and suppresses mail fields. Opt-in source
+projection enforcement rejects unexpected fields before raw persistence and in
+canaries. Do not activate the prior NJ profile alone. The documented retail anchor
+is historical (2023), not current expansion; one-mile scope exceeded the 2,000-row
+cap. Quarter-mile source verification reconciled 161 distinct parcel rows, zero
+duplicates, without DB writes. Profiles accept 0.25..3 miles; the 2,000-row cap
+is unchanged. No production records repaired or new market activated. Clean integration
+is being prepared in `.worktrees/requested-market-release` on the privacy base;
+preserve root research and existing release worktrees.
+
 November10 additional market requests are recorded in
 `docs/requested-market-queue.md`. Nine unique targets after deduplicating Cherry
 Hill. Owner confirmed Los Angeles CA replaces La Prada, and Maricopa County AZ

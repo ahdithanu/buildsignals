@@ -22,7 +22,7 @@ from app.services.ingestion.normalization import (  # noqa: E402
 
 FIELDS = {
     "new_jersey_njgin_statewide_parcels_nearby_narrow": (
-        "OBJECTID,PIN_NODUP,PAMS_PIN,ST_ADDRESS,PROP_LOC,MUN_NAME,ZIP5,CALC_ACRE", True,
+        "OBJECTID,PIN_NODUP,PAMS_PIN,PROP_LOC,MUN_NAME,CALC_ACRE", True,
     ),
     "collin_county_tx_parcels_nearby_narrow": (
         "OBJECTID,PROP_ID,propID,geoID,gisPropID,situsConcat,situsConcatShort,"
@@ -52,7 +52,7 @@ def scoped_entry(key, *, anchor_id, latitude, longitude, radius_miles):
         raise ValueError("A nonempty anchor identity is required")
     numbers = []
     for value, lower, upper in ((latitude, -90, 90), (longitude, -180, 180),
-                                (radius_miles, 1, 3)):
+                                (radius_miles, 0.25, 3)):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError("Scope values must be finite numbers")
         value = float(value)

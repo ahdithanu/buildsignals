@@ -156,18 +156,23 @@ context.**
   lists no access constraints, and use constraints are attribution plus
   currentness/accuracy/non-survey disclaimers. Preserve those notices and avoid
   raw source-replacement exports.
-- Suppressed fields include owner name, land/improvement/net values, taxes,
+- Suppressed fields include owner name/mail (ST_ADDRESS, CITY_STATE and ZIP
+  variants), land/improvement/net values, taxes,
   deed book/page/date, sale code/price, GIS/old IDs that could bypass
   redaction policy, shape metrics, raw polygon export, and raw source export.
 - The admitted slice keeps PAMS/PIN identity, municipality/county, property
-  class, situs address, ZIP, land-description text, acreage-derived land area,
+  class, PROP_LOC situs address, land-description text, acreage-derived land area,
   publication/update dates, GUID and derived centroid. November 10 direct JSON
   metadata confirms `PCL_GUID` is present; an earlier web extraction omitted it.
   The original optional GUID context is retained without replacing `PIN_NODUP`.
   `PCL_MUN` is a municipality code, never a zoning district; the erroneous zoning
-  mapping is removed locally. Existing stored rows need a separately reviewed
-  correction before claiming their zoning field is clean. No production rows
-  or schedules were changed by these local contract fixes.
+  mapping is removed locally. The November 11 MOD-IV dictionary check also
+  corrected mailing-versus-situs semantics: use PROP_LOC alone, leave postal
+  code unknown and never fall back to owner mail. NJ enables opt-in strict field
+  projection in canaries and before raw persistence; unexpected-field pages
+  fail without retaining their values. Existing stored rows/settings need a
+  tenant-scoped audit before deciding whether repair is needed; local mapping
+  fixes do not clean old data. No production rows or schedules were changed.
 - Live canary on July 18, 2026 fetched 35 rows with 35 valid, 0 failed, and 35
   `parcel_snapshot` records.
 

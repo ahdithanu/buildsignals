@@ -2,6 +2,13 @@
 
 @AGENTS.md
 
+November11: use `docs/source-qualification/2026-11-11-nj-retail-radius.md` before
+NJ activation. Corrected owner-mail versus situs semantics and opt-in raw-field
+guards supersede the initial profile. The retail evidence is historical; no
+production activation/data repair or live investment recommendation is implied.
+Quarter-mile public verification reconciled 161 distinct nearby parcels; this is
+not tenant inventory or for-sale evidence. The 2,000-row maximum is unchanged.
+
 Additional November10 markets: read `docs/requested-market-queue.md` and the
 `docs/source-qualification/2026-11-10-*.md` receipts. SF building's bounded profile
 passed a read-only canary after canonical-host correction; production activation

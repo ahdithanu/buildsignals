@@ -1,5 +1,43 @@
 # Current Agent Handoff
 
+## November 11 NJ Retail Radius and Privacy
+
+Root work is on `codex/reviewed-city-expansion`, based on `4669af1`. Do not deploy
+this research checkout. The isolated integration branch/worktree is
+`codex/requested-market-release` / `.worktrees/requested-market-release`, based
+on `5ff111f` to retain newer production privacy controls. No push/merge/deploy,
+production source activation, DB repair, schedule or paid-model change.
+
+- Official Cherry Hill case 22-P-0043 (engineering review July 25, 2023) identifies
+  block 133.01/lot 7. Current NJGIN lookup matched one parcel, PROP_LOC
+  1110-1114 WYNWOOD AVE; current centroid 39.9209527164208,-75.03311482714757.
+  Historical reference only: current status/temporal continuity unverified.
+- MOD-IV manual confirms ST_ADDRESS/CITY_STATE are owner mail. ZIP5 is not
+  verified situs postal code. NJ now maps PROP_LOC only, leaves postal unknown
+  and suppresses mailing fields. Opt-in enforce_field_allowlist checks config
+  before fetching and rejects whole unexpected-field pages before raw storage
+  and in all canary probes. Stored production rows/settings remain unaudited,
+  not repaired. Do not activate the November 10 NJ profile without this fix.
+- One-mile count 4,587 exceeded the 2,000-row cap and downloaded zero sample pages.
+  Narrower 0.25-mile public check passed 161 before/valid/after, 161 distinct, zero
+  duplicates. Maximum 3 miles/2,000 rows retained. Not tenant inventory, for-sale
+  evidence, current expansion or scheduled acceptance; publisher freshness unknown.
+- Synthetic application test covers actual profile/connector/normalizer, local
+  SQLite insertion/replay, boundary/graph response and other-tenant 404. Poisoned
+  second rows fail canary and run with zero RawSourceRecord/ParcelRecord writes.
+- Final frozen root suite: OPENROUTER_API_KEY= DATABASE_URL=sqlite://
+  .venv/bin/python -m pytest tests -q: 2,453 passed/70 skipped (293.59s). Scoped 329
+  and later 86 checks passed, Ruff/manifest/whitespace passed. Skips are not passes;
+  no new PostgreSQL RLS, scheduled-worker or browser acceptance.
+
+Read docs/source-qualification/2026-11-11-nj-retail-radius.md and
+docs/releases/2026-11-11-requested-market-integration-plan.md. Next: complete
+isolated integration verification with owner-only source-operation fixtures,
+then obtain publishing/release/activation approval and separately audit existing
+tenant source/data before any repair. Held-market permissions, Freehold identity
+and supported export gaps remain. Preserve prior dirty handoff/research, frontend
+and untracked tests; no original receipt is rewritten as deployed acceptance.
+
 ## November 10 Requested-Market Follow-Through
 
 Current work is local on `codex/reviewed-city-expansion`; do not deploy the root

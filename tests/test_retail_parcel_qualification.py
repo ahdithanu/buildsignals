@@ -58,7 +58,7 @@ def test_scopes_are_private_inactive_and_preserve_provenance(key):
 
 @pytest.mark.parametrize("change", [dict(anchor_id=" "), dict(anchor_id=None),
     dict(latitude=float("inf")), dict(longitude=float("nan")), dict(radius_miles=True),
-    dict(latitude=True), dict(radius_miles=0.99), dict(radius_miles=3.01)])
+    dict(latitude=True), dict(radius_miles=0.249), dict(radius_miles=3.01)])
 def test_invalid_scopes_fail(change):
     with pytest.raises(ValueError):
         worker.scoped_entry(KEY, **{**SCOPE, **change})
