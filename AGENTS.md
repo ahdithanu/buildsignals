@@ -39,8 +39,17 @@ November11 production continuity: read
 paused for PR review. Live read-only check: API/site HTTP200,22 schedules enabled,
 18 latest completed receipts and4 failures (Savannah, Miami-Dade, Dallas planning,
 Arlington issued). Enabled is not healthy. PR271/272 CI is green; neither merged.
-New staged release/SF activation approval is requested, not granted. Keep accepted
-jobs running and preserve freshness/access/quarantine gates on failing sources.
+The user subsequently approved the staged release: PR271/272 merged, immutable
+worker built, exact-image preflight passed and SF schedule added (23enabled).
+Actual scheduled collection/manual replay reconciled6,711rows/zero failures;
+replay zero inserts/updates. Read-only audit verifies6,711distinct evidence- and
+graph-linked records. SF coordinates/map points are0; geocoding/parcel joining
+is still a separate product/release gap, not accepted map coverage.
+Read `docs/releases/2026-11-11-sf-recurring-ingestion.md`; API image unchanged,
+no migrations/paid upgrades/NJ activation. Keep accepted jobs running and preserve
+freshness/access/quarantine gates on failing sources.
+Earlier preparation/publication states below are historical and superseded by
+the SF release receipt; NJ and other held markets remain held.
 
 November11 NJ correction: read `docs/source-qualification/2026-11-11-nj-retail-radius.md`.
 MOD-IV ST_ADDRESS/CITY_STATE are owner mail, not situs; ZIP5 is not verified as

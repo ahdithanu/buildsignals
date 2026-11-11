@@ -1,5 +1,33 @@
 # Current Agent Handoff
 
+## November 11 Staged Release Approved And In Progress
+
+User approved merge271then272, reviewed worker release and gated SF activation;
+no migration/paid upgrades/NJ. Both merged9980e06/24d3c97, main tree exactly2a8153c.
+New immutable workerbcfa42013f6c22a706660f7dbab3ee573da49693f3ae4acbc8aa24df7a78452a
+built successfully; API auto-deployfalse/imageunchanged/health200. Public and
+exact-image worker-network verification6,711count/13validations/zero failed.
+Explicit tenant READ ONLY preflight passed,0matchingSFkey/dataset registrations,
+no legacy
+migration for the matching registration scope (not a historical SF-data audit).
+SF-only schedule added,23enabled; actualScheduler task
+0b76fbc5dc1841b3bc61f03dc4fb5d3d STOPPED/exit0,run e0664b5d-b68b-423e-9ec7-44bae8214cb8
+reconciled6,711/inserted6,711/updated0/failed0. Manual replay
+ae876c1bdf284bd0b437ee934dcb4b00 STOPPED/exit0,run e833b1a4-a655-4965-82e9-86cf5058e0db
+reconciled6,711/zero inserts/updates/failures. Not a second Scheduler invocation.
+Read-only auditff1945d7f9d2408fa20e4c1e74608325 passed6,711distinct/evidence-linked/
+raw/permitgraphentities/linkedrecords. SF coordinates0/map rows0; collection+graph
+accepted, NOT actionable map/parcel acceptance. All23enabled and IAMgrants verified;
+API unchanged. Keep allother22jobs; failedfeeds unchanged. Read
+`docs/releases/2026-11-11-sf-recurring-ingestion.md` for receipts/rollback.
+Next: separately scoped SF geocoding/map work; existing geocoder is demo-Columbus
+only and production map ignores PermitGeocode. No production geocoder calls,
+derived writes or API/map release approved/performed in this ingestion scope.
+Receipt follow-up is local commit6e8af66 on codex/sf-release-receipts
+(merged-main base) in the
+release worktree. Root code/research/concurrent files remain preserved.
+Older approval/publication statuses below are superseded by this release receipt.
+
 ## November 11 Production Continuity
 
 User asked why work stopped and whether production continues. Live read-only

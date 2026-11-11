@@ -5,8 +5,14 @@
 November11 continuity: production API/site HTTP200;22 schedules enabled,
 18 latest completed receipts/four failures. See
 `docs/releases/2026-11-11-production-continuity.md` for scope and source failures.
-PR271/272 CI is green, not merged. Existing accepted jobs continue during review;
-staged release/SF activation approval is pending, not inferred. Preserve gates.
+Staged release was subsequently approved: PR271/272 merged, SF exact-image
+preflight passed, SF daily schedule added (23enabled). Scheduled collection/replay
+passed6,711rows; replay zero inserts/updates, read-only audit6,711evidence/graph
+links,zero coordinates/map points. Geocoding/parcel joining remains separate.
+See `docs/releases/2026-11-11-sf-recurring-ingestion.md`.
+API image unchanged, no migrations/paid upgrades/NJ activation. Preserve gates.
+Earlier local/publication states below are historical; current SF acceptance is
+in the release receipt. Other held markets remain held.
 
 November11: use `docs/source-qualification/2026-11-11-nj-retail-radius.md` before
 NJ activation. Corrected owner-mail versus situs semantics and opt-in raw-field
