@@ -34,6 +34,14 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November11 production continuity: read
+`docs/releases/2026-11-11-production-continuity.md`. Existing ingestion was not
+paused for PR review. Live read-only check: API/site HTTP200,22 schedules enabled,
+18 latest completed receipts and4 failures (Savannah, Miami-Dade, Dallas planning,
+Arlington issued). Enabled is not healthy. PR271/272 CI is green; neither merged.
+New staged release/SF activation approval is requested, not granted. Keep accepted
+jobs running and preserve freshness/access/quarantine gates on failing sources.
+
 November11 NJ correction: read `docs/source-qualification/2026-11-11-nj-retail-radius.md`.
 MOD-IV ST_ADDRESS/CITY_STATE are owner mail, not situs; ZIP5 is not verified as
 site postal code. NJ uses PROP_LOC only and suppresses mail fields. Opt-in source

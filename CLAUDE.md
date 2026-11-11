@@ -2,6 +2,12 @@
 
 @AGENTS.md
 
+November11 continuity: production API/site HTTP200;22 schedules enabled,
+18 latest completed receipts/four failures. See
+`docs/releases/2026-11-11-production-continuity.md` for scope and source failures.
+PR271/272 CI is green, not merged. Existing accepted jobs continue during review;
+staged release/SF activation approval is pending, not inferred. Preserve gates.
+
 November11: use `docs/source-qualification/2026-11-11-nj-retail-radius.md` before
 NJ activation. Corrected owner-mail versus situs semantics and opt-in raw-field
 guards supersede the initial profile. The retail evidence is historical; no

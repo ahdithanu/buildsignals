@@ -1,5 +1,29 @@
 # Current Agent Handoff
 
+## November 11 Production Continuity
+
+User asked why work stopped and whether production continues. Live read-only
+checks show site/API HTTP200, API RUNNING, all22 schedules ENABLED. Latest
+cohort logs:18 completed with zero failed rows,4 failed (Savannah RuntimeError,
+Miami-Dade ValueError, Dallas planning ValueError, Arlington issued RuntimeError).
+No job was paused for the PR boundary. Source failure causes require separate
+evidence; enabled schedules are not successful collection. Bounded public checks:
+Savannah passes count32/40validations/zero failed, Miami count returns ArcGIS
+error, Dallas publisher timestamp650.7h exceeds336h, Arlington normalized IDs
+duplicate. These are current symptoms, not exact historical failure diagnoses;
+no quarantine/identity/freshness guard was changed. Further Miami/Arlington
+diagnosis is read-only. Miami follow-up confirms ArcGIS404 service-not-found on
+both count and layer metadata; no replacement/schema verified,zero rows fetched.
+See `docs/releases/2026-11-11-production-continuity.md`.
+
+PR271 and272 remain OPEN/MERGEABLE; named CI checks passed. PR272 hosted backend
+2,541passed/91.29%coverage,18browserE2E passed; optional Cursor neutral. PR body
+contains final hosted receipts. Consolidated approval requested to merge in
+dependency order, release reviewed worker and activate SF only after fresh gates;
+no answer yet, no production mutation. NJ remains held for production audit.
+Keep accepted ingestion running; do not bypass freshness/access/quarantine.
+Root concurrent MarketSignals/research/untracked files are preserved.
+
 ## November 11 PR 272 Published
 
 The user approved PR-only publication after checks. The isolated branch
