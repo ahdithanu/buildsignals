@@ -45,8 +45,10 @@ duplicates, without DB writes. Profiles accept 0.25..3 miles; the 2,000-row cap
 is unchanged. No production records repaired or new market activated. Clean integration
 `86c8ee1` is prepared in `.worktrees/requested-market-release` on privacy base5ff111f;
 destination tests passed 2,472/69 skipped, distinct from root 2,453/70 skipped.
-Parent reviewed protected-file/runtime comparisons; PR-only publishing approval
-is pending. Do not push, deploy or activate sources on that basis alone;
+Parent reviewed protected-file/runtime comparisons. User-approved PR-only
+publication is complete: PR #272, stacked on still-open privacy PR #271.
+Runtime checkpoint86c8ee1 is unchanged;2a8153c records publication metadata.
+No merge, production deployment or source activation is approved;
 preserve root research and existing release worktrees.
 
 November10 additional market requests are recorded in

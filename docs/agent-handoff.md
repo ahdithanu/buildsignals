@@ -1,5 +1,19 @@
 # Current Agent Handoff
 
+## November 11 PR 272 Published
+
+The user approved PR-only publication after checks. The isolated branch
+`codex/requested-market-release` is pushed and [PR #272](https://github.com/ahdithanu/buildsignals/pull/272)
+is open against `codex/investment-area-live`; parent privacy PR #271 remains
+open. Tested runtime86c8ee1 is unchanged; documentation-only2a8153c records
+publication. Destination local receipt:2,472passed/69skipped,398targeted.
+Read current hosted checks from the PR, not these historical local counts.
+
+No merge, production deployment, source activation, environment/schedule change,
+production data audit/repair, migration or paid/model call is approved/performed.
+Root research/concurrent frontend work is not published. Next: finish review/CI;
+obtain separate approval before merging, deploying or activating sources.
+
 ## November 11 Frontier Hotspots Productization (research only)
 
 Root research checkout `codex/reviewed-city-expansion`. Do NOT deploy. This is

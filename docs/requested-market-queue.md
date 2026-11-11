@@ -84,7 +84,9 @@ not activate a source or verify current expansion, parcel continuity or sale.
 One-mile scope exceeded the 2,000-row cap; maximum 3 miles and the row cap remain.
 Clean local integration86c8ee1 is prepared on privacy base5ff111f with 2,472
 passed/69 skipped, without research or protected application changes. PR-only
-publication approval is pending; no production activation or inventory inferred.
+publication is approved and complete as [PR #272](https://github.com/ahdithanu/buildsignals/pull/272),
+stacked on #271. No production activation or new inventory is inferred. Hosted
+checks must be read from the current PR head; local receipts are not hosted acceptance.
 
 Read the dated receipts before continuing:
 

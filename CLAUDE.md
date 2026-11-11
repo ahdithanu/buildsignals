@@ -10,7 +10,9 @@ Quarter-mile public verification reconciled 161 distinct nearby parcels; this is
 not tenant inventory or for-sale evidence. The 2,000-row maximum is unchanged.
 Clean local integration `86c8ee1` is at `.worktrees/requested-market-release`,
 based on5ff111f, with 2,472 passed/69 skipped. Root receipt is 2,453/70 skipped.
-PR-only publication approval is pending; no push, merge, deployment or activation.
+User-approved PR-only publication is complete: [PR #272](https://github.com/ahdithanu/buildsignals/pull/272),
+stacked on #271. Publication documentation head2a8153c leaves tested runtime86c8ee1
+unchanged. No merge, production deployment or source activation is approved.
 
 Additional November10 markets: read `docs/requested-market-queue.md` and the
 `docs/source-qualification/2026-11-10-*.md` receipts. SF building's bounded profile

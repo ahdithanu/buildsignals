@@ -1,5 +1,14 @@
 # Requested-Market Clean Release Integration Plan
 
+## PR-Only Publication Update
+
+November11: user-approved publication completed as
+[PR #272](https://github.com/ahdithanu/buildsignals/pull/272), stacked on still-open
+privacy PR #271. Tested integration86c8ee1 is unchanged;2a8153c only records the
+publication and approval boundaries. Read current hosted checks from the PR.
+This audit plan is committed locally; it is not an uncommitted dependency.
+No merge, production deployment, activation or production data operation is approved.
+
 ## Implementation Update: Clean Worktree Prepared
 
 Final local integration commit: `86c8ee16d2b858c65bf5e25e532479d391f0cb14`
