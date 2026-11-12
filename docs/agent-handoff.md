@@ -1,5 +1,39 @@
 # Current Agent Handoff
 
+## SF Map And Runtime Role: Production Verified
+
+PR273mergeda0e8f4d55281527d67d96af82a56701d5af1aa81, tree equaltested1199b4c.
+Final hosted2642passed/91.33%,905.38s; localfrontend428/browser21/updatedtargeted78.
+Existing warnings remain. Final receipt is localcommitc5c8e28 on
+codex/sf-map-receipts in `.worktrees/sf-map-qualification`, based on mergedmain.
+Read its docs/releases/2026-11-11-sf-map-and-runtime-role.md and runtime-role
+runbook. Product is merged/deployed; this receipt follow-up is documentation only.
+
+API credentialf7baa815..., imageoff7b4b5be3..., enable6e6d466a...allSUCCEEDED.
+Current immutableimage0353294a..., SFflagtrue, restrictedSSMcredential,
+auto-deployfalse/allotherconfigpreserved. Compatible frontend
+dpl_5ReUL9QcBsH3f9TNzFR5NCdRu6R1 READY onwww.buildsignals.ai, mergedGitSHAverified.
+Actual owner Chrome /map?state=CA rendered9brown filing estimates and basemap,
+estimate-only labels/evidence navigation and4637source+9derived counts atdesktop/
+390px. Mobile no horizontal overflow; viewport reset. Map remains authenticated;
+Columbus public demo unchanged. Source/native/raw signature48ef8091...unchanged.
+
+Rolequalification67/67effective-RLS tables, ownSF6711positive/foreign permits and
+geocodes0/empty-scope default-deny passed. APIold-admin-secret read removed and
+IAMdenied; adminsecret preserved separately.23schedulecredential-only revisions
+retain timing/images/commands/states/IAMoldgrants. ManualSF replaydbfbd9d0...exit0,
+run99a28fca...reconciled6711before/seen/after,0insert/update/failures; not Scheduler.
+Oneapprovedbatchaabd9cce...exit0:28scanned/20addressattempts/9accepted/9located,
+19held/statuspartial. No more batch authorized. Final health/deep200/demo200 and
+forbiddenroutes/write403;10minapplicationerrors0/untruncated. No production
+migration, paid upgrade, source-failure bypass, NJ activation or user-file changes.
+
+Next: next actual daily invocation under restricted credential remains unobserved;
+larger backfill and parcel activation require separate approval. No parcels are
+live in this workspace, and estimates cannot anchor nearby searches. Do not claim
+completed acquisition coverage or nationwide inventory. Feature rollback retains
+restricted credentials. Older pending notes below are historical/superseded.
+
 ## Runtime Role Remediation And SF Map Release: Latest
 
 User separately approved scoped restricted-role production remediation, staged

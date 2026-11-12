@@ -2,12 +2,13 @@
 
 @AGENTS.md
 
-Current scoped follow-up: restricted runtime DB role is production-qualified,
-APIcredential-only rolloutf7baa815...SUCCEEDED and23worker targets revised.
-67/67effective-RLS tables, foreign permits/geocodes0, default-deny passed;
-APIinstance old-admin-secret access removed. SF onebatch20addresses/9estimates,
-source evidence/native signature unchanged. PR273/1199b4c final gates/map release
-and actual manual ingestion replay still pending. Root research remains excluded.
+Current verified release: PR273mergeda0e8f4d;2,642hostedtests91.33%,428frontend/
+21localbrowser. Signed-in /map?state=CA shows9estimates with actualdesktop/mobile
+basemap/labels/evidence verified. Restrictedrole67/67RLS/foreign/default-deny passes;
+API admin-secret access removed;23jobs revised/enabled. ManualSF6,711replay passed,
+not next daily Scheduler receipt. Enable6e6d466a...SUCCEEDED.20address limitexhausted,
+no parcels/NJ/largerbackfill/migration/paidupgrade. Localreceiptc5c8e28 on
+codex/sf-map-receipts in SFworktree. Root research stays excluded.
 
 SF map work is on codex/sf-map-qualification in its own worktree,334d629/PR273.
 Local2,625backend/428frontend/21browserpassed. User approved20publicaddresses/
