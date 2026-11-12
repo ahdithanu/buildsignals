@@ -1,8 +1,11 @@
 # Verified Regional Ingestion
 
 The regional expansion uses independently scheduled, bounded jobs for reviewed
-Florida, Texas, Arizona and Georgia sources. Mississippi's D'Iberville and Biloxi
-entries remain candidate `legal_hold` sources, not production coverage.
+sources. The table below describes the initial Florida, Texas, Arizona and Georgia
+wave; subsequent city profiles are in the worker's explicit allowlist. An
+allowlist entry is not proof of a deployed schedule or successful collection.
+Mississippi's D'Iberville and Biloxi entries remain candidate `legal_hold`
+sources, not production coverage.
 
 ## Admission and Scope
 
@@ -31,8 +34,11 @@ RSS/NewsFlash sources are capped at 100 records. Archives expose no independent
 provider count endpoint; receipts explicitly report null rather than invented
 control totals. None of these counts establish complete city/state inventory.
 
-Each refresh is capped at four 250-record pages, bounded timeouts/retries and a
-tenant/source-specific PostgreSQL advisory lock. Failed reconciliation marks the
+The current regional ceiling is 100,000 records and 401 250-row pages, including
+an exhaustion probe. The worker resumes chunks of at most 100 pages per service
+call. Ocala GIS context retains its separate 1,000-record limit; archive/feed
+caps above are also retained. Timeouts/retries remain bounded and a tenant/source
+PostgreSQL advisory lock prevents overlapping refreshes. Failed reconciliation marks the
 run partial-with-errors and quarantines the source. Records aging out of the
 date window are not retired as deleted. Updates outside that overlap require
 separate reconciliation. Customer rows are never copied into the public demo;
@@ -76,6 +82,13 @@ tasks, exit codes, `/ecs/buildsignals-ingestion` logs, persisted ingestion runs 
 tenant-scoped measured coverage. Schedule configuration alone is not evidence
 of successful ingestion. Failed launch delivery retries do not monitor container
 exit failures. Automatic runtime-failure paging remains unconfigured.
+
+Require the actual post-update task revision/image, Scheduler-origin evidence,
+terminal worker exit zero and a completed aggregate receipt with zero failures.
+Where provider totals exist, before/seen/after must reconcile across all chunks.
+Zero inserts/updates can be a valid unchanged refresh. A database
+`trigger=scheduled` label is not Scheduler provenance: manual workers use that
+label too. Correlate the actual ECS task and CloudTrail Scheduler invocation.
 
 Candidate legal/technical holds are not overridden by domain access or a working
 endpoint. D'Iberville/Biloxi need a documented reuse basis for the declared

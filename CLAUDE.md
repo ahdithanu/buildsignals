@@ -2,6 +2,10 @@
 
 @AGENTS.md
 
+Current request is next-actual-scheduled-cycle verification. DueNov12Pacific
+1:46PM-9:56PM across23jobs; pending, not successful yet. Keep current timings;
+no manual substitutes or new automation. Read root handoff/private cycle receipt.
+
 Retail repair PR274/8cd7d96 production-verified; one-shot replay consumed.
 55retailfilingmatches/22brands plus2buildermatches, not unique projects/openings.
 Evidence/canonical hashes unchanged. All23worker revisions enabled;46old/newtask

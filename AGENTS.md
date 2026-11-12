@@ -34,6 +34,12 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+Current task: verify all23next actual scheduled runs, not flags/manual replays.
+Computed Nov12Pacific due window1:46PM-9:56PM; none yet observed after the update.
+Read root handoff and SF worktree's private scheduled-cycle receipt. Use existing
+timing, exact new revisions and Scheduler-origin+terminal reconciliation proof.
+No automation, manual run, timing change, source activation or consumed replay.
+
 Retail repair PR274 merged8cd7d96, exact testedtreeaae4e13; API/frontend, one-shot
 stored replay and23recurringworker revisions verified in production. Product/context
 worktree `.worktrees/retail-catalog-repair` is now local `codex/retail-release-receipts`.

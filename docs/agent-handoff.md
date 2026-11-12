@@ -1,5 +1,24 @@
 # Current Agent Handoff
 
+## Next Actual Scheduled Cycle: Verification In Progress
+
+User now requests actual next scheduled ingestion outcomes, not enabled flags.
+No post-update invocation yet observed. All23rate1dayanchors preserved; computed
+Nov12Pacific firstSF1:46PM, Columbus1:49/1:51PM, regions2:13PM onward, lastOcala
+9:56PM. Current-task read-only wait/collector; no automation, manual substitute,
+timing change, new task launch or repeat of the consumed repair. Exact revisions,
+image/body/args scope, ECS terminalexit0, aggregate reconciliation and CloudTrail
+Scheduler role/user-agent/task correlation are required. Trigger=scheduled alone
+does not prove Scheduler origin. Keep outcomes pending until actual evidence.
+Read SF worktree's internal docs/internal/2026-11-12-scheduled-ingestion-cycle.md.
+Root user work remains untouched. No new production-write/release approval.
+Private SFcollector/adjacenttests65passed; independentreview/Ruffpassed. Initstate
+independently pinned23approvedtargetrefs/bodies/immutableimage367b6a34/roles.
+RunSFworktree docs/internal/verify_scheduled_cycle.py check --state
+docs/internal/2026-11-12-scheduled-cycle-state.json atduetimes/inflight;23pending
+now. Firstdue13:46:21PST/last21:56:13PSTNov12. Currenttaskwait, notautomation;
+preservefirstoccurrence and captureterminalECSmetadata whileavailable.
+
 ## Retail Repair: Production Verified, Replay Consumed
 
 Product branch `codex/retail-catalog-repair` in its isolated worktree, frozen
