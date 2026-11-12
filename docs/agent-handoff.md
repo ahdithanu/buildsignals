@@ -1,5 +1,28 @@
 # Current Agent Handoff
 
+## Afternoon Actual-Cycle Checkpoint
+
+Nov12,2:25PMPacific13passed/3failed/7notyetdue,0collectorproblems. All16due
+captured with Schedulerorigin; failedArlingtonissued/Miami/Savannah remainfailures,
+genericerrors only/exactcausesunverified. No gateclearing/manualreplacement.
+Dallasplanning nowpassed. OwnerUI18459permit/context/4780nativecoordinates/
+9states/0parcels; planningnotremeasured, notfresh/fullcoverage. Nextwave6:34PM.
+Explicitnewuserbrowserpreference: fresh normal Chrome window/newtab perbrowser
+task, leaveuserwindows/tabsalone; managementAPI openedverifiednewwindow. Native
+AXactionsstale/interrupted whileuseractive; use documentedDOM API innewwindow.
+
+## New Explicit Approvals: Staged Work In Progress
+
+User approved both pending requests: publish recovery/UI PRs, merge only greenCI,
+release frontendfixes only (no API/workerrollout/migration/source/paidcalls), and
+ONE bounded read-only NJGIN audit using existing restrictedcredential,100sources/
+10krowsperclass/aggregateoutput/no source/datawrite/IAM/schedulechanges. Gauss owns
+recoveryPR; Schrodinger owns UI PR; parent serializes merges/release andcollector.
+Sartre owns new privateauditcaller+tests, preparation only; parent launches only
+after exact frozen payload review. Detailed receipts remain internal/local.
+Actualcyclelatest12passed/3failed/8notyetdue at2:20PMPacific; failure gates stay
+intact. Continue Austin then later waves; no manual replacements.
+
 ## Actual Scheduled First Wave: Verified
 
 Nov12,2:02PMPacific:3/23passed(SF/Columbusproduction/separatedemo),20notyetdue,

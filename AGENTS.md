@@ -7,6 +7,11 @@ Git/code state take precedence over stale notes.
 
 ## Operating Mode
 
+- Browser preference: always open a fresh normal Chrome window for each browser
+  task, with a new tab; never reuse the user's existing tabs/windows. Use the
+  browser management window API rather than global keystrokes while the user
+  is active. Keep credentials within the existing authorized browser profile.
+
 - November 12 continuation: the user requested ongoing checklist progress without
   repeated prompts. App automation `buildsignals-implementation-loop` was recreated
   ACTIVE at a 30-minute interval (the old entry did not exist). It is standing
@@ -43,6 +48,17 @@ Git/code state take precedence over stale notes.
    material tradeoffs, missing credentials/rights, or actions outside authorization.
 
 ## Product and Architecture
+
+ActualcycleNov12,2:25PMPacific:13passed/3failed/7notyetdue,0collectorproblems.
+Retain failedfirstattempts andsourcegates; exact generic error causes unverified.
+Current ownerUI18459permit/context/4780nativepoints/9states,0parcels. Stored
+counts are not fresh/fullmarket coverage. Next scheduled wave6:34PMPacific.
+
+November12 latest explicit approvals: publish recovery/UI fixes, merge only green
+CI, release frontend fixes only; no API/worker rollout/migration/source activation.
+One bounded read-only NJGIN production audit also approved using existing
+restricted credentials, aggregate output and unchanged caps. Parent owns launch/
+collector; separate agents own each PR. Earlier pending-approval notes superseded.
 
 November12 first actual scheduled wave:3/23passed(SF/Columbusproduction/demo),
 20not yet due,0problems at2:02PMPacific. Exact worker/terminal/reconciliation and

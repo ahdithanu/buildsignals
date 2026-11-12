@@ -2,6 +2,15 @@
 
 @AGENTS.md
 
+Browserwork: always fresh normal Chrome window/newtab; never reuse usertabs.
+LatestactualcycleNov12,2:25PMPacific:13passed/3failed/7notyetdue,0collectorproblems.
+OwnerUI18459permit/context/4780nativepoints/9states,0parcels; no fullcoverageclaim.
+
+LatestNov12approval: stage recovery/UI PRs andgreenCImerges, frontendreleaseonly;
+one bounded read-only NJGIN diagnostic task. No API/workerrollout/migration/new
+source/datawrite/IAM/schedule/modelcalls. Parent coordinates launch/serialmerges;
+keep detailed receipts internal. Earlier pending-approval notes superseded.
+
 November12 actual-cycle checkpoint2:02PMPacific:3/23passed(SF/Columbusprod/demo),
 20notyetdue/0problems. Continue current-task regional watch; do not reinterpret
 historical pending notes as latest state or repeat completed jobs.
