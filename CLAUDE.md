@@ -2,6 +2,11 @@
 
 @AGENTS.md
 
+November12 NJparcel audit is local preparation only:91offline/syntheticPostgreSQL
+checks passed, final independent review pending. Production task approval has
+been requested, not received. Keep detailed receipts private and do not activate
+parcels or overlap the actual scheduled-cycle collector.
+
 November12parallel local tasks: recovery-preflight-hardening worktree has the
 source-identity/ambient-routing fixesad11f94/35ce808,2,717tests passed/zero skips;
 acquisition-keyboard-acceptance has9f49c92/a80d4df,436unit/26browser tests passed

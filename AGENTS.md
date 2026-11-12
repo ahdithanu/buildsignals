@@ -44,6 +44,12 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November12 parcel-audit preparation is private/local in the SFreceipt worktree.
+Guarded aggregate-only audit plus synthetic PostgreSQL regressions:91passed.
+Independent final review and explicit production-task approval remain pending;
+no production parcel audit/activation occurred. Read its internal preparation
+receipt; never push that receipt branch. Actual scheduled-cycle watch continues.
+
 November12parallel local checklist work: recovery CLI preflight is isolated in
 `.worktrees/recovery-preflight-hardening` (ad11f94/35ce808,2,717tests passed,
 zero skips; source identity and ambient routing guards). Keyboard acceptance is isolated

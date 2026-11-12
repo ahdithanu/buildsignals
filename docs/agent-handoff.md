@@ -1,5 +1,18 @@
 # Current Agent Handoff
 
+## Parcel Audit Preparation: Local Verification
+
+Private SFworktree now contains guarded aggregate-only NJGIN audit and adjacent
+offline/real-PostgreSQL regressions. Three independent findings reproduced red
+on actual disposable PostgreSQL, then fixed: DEBUG result logging, retained raw
+identity mismatch and self-attributed facts with unrelated links.81offline plus
+10realPG cases passed (91total, no skips); Ruff/whitespace pass. Final independent
+review pending. No production connection/task/source/model call or activation.
+Explicit bounded production-task approval was requested, not received. Read its
+internal preparation receipt, keep branch local, and remove owned disposable DB
+after final checks. The23job current-task scheduled-cycle watch remains pending
+before firstdue1:46PMPacific; do not reset state or substitute manual runs.
+
 ## Active Parallel Local Checklist Work
 
 Two isolated branches based on origin/main8cd7d96, not the dirty root:
