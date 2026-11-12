@@ -49,6 +49,13 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+LatestNov12: PR275+276merged, finalmain5a0d8ea/treeequaltestedbb624a7; allhosted
+gatesgreen(2717/91.42%), finalfrontendREADY, API/workerunchanged. Approved NJ
+temporaryaudit actuallySTOPPEDexit1/no usablecounts; owneddefinitionderegistered.
+Bothclaimsconsumed, noautomaticretry/newprodtask. Exactimageofflineidentified
+default-drivercompatbug, notprovenactualsecretURL/cause. Localv2runtime and
+recovery-driver-compatibility followups unapprovedforpublication/deployment.
+
 NJ audit latest: AWS rejected the sole RunTask request before launch for command
 size; no audit task/production SQL ran. Old permanent claim remains consumed.
 Temporary diagnostic-definition approval requested, not received; preparation

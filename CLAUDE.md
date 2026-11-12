@@ -2,6 +2,10 @@
 
 @AGENTS.md
 
+Latest: bothfixPRsmerged/finalmain5a0d8ea/frontendREADY/APIunchanged. NJoneactual
+auditfailedexit1/no usablecounts; temporarydefinitioncleaned, bothclaimsconsumed,
+no newtaskauthorized. Localdrivercompatfollowups only, preservefrozenoldhelpers.
+
 NJ diagnostic request rejected by AWS beforelaunch(commandlimit), no actualaudit
 ran. Oldclaimstaysconsumed; neverreset/blindlyretry. Temporarydefinitionapproval
 requested/pending; preparationonly. Recovery276bb624a7 awaitingCI, UI275live.
