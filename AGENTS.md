@@ -45,8 +45,8 @@ Git/code state take precedence over stale notes.
 ## Product and Architecture
 
 November12 parcel-audit preparation is private/local in the SFreceipt worktree.
-Guarded aggregate-only audit plus synthetic PostgreSQL regressions:91passed.
-Independent final review and explicit production-task approval remain pending;
+Guarded aggregate-only audit plus synthetic PostgreSQL regressions:94passed.
+Independent final review passed; explicit production-task approval remains pending;
 no production parcel audit/activation occurred. Read its internal preparation
 receipt; never push that receipt branch. Actual scheduled-cycle watch continues.
 

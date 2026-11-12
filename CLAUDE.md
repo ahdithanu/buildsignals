@@ -2,8 +2,8 @@
 
 @AGENTS.md
 
-November12 NJparcel audit is local preparation only:91offline/syntheticPostgreSQL
-checks passed, final independent review pending. Production task approval has
+November12 NJparcel audit is local preparation only:94offline/syntheticPostgreSQL
+checks and final independent review passed. Production task approval has
 been requested, not received. Keep detailed receipts private and do not activate
 parcels or overlap the actual scheduled-cycle collector.
 
