@@ -2,6 +2,12 @@
 
 @AGENTS.md
 
+SF map work is on codex/sf-map-qualification in its own worktree,334d629/PR273.
+Local2,625backend/428frontend/21browserpassed. User approved20publicaddresses/
+1,000filings and staged merge/map release; production preflight in progress,
+not yet live map acceptance. Read its docs/sf-derived-locations.md and handoff.
+Do not deploy this dirty research checkout or activate NJ/change paid services.
+
 November11 continuity: production API/site HTTP200;22 schedules enabled,
 18 latest completed receipts/four failures. See
 `docs/releases/2026-11-11-production-continuity.md` for scope and source failures.

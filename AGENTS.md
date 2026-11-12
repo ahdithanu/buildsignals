@@ -34,6 +34,15 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+SF map follow-up is isolated in `.worktrees/sf-map-qualification`, branch
+`codex/sf-map-qualification`, checkpoint334d629, PR273. Read that worktree's
+`docs/sf-derived-locations.md` and handoff. Local2,625backend(allPGgates)/428frontend/
+21browser passed; no new migration needed. User approved up to20publicSFaddresses/
+1,000filings qualification/backfill and merge/map release after checks. Exact-image
+production read-only preflight is in progress; no live match/derived-map result
+accepted yet. No larger backfill, migration, paid upgrade or NJ activation.
+Root concurrent research/dirty files stay out of this release.
+
 November11 production continuity: read
 `docs/releases/2026-11-11-production-continuity.md`. Existing ingestion was not
 paused for PR review. Live read-only check: API/site HTTP200,22 schedules enabled,

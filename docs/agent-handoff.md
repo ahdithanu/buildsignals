@@ -1,5 +1,25 @@
 # Current Agent Handoff
 
+## SF Map Follow-Up: Approved Bounded Release In Progress
+
+Worktree `.worktrees/sf-map-qualification`, branch `codex/sf-map-qualification`,
+checkpoint334d629, PR273. Core/worker aeb314b, map/readiness/UI95ce178,
+browser334d629. Root unrelated files remain unchanged. Full local backend with all
+restricted-role PostgreSQL gates2,625passed/no skips; frontend428passed;
+Chromium21passed/no skips/retries; typecheck/build/Ruff/whitespace pass.
+Disposable PostgreSQL drift check found no new upgrade operations. Tests are
+synthetic, not live geocoder ground truth; external tiles blocked in SF E2E.
+
+User explicitly approved up to20publicSFaddresses/1,000filings, free Census
+geocoder transmission, bounded derived-data backfill and merge/map release after
+checks. No larger backfill, migration, paid upgrade or NJ activation. PR273 opened;
+uniquely tagged image sf-map-334d629 built, digest0353294a4963188107762a9adf98cd2599b8451c26cc0b65a623ee1f3f3a9c73.
+Read-only production preflighted065e91b80c4c0cbdfc2cf75c9d5e4c is in progress.
+No production geocoder call, derived-data write or API/map rollout accepted yet.
+See release worktree docs/sf-derived-locations.md for current state/next step.
+Existing23ingestion schedules and API investment-private-3a814ee stay unchanged.
+Older ingestion-only approval notes below do not supersede this new scoped approval.
+
 ## November 11 Staged Release Approved And In Progress
 
 User approved merge271then272, reviewed worker release and gated SF activation;
