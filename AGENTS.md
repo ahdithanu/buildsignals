@@ -49,6 +49,12 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+UI PR275 merged a82b3cc (tree equal testeda80d4df), all hosted gates green and
+production frontend READY from exact merge. Fresh-window live owner keyboard/
+Escape checks passed; no saved record created. API/worker images unchanged.
+Recovery PR276 integrates this main atfa4ca33, CI rerun pending beforemerge.
+NJ audit approved, final caller review pending; no task launched/parcelactivation.
+
 ActualcycleNov12,2:25PMPacific:13passed/3failed/7notyetdue,0collectorproblems.
 Retain failedfirstattempts andsourcegates; exact generic error causes unverified.
 Current ownerUI18459permit/context/4780nativepoints/9states,0parcels. Stored
@@ -67,7 +73,7 @@ none-observed notes are historical. No manual substitute, schedule/source change
 
 November12 parcel-audit preparation is private/local in the SFreceipt worktree.
 Guarded aggregate-only audit plus synthetic PostgreSQL regressions:94passed.
-Independent final review passed; explicit production-task approval remains pending;
+Audit review passed; production-task approval received; caller review remains pending;
 no production parcel audit/activation occurred. Read its internal preparation
 receipt; never push that receipt branch. Actual scheduled-cycle watch continues.
 
@@ -76,11 +82,11 @@ November12parallel local checklist work: recovery CLI preflight is isolated in
 zero skips; source identity and ambient routing guards). Keyboard acceptance is isolated
 in `.worktrees/acquisition-keyboard-acceptance` (9f49c92/a80d4df,436unit/26browser
 passed on locked Node22.23.5; preview-null and modal focus/Escape fixes).
-One writer per test file; parent owns docs/collector. No release is authorized
-for these new changes. Keep next scheduled-cycle watch separate and unchanged.
+One writer per test file; parent owns docs/collector. Stagedfix release approved;
+UI now productionverified, recovery integration CI pending. Keep cyclewatch separate.
 
 Current task: verify all23next actual scheduled runs, not flags/manual replays.
-Computed Nov12Pacific due window1:46PM-9:56PM; none yet observed after the update.
+Computed Nov12Pacific due window1:46PM-9:56PM;13passed/3failed/7future at2:25PM.
 Read root handoff and SF worktree's private scheduled-cycle receipt. Use existing
 timing, exact new revisions and Scheduler-origin+terminal reconciliation proof.
 No automation, manual run, timing change, source activation or consumed replay.
@@ -92,7 +98,7 @@ Local2,686backend(no skips)/430frontend/22browser and hosted gates passed. Actua
 repair:125profiles/199aliases/57candidatefilingmatches; retail180d55matches/22brands,
 builders2/1. Canonical/raw/review fingerprints unchanged. All23jobs enabled;
 46old+newRunTask decisions allowed after separately approved narrow grants.
-Next actual scheduled source collection remains unobserved; no repeat of consumed
+Current actual-cycle outcomes above supersede initial pending notes; no repeat of consumed
 25k/100repair. Detailed receipt remains internal in SF worktree's
 docs/internal/2026-11-11-retail-catalog-repair.md. Keep evidence/review safeguards;
 no new sources, external/model calls, migration, paid upgrade or public receipts.

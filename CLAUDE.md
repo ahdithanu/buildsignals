@@ -2,6 +2,11 @@
 
 @AGENTS.md
 
+UI275mergeda82b3cc, exacttestedtree, hostedgatesgreen, productionREADY; actual
+ownerkeyboard/Escapechecks passed in freshwindow, no datawrites. Recovery276
+integratednewmainatfa4ca33; CIrerunpending. NJauditapproved/finalcallerreviewpending,
+notlaunched. Do not interpret older local-only/pending-approval notes as current.
+
 Browserwork: always fresh normal Chrome window/newtab; never reuse usertabs.
 LatestactualcycleNov12,2:25PMPacific:13passed/3failed/7notyetdue,0collectorproblems.
 OwnerUI18459permit/context/4780nativepoints/9states,0parcels; no fullcoverageclaim.
