@@ -47,8 +47,8 @@ No larger backfill/migration/paid upgrade/NJ activation. Local docs-only receipt
 c5c8e28 on codex/sf-map-receipts in .worktrees/sf-map-qualification; read its
 docs/releases/2026-11-11-sf-map-and-runtime-role.md and runtime-role runbook.
 Preserve root user/research files and restricted credentials during rollback.
-Keep detailed operational/security receipts internal: automated review denied
-public PR-comment publication and separate user approval is pending.
+Keep detailed operational/security receipts internal. The user explicitly chose
+internal-only retention; do not publish or push those receipts to public PRs.
 
 SF map follow-up is isolated in `.worktrees/sf-map-qualification`, branch
 `codex/sf-map-qualification`, checkpoint334d629, PR273. Read that worktree's

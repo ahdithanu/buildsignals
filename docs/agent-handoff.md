@@ -33,9 +33,9 @@ larger backfill and parcel activation require separate approval. No parcels are
 live in this workspace, and estimates cannot anchor nearby searches. Do not claim
 completed acquisition coverage or nationwide inventory. Feature rollback retains
 restricted credentials. Older pending notes below are historical/superseded.
-Detailed production/security PR-comment publication was blocked by automated
-review; nothing posted. Keep the receipt local unless separately approved by the
-user's pending publication question. Do not bypass through another posting tool.
+The user explicitly chose internal-only retention of detailed production/security
+receipts after automated review blocked publication. Nothing was posted. Do not
+publish or push those receipts to public PRs or bypass this boundary with a tool.
 
 ## Runtime Role Remediation And SF Map Release: Latest
 

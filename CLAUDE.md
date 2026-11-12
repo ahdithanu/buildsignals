@@ -9,8 +9,8 @@ API admin-secret access removed;23jobs revised/enabled. ManualSF6,711replay pass
 not next daily Scheduler receipt. Enable6e6d466a...SUCCEEDED.20address limitexhausted,
 no parcels/NJ/largerbackfill/migration/paidupgrade. Localreceiptc5c8e28 on
 codex/sf-map-receipts in SFworktree. Root research stays excluded.
-Detailed security/operational PR-comment publication was denied; no comment posted.
-Keep local unless the user separately approves the pending publication question.
+The user explicitly chose internal-only detailed security/operational receipts.
+No public comment was posted; do not publish or push those receipt documents.
 
 SF map work is on codex/sf-map-qualification in its own worktree,334d629/PR273.
 Local2,625backend/428frontend/21browserpassed. User approved20publicaddresses/
