@@ -2,6 +2,13 @@
 
 @AGENTS.md
 
+November 12: standing checklist continuation was recreated ACTIVE every30minutes
+as `buildsignals-implementation-loop`; the prior app entry did not exist. Keep
+current-chat actual-cycle verification separate and avoid concurrent writers or
+collector runs. Local execution needs the computer/app running, not merely an
+app-open trigger. No additional production-write/release/source/paid approval.
+Pause when the bounded checklist is complete or all remaining work is blocked.
+
 Current request is next-actual-scheduled-cycle verification. DueNov12Pacific
 1:46PM-9:56PM across23jobs; pending, not successful yet. Keep current timings;
 no manual substitutes or new automation. Read root handoff/private cycle receipt.

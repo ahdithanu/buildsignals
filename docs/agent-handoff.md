@@ -1,5 +1,27 @@
 # Current Agent Handoff
 
+## November 12: Standing Continuation And Coverage Check
+
+User requested continued checklist progress without repeated keep-going prompts.
+The old app automation no longer existed (update returned not-found); the app
+tool created `buildsignals-implementation-loop` ACTIVE at a30-minute interval,
+attached to this chat, with failed-runs-only notification policy requested.
+This is bounded standing checklist work, not a replacement for the current
+scheduled-cycle watch. Avoid overlapping writers/collectors, preserve the dirty
+root, and do not infer new release/production/source/paid authority. Pause after
+completion or when no authorized unblocked work remains. Local work requires the
+computer on/app running; app opening is not a verified trigger.
+
+Authenticated production UI measured Nov12,11:13AMPacific:18,260permit/context
+records from21sources across9states, plus82Dallasplanning/1source;0parcels.
+Stored coverage includes disabled/stale sources and is not fresh/full-market
+coverage. Native valid coordinates4,648;9SFderived estimates remain separate.
+The distinct named scope list is19local jurisdictions plus2statewide feeds,
+not22jurisdictions: Arlington has two permit sources and Dallas is planning.
+Only3permit sources meet the72hfreshness status; Savannah/Arlingtonissued
+disabled, Miami/Dallas collections stale. Actual next23scheduled outcomes still
+pending before firstdue1:46PMPacific. Internal source-level receipt remains local.
+
 ## Next Actual Scheduled Cycle: Verification In Progress
 
 User now requests actual next scheduled ingestion outcomes, not enabled flags.

@@ -7,6 +7,16 @@ Git/code state take precedence over stale notes.
 
 ## Operating Mode
 
+- November 12 continuation: the user requested ongoing checklist progress without
+  repeated prompts. App automation `buildsignals-implementation-loop` was recreated
+  ACTIVE at a 30-minute interval (the old entry did not exist). It is standing
+  checklist work, not a replacement for the active chat's actual-cycle watch.
+  Avoid overlapping writers/collectors; retain all release and source-use gates.
+  Local runs require the computer on and desktop app running. App opening alone
+  is not a verified trigger. Pause when the bounded checklist is complete or no
+  authorized unblocked work remains. This supersedes older blanket no-automation
+  wording only for this explicitly requested standing continuation.
+
 - **Build with multiple agents by default.** Fan independent work out into parallel
   subagents (or a Workflow at scale) so there is no single point of failure or
   single-threaded bottleneck. Keep exactly one writer per set of files and
