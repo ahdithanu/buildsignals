@@ -2,10 +2,14 @@
 
 @AGENTS.md
 
-Retail empty-state audit confirmed18,260permits/21sources/82planning but0tenant
-brandcatalog/aliases/matches. Missing initialization/backfill; not zero source
-coverage. Read the internal diagnosis in the SF receipt worktree. Audit only
-approved; no production repair/code change performed. Keep diagnostics internal.
+Retail repair PR274/8cd7d96 production-verified; one-shot replay consumed.
+55retailfilingmatches/22brands plus2buildermatches, not unique projects/openings.
+Evidence/canonical hashes unchanged. All23worker revisions enabled;46old/newtask
+permissions allowed after explicit narrow IAM approval. Local2,686backend/
+430frontend/22browser and hosted gates pass. Product/context worktree is local
+codex/retail-release-receipts. Read SF worktree's internal retail-catalog-repair
+receipt. Do not publish receipts, rerun repair or loosen evidence/review/source
+gates. Next actual scheduled collection unobserved; root dirty work excluded.
 
 Current verified release: PR273mergeda0e8f4d;2,642hostedtests91.33%,428frontend/
 21localbrowser. Signed-in /map?state=CA shows9estimates with actualdesktop/mobile

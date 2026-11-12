@@ -34,12 +34,17 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
-Latest retail-screen diagnosis: intended production workspace18,260activepermits
-from21sources/82planning but0brandprofiles,aliases orcompanymatches. Missing tenant
-catalog initialization/backfill, not absent filings. User approved read-onlyaudit
-only; no repair executed. Read SF receipt worktree's internal-only
-docs/internal/2026-11-11-retail-expansion-diagnosis.md. Recurring workers omit brand
-sync and unchanged replays skip detection. Do not weaken expansion-evidence gates.
+Retail repair PR274 merged8cd7d96, exact testedtreeaae4e13; API/frontend, one-shot
+stored replay and23recurringworker revisions verified in production. Product/context
+worktree `.worktrees/retail-catalog-repair` is now local `codex/retail-release-receipts`.
+Local2,686backend(no skips)/430frontend/22browser and hosted gates passed. Actual
+repair:125profiles/199aliases/57candidatefilingmatches; retail180d55matches/22brands,
+builders2/1. Canonical/raw/review fingerprints unchanged. All23jobs enabled;
+46old+newRunTask decisions allowed after separately approved narrow grants.
+Next actual scheduled source collection remains unobserved; no repeat of consumed
+25k/100repair. Detailed receipt remains internal in SF worktree's
+docs/internal/2026-11-11-retail-catalog-repair.md. Keep evidence/review safeguards;
+no new sources, external/model calls, migration, paid upgrade or public receipts.
 
 Latest verified release supersedes pending notes below: PR273 mergeda0e8f4d,
 2,642hostedtests91.33%coverage; SF map/runtime-role release production-verified.

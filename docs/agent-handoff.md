@@ -1,5 +1,37 @@
 # Current Agent Handoff
 
+## Retail Repair: Production Verified, Replay Consumed
+
+Product branch `codex/retail-catalog-repair` in its isolated worktree, frozen
+aae4e13, PR274 against main. Local commits2914d79/09e7967/aae4e13. Source catalog
+initialization, bounded permit/planning replay, planning relationship hydration,
+current company-graph reconciliation and All-review filter fixes implemented.
+Final local2,686backend/zero skips/3existingwarnings(438.10s),430frontend,
+22Chromium workflows, typecheck/build/Ruff/drift and all hosted gates passed.
+PR274 merged8cd7d96, tree equaltestedaae4e13. API image367b6a34...rollout
+fecd90b2...SUCCEEDED; frontend4lhp0ax93READY from mergedcommit, health/deep/ready
+passed. Live Retail -> Allreview -> sourceevidence/currentgraph verified.
+
+User explicitly approved publication/merge/release after checks and one repair
+of at most25,000stored permits/100planning, preserving evidence and human review.
+No new sources/provider/modelcalls/migrations/paid upgrades/publicoperational
+receipts. Read-only candidate preflightfe68b8ed...exit0:125definitions planned,
+18,199eligiblepermits/82planning, both exhausted under caps. All23schedules still
+ENABLED; API/worker rollback config captured privately. Actual repairtask3e768a...
+STOPPED/exit0:18,199permits/82planning,125profiles/199aliases/57candidatepermit
+matches and0planningmatches. Retail180d55filingmatches/22brands (46early/9approved),
+builders2/1. Canonical/raw/review fingerprints unchanged. These are not unique
+projects, verified new openings or verified for-sale parcels.
+Detailed local-only receipt is `.worktrees/sf-map-qualification/docs/internal/
+2026-11-11-retail-catalog-repair.md`. Root research/dirty files preserved.
+All23worker targets replaced preservingstates/times/networks/limits/credentials;
+inline IAMsize limit required separately explicituserapproval. Scopedper-role
+managedpolicies add exactnewRunTask ARNs, retainingoldgrants/trust/PassRole.
+Final read-only config/API/integrity audit passed;46old/newtaskpermissions allowed.
+Next actual scheduled collection on newrevisions remains unobserved. Do not
+repeat the consumed25k/100repair. Local sanitized context follow-up is
+codex/retail-release-receipts in retailworktree; internal receiptbranch stayslocal.
+
 ## Retail Expansion: Read-Only Diagnosis Confirmed
 
 User asked if empty National retail180d meant no coverage. They explicitly approved
