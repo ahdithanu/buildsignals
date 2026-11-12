@@ -1,5 +1,22 @@
 # Current Agent Handoff
 
+## Retail Expansion: Read-Only Diagnosis Confirmed
+
+User asked if empty National retail180d meant no coverage. They explicitly approved
+one bounded read-only audit; task0f0725e0df6c4dc28a3084a27ae58435STOPPED/exit0.
+Current intended workspace18,260activepermits/21sources,82planning,14,934permit
+source-activity180d, but0tenantbrandprofiles/aliases/permitmatches/planningmatches.
+All90/180/365/730windowszero. Missing catalog initialization/backfill, not lack of
+filings. Shipped125profiles/199aliases are configuration, not seeded tenant rows.
+Regional/Columbus workers omit brand sync; unchanged replays skip redetection.
+Offline brand/planningtests47passed. Two independent read-only traces agree.
+No product-code edits or production repair/writes/source/schedule changes occurred.
+Next authorized repair would need tenant catalog sync, bounded existing permit/
+graph replay, planning replay and recurring prerequisite tests; preserve strict
+expansion gates and evidence. No candidate/new-opening count is yet known.
+Internal-only receipt in .worktrees/sf-map-qualification/docs/internal/
+2026-11-11-retail-expansion-diagnosis.md. Do not publish or push receipt documents.
+
 ## SF Map And Runtime Role: Production Verified
 
 PR273mergeda0e8f4d55281527d67d96af82a56701d5af1aa81, tree equaltested1199b4c.

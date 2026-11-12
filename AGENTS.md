@@ -34,6 +34,13 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+Latest retail-screen diagnosis: intended production workspace18,260activepermits
+from21sources/82planning but0brandprofiles,aliases orcompanymatches. Missing tenant
+catalog initialization/backfill, not absent filings. User approved read-onlyaudit
+only; no repair executed. Read SF receipt worktree's internal-only
+docs/internal/2026-11-11-retail-expansion-diagnosis.md. Recurring workers omit brand
+sync and unchanged replays skip detection. Do not weaken expansion-evidence gates.
+
 Latest verified release supersedes pending notes below: PR273 mergeda0e8f4d,
 2,642hostedtests91.33%coverage; SF map/runtime-role release production-verified.
 Actual signed-in Chrome /map?state=CA shows9filing estimates, basemap, labels and

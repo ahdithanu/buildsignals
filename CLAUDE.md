@@ -2,6 +2,11 @@
 
 @AGENTS.md
 
+Retail empty-state audit confirmed18,260permits/21sources/82planning but0tenant
+brandcatalog/aliases/matches. Missing initialization/backfill; not zero source
+coverage. Read the internal diagnosis in the SF receipt worktree. Audit only
+approved; no production repair/code change performed. Keep diagnostics internal.
+
 Current verified release: PR273mergeda0e8f4d;2,642hostedtests91.33%,428frontend/
 21localbrowser. Signed-in /map?state=CA shows9estimates with actualdesktop/mobile
 basemap/labels/evidence verified. Restrictedrole67/67RLS/foreign/default-deny passes;
