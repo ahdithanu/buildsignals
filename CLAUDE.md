@@ -2,6 +2,10 @@
 
 @AGENTS.md
 
+November12 actual-cycle checkpoint2:02PMPacific:3/23passed(SF/Columbusprod/demo),
+20notyetdue/0problems. Continue current-task regional watch; do not reinterpret
+historical pending notes as latest state or repeat completed jobs.
+
 November12 NJparcel audit is local preparation only:94offline/syntheticPostgreSQL
 checks and final independent review passed. Production task approval has
 been requested, not received. Keep detailed receipts private and do not activate

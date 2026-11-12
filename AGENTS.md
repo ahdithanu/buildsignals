@@ -44,6 +44,11 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November12 first actual scheduled wave:3/23passed(SF/Columbusproduction/demo),
+20not yet due,0problems at2:02PMPacific. Exact worker/terminal/reconciliation and
+Scheduler-origin evidence retained privately. Continue full23cycle; earlier
+none-observed notes are historical. No manual substitute, schedule/source change.
+
 November12 parcel-audit preparation is private/local in the SFreceipt worktree.
 Guarded aggregate-only audit plus synthetic PostgreSQL regressions:94passed.
 Independent final review passed; explicit production-task approval remains pending;

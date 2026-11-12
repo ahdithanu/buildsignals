@@ -1,5 +1,15 @@
 # Current Agent Handoff
 
+## Actual Scheduled First Wave: Verified
+
+Nov12,2:02PMPacific:3/23passed(SF/Columbusproduction/separatedemo),20notyetdue,
+0problems. Exact frozen task/image, terminalexit0, matching bounded reconciliation
+and CloudTrailSchedulerorigin verified; detailed evidence remains internal in
+SFworktree cycleJSON/receipt. No manual substitutions/config changes or independent
+persisted-DB query. Continue regional batch2:13PM, later waves through9:56PM.
+Do not reset first occurrences, loosen gates or infer all23passed. Earlier
+none-observed/pending notes below are historical, not latest state.
+
 ## Parcel Audit Preparation: Local Verification
 
 Private SFworktree now contains guarded aggregate-only NJGIN audit and adjacent
