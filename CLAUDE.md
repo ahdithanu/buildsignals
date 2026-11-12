@@ -4,7 +4,8 @@
 
 November12parallel local tasks: recovery-preflight-hardening worktree has the
 source-identity/ambient-routing fixesad11f94/35ce808,2,717tests passed/zero skips;
-acquisition-keyboard-acceptance owns a new local E2E spec under verification.
+acquisition-keyboard-acceptance has9f49c92/a80d4df,436unit/26browser tests passed
+on locked Node22.23.5. Both fix branches remain local; release approval pending.
 Do not duplicate active writers or the parent collector. No new release authority.
 
 November 12: standing checklist continuation was recreated ACTIVE every30minutes

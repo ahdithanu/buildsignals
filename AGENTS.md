@@ -47,7 +47,8 @@ Git/code state take precedence over stale notes.
 November12parallel local checklist work: recovery CLI preflight is isolated in
 `.worktrees/recovery-preflight-hardening` (ad11f94/35ce808,2,717tests passed,
 zero skips; source identity and ambient routing guards). Keyboard acceptance is isolated
-in `.worktrees/acquisition-keyboard-acceptance` (new E2E spec in progress).
+in `.worktrees/acquisition-keyboard-acceptance` (9f49c92/a80d4df,436unit/26browser
+passed on locked Node22.23.5; preview-null and modal focus/Escape fixes).
 One writer per test file; parent owns docs/collector. No release is authorized
 for these new changes. Keep next scheduled-cycle watch separate and unchanged.
 

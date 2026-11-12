@@ -8,9 +8,15 @@ ad11f94/35ce808. Final60focused and2,717full backend tests/zero skips passed wit
 a disposable local PostGIS DB, now removed. Three existing geography warnings;
 Ruff/whitespace and independent review passed. Local checkpoints only, publication
 requires separate approval. No actual restore or production connection. Separate
-`codex/acquisition-keyboard-acceptance` has a writer adding four synthetic local
-desktop/mobile Inbox/Top Opportunities keyboard cases; results pending. No
-app/src change or paid/source/production call is authorized for that test slice.
+`codex/acquisition-keyboard-acceptance` has9f49c92/a80d4df: a reproduced null-NOI
+preview crash and nested modal focus/Escape fixes, plus6component/fourbrowser
+regressions. Final locked Node22.23.5:436unit/26browser passed, zero retries;
+typecheck/build/lint passed with existing warnings. No dependency change or
+paid/source/production call. Local sandbox8018/8098 uses disposable synthetic
+data/external-network guard; not production. Publication/stagedfrontend release
+approval was requested, not received. A separate bounded NJGIN read-only task
+was also requested; preparation only, no production launch. Its new private
+audit script/tests have one writer in SFworktree; do not touch collector state.
 Read each worktree's handoff before editing. Keep actual23job scheduled-cycle
 watch/collector in the current chat; firstdueNov12Pacific1:46PM, still pending.
 Do not overlap writers, reset its state, repeat consumed repairs or infer new
