@@ -1,5 +1,21 @@
 # Current Agent Handoff
 
+## Active Parallel Local Checklist Work
+
+Two isolated branches based on origin/main8cd7d96, not the dirty root:
+`codex/recovery-preflight-hardening` has source-identity/ambient-routing fixes
+ad11f94/35ce808. Final60focused and2,717full backend tests/zero skips passed with
+a disposable local PostGIS DB, now removed. Three existing geography warnings;
+Ruff/whitespace and independent review passed. Local checkpoints only, publication
+requires separate approval. No actual restore or production connection. Separate
+`codex/acquisition-keyboard-acceptance` has a writer adding four synthetic local
+desktop/mobile Inbox/Top Opportunities keyboard cases; results pending. No
+app/src change or paid/source/production call is authorized for that test slice.
+Read each worktree's handoff before editing. Keep actual23job scheduled-cycle
+watch/collector in the current chat; firstdueNov12Pacific1:46PM, still pending.
+Do not overlap writers, reset its state, repeat consumed repairs or infer new
+publishing/merge/release authority. Standing30mcontinuation remains separate.
+
 ## November 12: Standing Continuation And Coverage Check
 
 User requested continued checklist progress without repeated keep-going prompts.

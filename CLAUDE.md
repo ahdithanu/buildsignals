@@ -2,6 +2,11 @@
 
 @AGENTS.md
 
+November12parallel local tasks: recovery-preflight-hardening worktree has the
+source-identity/ambient-routing fixesad11f94/35ce808,2,717tests passed/zero skips;
+acquisition-keyboard-acceptance owns a new local E2E spec under verification.
+Do not duplicate active writers or the parent collector. No new release authority.
+
 November 12: standing checklist continuation was recreated ACTIVE every30minutes
 as `buildsignals-implementation-loop`; the prior app entry did not exist. Keep
 current-chat actual-cycle verification separate and avoid concurrent writers or

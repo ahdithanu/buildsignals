@@ -44,6 +44,13 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November12parallel local checklist work: recovery CLI preflight is isolated in
+`.worktrees/recovery-preflight-hardening` (ad11f94/35ce808,2,717tests passed,
+zero skips; source identity and ambient routing guards). Keyboard acceptance is isolated
+in `.worktrees/acquisition-keyboard-acceptance` (new E2E spec in progress).
+One writer per test file; parent owns docs/collector. No release is authorized
+for these new changes. Keep next scheduled-cycle watch separate and unchanged.
+
 Current task: verify all23next actual scheduled runs, not flags/manual replays.
 Computed Nov12Pacific due window1:46PM-9:56PM; none yet observed after the update.
 Read root handoff and SF worktree's private scheduled-cycle receipt. Use existing
