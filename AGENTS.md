@@ -34,6 +34,18 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+Latest scoped remediation (supersedes pending notes below): user approved runtime
+DB-role changes after production effective-RLS preflight failed. Restricted role
+now passes67/67effective-RLS tables, foreign permit/geocode visibility0 and
+default-deny controls. API credential-only operationf7baa815...SUCCEEDED, oldimage
+unchanged; owner reads/demo boundary passed. API old-admin-secret access removed
+and denied by IAM simulation. All23schedule targets revised credential-only,
+states/times/images preserved; actual manual SF replay still running. Approved
+SF batch20addresses/28rows accepted9derived estimates; canonical evidence/coordinate
+signature unchanged. Map display remains pending PR273 final gates/release.
+Current isolated branch1199b4c; read its runbooks/runtime-database-role.md and
+sf-derived-locations.md. Do not continue beyond20addresses or infer live parcels.
+
 SF map follow-up is isolated in `.worktrees/sf-map-qualification`, branch
 `codex/sf-map-qualification`, checkpoint334d629, PR273. Read that worktree's
 `docs/sf-derived-locations.md` and handoff. Local2,625backend(allPGgates)/428frontend/

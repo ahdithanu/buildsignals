@@ -1,5 +1,36 @@
 # Current Agent Handoff
 
+## Runtime Role Remediation And SF Map Release: Latest
+
+User separately approved scoped restricted-role production remediation, staged
+API/workers and isolation verification, with no migration/paid upgrade. Existing
+credential failed effective isolation; do not reuse it for runtime. New role has
+no admin memberships/ownership/DDL privileges, CRUD only71appmodeltables plus
+sequence usage and version reads. Standard encrypted SSM parameter is separate;
+admin secret retained for explicit migrations. Candidate tasksdf035cda... and
+1f8a8a42...exit0. Full read-only acceptanceca4ab636...exit0:67/67RLS-enabled tables
+effective, positiveSF6,711, foreign permits/geocodes0, empty-scope default-deny.
+
+API credential-only operationf7baa815ec414fa6a3a9c958e3d31d9eSUCCEEDED; currentimage
+stillinvestment-private-3a814ee. Health/deep200, actualowner browser map18249/4637
+and ephemeral-demo login/summary/map200, map/operations/write403. No credential
+extraction from browser or customer-account creation. APIinstance old-admin-secret
+read permission removed, IAMsimulationdenied; unrelated secrets preserved.
+All23schedule targets use new restricted credential-only revisions, preserving
+states/times/images/commands/IAMoldgrants. Manual SF replaydbfbd9d00925493ab9bd887b68e6a805
+is RUNNING; not a Scheduler receipt. Do not claim all new daily runs observed.
+
+One approved SF batchaabd9cce...exit0:28scanned,20addressattempts,9accepted estimates,
+9filingslocated,19held,statuspartial. No further batch authorized. Postaudit
+a00526a0...exit0:6,711native0/derived9/map9, source-native/raw-link signature
+unchanged48ef8091239dae3a861ff8f9d80550c836b5646bee9240cd8177114a7dd96180.
+These nine are not parcel boundaries, surveyed locations or for-sale candidates.
+Current release1199b4c on codex/sf-map-qualification/PR273; provisioners prevent
+future admin-ref inheritance,19tests/78combinedtargetedpassed. Prior334d629hosted
+2,625passed91.31%coverage; latest CI and map/APIimage/frontend release pending.
+Read the isolated worktree's docs/runbooks/runtime-database-role.md and
+docs/sf-derived-locations.md. Root user/research changes remain preserved.
+
 ## SF Map Follow-Up: Approved Bounded Release In Progress
 
 Worktree `.worktrees/sf-map-qualification`, branch `codex/sf-map-qualification`,
