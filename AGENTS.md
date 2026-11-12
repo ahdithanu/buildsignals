@@ -49,6 +49,12 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+NJ audit latest: AWS rejected the sole RunTask request before launch for command
+size; no audit task/production SQL ran. Old permanent claim remains consumed.
+Temporary diagnostic-definition approval requested, not received; preparation
+only, no registration/new task. Keep auditcode/sourcecaps/credential unchanged.
+Recovery276 latestbb624a7 CIrerunpending; UI275productionverified remains live.
+
 UI PR275 merged a82b3cc (tree equal testeda80d4df), all hosted gates green and
 production frontend READY from exact merge. Fresh-window live owner keyboard/
 Escape checks passed; no saved record created. API/worker images unchanged.

@@ -2,6 +2,10 @@
 
 @AGENTS.md
 
+NJ diagnostic request rejected by AWS beforelaunch(commandlimit), no actualaudit
+ran. Oldclaimstaysconsumed; neverreset/blindlyretry. Temporarydefinitionapproval
+requested/pending; preparationonly. Recovery276bb624a7 awaitingCI, UI275live.
+
 UI275mergeda82b3cc, exacttestedtree, hostedgatesgreen, productionREADY; actual
 ownerkeyboard/Escapechecks passed in freshwindow, no datawrites. Recovery276
 integratednewmainatfa4ca33; CIrerunpending. NJauditapproved/finalcallerreviewpending,
