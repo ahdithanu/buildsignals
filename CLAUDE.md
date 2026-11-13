@@ -2,6 +2,14 @@
 
 @AGENTS.md
 
+November13local concurrent graph checkpoint84e6286 in `.worktrees/arlington-collapse-review`:
+fresh sorted merge/identity locks, pending association dedup and bounded retirement
+resolution preserve receipts/survivors across five PG merge/manual-model cases.
+Pending input/reparenting is rejected without loss. Final3,416passed/zero skips/
+3warnings379.82s; migrations/check/Ruff/harness/review pass; owned cluster stopped.
+Not deployed. Next realistic plan/time/bytes gate; hosted/live/rights/release and
+legacy ownership repair remain separate. Root research/collector unchanged.
+
 November13local graph-location checkpoint3c0744e in `.worktrees/arlington-collapse-review`:
 new opt-in permit nodes have evidence-bound location ownership; legacy/merged/
 multi-source/manual locations are not adopted. Public ownership-key assignment

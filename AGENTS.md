@@ -49,6 +49,18 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November13 local concurrent graph checkpoint84e6286 in
+`.worktrees/arlington-collapse-review` follows3c0744e. Sorted fresh merge locks,
+early guarded identity/alias locks, scoped pending-association dedup and one
+bounded retirement re-resolution prevent stale receipts, lost edits and duplicate
+resurrection in five measured PG merge/manual-model interleavings. Pending merge
+input/reparenting intent is rejected, not discarded. Final3,416passed/zero skips/
+3warnings379.82s on fresh owned PG17.11/PostGIS; migration/check/Ruff/harness/review
+pass, cluster stopped/status confirmed. Not deployed or arbitrary deadlock freedom.
+Next: realistic query-plan/time/payload qualification; hosted PG16/live-source/
+rights/release and reviewed legacy ownership repair stay gated. No production,
+collector/source/publication change; preserve root research/private receipts.
+
 November13 local graph-location checkpoint3c0744e in
 `.worktrees/arlington-collapse-review` followsdbbe64c. Opt-in snapshot ingestion
 can now refresh newly evidence-owned permit nodes, with fresh canonical/raw and

@@ -1,5 +1,45 @@
 # Current Agent Handoff
 
+## November 13: Concurrent Graph Decisions Checkpoint
+
+Product checkpoint **84e6286** on codex/arlington-collapse-review in
+`.worktrees/arlington-collapse-review` follows3c0744e. Parent owns runtime/SQLite/
+harness; independent PG-matrix writer handed off a frozen file and the parent
+added alias-only retirement. Independent read-only final review found no remaining
+actionable issue. No active writer remains; root research/user changes and the
+private collector/consumed claims are untouched.
+
+Merge locks both tenant graph inputs in ID order and refreshes scalar/child
+collections before decisions. Pending target/association edits are rejected,
+not refreshed away, including old/new parent history and expired-FK unknown-parent
+reparenting. Alias/identity dedup includes scoped pending ORM rows under
+autoflush=False while keeping distinct source identities. Guarded source-primary/
+identity/alias resolution locks before metadata writes; a target retired during
+its last alias wait gets one fresh resolution, then fails closed if unresolved.
+No duplicate resurrection, unbounded retry or implicit ownership adoption.
+
+Final-tree backend **3,416 passed, zero skips, 3 existing geography-reflection
+warnings in379.82s**. Targeted SQLite111passed18.61s; real PG subset16passed2.31s,
+including five measured merge/manual-model interleavings in both orders. These
+verify actual blocker PID+SQL, fresh merge receipt provenance, reviewed survivor
+location/data, immutable raw retention and no resurrected permit node. Manual
+tests are model-level writes, not a claimed human-review API. This is not arbitrary
+multi-merge/deadlock freedom. Exact red receipts and commands are in product docs.
+
+Existing local Alembic upgrade/final drift check, Ruff/whitespace/harness and
+independent review passed. A genuinely new owned PG17.11/PostGIS instance was
+verified physically and with a restricted role/nonce before migrations; all PG
+test URLs targeted only that disposable DB. No production credential/existing DB
+was repurposed. Owned cluster stopped/status-confirmed; no test process remains.
+No source/model call, frontend/browser change, new migration, source/catalog/
+schedule/access/production change, push/merge/deploy or consumed repair occurred.
+
+Next unblocked local gate: realistic bounded query-plan/time/payload qualification
+for snapshot history/projection. Hosted PG16, reviewed live-source ordering/
+reconciliation, source-use, legacy ownership repair and release approval remain
+independent. Read product handoff and permit-graph-location.md; do not convert
+local test receipts into coverage or production acceptance claims.
+
 ## November 13: Evidence-Owned Permit Graph Correction
 
 Product checkpoint **3c0744e** on codex/arlington-collapse-review in
