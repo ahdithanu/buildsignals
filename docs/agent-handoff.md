@@ -1,5 +1,55 @@
 # Current Agent Handoff
 
+## November 13: Full Run And Resume Resource Checkpoint
+
+Product checkpoint **85beb33** on codex/arlington-collapse-review in
+`.worktrees/arlington-collapse-review` follows6cc0725. Parent owns tests/docs/
+harness; independent read-only agents reviewed methodology/code and resource
+boundaries. No active writer remains. No app/src/schema/migration/CI/runtime or
+catalogued-source change. Root research/user edits and private collector/receipts/
+consumed claims remain untouched; no production calls or release occurred.
+
+Two synthetic0/32KiBpadding cases seed4identities/32priorversions through actual
+replay code. Actual execute_source_run and ArcGIS connector use predecoded
+in-memory HTTP transport, not public source requests. Three new physical sessions
+reload the preceding run ID's stored PostgreSQL checkpoint, project4newerrows,
+retain2olderrows and require an empty exhaustion probe. Intake has134rawversions/
+132permit events/134raw-observation rows per case. Exact full replays preserve
+raw/current graph/ownership/reference/event state and observation-ID sets with
+monotonic timestamps; replay still writes maintenance/run state. Observed budgets
+192/196/0per resumed invocation and404whole replay preserve actual class/semantics.
+Phase SQL verbs/connection commit events/whole-execute times and a separate traced
+replay Python allocation peak are documented, not a throughput/SLO/RSS claim.
+
+Targeted final **2passed5.83s**. Reviewer corrections explicitly reload checkpoints
+from DB instead of a copied return dictionary and check observations after both
+replays. Initial full attempt intentionally interrupted at94passed27.46s to add
+those checks; cancellation's closed-log-stream error is not an acceptance result.
+Final full backend **3,440passed, zero skips, 3existing geography-reflection
+warnings in410.86s**. All generic/dedicated PostgreSQL targets used the new owned
+restricted-role/nonce-verified PG17.11/PostGIS cluster; application DB SQLite,
+model/Redis keys blank. Existing Alembic upgrade/final drift check, Ruff/whitespace/
+harness and two static reviews pass. Owned cluster stopped successfully; escalated
+pg_ctl status confirmed no server running. No live test process remains.
+
+Read product snapshot-run-resources.md/handoff for actual measurements, commands
+and limits. Predecoded transport excludes HTTP buffering/JSON parsing, fixture
+allocation and real-source behavior; replay tracing does not measure newer-write
+memory, native buffers, PostgreSQL memory or RSS. Code audit confirms no explicit
+ArcGIS response/record/history-byte or Python-memory cap. Row budgets are not
+memory bounds; no arbitrary limit or truncation was introduced.
+
+Next concrete offline gate: locate an already qualified local capture with
+retained provenance and derive bounded aggregate payload/history-size distributions
+without exporting raw rows. If absent, state the exact dependency, not invented
+realistic labels. Reviewed resource/failure/resume contract, larger/cold/concurrent
+load, newer-projection memory/real HTTP costs, hosted PG16, source ordering/
+reconciliation/rights, legacy ownership repair and publication/release remain gated.
+No source/model call, existing/prod credential or DB use, production task/access/
+schedule/data change, source activation, paid upgrade, push/merge/deploy, frontend/
+browser change or consumed repair. Keep collector untouched; standing checklist
+is not complete and this checkpoint does not authorize any production action.
+
 ## November 13: Synthetic History Measurement Checkpoint
 
 Product checkpoint **6cc0725** on codex/arlington-collapse-review in

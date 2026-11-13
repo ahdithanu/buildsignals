@@ -49,6 +49,20 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November13 tests-only full-run/resume checkpoint85beb33 in
+`.worktrees/arlington-collapse-review` follows6cc0725. Actual execute_source_run/
+ArcGIS connector with synthetic predecoded transport now verifies fresh physical
+sessions reload persisted checkpoints, newer projection/older retention/empty
+exhaustion and exact replay; raw/current graph/reference/event state and observation
+identity/monotonicity preserved. Row-work192/196/0vs404whole replay, unchanged
+budget semantics. Final3,440passed/zero skips/3warnings410.86s; Alembic check/Ruff/
+harness/two reviews pass, owned cluster stopped/status confirmed. Read product
+snapshot-run-resources.md: replay traced Python peak is not RSS/HTTP/JSON/newer-
+projection memory. No explicit ArcGIS response/record/history-byte cap exists;
+next locate qualified local captures for bounded aggregate size distributions,
+then reviewed resource/failure/resume contract. No runtime/schema/source/catalog/
+production/collector/publication/release change; preserve root research/private receipts.
+
 November13 tests-only history checkpoint6cc0725 in
 `.worktrees/arlington-collapse-review` follows84e6286. Eight bounded synthetic
 PG cases measure actual SELECT plans/returned rows, logical JSON bytes and warm

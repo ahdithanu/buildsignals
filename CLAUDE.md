@@ -2,6 +2,15 @@
 
 @AGENTS.md
 
+November13tests-only full-run/resume checkpoint85beb33 in `.worktrees/arlington-collapse-review`:
+fresh PG sessions reload checkpoints; newer projection/older retention/exhaustion/
+exact replays preserve evidence/graph/references/events and observation identities/
+monotonicity. Final3,440passed/zero skips/3warnings410.86s; migrations/check/Ruff/
+harness/reviews pass; owned cluster stopped. Source transport predecoded; replay
+traced peak is not RSS/HTTP/writepath memory. Read product snapshot-run-resources.md
+and handoff; next qualified local payload distributions/resource contract, not
+arbitrary truncation. Runtime/production/source/collector/release unchanged.
+
 November13tests-only history checkpoint6cc0725 in `.worktrees/arlington-collapse-review`:
 eight local synthetic plan/time/JSON-byte cases;2,057identities/2,629rawversions,
 not real inventory. Full3,438passed/zero skips/3warnings389.65s; Alembic check/
