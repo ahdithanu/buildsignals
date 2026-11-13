@@ -5,10 +5,12 @@
 November 12 evening: private audit follow-up e42ab49 has 228 offline tests and
 independent review, but amended local-image verification is Docker-blocked.
 New source hardening is isolated in `.worktrees/arlington-collapse-review` on
-`codex/arlington-collapse-review`, checkpoint6093165 (2,815 passed/78 skipped).
-Versioned pins now reject configuration/window drift; replay counters/settings
-are preserved with autoflush disabled. It remains NOT READY pending PostgreSQL
-concurrency and page-collapse raw accounting/evidence/ties. Read its handoff
+`codex/arlington-collapse-review`, checkpoint ea82223 (2,828 passed/78 skipped,
+293.63s; 86 focused tests and independent review pass). Opted-in offset snapshots
+retain raw rows/conflicts; guarded hashes distinguish raw normalization collisions.
+Snapshot+keyset fails before requests, legacy paths unchanged. It remains NOT READY
+pending older-history ties, PostgreSQL concurrency and snapshot-aware canary/source
+acceptance. No catalog/source/production change. Read its handoff
 and preserve other writers/collector state. No new production/release approval.
 
 Latest: bothfixPRsmerged/finalmain5a0d8ea/frontendREADY/APIunchanged. NJoneactual

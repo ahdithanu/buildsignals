@@ -11,22 +11,37 @@ detailed receipts internal and both consumed claims unchanged.
 The next unblocked source-hardening slice is isolated in
 `.worktrees/arlington-collapse-review`, branch `codex/arlington-collapse-review`,
 from local f4af204 (parent last verified main5a0d8ea). Edge regressions reproduced
-ordering and invalid recency selection. Latest checkpoint6093165, following pure
-helper10004ff, now pins configuration and resolved UTC query windows through run
+ordering and invalid recency selection. Latest checkpoint ea82223, following
+6093165/pure helper10004ff, pins configuration and UTC query windows through run
 parameters and guarded checkpoints. The previous policy-removal counterexample
 is covered by passing synthetic denial regressions, including fetch/heartbeat
 boundaries and resumed chunks. Offline replay preserves pending counters/settings
 with autoflush disabled. Default unguarded cursor shapes stay unchanged.
 
-Verification: 103 helper cases, parent focused ingestion/demo subset294passed,
-full backend2,815passed/78skipped in291.53s; Ruff/whitespace and independent static
-review pass. These SQLite checks are not PostgreSQL/live-source acceptance.
-The pins are integrity markers, not signatures, source-use approval or access
-tokens. PostgreSQL concurrency and page-collapse raw accounting/evidence/tie
-handling remain required; the capability is NOT READY for publication, merge or
-activation. Next unblocked work is those acceptance/accounting gates, not another
-UI polish pass. No catalog, rollout, source-state, schedule, credential, task or
-production change occurred. Keep detailed operational/security receipts internal.
+Raw-evidence correction: opted-in offset pages no longer discard older snapshots
+or repeated OBJECTIDs. Whole-page field validation and unchanged exact publisher
+count reconciliation see all rows. Current-baseline equal-epoch conflicts retain
+raw/observation evidence and fail without current-view mutation, including fail-
+fast; offline replay raises. Guarded version hashes bind raw payload and prepared
+content, preserving distinct raw bytes that mapping defaults normalize equally.
+Snapshot+keyset is deliberately rejected before requests because duplicate cursor
+values can cross page boundaries; legacy unconfigured paths remain unchanged.
+
+Verification: final-tree 86 focused passed in 12.13s; full SQLite-backed backend
+2,828 passed/78 skipped in 293.63s. All three PostgreSQL test settings and model/
+Redis keys were explicitly blank. Backend Ruff, whitespace and agent-status pass.
+Independent review found normalization-hash and pagination-boundary gaps; both
+now have passing regressions and final static review found no remaining issue
+in this slice. These checks do not establish PostgreSQL/live-source acceptance.
+Pins are integrity markers, not signatures, source-use approval or access tokens.
+The capability remains NOT READY for publication/merge/activation: PostgreSQL
+lock-wait/stale-cache/first-insert retry, older-history tie detection across pages,
+and snapshot-aware canary/source qualification remain required. The canary still
+rejects duplicate IDs. Next local work is canonical-ID/epoch-aware canary tests
+or older-history conflict classification, not source activation or UI polish.
+No catalog, rollout, source-state, schedule, credential, task, production call,
+push, merge or deployment occurred. Collector/consumed claims remain unchanged.
+Keep detailed operational/security receipts internal.
 
 Sibling Miami-Dade investigation9fba512 remains separate; do not treat its
 documentation as a drop-in replacement or a changed production schedule.
