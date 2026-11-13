@@ -11,21 +11,22 @@ detailed receipts internal and both consumed claims unchanged.
 The next unblocked source-hardening slice is isolated in
 `.worktrees/arlington-collapse-review`, branch `codex/arlington-collapse-review`,
 from local f4af204 (parent last verified main5a0d8ea). Edge regressions reproduced
-ordering and invalid recency selection. Latest checkpointb42ca44 adds an explicit
-permit recency guard under stable configuration: older raw evidence is retained
-without regressing current projections. Its 35 focused integration cases and
-full backend2,693passed/78skipped pass; Ruff and independent stable-path review
-also pass. These SQLite checks are not PostgreSQL/live-source acceptance.
+ordering and invalid recency selection. Latest checkpoint6093165, following pure
+helper10004ff, now pins configuration and resolved UTC query windows through run
+parameters and guarded checkpoints. The previous policy-removal counterexample
+is covered by passing synthetic denial regressions, including fetch/heartbeat
+boundaries and resumed chunks. Offline replay preserves pending counters/settings
+with autoflush disabled. Default unguarded cursor shapes stay unchanged.
 
-P1 remains: a separate two-session expected-denial witness failed, proving policy
-removal before resume can bypass the guard. Next implementation must pin reviewed
-configuration through commits/run parameters/resume checkpoints, not reread a
-mutable opt-in for each record. Preserve refreshed tenant/source/identity-scoped
-baselines and source/row-lock ordering. PostgreSQL concurrency and page-collapse
-raw accounting/evidence/tie handling also remain required. The entire capability
-is NOT READY for publication, merge or activation. A green first-page canary or
-tests/ suite does not waive the separate failed acceptance witness. No catalog,
-rollout, source-state, schedule or production change occurred in this local slice.
+Verification: 103 helper cases, parent focused ingestion/demo subset294passed,
+full backend2,815passed/78skipped in291.53s; Ruff/whitespace and independent static
+review pass. These SQLite checks are not PostgreSQL/live-source acceptance.
+The pins are integrity markers, not signatures, source-use approval or access
+tokens. PostgreSQL concurrency and page-collapse raw accounting/evidence/tie
+handling remain required; the capability is NOT READY for publication, merge or
+activation. Next unblocked work is those acceptance/accounting gates, not another
+UI polish pass. No catalog, rollout, source-state, schedule, credential, task or
+production change occurred. Keep detailed operational/security receipts internal.
 
 Sibling Miami-Dade investigation9fba512 remains separate; do not treat its
 documentation as a drop-in replacement or a changed production schedule.
