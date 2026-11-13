@@ -2,6 +2,15 @@
 
 @AGENTS.md
 
+November13local graph-location checkpoint3c0744e in `.worktrees/arlington-collapse-review`:
+new opt-in permit nodes have evidence-bound location ownership; legacy/merged/
+multi-source/manual locations are not adopted. Public ownership-key assignment
+is rejected, and canonical+graph-state fences prevent stale inputs/markers from
+reclaiming edits. Final3,400passed/zero skips/3warnings326.88s on new owned PG17.11;
+migrations/check/Ruff/harness/review pass; cluster stopped. Not deployed. Next:
+concurrent merge/human-write/performance gates; preserve root research/collector.
+Read product handoff/permit-graph-location.md; no new source/release authority.
+
 November13actual local PG checkpointdbbe64c in `.worktrees/arlington-collapse-review`:
 3,363passed/zero skips/3warnings316.87s; migration/check/Ruff/harness/review pass.
 Fresh owned Postgres.app17.11/PostGIS cluster verified, then stopped/status checked.

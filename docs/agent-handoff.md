@@ -1,5 +1,45 @@
 # Current Agent Handoff
 
+## November 13: Evidence-Owned Permit Graph Correction
+
+Product checkpoint **3c0744e** on codex/arlington-collapse-review in
+`.worktrees/arlington-collapse-review` followsdbbe64c. Parent owns runtime/PG/
+harness; independent regression writer and independent read-only review finished
+their disjoint assignments. No active writer remains. Root user/research changes
+and the private scheduled-cycle collector/consumed claims remain untouched.
+
+Opt-in snapshot ingestion now refreshes complete source-local permit-node location
+tuples only under continuous machine ownership. The reserved JSON receipt binds
+source registration, canonical permit, immutable raw evidence and generated tuple.
+Only new ingestion nodes bootstrap ownership; markerless legacy, merged,
+multi-source/multi-record/foreign-alias or manually divergent locations never do.
+Public GraphEntityCreate rejects ownership-key assignment. Generic resolver
+defaults remain unchanged; this internal path defers location and cached attribute
+merges until the actual matched row is freshly locked/reloaded. Fresh canonical
+scalar/raw binding rejects stale projection inputs before graph mutation.
+
+Final backend: **3,400 passed, zero skips, 3 existing geography-reflection warnings
+in326.88s**. Four-file SQLite subset100passed13.69s; real PG subset11passed1.10s,
+including newer graph addresses, independent stale canonical input and stale
+ownership-cache/manual-location controls. Original regression red5failed/11passed;
+malformed marker IDs red2failed/26passed; stale ownership-cache overwrite was
+reproduced as1failed0.41s before correction. Six prevention tests were written
+after their fixes; no pre-fix red result is claimed. Final independent review,
+Ruff/whitespace/harness and existing Alembic upgrade/drift check passed.
+
+A genuinely new owned local Postgres.app17.11/PostGIS cluster was verified by
+physical instance identity and restricted role/nonce before migrations. All PG
+test URLs targeted only it; no production credential or existing DB was repurposed.
+Cluster stopped after verification; pg_ctl confirmed no server running. No model/
+source call, frontend change/browser run, migration file, production backfill,
+schedule/access/source activation or push/merge/deployment occurred.
+
+Next unblocked local acceptance: concurrent merge/human-write behavior and realistic
+query-plan/time/bytes qualification. Hosted PG16, qualified live-source/rights and
+release approval remain independent gates. Legacy ownership repair requires a
+reviewed provenance decision, not automatic adoption. Read the product handoff
+and docs/permit-graph-location.md; this checkpoint is NOT a blanket live graph fix.
+
 ## November 13: Actual Local PostgreSQL Acceptance
 
 Product checkpoint **dbbe64c** on codex/arlington-collapse-review in

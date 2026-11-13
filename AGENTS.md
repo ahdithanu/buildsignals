@@ -49,6 +49,18 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November13 local graph-location checkpoint3c0744e in
+`.worktrees/arlington-collapse-review` followsdbbe64c. Opt-in snapshot ingestion
+can now refresh newly evidence-owned permit nodes, with fresh canonical/raw and
+graph-ownership fences; markerless legacy/merged/multi-source/manual divergence
+is never auto-adopted. Internal ownership attributes cannot be assigned through
+GraphEntityCreate. Resolver defaults unchanged; guarded calls defer location AND
+cached attribute merges until actual-row locking. Final3,400passed/zero skips/
+3warnings326.88s on fresh owned PG17.11/PostGIS; migration/check/Ruff/harness/review
+pass and cluster stopped. Not deployed or a blanket legacy address repair. Next:
+concurrent merge/human-write and performance acceptance; hosted PG16/live-source/
+rights/release gates stay open. No production/source/collector/publication change.
+
 November13 actual local PostgreSQL checkpointdbbe64c in
 `.worktrees/arlington-collapse-review` supersedes the PG-runtime-blocked notes:
 fresh owned Postgres.app17.11/PostGIS cluster was independently verified before
