@@ -11,16 +11,21 @@ detailed receipts internal and both consumed claims unchanged.
 The next unblocked source-hardening slice is isolated in
 `.worktrees/arlington-collapse-review`, branch `codex/arlington-collapse-review`,
 from local f4af204 (parent last verified main5a0d8ea). Edge regressions reproduced
-ordering and invalid recency selection. Checkpoint2885729 has 62 final focused
-tests passing and 2,658 full backend passed/78 skipped, plus Ruff. These SQLite
-checks are not PostgreSQL/live-source acceptance; read that worktree's handoff.
-Independent
-review also found required persisted cross-page/resume recency protection and
-raw-versus-logical row reconciliation. The entire capability remains NOT READY
-for merge or activation. Next implementation must retain evidence, avoid stale
-canonical/graph overwrites and preserve exact raw count/cap enforcement; a green
-first-page canary alone is insufficient. No catalog, rollout, source-state,
-schedule or production change is authorized by this local slice.
+ordering and invalid recency selection. Latest checkpointb42ca44 adds an explicit
+permit recency guard under stable configuration: older raw evidence is retained
+without regressing current projections. Its 35 focused integration cases and
+full backend2,693passed/78skipped pass; Ruff and independent stable-path review
+also pass. These SQLite checks are not PostgreSQL/live-source acceptance.
+
+P1 remains: a separate two-session expected-denial witness failed, proving policy
+removal before resume can bypass the guard. Next implementation must pin reviewed
+configuration through commits/run parameters/resume checkpoints, not reread a
+mutable opt-in for each record. Preserve refreshed tenant/source/identity-scoped
+baselines and source/row-lock ordering. PostgreSQL concurrency and page-collapse
+raw accounting/evidence/tie handling also remain required. The entire capability
+is NOT READY for publication, merge or activation. A green first-page canary or
+tests/ suite does not waive the separate failed acceptance witness. No catalog,
+rollout, source-state, schedule or production change occurred in this local slice.
 
 Sibling Miami-Dade investigation9fba512 remains separate; do not treat its
 documentation as a drop-in replacement or a changed production schedule.

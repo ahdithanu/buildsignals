@@ -54,9 +54,11 @@ checkpointed in the SF receipt worktree with 228 offline tests and independent
 review; the amended local-image check is blocked by Docker not running. No new
 production task is authorized. A separate local connector hardening worktree,
 `.worktrees/arlington-collapse-review` on `codex/arlington-collapse-review`,
-continues f4af204 at checkpoint2885729 (2,658 backend passed/78 skipped).
-Its capability is NOT READY for merge/activation: cross-page
-persisted recency and raw-row reconciliation remain required. Read that
+continues f4af204 at checkpointb42ca44 (2,693 backend passed/78 skipped).
+An opt-in persisted guard protects current views under stable configuration;
+configuration drift across resume remains a reproduced P1. The capability is
+NOT READY for merge/activation: policy pinning, PostgreSQL concurrency and
+raw-row reconciliation/evidence/tie handling remain required. Read that
 worktree's handoff before editing it; do not duplicate writers or the collector.
 Older dated notes below are historical, not renewed release authority.
 
