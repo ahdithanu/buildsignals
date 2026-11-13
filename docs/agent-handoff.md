@@ -1,5 +1,46 @@
 # Current Agent Handoff
 
+## November 13: Actual Local PostgreSQL Acceptance
+
+Product checkpoint **dbbe64c** on codex/arlington-collapse-review in
+`.worktrees/arlington-collapse-review` follows5c47dda. Parent owns test/harness
+changes; two read-only agents reviewed design, negative controls and final
+cleanup. No active writer remains. Root user/research files are untouched.
+
+Existing Postgres.app binaries allowed a genuinely new owned temporary PG17.11/
+PostGIS cluster despite the unavailable Docker endpoint. Physical data-directory/
+PID/port ownership plus restricted role/nonce proof preceded local migrations.
+All generic/dedicated PG test URLs pointed only to that independently proven
+disposable database. No production credentials or existing DB were repurposed.
+
+Final-tree full backend: **3,363 passed, zero skips, 3 warnings in316.87s**.
+Warnings are existing SQLAlchemy geography reflection; not suppressed. Local
+Alembic upgrade/final drift check passed, as did Ruff/whitespace/harness and final
+independent review. Default-blank guard/new-gate subset:184passed/9skipped0.15s.
+The owned local cluster was stopped; pg_ctl confirmed no server running. No test
+process/database remains active; disposable synthetic files remain in its tempdir.
+
+Eight new actual PG cases plus foundation prove source-before-permit SELECT
+locking through blocker PIDs/current SQL/NOWAIT, refreshed cached state after a
+newer writer, serialized first insert, scalar-versus-cached raw reads, tenant/default/
+unset RLS denial, context after commit, W0/W1 query bounds and retained conflicts.
+Raw evidence persists without regressing canonical/reference pointers, accepted
+graph state or events. Distinct worker runs avoid a fixture policy-pin deadlock.
+Process-only source-lock/refresh mutations failed as expected; application files
+were never edited. Activity snapshot clearing and >=16k query capture are
+documented fixture requirements, not production configuration changes.
+
+These are replay-persistence checks, not arbitrary unique-race retry, recurring
+worker fencing, PG16 CI, real publisher coverage or source acceptance. A stricter
+assertion exposed the resolver's first-filled GraphEntity.address remaining stale
+after a newer permit address. No-regression graph assertions do not fix or conceal
+that separate limitation. Next unblocked work: source-identity-aware permit graph
+refresh with regressions for merged/multi-source/human-reviewed entities; read
+product handoff/source before choosing overwrite semantics. Query-plan/time/bytes,
+live source/rights and publication/release gates remain open. No production task,
+collector/consumed claim, schedule/access/source activation, paid call or release
+was changed; no push/merge/deploy is authorized by this local checkpoint.
+
 ## November 13: Local Disposable PostgreSQL Test Safety
 
 Product checkpoint **5c47dda** on `codex/arlington-collapse-review` in

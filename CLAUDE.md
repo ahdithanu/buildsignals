@@ -2,6 +2,15 @@
 
 @AGENTS.md
 
+November13actual local PG checkpointdbbe64c in `.worktrees/arlington-collapse-review`:
+3,363passed/zero skips/3warnings316.87s; migration/check/Ruff/harness/review pass.
+Fresh owned Postgres.app17.11/PostGIS cluster verified, then stopped/status checked.
+Real source/permit waits, cached state, serialized first insert, tenant denial and
+history bounds tested; not PG16 CI or live-source/worker acceptance. Observed
+first-filled graph address remains stale after newer permit address; next scoped
+product gap needs source-identity-aware refresh without overwriting merged/reviewed
+entities. No production/source/collector/release change. Read product handoff.
+
 November13local test-safety checkpoint5c47dda in `.worktrees/arlington-collapse-review`:
 3,276backendpassed/79skipped287.68s;184focused/1skipped and independent review.
 Strict target/ambient routing and per-connection nonce/restricted-role proof;

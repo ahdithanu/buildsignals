@@ -49,6 +49,19 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November13 actual local PostgreSQL checkpointdbbe64c in
+`.worktrees/arlington-collapse-review` supersedes the PG-runtime-blocked notes:
+fresh owned Postgres.app17.11/PostGIS cluster was independently verified before
+local migrations, then stopped/status-confirmed after testing. Final backend
+3,363passed/zero skips/3geography-reflection warnings316.87s; migration/drift,
+Ruff/harness and independent review pass. Actual lock order, stale-cache handling,
+serialized first insert, RLS denial and history-work/evidence gates now have local
+PG tests. Not PG16 CI, recurring-worker or live-source acceptance. Existing graph
+resolver keeps first-filled address even after a newer permit address; this is a
+separate observed product gap, not fixed. Next: qualify source-identity-aware
+projection refresh without overwriting merged/reviewed entities. No production,
+collector/source/publication/release change; preserve root research and claims.
+
 November13 local PG safety checkpoint5c47dda is in
 `.worktrees/arlington-collapse-review` on codex/arlington-collapse-review.
 Tests-only URL/ambient-routing guard and per-physical-connection identity/role/
