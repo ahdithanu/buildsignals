@@ -49,6 +49,20 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November13 tests-only history checkpoint6cc0725 in
+`.worktrees/arlington-collapse-review` follows84e6286. Eight bounded synthetic
+PG cases measure actual SELECT plans/returned rows, logical JSON bytes and warm
+whole-helper latency;2,057synthetic identities/2,629rawversions are not Columbus
+inventory. Standalone22passed70.65s; full3,438passed/zero skips/3warnings389.65s,
+Alembic check/Ruff/harness/review pass; owned cluster stopped/status confirmed.
+128versions with32KiB varied padding read4,213,160JSON text bytes for256rowwork;
+129retainedversions reject metadata-only. Row-work is NOT a byte/memory cap.
+Read product docs/snapshot-history-performance.md and handoff. Next: full
+projection/resumed-run resource and byte-risk qualification, realistic payload
+distributions, larger/cold/concurrent load; hostedPG16/live/rights/release stay gated.
+No app/schema/source/production/collector/push/merge/deploy changed. Preserve root
+research/user files and private receipts.
+
 November13 local concurrent graph checkpoint84e6286 in
 `.worktrees/arlington-collapse-review` follows3c0744e. Sorted fresh merge locks,
 early guarded identity/alias locks, scoped pending-association dedup and one

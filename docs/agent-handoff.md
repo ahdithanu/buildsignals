@@ -1,5 +1,51 @@
 # Current Agent Handoff
 
+## November 13: Synthetic History Measurement Checkpoint
+
+Product checkpoint **6cc0725** on codex/arlington-collapse-review in
+`.worktrees/arlington-collapse-review` follows84e6286. Tests/docs only; no app/src,
+schema/migration/source-policy/CI change. Parent owned PG measurement and harness;
+independent writer owned the pure summary helper/tests and handed them off frozen.
+Independent read-only reviewer found no code issue; its wording correction now
+states that129versions already exist before inspection rejects metadata-only.
+No overlapping writer or collector was touched. Root research/user files and
+all private operational receipts/consumed claims remain preserved.
+
+The bounded fixture seeds2,049synthetic background identities and eight cases
+through existing replay/normalization/raw/graph code:2,057tenant identities,
+2,629rawversions. These are not the Columbus corpus or deployed inventory.
+Each case has one excluded warm-up and10sequential warm probes with fresh budgets.
+It observes actual history SELECTs/returned rows and times the whole helper;
+driver-bound EXPLAIN ANALYZE and scoped JSON-text byte accounting are separate.
+Printed receipts retain safe aggregates, not SQL/predicates/parameters/payloads.
+At128versions with32KiB varied padding:4,213,160logical JSON bytes,256rowwork,
+p50 10.347ms/p95 13.194ms (nearest-rank10samples,p95=max). At129retainedversions,
+metadata129/payload0. Row-work limits are explicitly NOT byte/memory bounds.
+
+Standalone PG+pure subset **22passed70.65s** (writer helper21passed0.03s).
+Final complete backend **3,438passed, zero skips, 3 existing geography-reflection
+warnings in389.65s**. All three generic PG URLs and dedicated snapshot URL used
+the verified newly owned restricted PG17.11/PostGIS cluster; application DB was
+SQLite and model/Redis keys blank. An initial full attempt was intentionally
+interrupted at163passed39.05s to supply the omitted schema URL (ambient absent),
+and is not acceptance. Final Alembic check found no new upgrade operations;
+Ruff/whitespace/harness and review passed. Owned cluster stopped; escalated
+pg_ctl status confirmed no server running. Detailed actual commands, measurements,
+limits and shutdown receipts are in product handoff/snapshot-history-performance.md.
+
+No source/model call, existing/prod credential or DB use, production task/data/
+access/schedule change, source activation, frontend/browser run, push/merge/deploy
+or consumed repair occurred. No production/PG16/source-completeness/SLO claim.
+This closes synthetic history measurement only, not the entire performance gate.
+
+Next unblocked existing work: full projection/resumed-run resource measurements,
+explicit byte/memory-risk assessment and qualified real-source payload/history
+distributions. Do not silently truncate evidence to improve performance. Larger/
+cold/concurrent load, hosted PG16, reviewed live ordering/reconciliation/source
+rights, legacy ownership repair and publication/release approval stay separate.
+Keep the standing continuation; the bounded checklist is not complete. Do not
+reinitialize the private scheduled-cycle collector or retry consumed NJ tasks.
+
 ## November 13: Concurrent Graph Decisions Checkpoint
 
 Product checkpoint **84e6286** on codex/arlington-collapse-review in

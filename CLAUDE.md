@@ -2,6 +2,15 @@
 
 @AGENTS.md
 
+November13tests-only history checkpoint6cc0725 in `.worktrees/arlington-collapse-review`:
+eight local synthetic plan/time/JSON-byte cases;2,057identities/2,629rawversions,
+not real inventory. Full3,438passed/zero skips/3warnings389.65s; Alembic check/
+Ruff/harness/review pass, owned cluster stopped. Row-work is not a byte/memory
+bound:128paddedversions read4,213,160logical JSON bytes;129rejects payloads.
+Read product snapshot-history-performance.md/handoff. Next full-projection/
+resumed-run resource/byte-risk and realistic distributions; hosted/live/rights/
+release stay gated. No production/source/collector change; root research preserved.
+
 November13local concurrent graph checkpoint84e6286 in `.worktrees/arlington-collapse-review`:
 fresh sorted merge/identity locks, pending association dedup and bounded retirement
 resolution preserve receipts/survivors across five PG merge/manual-model cases.
