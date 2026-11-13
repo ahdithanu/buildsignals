@@ -2,6 +2,15 @@
 
 @AGENTS.md
 
+November13local history checkpointb654966 in `.worktrees/arlington-collapse-review`:
+3,092backendpassed/78skipped304.16s,331focused and independent review. H128/W4096
+strict inspection limits are pinned; retained older conflicts and newer unprojected
+history cannot be bypassed. Valid evidence remains, failed rows do not project;
+bad incoming JSON is rejected. No source/production/collector/release change.
+Docker endpoint unreachable, not started. Next: disposable-PG target guard and
+concurrency acceptance preparation; realPG/plans/time/bytes/live-source gates open.
+Read product handoff; root research/user work and consumed claims stay untouched.
+
 November13local: canary checkpoint0541447 in `.worktrees/arlington-collapse-review`
 has2,938backendpassed/78skipped287.26s,263focused and independent review. Explicit
 policy allows coherent snapshot samples; invalid/conflicting raw evidence cannot

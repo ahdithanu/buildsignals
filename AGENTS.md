@@ -49,6 +49,19 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November13local persisted-history checkpointb654966 is in the isolated
+`.worktrees/arlington-collapse-review` branch `codex/arlington-collapse-review`.
+H128 prior versions/W4096 metadata+history-payload rows fail closed on incomplete,
+invalid or conflicting history; older epochs and newer unprojected evidence cannot
+be bypassed. Limits/version enter policy pins; earlier local guarded checkpoints
+mismatch. Valid evidence is retained without current projection writes; malformed
+incoming JSON is rejected before storage. Final3,092passed/78skipped304.16s,
+331focused and independent review pass. No source/catalog/collector/production/
+release change. Docker endpoint is not reachable (read-only check, not started).
+Next local task is safe disposable-PG test-target/concurrency preparation; realPG,
+query plans/time/bytes and qualified live-source acceptance remain gated. Read the
+product handoff; do not deploy/publish this root or treat local tests as live proof.
+
 November 13 local continuation: `.worktrees/arlington-collapse-review`, branch
 `codex/arlington-collapse-review`, checkpoint0541447 adds opt-in snapshot-aware
 canaries after raw-evidence checkpoint ea82223. Canonical IDs, raw epochs and

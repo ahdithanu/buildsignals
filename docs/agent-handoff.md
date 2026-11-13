@@ -1,5 +1,49 @@
 # Current Agent Handoff
 
+## November 13: Local Persisted-History Gate
+
+Product checkpointb654966 is on `codex/arlington-collapse-review` in
+`.worktrees/arlington-collapse-review`, after0541447. Parent service/integration/
+docs writer, pure-helper writer and independent read-only reviewer had disjoint
+scopes. The opt-in permit guard now checks all scoped retained raw epochs, not
+only the current pointer. H=128 prior rows and W=4096 metadata+history-payload
+rows are fixed/pinned limits; H+1 sentinel fits within W, W=0 makes no history SQL,
+and exhaustion stops ingestion even when fail_fast=false. Fresh scalar reads
+avoid stale-cache decisions. Metadata overflow, unknown/conflicted history and
+orphan/intermediate projection over newer evidence fail closed. No truncated/exact-repeat
+bypass; valid incoming raw survives failed inspection without current-view writes.
+Invalid incoming JSON is rejected before storage. Replay still raises.
+
+Final nine-file helper/ingestion/region/demo subset331passed29.83s; full SQLite-
+backed backend3,092passed/78skipped304.16s, model/Redis and all PG test settings
+blank. Backend Ruff, whitespace, offline agent-status and final static review pass.
+Pure helper121passed. Review's orphan/intermediate and exhausted-work cases were
+red before correction; strict incoming JSON regressions also proved a retention
+gap before the upfront check. Skips are not PostgreSQL/PostGIS/concurrency passes.
+
+No source/catalog/collector/consumed claim, migration, production task, schedule,
+credential/access, external/model call, push/merge/release changed. Root user
+research remains untouched. Earlier local guarded checkpoint digests now mismatch
+because the history policy enters the pin; never strip pins to force resume.
+No deployed source enables the policy. Detailed code/limits/commands are in the
+product handoff and ingestion-snapshot-collapse.md, not production acceptance.
+
+Next: prepare safe disposable PostgreSQL concurrency tests. Existing fixtures
+enable by TEST_* URL presence, which is not proof of a safe local target; loopback
+can be a tunnel. Add a target/ambient-routing/disposable-identity guard before
+new engine/migration operations. Use independent physical connections, explicit
+tenant context after commits, bounded statement/lock waits, observed blocker
+evidence and joined threads for source/permit lock ordering, stale refresh and
+first-insert/retry convergence. The company replay fixture's single connection
+cannot prove races; never mutate immutable raw evidence to manufacture a cache test.
+Read actual fixture/CI contracts; do not substitute production credentials or the
+recovery CLI. Read-only Docker probe first hit sandbox denial, then an approved
+read-only retry confirmed its local endpoint is unreachable. It was not started.
+RealPG, DB plan/time/payload-byte qualification and reviewed live-source settings
+remain required; H/W row bounds alone do not prove those. Large histories need
+indexed/completeness-aware design, not a silent higher cap/prune. Publication,
+activation and release remain unauthorized; private receipts and watch stay owned.
+
 ## November 13: Local Snapshot Canary Gate
 
 Product worktree `.worktrees/arlington-collapse-review`, branch
