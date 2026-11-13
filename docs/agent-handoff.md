@@ -1,5 +1,33 @@
 # Current Agent Handoff
 
+## November 12 Evening: Local Follow-Up Worktrees
+
+Private SF receipt branch now has e42ab49: audit runtime v2 plus an independent
+driver probe, 228 passing offline tests and independent review. The amended
+local-image rerun is blocked by the stopped Docker daemon. It is not wired into
+a new launcher; no new production audit or publication is approved. Keep its
+detailed receipts internal and both consumed claims unchanged.
+
+The next unblocked source-hardening slice is isolated in
+`.worktrees/arlington-collapse-review`, branch `codex/arlington-collapse-review`,
+from local f4af204 (parent last verified main5a0d8ea). Edge regressions reproduced
+ordering and invalid recency selection. Checkpoint2885729 has 62 final focused
+tests passing and 2,658 full backend passed/78 skipped, plus Ruff. These SQLite
+checks are not PostgreSQL/live-source acceptance; read that worktree's handoff.
+Independent
+review also found required persisted cross-page/resume recency protection and
+raw-versus-logical row reconciliation. The entire capability remains NOT READY
+for merge or activation. Next implementation must retain evidence, avoid stale
+canonical/graph overwrites and preserve exact raw count/cap enforcement; a green
+first-page canary alone is insufficient. No catalog, rollout, source-state,
+schedule or production change is authorized by this local slice.
+
+Sibling Miami-Dade investigation9fba512 remains separate; do not treat its
+documentation as a drop-in replacement or a changed production schedule.
+Root dirty research and other worktrees stay preserved. The actual-cycle watch
+and state remain with their owner, not this standing continuation. Earlier
+dated approval/pending notes below are historical, not renewed authorization.
+
 ## Latest: Releases Complete, Audit Runtime Blocked
 
 BothapprovedPRs275/276merged, finalmain5a0d8ea exacttestedbb624a7 tree; allhosted

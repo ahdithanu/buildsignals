@@ -49,6 +49,17 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November 12 evening continuation: private audit runtime follow-up e42ab49 is
+checkpointed in the SF receipt worktree with 228 offline tests and independent
+review; the amended local-image check is blocked by Docker not running. No new
+production task is authorized. A separate local connector hardening worktree,
+`.worktrees/arlington-collapse-review` on `codex/arlington-collapse-review`,
+continues f4af204 at checkpoint2885729 (2,658 backend passed/78 skipped).
+Its capability is NOT READY for merge/activation: cross-page
+persisted recency and raw-row reconciliation remain required. Read that
+worktree's handoff before editing it; do not duplicate writers or the collector.
+Older dated notes below are historical, not renewed release authority.
+
 LatestNov12: PR275+276merged, finalmain5a0d8ea/treeequaltestedbb624a7; allhosted
 gatesgreen(2717/91.42%), finalfrontendREADY, API/workerunchanged. Approved NJ
 temporaryaudit actuallySTOPPEDexit1/no usablecounts; owneddefinitionderegistered.
