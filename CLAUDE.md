@@ -2,6 +2,16 @@
 
 @AGENTS.md
 
+November13local06f7b3d in `.worktrees/arlington-collapse-review` adds structured
+criteria editing: tenant/role/demo guards,fresh locked baseline,409stale,atomic
+audit,preserved historical exports/owner/legacyfields;UIdraft/cache protection.
+Final3,491backend/zero skips/3warnings404.74s;440frontend6.40s;PG2/0.17s;Chrome
+desktop/mobile2/12.6s;typecheck/build/Ruff/reviewpass,20existingESLintwarnings.
+Ownedtestservers/PGstopped. Earliera297d77 verifiesonlydescriptiveColumbusarchive
+bytes,notArlingtonresource/historyqualification. Readproducthandoffanddocs.
+StandingcontinuationPAUSED atfreshpublication/capture/retirementdecision gates;
+productioningestion/collectorunchanged. No push/merge/deploy or source activation.
+
 November13tests-only full-run/resume checkpoint85beb33 in `.worktrees/arlington-collapse-review`:
 fresh PG sessions reload checkpoints; newer projection/older retention/exhaustion/
 exact replays preserve evidence/graph/references/events and observation identities/

@@ -1,5 +1,66 @@
 # Current Agent Handoff
 
+## November 13: Archive Availability And Criteria Editing Checkpoints
+
+Product branch codex/arlington-collapse-review now has two local checkpoints:
+**a297d77** records bounded offline archive availability; **06f7b3d** implements
+saved structured-criteria editing. Worktree `.worktrees/arlington-collapse-review`
+is clean. Parent owned frontend/browser/docs; independent writer owned backend/
+HTTP tests then a disjoint PG file; independent read-only review closed API/UI/
+concurrency/claims findings. No active writer remains. Root user/research files,
+private production receipts/collector and all consumed claims remain untouched.
+
+Offline measurement found the documented integrity-bound Columbus archive, not
+a qualified target Arlington capture in the bounded documented paths. Existing
+36-month/2543-record shard audit passes and matches unified artifact lineage;
+readonly storedJSON bytes min608/p50nearest781/p95=1139/max4555/sum2117584, with
+one retained version per identity. This is descriptive SQLite serialization,
+not HTTP/memory/Arlington/known-then/DV/coverage or resource-limit qualification.
+Original hash unchanged; no raw rows exported. Existing corpus subset33passed
+5.34s. See product snapshot-payload-availability.md for full method/scope.
+
+The next existing local acquisition gap is now implemented: PUTstructuredcriteria
+with full validated replacement/expected baseline; admin/editor membership,
+tenant scope/RLS and a fresh row lock;404foreign,422legacy/invalid,409stale. It
+changes only structured JSON with old/new/actor audit, preserving identity/owner/
+creation/legacy flat fields and historical exported bytes/hashes. Value-based
+preconditions do not detect ABA and are not a revision/exactly-once protocol.
+Shared create/edit UI freezes baseline, preserves failed drafts, blocks stale
+resubmission, cancels old list requests and merges authoritative success before
+refreshing both list/screen caches. Demo/viewer controls stay hidden/server403.
+
+Backend red missingendpoint1failed; focused87passed15.66s. UIredmissingeditor
+3failed; reviewer cache findings reproduced2failed/1pass, corrected with deferred-
+list coverage. Final **3491backend passed,zero skips,3existing geography-reflection
+warnings404.74s**; **440frontend/75files6.40s**;realPG2/0.17s;freshnormalChrome
+desktop1440/mobile390final2/12.6s. PG proves actual lock wait, cached loser409,
+exactly one winner audit and foreign/default/unset tenant denial; direct route
+calls are not HTTP authorization proof. Browser real local API proves saved
+edits/reload/screen refresh, byte-identical historical download and stale draft
+preservation/reopen; screenshots inspected after opacity/obscuration checks.
+Typecheck/build/Ruff/whitespace/harness/review pass;fullESLint0errors20existing
+warnings,known build annotation/large-chunk warnings remain. Exact commands and
+TDD/setup limitations are in product handoff/edit-acquisition-criteria.md.
+
+PG17.11/PostGIS was freshly owned/physically and nonce/restricted-role verified
+before existing migrations. Every generic/dedicated PG test URL targeted only
+that disposable database; applicationDBSQLite/modelRediskeysblank. Final Alembic
+check passes; owned PG stopped/status-confirmed. Owned browser API/frontend ports
+8186/8086 clear. Node22Homebrew was broken; no global repair. Official temporary
+22.23.5 archive checksum verified; identical-lockfile dependency bundle reused.
+No production/source/model task or data/access/credential/schedule/source change,
+migration file, paid service, push/merge/deploy, or consumed repair occurred.
+
+Standing continuation is now **PAUSED**, verified via app tool/config, preserving
+prompt/interval/notification policy. Prioritized next moves require fresh PR/
+release permission, a provenance-bound authorized target-source retained capture
+and reviewed resource contract, or a deletion/retirement/history-retention decision.
+No more synthetic benchmark polish substitutes for these gates. Production
+ingestion schedules and private collector were NOT paused or changed. Next user
+decision: approve preparing/publishing a review-only integration draft PR against
+current origin/main, with no merge/deploy/source activation/production task.
+Keep detailed operational/security receipts internal and preserve dirty root.
+
 ## November 13: Full Run And Resume Resource Checkpoint
 
 Product checkpoint **85beb33** on codex/arlington-collapse-review in

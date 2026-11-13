@@ -7,6 +7,12 @@ Git/code state take precedence over stale notes.
 
 ## Operating Mode
 
+- November13: standing implementation continuation is PAUSED at its next
+  authorization/data/retirement-decision gate after local editing acceptance.
+  This supersedes the ACTIVE note below. Production ingestion schedules and
+  the private collector were not paused/changed. Resume with a concrete
+  authorized next item, not repeated synthetic benchmarks or invented polish.
+
 - Browser preference: always open a fresh normal Chrome window for each browser
   task, with a new tab; never reuse the user's existing tabs/windows. Use the
   browser management window API rather than global keystrokes while the user
@@ -48,6 +54,19 @@ Git/code state take precedence over stale notes.
    material tradeoffs, missing credentials/rights, or actions outside authorization.
 
 ## Product and Architecture
+
+November13 checkpointsa297d77(offline capture availability) and06f7b3d(saved
+structured-criteria editing) are local in `.worktrees/arlington-collapse-review`.
+RetrospectiveColumbus2543single-version rows cannot qualify Arlington resource
+limits; exact readonly byte/audit receipt is in snapshot-payload-availability.md.
+Editing now has tenant/admin/editor PUT with fresh locked value precondition,
+409stale, preserved owner/legacy/export bytes and atomic audit. Reused editor
+preserves drafts and refreshes authoritative scoped list/screen caches. Final
+3,491backend/zero skips/3warnings404.74s;440frontend6.40s;realPG2/0.17s;Chrome
+desktop/mobile2/12.6s. Typecheck/build/Ruff/review pass;20existing ESLintwarnings.
+OwnedtestPG/API/frontend stopped. Read product handoff/edit-acquisition-criteria.md.
+No prod/source/collector/push/merge/deploy; fresh PR approval, qualified target
+capture/resource contract and deletion/retirement decision remain dependencies.
 
 November13 tests-only full-run/resume checkpoint85beb33 in
 `.worktrees/arlington-collapse-review` follows6cc0725. Actual execute_source_run/
