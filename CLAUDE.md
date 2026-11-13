@@ -2,6 +2,15 @@
 
 @AGENTS.md
 
+November13local test-safety checkpoint5c47dda in `.worktrees/arlington-collapse-review`:
+3,276backendpassed/79skipped287.68s;184focused/1skipped and independent review.
+Strict target/ambient routing and per-connection nonce/restricted-role proof;
+owned one-shot engines block replacement physical connections. Actual PG
+foundation skipped; existing fixtures/CI/app logic unchanged. Next: real PG
+lock/retry/tenant/history cases, then qualified disposable runtime execution.
+No production/collector/source/release change. Read product handoff; root user
+work stays untouched. Earlier target-guard-pending notes below are historical.
+
 November13local history checkpointb654966 in `.worktrees/arlington-collapse-review`:
 3,092backendpassed/78skipped304.16s,331focused and independent review. H128/W4096
 strict inspection limits are pinned; retained older conflicts and newer unprojected

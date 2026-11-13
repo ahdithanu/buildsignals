@@ -49,6 +49,18 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
+November13 local PG safety checkpoint5c47dda is in
+`.worktrees/arlington-collapse-review` on codex/arlington-collapse-review.
+Tests-only URL/ambient-routing guard and per-physical-connection identity/role/
+nonce proof are implemented; one-shot engines deny unverified reconnects.
+Full SQLite-backed backend3,276passed/79skipped287.68s;184focused/1skipped,
+Ruff/harness/static review pass. Dedicated SNAPSHOT_TEST_* defaults are blank;
+real independent-backend foundation remains skipped, not ingestion/RLS acceptance.
+Existing PG fixtures/CI/app code are unchanged and not retrofitted. Provision a
+fresh disposable local runtime independently; never relabel an existing DB or
+use production credentials. Next: actual lock/retry/tenant/history PG test cases.
+No production/collector/source/release changes; root user research preserved.
+
 November13local persisted-history checkpointb654966 is in the isolated
 `.worktrees/arlington-collapse-review` branch `codex/arlington-collapse-review`.
 H128 prior versions/W4096 metadata+history-payload rows fail closed on incomplete,

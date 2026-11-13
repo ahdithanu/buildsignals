@@ -1,5 +1,39 @@
 # Current Agent Handoff
 
+## November 13: Local Disposable PostgreSQL Test Safety
+
+Product checkpoint **5c47dda** on `codex/arlington-collapse-review` in
+`.worktrees/arlington-collapse-review` adds tests-only disposable-target and
+verified-connection support. Parent owns connection/unit/foundation/docs; a
+separate pure-guard writer and independent read-only reviewer finished their
+disjoint scopes. No active writer remains for these files.
+
+The URL guard rejects ambiguous/remote/query/ambient-libpq routing before engine
+creation. Run-specific UUIDv4 DB name/comment plus restricted current/session
+role are checked on each owned physical connection in a read-only transaction.
+One-shot NullPool engines refuse replacement acquisition after invalidation or
+disposal. Sanitized preflight/cleanup errors do not retain sensitive contexts.
+These safeguards are not locality proof against tunnels, authorization, or a
+sandbox. Fresh disposable provisioning is separately required; never label an
+existing DB to force acceptance. Generic PG fixtures/CI/app code are unchanged
+and not retrofitted. Dedicated SNAPSHOT_TEST_* variables are blank by default.
+
+Verification: full SQLite-backed backend **3,276 passed, 79 skipped in 287.68s**;
+focused **184 passed, 1 skipped in 0.17s**; pure guard157passed. Model/Redis keys
+and all generic/dedicated PG targets blank. Backend Ruff, whitespace, offline
+harness check and final independent static review pass. Exact commands and TDD
+receipts are in the product handoff/ingestion-snapshot-collapse.md. One real
+two-backend-PID foundation is implemented but skipped; this does not prove PG
+ingestion, lock ordering, RLS or retry acceptance. No new DB/runtime was started.
+
+Next unblocked implementation: actual independent-PG source/permit lock waits,
+fresh state after wait, first-insert convergence/retry, tenant denial and history
+budget cases using these helpers. Real execution still requires independently
+qualified disposable local PostgreSQL; prior Docker endpoint check was unavailable,
+not a fresh check today. No production/source calls, task, migration, credentials/
+access/schedule, collector/consumed claim, push/merge/release changed. Root user
+research remains untouched; publication/activation/release remain unauthorized.
+
 ## November 13: Local Persisted-History Gate
 
 Product checkpointb654966 is on `codex/arlington-collapse-review` in
