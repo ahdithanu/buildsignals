@@ -1,5 +1,43 @@
 # Current Agent Handoff
 
+## November 13: Local Snapshot Canary Gate
+
+Product worktree `.worktrees/arlington-collapse-review`, branch
+`codex/arlington-collapse-review`, now checkpoint0541447 after ea82223. Parent
+owned health/schema/integration/docs; the pure helper writer and independent
+reviewer had disjoint scopes. Source-policy canaries now group canonical IDs
+without dropping raw rows, validate identity/epochs/raw conflicts before filters,
+and catch sampled older-epoch conflicts across main/stage/freshness probes.
+All effective connectors are resolved/constructed before any fetch and reused;
+requested 1..100-row response budgets remain enforced. Auxiliary probes cannot
+mask an entirely filtered main page. Default duplicate rules remain unchanged.
+
+API/CLI source/candidate output adds skipped counts and per-phase aggregate
+diagnostics, not global unique inventory. Candidate history retains its existing
+schema; it does not store new diagnostics, and historical acceptance is unverified.
+No catalog/source state, collector/consumed claim, migration, production task,
+schedule, credential/access, source/model call, push/merge/release was changed.
+
+Verification: initial17failed; missing row-budget and all-filtered-main regressions
+failed before fixes. Independent review's four real-factory transport-spy cases
+proved a secondary connector could fail after main GET; all now pass with prebuild.
+Final six-file focused subset263passed9.20s; full SQLite-backed backend
+2,938passed/78skipped287.26s, all model/Redis/PostgreSQL test settings blank.
+Backend Ruff, whitespace, offline agent-status and final static review pass.
+Skipped PostgreSQL/PostGIS/concurrency gates are not passes. Detailed local
+commands/design/limits are in the product worktree handoff and
+docs/ingestion-snapshot-collapse.md. Root user research/changes remain preserved.
+
+Next unblocked work: reproduce persisted older-history ties across pages/resumes
+and add bounded, fail-closed history inspection; never accept truncated history.
+The read-only design recommends H+1 scoped metadata, bounded payload inspection
+and invocation work limits; H is not chosen/implemented. Large-history acceptance
+needs indexed/completeness-aware handling, not an unbounded scan. Real PostgreSQL
+lock-wait/stale-cache/first-insert retry and qualified source ordering/live
+reconciliation remain open. Arlington full-snapshot/keyset catalog settings remain
+incompatible/unchanged. No publication, source activation or release is authorized.
+The active chat's scheduled-cycle watch and private receipts remain with its owner.
+
 ## November 12 Evening: Local Follow-Up Worktrees
 
 Private SF receipt branch now has e42ab49: audit runtime v2 plus an independent

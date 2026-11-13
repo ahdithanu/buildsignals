@@ -2,6 +2,14 @@
 
 @AGENTS.md
 
+November13local: canary checkpoint0541447 in `.worktrees/arlington-collapse-review`
+has2,938backendpassed/78skipped287.26s,263focused and independent review. Explicit
+policy allows coherent snapshot samples; invalid/conflicting raw evidence cannot
+hide behind filters/probes. All connectors prebuild before GETs; new diagnostics
+are aggregates, not inventory, and not persisted in candidate history. No source/
+production/release change. Runtime older-history ties/realPG/live-source gates
+remain open. Read that worktree handoff; keep collector/consumed claims unchanged.
+
 November 12 evening: private audit follow-up e42ab49 has 228 offline tests and
 independent review, but amended local-image verification is Docker-blocked.
 New source hardening is isolated in `.worktrees/arlington-collapse-review` on

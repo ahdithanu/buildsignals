@@ -49,7 +49,18 @@ Git/code state take precedence over stale notes.
 
 ## Product and Architecture
 
-November 12 evening continuation: private audit runtime follow-up e42ab49 is
+November 13 local continuation: `.worktrees/arlington-collapse-review`, branch
+`codex/arlington-collapse-review`, checkpoint0541447 adds opt-in snapshot-aware
+canaries after raw-evidence checkpoint ea82223. Canonical IDs, raw epochs and
+conflicts are checked before filters across bounded probes; every effective
+connector is prebuilt before fetching. Skipped/per-probe aggregate API/CLI counts
+are not unique inventory, and candidate history does not retain new diagnostics.
+Final2,938passed/78skipped287.26s;263focused and independent review pass. No source,
+catalog, collector, production or release change. Persisted older-history ties,
+real PostgreSQL concurrency and qualified live acceptance remain gated. Read the
+worktree handoff; no publication/merge/release authority for this local branch.
+
+Historical November 12 evening continuation: private audit runtime follow-up e42ab49 is
 checkpointed in the SF receipt worktree with 228 offline tests and independent
 review; the amended local-image check is blocked by Docker not running. No new
 production task is authorized. A separate local connector hardening worktree,
