@@ -2,6 +2,186 @@
 
 @AGENTS.md
 
+Nov16 current map consistency implementation is local in
+`.worktrees/permit-activity-heatmap` on `codex/permit-activity-heatmap`.
+All stored permit regions first, explicit state density next; final tests/review
+in progress after interruption. Read its handoff; no new release authority.
+Keep nativeSF/Wake/root research and private collector separate; CherryHill unsent.
+
+Nov16 Wakef8acecd real26cohort20pass/6centroid_accuracyheld; no intake/subset.
+387regressions/reviewpass, ownedPGstopped. Nativecentroidall26acceptance remains
+nextgate. SF768live/838total; nativefiling061a6d5 releaseapprovalpending.
+
+Nov16 nativeSF061a6d5 localgreen3320/108PGskips, releaseapprovalpending;
+Wake71089b8 localgeometry47offline/10actualPGpass, stopped/notlive. SFparcels
+768live/838totalgrantconsumed. Read isolatedhandoffs; CherryHilldraftunsent.
+
+Nov16 SF768parcelAPNs now productionverified/map/detail/graph; workspace838with
+Orlando70. Singleintakegrantconsumed/taskcleaned. Datedpoint/situs only, no sale/
+boundary/entitlement or savednearbyclaim. Readretail-parcel-wave-two newesthandoff.
+NativeSFmapping/Wakequalification localonly; CherryHilldraftunsent/rootpreserved.
+
+Nov16 next parcel region work is isolated in .worktrees/retail-parcel-wave-two
+on main175fba6. Read its newest handoff. CherryHill draft remains unsent; root
+research/collector/private receipts and existing production jobs stay untouched.
+
+Nov16 accepted: both PR285 and286 merged in order; final main175fba6 tree equals
+green8efdc9c. API/frontend production verified, ready200. Fresh Chrome full map
+shows9observed states; parcels remain70Orlando only. Diagnostics owner-only,
+production demo403. Read isolated full-coverage-map newest handoff; detailed
+receipt stays private. No consumed migration/canary/ingestion/task reruns or
+new source/access/schedule/paid authority. Older held notes are historical.
+
+Nov16 newest: both corrected release heads all green. Corrected combined API
+image-only rollout is in progress, not accepted; ordered frontend merges remain
+held for API verification. Read isolated newest handoff; private receipts stay
+internal and consumed migration/canary grants are not renewed.
+
+Nov16 latest: rollback completed/original config restored; health/deep200,
+ready503 remains held. Corrected map285/2f60682 and privacy286/8efdc9c fresh
+checks running before one corrected API rollout and ordered merges. No repeats
+of consumed migration/canary grants. Read isolated handoff; root preserved.
+
+Nov16 current packaging hold: missing agent_runtime confirmed in new image;
+old health200, rollout not accepted. Corrected PR285/2f60682 image CI passed,
+remaining checks/privacy integration pending. Prior rollback image also needs
+packaging correction. Read isolated release handoff; preserve root/collector.
+
+Nov16 newest: full-coverage-map runtime canary passed/cleaned; API image-only
+rollout pending verification before PR285 merge/frontend. Separate owner-only
+diagnostics PR286 is approved with hosted CI pending. Read isolated handoffs;
+root research, collector and private operational receipts remain untouched.
+
+Nov16latest:PR285/0294794 allhostedgreen but OPEN/UNMERGED. Read .worktrees/
+full-coverage-map newest handoff; local-only receipts branch must not be pushed.
+One approved readonly production preflight completed incompatible at inherited
+retirement-schema gate; consumed/no retry. No rollout/migration/merge. Fresh
+scoped migration approval pending; standard migration-bearing deploy denied.
+Rootresearch/privatecollector preserved; existingingestion unchanged, CherryHillunsent.
+
+Nov16 final: local full-coverage-map checkpoint2915f9b,3,380backend/zero skips,
+554frontend/16nonownerPG/browser2/strictCSP/review/drift/Gitleaks pass. Owned
+runtimes stopped; read isolated handoff. Not published or released; staged-release
+approval pending. Existing Orlando70parcels live, zero saved/rankedcandidates;
+one-shot consumed. CherryHillunsent, rootresearch/privatecollector untouched.
+
+Nov16: current work is isolated codex/full-coverage-map; read its handoff and
+docs/full-geographic-coverage-map.md. Separately approved Orlando intake is now
+production-verified70parcels, zero saved/rankedcandidates; one-shotconsumed and
+temporarydefinitionderegistered. CherryHillDRAFT/UNSENT. No laterAPI/frontend
+release approved. Preserve dirtyrootresearch/privatecollector; neverpushroot.
+
+November15 geographicpriority: .worktrees/retail-parcel-wave-one onmain285512a.
+Orlando70readonlyparcelqualification, not imported/live. Worker/preparation and
+fresh productionapproval pending; read its newesthandoff. No source/schedule/
+credential/release/paid changes. CherryHill inquiryDRAFT/UNSENT. Preserve
+rootresearch and separate concurrent SFcollector; do not duplicate it.
+
+November15 current: PR284 merged285512a/tested5c62ad6tree. Next local slice in
+.worktrees/parcel-evidence-navigation checkpoint23b9a5f:3363backend/zeroskips/
+91.58%/3warnings485.79s,534frontend,22PG,Chromeevidence2/headless2/zoning2 pass.
+Ownedruntimesstopped/reviewcheckspass; read its newest handoff. Cherry Hill inquiry
+DRAFT/UNSENT, no new production/release/source/paid authority. Rootresearch intact.
+
+Nov15PR284/5c62ad6 allhostedgreen/open/unmerged; initialCSPfailurecorrectedwith
+existingjitlesspattern,policyunchanged. LocalCherryHillqualification56a9e85 has
+66tests/fullpolygonprobe:reportedB2with~116sqftuncovered,sourceDate2016,
+currentness/useunknown. No retainedcorpus/activation/productionchanges;PGstopped.
+Read .worktrees/cherry-hill-spatial-qualification/docs/agent-handoff.md. Draft
+inquiryunsent; no newqualificationpublication/release/source/paid/taskauthority.
+
+FinalNov15localzoning:3,319backend/zero skips/91.51%,523frontend,13actualPG and
+checkpointa6462fc in isolated codex/parcel-use-feasibility,clean/unpublished.
+Chrome2/8.2s/review/checks pass;ownedruntimes stopped. Read isolated parcel-use-
+feasibility handoff. Local only, no classifier or subsequent publication approval.
+DedicatedbrowserCIstep localheadless2/7.8spass;hostedunverified/unpublished.
+
+November15latest:PR283 merged625208c,exact tested-tree equality;no production
+migration/APIworker rollout. Continue only isolated parcel-use-feasibility worktree
+and read its handoff:recorded zoning context only,usesnot_assessed/AIunused.
+Final local acceptance complete;no later publication/release/source/paid/settings/
+tasks/automation authority. Preserve all dirty root research/security files.
+
+FinalNov15PR283/fdb2be9:allhostedchecks pass;3,245backend/zero skips/91.46%/
+623disclosedwarnings,512frontend,dedicatedretirement2/research2/module1;baseline
+19pass12skip. Exactreceipts inPRmetadata. Draft/unmerged;watchcompleted,head/base
+unchanged,no CIrestart. No merge/release/prodmigration/paid/source/settings/task/
+automation authority;rootdirtywork preserved.
+
+PublishedNov15 retirementdraftPR283/fdb2be9 on mainb699acc afterexplicitPR-only
+approval. Runtime/testsequalaccepted44751b9. Parent owns currenthostedwatch;
+receipts inPRmetadata,no duplicatecollectors/CIrestarts. No merge/release/prod
+migration/paid/source/settings/automation authority. Rootdirtywork preserved.
+
+FinalNov15:localretirement44751b9 in .worktrees/criteria-retirement complete;
+3,245backend/zero skips/91.46%,512frontend,Chrome2,PG/migration/drift/review pass;
+ownedruntime stopped. PR-onlypublication requested,pending;no newrelease/prod
+migration/paid/source/settings/automation authority. Rootdirtywork preserved.
+
+November15:280/282/281 merged, finalmain4d6455c treeequalstested6bb9775;
+3,186backend/91.44%,496frontend,allhostedgatespass. Next localonly work in
+.worktrees/criteria-retirement preserves history after ownerretirementdecision.
+Read its currenthandoff. Rootdirtysecurity/research stays out. No newpublication/
+production migration/APIworkerrollout/paid/source/settings/automation authority.
+
+FinalNov14: PR282/a042a9c allhostedcheckspass;3,135backend/91.44%,488frontend,
+newmodulebrowser1pass plusresearch2;baseline19pass10skip,warningsdisclosed.
+PRmetadatahasreceipts. Stackbase280/121ccbc andcriteria281/b941bc1 untouched;
+allthree draft/unmerged. No release/merge authority; livecause stillunconfirmed.
+
+LatestNov14: draftPR282/a042a9c stacked on280/121ccbc after explicit approval,
+hostedcheckswatched in currentchat. PR280/281 unchanged/unmerged. ModulebrowserCI
+step explicitlyruns; localheadless1/6.8s. No merge/release/paid/source/automation
+authority; productioninitialcrash cause remainsunverified.
+
+FinalNov14: draftPR280and281 allhostedchecksgreen/unmerged; heads121ccbc/b941bc1.
+Actualbackend3,135/3,186 both91.44%;frontend483/485. PRmetadata discloseswarnings/
+skips. Localonly32121c8 mapmodule followup has488frontend/Chrome1green; actual
+livecrashcause unverified. ThirdPRpermissionpending; no release/merge/paid/source
+authority. Preserve dirtyroot and stopped ownedtestservers.
+
+LatestNov14: recoveryPR280/121ccbc and criteriaPR281/b941bc1 published separately
+under PR-only approval; checks in progress, no merge/release. Currentmain9f09d87
+is generatedschemaonly beyondc34cef4. Separate bounded offline crash investigation
+does not change eitherPR. No originaltriggerfixed claim; preserve dirtyroot.
+
+FinalNov14: localcriteria1f3452d(3,186backend/91.44%,485frontend,Chrome2/headless2)
+and separaterecoveryae5ce92(483frontend incl8boundarycases) are verified/reviewed,
+unpublished. OwnedPG/servers stopped. Recovery is not the unknown initial crash
+trigger; exactURL/clicks pending. PR279 merged/mainCIpass. Read isolatedhandoffs;
+no new publication/release/paid/source authority. Preserve rootresearch.
+
+LatestNov14: PR279 merged c34cef4 after user approval/treeequaltestedfc515ab.
+Next localcriteria integration in .worktrees/criteria-edit-integration excludes
+prior ingestionhistory. Read its handoff for tests/review. Live rapid-navigation
+error reported, not reproduced; exact URL/click sequence requested. No further
+publication/release/paid/source/automation changes; preserve dirty root.
+
+November14draftPR279 publishes codex/agent-research-review/fc515ab on main5a0d8ea,
+only sanitized research/task-packet tree; private source/integration branches
+unpublished. Destination3,135backend/zero skips/91.44%coverage,477frontend,
+Chrome2/headless2. Allhostedgatespass:backend3,135/zero skips/91.44%/621warnings;
+frontend477;baselinebrowser19pass9skip/research2pass. Skipsarenotacceptance.
+Read root handoff/PR for final status. No merge/productionrelease/paidcalls or
+automationresume authority; root user/research work preserved.
+
+FinalNov14agent-worktree researchacceptance:3,724backend/zero skips/3warnings,
+481frontend,Chrome2/8.7s;ownedPG/servers stopped, no paid/prod action. Readlatest
+isolatedhandoff for checkpoint andremaininggates; do notpublishthisdirtyroot.
+
+November14follow-up supersedes initial no-UI note: localresearchpanel/API and
+isolatedworker/admission/audit now implemented in agent-orchestration-foundation.
+Readthatworktree's newesthandoff,94aad3f/4e74afa. Daily0/APIoff; deployedhardblocked,
+resultsunsaved; no paid/prod/source/automation action. Release/evaluation gatesopen.
+
+November14 local agent foundation lives in .worktrees/agent-orchestration-foundation
+on codex/agent-orchestration-foundation, not this dirty root. Read that handoff
+and docs/agent-orchestration.md: offline coding packets, scoped saved-deal context,
+isolated optional SDK runner; not deployed/UI-installed.3,540passed/99skipped,
+148newfocusedpassed; SDK no-network fake-client and Ruff/review pass. No paid
+calls, production/release action or standing-automation resume; preserve app1.x
+and optional SDK3.x environment separation and root user/research changes.
+
 November13local06f7b3d in `.worktrees/arlington-collapse-review` adds structured
 criteria editing: tenant/role/demo guards,fresh locked baseline,409stale,atomic
 audit,preserved historical exports/owner/legacyfields;UIdraft/cache protection.
@@ -273,3 +453,11 @@ remains HOLD. Data/code integrity does not certify independent coverage, mature
 outcomes or a fully specified validation method. Do not activate its local source.
 Read the handoff and
 `docs/source-qualification/` before continuing.
+# November16 Current Release Pointer
+
+Read .worktrees/full-coverage-map/docs/agent-handoff.md: approved sole retirement
+migration applied/verified, owned task stopped/temporary definition deregistered;
+grant consumed. Exact images staged; restricted runtime verification pending.
+PR285 green0294794 open/unmerged; no API/frontend rollout yet. No implicit grants.
+Separate owner-only dashboard diagnostics worktree; SourceHealth already gated.
+Preserve dirty root/private collector/unsent CherryHill draft. Ops receipts private.

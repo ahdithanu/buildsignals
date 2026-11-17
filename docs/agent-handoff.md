@@ -1,5 +1,575 @@
 # Current Agent Handoff
 
+## November16: Consistent Permit Map, Local Verification In Progress
+
+User redirected this chat to inconsistent Map defaults. Current writer is isolated
+in `.worktrees/permit-activity-heatmap`, branch `codex/permit-activity-heatmap`,
+base released main175fba6. National state choropleth counts all tenant permits,
+including unmapped; state drilldown is complete bounded SQL density, not first100.
+Explicit URL scope, main Map reset, stable refresh/camera, separate inventory/
+filing/parcel tools are implemented. Reviewer snapshot/count/history findings
+were corrected; final independent review, actual-API browser and full local PG
+acceptance are in progress. Interrupted tests are not accepted as passing runs.
+Read the isolated handoff and `docs/permit-activity-map.md` for ownership/receipts.
+No production/source/schedule/access/migration/paid/publication authority was
+added. Local nativeSF/Wake work remains separate; CherryHill DRAFT/UNSENT.
+Root research/security/user changes and private collector remain unpublished.
+
+## November16: Real Wake Qualification Outcome, No Activation
+
+Local Wakecheckpointf8acecd corrects only publisherdisplaymetadata compatibility
+while owner attributes remain excluded. Parent387relatedtests/1warning4.03s,
+independentreview/Gitleaks/Ruff/diffpass. Final public/localPG probe reconciled
+26/26/26nativePINs across2keysetpages/4logicalGET94956bytes;26classified,
+20passed/6heldsolelylegacycentroid_discrepancy under unchanged provisional1m.
+No subset ingested; all production/persistence/sourceactivation gates remainfalse.
+OwnedlocalPG stopped/status3/PIDabsent/port62566released. Detailed probe receipts
+stay ignored/internal; no production task or source activation authorized.
+
+Next qualify a separateWake-only nativePostGIScentroid adapter using unchanged
+geometry/raw identity/method+engineversion provenance and known synthetic point
+expectations; do not silently repair global normalization or relax the comparator.
+All26acceptance/worker/tenant/raw/graph/repeat/image/attribution and exact bounded
+productionapproval remain open. ExistingSF768publishercentroidAPNs/838total
+remainproductionverified. NativeSFfiling061a6d5 local3320/108PGskipsgreen;
+stagedrelease+onefiling+onesearchapprovalrequestedpending. CherryHillunsent.
+
+## November16: Native Filing Fix Ready Locally, Release Gate Pending
+
+Local codex/sf-native-location-mapping checkpoint061a6d5 implements validated
+nativePoint mapping plus actualSFrecurringprojection. Fullclean3320passed/
+108database-gatedskips/508warnings375.42s; independent358regressions/metadata
+review/45focusedparent/offlinemounted-sourceimage/Ruff/Gitleaks/harnesspass.
+Initial9fullsuitefailures were exact stalegeneratedmanifest/digestpins, corrected
+viaexistinggenerator/3matchingpins without hosts/sourcewaves/schedulechanges.
+No push/PR/merge/APIworkerrelease/backfill or savednearbysearch. Exactstaged
+publication/release+onefiling+onesearchapprovalrequestedpending; do not infer it.
+
+Wakelocal5803e0b/71089b8 implements strictinactive qualification and read-only
+PostGIS researchproof. Parent106scope/47geometryoffline/10actualrestrictedPG
+passed; ownednoncePG stopped/statusconfirmed. Real26sourcegeometryproof,
+productionworker/raw/graph/image acceptance and productionauthorization remain
+open. ExistingSFparcelintake remainsaccepted768APNs/838total; itsgrantconsumed.
+CherryHill inquiry DRAFT/UNSENT. Dirtyroot/privatecollector/receipts preserved.
+
+## November16: SF Parcel Intake Accepted In Production
+
+Approved one-shot completed STOPPEDexit0/reconciliation768storedAPNs/raw/graph,
+provider counts768/768. Fresh normal Chrome CA parcel map768, actual parcel detail
+and graph record identity accepted; all-region838parcels including70Orlando.
+635centroidswithinquartermile/133bboxcorners/414sourcegroups, not768unique lots.
+DatasetOctober1/currentnessunknown; no boundaries/sales/zoning/new-opening or
+saved nearby-search workflow claim. Ownedtaskdefinitionderegistered; grantconsumed.
+No API/worker rollout, schedule/access changes or paid calls. Read isolated
+retail-parcel-wave-two newest handoff for exact test/acceptance and remaining
+gates. Operational/security receipts stay ignored/internal and unpublished.
+Separate nativeSFfilingmapping and Wake26PIN qualification worktrees are local,
+not released/activated. CherryHill inquiry DRAFT/UNSENT. Rootdirty research and
+private collector preserved; no later task/release authority is implied.
+
+## November16: Actual Non-Orlando Parcels Next
+
+Current request is actual parcel inventory near retail signals outside Orlando.
+New isolated .worktrees/retail-parcel-wave-two/codex/retail-parcel-wave-two starts
+at released main175fba6. Read its newest handoff for source/anchor qualification,
+tests and exact production gate; no old task authorization is renewed. Cherry
+Hill inquiry stays DRAFT/UNSENT; dirty root/collector and release receipts private.
+
+## November16: Full Inventory And Owner Privacy Production Verified
+
+PR285 corrected2f60682 merged5cff82e, then PR2868efdc9c merged175fba6. Final
+main tree equals tested8efdc9c. Corrected combined API rollout SUCCEEDED with
+unchanged non-image settings; health/deep/ready200. Final Vercel production alias
+READY at175fba6. Fresh normal Chrome verified all9observed states, complete
+inventory totals, both parcel pages and an actual parcel detail. Owner retains
+diagnostics; customer UI/API restrictions passed tests and production demo403.
+
+Dated workspace inventory:20,437permits+112planning+70Orlando parcels;
+5,209mapped/15,410unmapped; AZ/CA/FL/GA/MI/NC/OH/TX/WA. Not statewide coverage,
+unique projects, publisher freshness or for-sale evidence. New map fixes the
+first100-record sampling impression, not missing parcel coverage in other states.
+Hosted final:3383backend/zero skips/91.57%/623warnings823.44s,569frontend/82files,
+actual-image import and dedicated desktop/mobile privacy/coverage gates pass.
+
+Detailed rollback/packaging/migration/operation receipts remain internal in
+.worktrees/full-coverage-map/data/qualification/full-coverage-release/receipt.md.
+That worktree's local receipt branch must never be pushed/deployed. Initial bad
+image rolled back; corrected packaged startup was tested before accepted rollout.
+Migration/canary/intake approvals are consumed and owned tasks cleaned. No source,
+schedule, credential/access or paid changes. Cherry Hill stays DRAFT/UNSENT;
+root dirty research and private collector remain untouched. Older held notes
+below are historical, not permission for another release or production task.
+
+## November16: PR285 Green; Release Held At Actual Schema Gate
+
+Published PR285 https://github.com/ahdithanu/buildsignals/pull/285 at0294794,
+base285512a; all hosted checks passed without head changes/restarts. Backend
+3380/zeroskips/91.58%/623warnings883.80s;frontend554/82files;browserbaseline
+19pass16skip and dedicatedcriteria2/research2/module1/zoning2/coverage2. Exact
+safe results are in PRmetadata. It remains OPEN/UNMERGED; no API/frontend rollout.
+
+The sole approved bounded readonly production audit is STOPPED/exit0 but reported
+INCOMPATIBLE: the nullable timestamptz buy_boxes.retired_at contract was not met.
+Do not infer absent versus wrong type/nullability or the unread revision stamp.
+No data writes, new definitions/grants, secret-value retrieval by caller, source/
+schedule/credential changes or paid calls. Existing ingestion remains unchanged.
+Audit authorization consumed, no automatic retry. Detailed operational receipt
+stays ignored/private in .worktrees/full-coverage-map/data/qualification/
+full-coverage-release; never push those files or root dirty research/security.
+
+Fresh approval requested for only existing20261115_0001migration then staged
+release; answer pending. Hold merge too because main can auto-release frontend.
+The standard AWS deployment workflow applies all pending migrations and remains
+outside scope. If approved, establish target/revision/column state before any
+write; wrong-type/existing column or non-predecessor revision holds without
+automatic repair/stamping. Preserve retirement state during rollback.
+
+Read .worktrees/full-coverage-map newest handoff on local-only
+codex/full-coverage-map-receipts.18privatecaller tests and actualUTF8PG
+positive/missing-column qualification passed; owned runtime stopped/confirmed.
+No ongoing collector/writer from this slice; private SFcollector untouched.
+CherryHillDRAFT/UNSENT. Earlier pending-CI/publication notes below are historical.
+
+## November16: Full Geographic Coverage Priority
+
+Final local feature checkpoint2915f9b is clean in the isolated full-coverage-map
+worktree.3,380backend/zero skips/3existingwarnings427.52s,554frontend82files,
+16restrictednonownerPG,actualAPIheadless2/13.2s,freshnormalChrome/strictCSP/
+typecheck/build/Ruff/lint/workflow/drift/review/stagedGitleaks pass. Complete SQL
+inventory/all observed states/unmapped/unrankedparcels and60sforegroundrefresh
+are implemented, not productionreleased. No new geographic source activation.
+Local Leaflet teardown callback reproduced/fixed; original livecrash unproven.
+OwnedPGclusters/API/frontend stopped/statusconfirmed; local ports clear. Earlier
+running-test notes below are superseded. Intake shutdown doccheckpoint59b4a7a.
+
+Publication/staged-release approval requested,pending. Do not push/PR/merge/rollout
+or launch production preflight until fresh applicable approval; the normal AWS
+workflow applies migrations and is not covered by a no-migration grant. Any
+approved release needs bounded read-only compatibility preflight first; do not
+silently apply the previously merged retirement migration. CherryHillDRAFT/UNSENT,
+rootresearch/security and privatecollector preserved; no duplicate collectors.
+
+Latest user request is all observed geography visible at once, not first100map
+records. Current local implementation is .worktrees/full-coverage-map on
+codex/full-coverage-map/main285512a; read its newest handoff and
+docs/full-geographic-coverage-map.md. Backend/frontend have independent writers;
+parent owns map-shell/browser/docs. No new publication or API/frontend release
+approved. Root research/security and private SFcollector remain preserved.
+
+Previous one-shot Orlando production intake completed exit0 and reconciled
+70source-before/stored/distinct/after. Fresh signed-in Chrome independently
+showed70active/locatedparcels and0saved/rankedcandidates.54centroidsinsidequarter-
+mile/16outside, currentnessunknown; no fullmarket/boundary/listing claim. Owned
+temporarydefinition deregistered afterSTOPPED; existingjobs/access/schedules
+unchanged. Grantconsumed; noautorerun. Isolatedlocalintake64bf916/c39443d;
+detailedopsreceiptsignored/private, neverpublish. CherryHillDRAFT/UNSENT.
+CurrentdatedUI20,437permits/112planning/70parcels/5,139locatedfilings, notunique
+projects. Both ownedlocaltestPGclusters and API/frontend are now stopped/confirmed.
+
+## November15: Actual Geographic Coverage Is The Priority
+
+Owner redirected work to actual additional city/parcel inventory near retail.
+New isolated `.worktrees/retail-parcel-wave-one`, branch
+`codex/retail-parcel-wave-one`, is based on current main285512a. Root research/
+security is preserved; local navigation/lifecycle075026c stays separate.
+Fresh owner Chrome window measured81retailmatches/0parcels andnoactiveparcel
+sources. Orlando ALDI signfilingBLD2026-19334 exactcountyparcel302325900200060/
+situs/city/ZIP/coordinates corroborated;70quartermileparcels reconcile read-only,
+not production inventory. Read new worktree handoff and sourcequalification doc.
+Strictprojection89focusedchecks pass; boundedworker/exactimage preparation ongoing.
+One bounded production-ingestion approval requested/pending. No task/source/
+schedule/credential/access/release or paid changes occurred. CherryHill inquiry
+remains DRAFT/UNSENT. Separate SFprivatecollector has concurrent changes; leave
+them untouched and do not duplicate its watch. Detailed operational plan remains
+ignored/internal and must not enter a public PR.
+
+## November15: PR284 Merged And Local Continuation
+
+Approved PR284 merged285512a, tree equal hosted-green5c62ad6. No production
+migration/APIworker rollout. The isolated next product worktree is
+`.worktrees/parcel-evidence-navigation` on `codex/parcel-evidence-navigation`.
+Read its newest handoff and `docs/parcel-evidence-lifecycle.md`: implementation
+checkpoint23b9a5f includes both fixes; final3363backend/zeroskips/91.58%/
+3existingwarnings485.79s,534frontend,22focusedPG,Chromeevidence2/7.8s,
+exactlocalCIheadless2/8.7s,zoningregression2/9.7s pass. Review/checks pass;
+ownedPG/API/Viteruntimesstopped/statusconfirmed. Hosted/newrelease unverified.
+It fixes per-parcel availability form isolation and current-parcel
+action gates, not source inventory or permitted uses. Root security/research
+changes remain untouched and unpublished. Cherry Hill inquiry remains
+DRAFT/UNSENT in its separate qualification worktree. No subsequent push/PR/
+merge/release, production migration/task, paid/source/access/settings/schedule
+or automation authority was granted.
+
+## November15: Published Zoning PR And Local Qualification
+
+PR284 head5c62ad6 allhostedgreen/open/unmerged. Exact public-safe receipt is in
+PRmetadata:3,319backend/zeroskips/91.51%/623warnings654.53s;frontendjobpassed
+includingstrictpolicy,exactlogcountsnotretrieved(403),local524separate. Browser
+baseline19pass14skip,dedicatedcriteria2/research2/module1/parcel2(12.0s). Initial
+CSPfailure retained and corrected beforegreen;no policy weakening. No merge,
+production rollout or receipt-onlyCIrestart. Published product worktree is clean.
+
+Continuedqualification checkpoint56a9e85 is LOCAL in `.worktrees/cherry-hill-spatial-qualification`,
+branch `codex/cherry-hill-spatial-qualification`, no upstream. Its latest handoff
+and spatial-probe receipt carry66focusedpassed/zeroskips1.18s and the real bounded
+transient experiment16logicalGET/27,691bytes:oneexactmunicipalmapidentity,
+reportedB2positivearea but115.88292276535064sqftuncovered,sourceDate2016/null
+boundaryupdate. Overlay/redevelopment0isnotproofnoadoptedlawapplies. Currentness,
+whole-parcel legal zoning and uses remainunknown. State comparison timedout,
+no retry. No retained sourcegeometrycorpus or app tables; ownedfreshPG stopped
+and statusconfirmed. No new source/catalog/production/model/settings/automation
+changes. Verification inquiry is drafted/UNSENT; source-use/currentlegaldata and
+subsequent publication/activation/release gates remain. Root dirtyresearch and
+security work preserved, never staged/pushed as either product change.
+
+## November15: Local Zoning Context Verified
+
+Local checkpointa6462fc on codex/parcel-use-feasibility; isolated product worktree
+is clean. Root harness pointers are intentionally uncommitted with preserved user
+work; never publish the root security/research tree as this product change.
+
+Isolated parcel-use-feasibility handoff records final3,319backend/zero skips/
+91.51%/3existingwarnings432.55s,523frontend79files6.20s,13actualPG and fresh
+normalChrome desktop/mobile2pass8.2s;Ruff/scopedlint/typecheck/build/drift/staged
+secret scan/diff/independentreview passed. Source provenance/identity/type,
+foreign/default RLS denial, read-only transactions and bounded evidence verified.
+Synthetic journey is not real parcel/use eligibility or live acceptance.
+OwnedPG/browser/API/Vite stopped and ports clear. No root product changes staged,
+published or deployed; subsequent publication/source/production/paid gates remain.
+Explicit new browser CI step exact local headless command passed2/7.8s; workflow
+YAML/review passed, but hosted checks are unverified for this unpublished slice.
+
+## November15: PR283 Merged; Local Zoning Continuation
+
+User-approved PR283 merge completed as625208c9be973c9f5747a630c8711f563cbf1119,
+exact tree equality to hosted-green fdb2be9. No production migration/APIworker
+rollout performed. Earlier open/unmerged notes below are historical.
+
+New local work is `.worktrees/parcel-use-feasibility`, branch
+`codex/parcel-use-feasibility`, based on that merged main, no upstream. Read its
+handoff/spec for authoritative current receipts. It adds bounded read-only
+recorded zoning evidence/gaps to existing nearby-parcel details; potential uses
+remain empty/not_assessed and AIunused. No new parcel inventory/rules corpus,
+live zoning join or entitlement classification is claimed. Fresh Chrome synthetic
+desktop/mobile journey passes; final local acceptance complete. Existing source,
+data-use/currentness, paid/model and subsequent publication/release gates remain.
+Root research/security changes are preserved, never published or deployed.
+No production tasks/settings/schedules/access/source or automation changes.
+
+## November 15: Retirement PR Hosted Checks Complete
+
+DraftPR283 remains open/mergeable/unmerged, exactheadfdb2be9bb02d9a7a8c9f37b3991a772716b0421d
+on mainbaseb699accae4d12ccdee37535555bfb537cb31c37b. All hostedgates passed.
+BackendCI43759227962:3,245passed/zero skips/91.46%coverage937.86s,623warnings
+disclosed; two new empty-parameter-sequence SQLAlchemy deprecation occurrences
+are at retirement migration add/drop in its transactionally rolled-back PG test.
+No warnings suppressed. Frontend43759227890:512passed78files/typecheck/build.
+Browser43759227886:baseline19pass12skip;dedicatedcriteriaretirement2/19.6s,
+research2/15.4s,module1/10.9s. Dedicated acceptance actually ran; baseline opt-in
+skips are not counted as passes. Gitleaks/precommit/Vercelpreview checks passed.
+
+Exact public-safe receipt is PR283metadata. Parent watch completedexit0; no head/
+base change, follow-up completioncommit or CIrestart. Isolated worktree remains
+clean; root concurrentdirtysecurity/research preserved/unpublished. Review-only
+publication approval is consumed. No merge/deploy/productionmigration/APIworker
+rollout,paid/source/settings/access/schedule/task/automation action authorized.
+No production/live product acceptance inferred from hosted/preview success.
+
+## November 15: Retirement Draft PR Published
+
+Owner approved review-only publication. DraftPR283 is open on
+codex/criteria-retirement, exactheadfdb2be9bb02d9a7a8c9f37b3991a772716b0421d,
+basecurrentmainb699accae4d12ccdee37535555bfb537cb31c37b. Only latermainchange
+was generatedOpenAPI for mergedediting; integrated normally. Runtime/tests/
+migration/dependencies remain byte-identical to accepted44751b9. All19 changed
+files are the isolated retirement slice/tests/docs, not dirtyrootsecurity/research
+or private operational receipts. Independent publication-scope review passed.
+
+Parent watches actualhostedchecks in this chat. Record their exactresults in
+PRmetadata, not a new completioncommit/CIrestart. Localreceipt remains
+3,245backend/zero skips/91.46%,512frontend,Chrome2,PG/migration/drift/review;
+these are not yet hostedresults. PR-onlyapproval consumed; no merge/deploy/
+productionmigration/APIworkerrollout,paid/source/settings/tasks or automation
+resume. Existing retired-marker downgrade risk remains in criteria-retirement.md.
+Keep all root concurrentfiles unchanged apart from these contextpointers.
+
+## November 15: Local Retirement Checkpoint Complete
+
+Commit44751b9 on codex/criteria-retirement in .worktrees/criteria-retirement is
+local/unpublished, based on approved mergedmain4d6455c. Final3,245backend/zero
+skips/91.46%coverage/3existingwarnings476.92s;512frontend78files7.00s;fresh normal
+Chrome desktop/mobile2/18.6s, with pending-close/focus restoration and exact saved
+history bytes before/after retirement/reload. PGordering/demoREADONLY/migration/
+drift/typecheck/build/scopedlint/harness/independentreviews pass. Owned freshPG
+stopped and statusconfirmed; all owned browser/API/frontend ports clear. First
+full run's11historical schema-test compatibility failures are explained/resolved
+in the product handoff without weakening original column/RLS/rollback checks.
+
+Read that worktree's finalhandoff/criteria-retirement.md, including downgrade's
+retirement-marker loss risk, before further action. PR-onlypublication asked,
+not approved yet; no newpush/merge/productionmigration/APIworkerrollout, paid/
+source/settings/task/automation authority. Root concurrent security/research
+remains intact/unpublished. Main4d6455c automatic Vercel status reports deployment
+complete; no signed-in workflow or backend rollout acceptance inferred. Nearby-
+parcel entitlement classification is documented direction only; authoritative
+zoning/geometry/rules/reviewed labels remain dependencies, not model guesses.
+
+## November 15: Approved Merges Complete
+
+PR280/b428a75 then dependent282/3760d1a then integrated281/4d6455c merged after
+fresh exact-head checks. Final main tree equals tested6bb9775. Hosted backend
+43755080100:3,186passed/zero skips/91.44%coverage/621existingwarnings978.94s;
+frontend43755080046:496passed76files; browser43755080199:baseline19pass12skip,
+dedicatedcriteria2/14.1s,research2/12.7s,module1/8.8s; security/precommit/preview
+passed. PR281metadata retains public-safe receipts. No API/worker rollout or
+live crash-cause proof. Automatic frontend deployment may follow main merges.
+
+Owner chose saved-criteria retirement with history preserved. Next implementation
+is isolated in .worktrees/criteria-retirement on codex/criteria-retirement; read
+its handoff/criteria-retirement.md for current test state and ownership. Parent
+owns frontend/browser/docs; one backend agent and one read-only reviewer. Fresh
+owned local PG only, no production migration. New parcel-use-feasibility.md records
+owner's AI-assisted nearby-lot use/entitlement direction and evidence gates; it is
+not implemented inference. Root concurrent security/research files remain intact
+and unpublished. No new publication/merge/APIworkerrelease, paid calls, source/
+settings/access/schedule/tasks or automation resume authorization.
+
+## November 14: PR282 Hosted Acceptance Complete
+
+[PR282](https://github.com/ahdithanu/buildsignals/pull/282) remains draft/open/
+mergeable, heada042a9cdfb93aefc4b1e022ee021d1e9c0facdfd, stacked on unchanged
+PR280/121ccbcb94503b36539e567bc58a91c103d913de. PR281/b941bc1 remains unchanged.
+All three are unmerged. No automatic merge or production release performed.
+
+Actual hosted results on the published head: backendCI43686781310
+**3,135passed/zero skips/91.44%coverage/621warnings704.10s**; frontend43686781326
+**488passed/75files**, typecheck/buildpass; browser43686781335 baseline
+**19passed/10skipped**, dedicatedresearch**2passed16.7s**, explicitnewmoduleload
+step**1passed11.7s**. Baseline skips are not acceptance; the new regression really
+ran. Precommit/gitleaks/Vercelpreview pass. Exact receipts and warnings are in
+PRmetadata; no post-check code commit or CI restart. Watch ended exit0, worktree
+clean; owned local test servers previously stopped/ports clear.
+
+Publication approval consumed; no merge/release/source/settings/task/paidmodel/
+credential/standingautomation action approved. This proves controlled failed-map-
+download recovery, not the unknown original livecrash cause or production
+deployment-skew/hashed-bundle acceptance. Preserve rootconcurrent work and private
+collector/operationalreceipts. Read localmodulehandoff for detailed red/green scope.
+
+## November 14: Stacked Map-Load Recovery PR282 Published
+
+Fresh explicit PR-only approval consumed by draft
+[PR282](https://github.com/ahdithanu/buildsignals/pull/282), head
+a042a9cdfb93aefc4b1e022ee021d1e9c0facdfd, basecodex/navigation-error-recovery at
+121ccbcb94503b36539e567bc58a91c103d913de. PR280/281 heads unchanged, both unmerged.
+Nine scoped files, no criteria/ingestion/backend/schema/dependency changes.
+No history rewriting or root publication. Earlier local-only gate is superseded.
+
+Added explicit guarded module-load browser CI step (not baseline skipped-only
+coverage); local CI-style headless1passed6.8s/zero skips/retries. YAML/provider-
+blank checks and independent scope/privacy review passed. Product/unit/browser
+code equals accepted32121c8; prior488frontend/typecheck/build/lint/normalChrome
+receipts apply. Owned local servers stopped, ports clear. First review's stale
+authorization-text finding was corrected/rechecked before push.
+
+All hosted checks are being watched in this chat; exact final receipts will be
+put in PR metadata without another commit/CI restart. No automation/collector
+duplication. No merge, deploy, new source, task, settings, credential, paid-model
+or standing-automation action approved. Actual live crash trigger remains unknown;
+this fixes controlled failed-module recovery only. Preserve root concurrent work
+and all private operational receipts. Parent's detailed earlier receipts follow.
+
+## November 14: Both PRs Green; Map-Import Follow-Up Local
+
+Approved publication/checks completed. Both PRs are draft/open/mergeable, unmerged,
+on9f09d87; exact published heads unchanged. Final receipts in their PR bodies:
+- [Recovery280](https://github.com/ahdithanu/buildsignals/pull/280),121ccbc:
+  backend3,135passed/zero skips/91.44%coverage/621warnings714.39s;
+  frontend483/75files;baselinebrowser19pass9skip/research2pass15.4s.
+- [Criteria281](https://github.com/ahdithanu/buildsignals/pull/281),b941bc1:
+  backend3,186passed/zero skips/91.44%coverage/621warnings693.32s;
+  frontend485/76files;baseline19pass11skip/criteria2pass16.1s/research2pass15.1s.
+Allprecommit/gitleaks/frontendbuild/typecheck/Vercelpreview checks pass. Baseline
+opt-in skips are not acceptance. No new commits after hosted checks or CI restart;
+metadata only. Watches finished exit0. No merge or production release performed.
+
+Crash investigation advanced without touching either PR: natural12clicks incl6in
+519ms did not reproduce; controlled GeographicMapimport abort did catchTypeError
+throughLazy/Suspense. Tryagainrecaught without anothermodule request. This proves
+a failure mechanism under simulated networkfailure, NOT the originallive cause.
+Naturalprobe's final assertion misclassified expectedlogin401; correctedsource
+was checked against savedreceipt, not called a fresh passing browserrun.
+
+New localcheckpoint **32121c8**, cleancodex/map-module-load-recovery in its own
+worktree, is stacked onPR280/121ccbc. RecognizedmoduleTypeErrors offer explicit
+Reloadpage withunsavedwarning, noautoreload/replay; othererrors and280recovery
+remain. Unitred3fail10pass thenfull488pass/75files7.50s (13boundarycases);
+typecheck/build/scopedlint and independentproduct/browserreviews pass. RealAPI
+Chrome redmissingReloadbutton beforepatch thenfinal1pass2.4s/total7.5s proves
+newdocument/same/map?state=CA/module2requests1success/renderedsyntheticmarker/
+preservedviewer/no businessmutations/postreloaderrors. Externaltrafficblocked,
+ownedservers/profilescleaned. Screenshotsinspected. No hashedprodchunk or actual
+Safari/Firefox runtime acceptance; messagevariants unitonly. Read localhandoff.
+
+Separate follow-up PR-only approval requested asynchronously, not yet received.
+Do not push32121c8, merge/release eitherexistingPR, changeproduction/source/
+settings/credentials/schedules, callpaidmodels or resumeautomation without fresh
+applicable approval. Exact initialcrash URL/stack remains the diagnostic dependency.
+Root concurrent user/agent edits and privatecollector/receipts remain untouched.
+
+## November 14: Recovery And Criteria PRs Published
+
+Explicit user push/PR/checks approval consumed by two independent draft PRs:
+- [Recovery PR280](https://github.com/ahdithanu/buildsignals/pull/280),
+  head121ccbcb94503b36539e567bc58a91c103d913de, codex/navigation-error-recovery.
+- [Criteria PR281](https://github.com/ahdithanu/buildsignals/pull/281),
+  headb941bc1bf3e11e70aa6501e2571d77c1d387db6a, codex/criteria-edit-integration.
+
+Both base currentmain9f09d87, whose generated openapi.json is the only change
+afterc34cef4. Runtime/tests remain identical to accepted ae5ce92/1f3452d; metadata
+records the new publication approval. No history rewriting or root publication.
+Initial criteria push through the legacy redirect failed without a remote branch;
+canonical-repo retry succeeded, tracking refreshed; no force push or code change.
+Both PRs are draft/open/mergeable. Hosted checks are being watched to terminal
+outcomes in this chat; exact results will go into PR metadata. Automatic Vercel
+previews are not production releases. No merge/deploy/paid/source/task/settings/
+credential action or standing-automation resume is approved.
+
+Separate bounded crash investigation: .worktrees/rapid-navigation-investigation,
+codex/rapid-navigation-investigation on9f09d87. One agent owns only offline browser
+test/config, fresh normal Chrome and disposable API with external sockets blocked.
+At most30transitions/twosessions, no model/production/source calls. Parent found
+lazy GeographicMap imports and no preload-error handler; stale/blocked chunk is
+only a hypothesis until simulated failure is captured, not a live crash diagnosis.
+Do not modify/publish either approved PR for this separate investigation.
+Preserve all concurrent root edits and private production/collector receipts.
+
+## November 14: Final Local Checkpoints And Crash Dependency
+
+**PR279 merged c34cef4**, exact tested tree; automatic mainCI43679288872 passed
+3,135tests/zero skips/91.44%coverage/621warnings818.62s. No API/worker release or
+research runtime enablement was performed. Other main checks also passed.
+
+**Criteria integration1f3452d**, clean `codex/criteria-edit-integration` in
+`.worktrees/criteria-edit-integration`:3,186backend/zero skips/91.44%coverage,
+3existingwarnings464.36s;485frontend12.42s;realPGsubset7/0.42s;finalfreshChrome
+desktop/mobile2/11.7s/headless2/11.5s;typecheck/build/scopedlint/Ruff/drift/review
+pass. Ported only06f7b3d criteria slice, not ingestion history. Independent review
+closed deferred initial-screen stale-response and browser network-guard gaps.
+Read its handoff/doc for red/green evidence and local setup limitations. Owned PG
+and browser servers stopped/status checked. No publication or release yet.
+
+**Error recoveryae5ce92**, clean `codex/navigation-error-recovery` in its separate
+worktree on mainc34cef4: Back to dashboard formerly changed route without clearing
+the caught error. Real boundary/Router regression failed, then passes with an
+existing reset handler invoked only for unmodified same-tab left clicks. Five
+modified-click regressions also reproduced/repaired extra retries. Final483frontend
+75files12.97s including8boundary cases;typecheck/build/scopedlint/review pass.
+Frontend-only; no backend/schema/auth/data change. Local/unpublished, not released.
+
+The user's **initial live rapid-navigation crash remains unverified**. Fresh normal
+Chrome read-only routes did not reproduce ErrorBoundary failure. Exact failing
+URL/click sequence requested; no claim of root-trigger repair. Do not attribute
+it to message-channel logs or mistake recovery for prevention. No subsequent
+publication/merge/deploy, paidmodel/source/task/schedule/credential action is
+approved. Root research/private collector/standing paused automation preserved.
+
+## November 14: PR279 Merged And Next Local Integration
+
+User approved merge; PR279 merged at c34cef415855389ff915e9e73f452ebd10dfdfcb,
+exact tree match to testedfc515ab. Draft-only notes below are historical.
+Next existing unblocked local item is criteria editing on merged main in
+`.worktrees/criteria-edit-integration`, branch `codex/criteria-edit-integration`.
+Only the06f7b3d criteria slice is ported; all prior ingestion history excluded.
+Read its current handoff for actual verification/review/final checkpoint.
+No subsequent publication, merge, API/worker rollout, paid/model/source/schedule/
+credential action or standing-automation resume is approved. Root dirty research
+and private collector preserved.
+
+New user issue: BuildSignals shows an error screen during fast navigation.
+Fresh normal Chrome read-only Map/Planning/Brands/Signals/Watchlist/Graph checks
+did not reproduce ErrorBoundary failure. Exact failing URL/clicks requested.
+Do not claim repaired or attribute cause to extension message-channel logs.
+
+## November 14: Review-Only Research PR Published
+
+The explicit PR-only approval is consumed by draft
+[PR279](https://github.com/ahdithanu/buildsignals/pull/279), branch
+`codex/agent-research-review`, head `fc515abda71bb77859f4f5f8672967013f98829f`,
+base current main `5a0d8ea`. Publication worktree `.worktrees/agent-research-review`
+is clean. One sanitized commit publishes the exact tested tree of local
+preparation `3ab2220`; no history rewrite. Source branch in
+`.worktrees/agent-orchestration-foundation` and preparation branch in
+`.worktrees/agent-research-integration` remain local: do not push either history.
+Unmerged ingestion/criteria changes and private operational receipts are excluded.
+
+Destination results: **3,135 backend passed, zero skipped, 91.44% app coverage,
+424.67s**, three existing geography-reflection warnings; **477 frontend passed**;
+fresh Chrome desktop/mobile **2/9.2s**, headless Chromium **2/9.8s**. Existing main
+2,717 cases retained plus 418 added; source branch's 3,724 is NOT this PR's count.
+Actual isolated PG/PostGIS/topology proof, migrations/drift, default-monitor lock
+acceptance, SDK fake transport, Ruff/typecheck/build and independent review pass.
+Owned PG and browser servers stopped. No live model/paid call was made.
+
+All hosted gates passed on exact head fc515ab. Backend run43667047527:
+**3,135 passed, zero skipped, 91.44% coverage, 938.64s, 621 warnings**. These
+include existing SQLAlchemy migration deprecations and geography-reflection
+warnings; they were not suppressed. Hosted PG16/PostGIS, restricted-role
+provisioning, migrations/drift and dependency audit passed. Frontend477passed.
+Pre-commit, gitleaks, Vercel preview and E2E pass. Hosted browser
+baseline: **19 passed/9 skipped**; separate offline research: **2 passed/15.3s**.
+Skips are not acceptance. Final hosted receipts are recorded in PR metadata;
+the watch completed successfully without another commit or CI restart.
+PR remains draft/open/unmerged; automatic preview is not a production release.
+No merge, production rollout/configuration/source/task/schedule/access change,
+paid evaluation or standing-automation resume is authorized. Research defaults
+off/daily0 and staging/production hard-denied; storage/spend/runtime/evaluation
+and separate release gates remain. Preserve root dirty research and collector.
+
+Final November14 research follow-up receipts: **3,724 backend passed, zero skipped,
+3 existing warnings, 470.26s**; **481 frontend**; **2 Chrome journeys/8.7s**. Read
+the isolated worktree's newest handoff for setup/review failures, fixes and exact
+commands. Fresh local PG17.11/PostGIS/topology was independently verified, migrated,
+tested and stopped/status-confirmed; browser servers stopped. No production or
+paid action. Root research/user edits remain intact; standing automation paused.
+
+## November 14: Local Research Workflow Follow-Through
+
+Same isolated agent-orchestration-foundation worktree now implements the research
+panel/API, server-selected isolated SDK process, committed per-org/day attempt
+reservations and metadata outcomes. Worker checkpoint94aad3f; API4e74afa. Read
+that worktree's newest handoff/checklist for exact final verification and UI/docs
+checkpoint. Independent workers/reviewer closed real process-cleanup and lost-
+result-on-quota-refresh bugs. No paid model/provider calls or production actions.
+Defaults APIoff/daily0; staging/production hardblocked. Attempt caps are not dollar
+budgets; findings are session-only and existing billing rollups are not updated.
+Retained-results/budgetstore, approved model eval/spendpolicy, hosted access/runtime
+qualification and PR/release approval remain. Existing acquisition/source/target-
+capture/retirement gates remain separate; no new coverage or active-source claims.
+Root user/research edits preserved; these are context pointers, not release code.
+
+## November 14: Explicit Local Agent Foundation
+
+The user requested both coding-agent coordination and product research agents.
+New isolated worktree `.worktrees/agent-orchestration-foundation`, branch
+`codex/agent-orchestration-foundation` at06f7b3d base, owns this work. Read its
+handoff and docs/agent-orchestration.md before continuation. Offline task planner
+has portable writer/reviewer packets and lexical ownership checks; it does not
+dispatch agents or enforce a sandbox. Default-off authenticated research-context
+GET reuses scoped saved-deal evidence without writes/models. Optional isolated
+SDK0.24/OpenAI3.51 local runner uses two tool-free OpenRouter-backed stages,
+explicit paid-execution gates, disabled tracing and exact quote validation.
+It is not a deployed dashboard button, independently verified investment model,
+or installed multi_agent_research eval workflow. AppOpenAI1.55.3 stays unchanged.
+Full backend3,540passed/99skipped346.96s; focused148passed2.81s; actual SDK with
+fake transport/no sockets, full Ruff/harness/whitespace and independent reviews
+pass. No disposable PG configured; skips are not new PostgreSQL/RLS acceptance.
+No frontend change or new browser receipt. Root research/source changes untouched;
+only these three context pointers were added here. No paid calls, cloud tasks,
+production/source/schedule/collector/credential changes, publication, merge/deploy
+or standing-automation resume. Remaining hosted/UI/evaluation work needs a reviewed
+runtime/budget lifecycle and fresh applicable approvals; do not infer those here.
+
 ## November 13: Archive Availability And Criteria Editing Checkpoints
 
 Product branch codex/arlington-collapse-review now has two local checkpoints:
@@ -2077,3 +2647,41 @@ Portability verification (2026-10-16):
 
 Use `python3 scripts/agent_status.py` to inspect the actual working tree. Before
 switching agents again, replace this snapshot with the latest state and next task.
+# November16 Current Release Pointer
+
+Newest: PR285/2f60682 and PR286/8efdc9c all hosted green. One corrected combined
+image-only API rollout started after guarded tests/review. Exact-operation and
+configuration watch pending, not acceptance. HTTPready and owner verification
+precede ordered merges/frontend. Read full-coverage-map latest private handoff;
+no production task/migration/canary replay or source/access/schedule change.
+
+Latest: exact failed-image operation ROLLBACK_SUCCEEDED and original config
+restored. Health/deep200 but ready503: release NOT accepted. Corrected285/2f60682
+and privacy286/8efdc9c fresh checks running; one corrected combined API rollout
+after green gates precedes ordered merges. No migration/canary replay, source,
+schedule or credential/access changes. Read isolated newest handoff.
+
+Current superseding hold: packaged API omitted agent_runtime, confirmed by local
+import and private startup logs. Old health200; exact attempted rollout awaits
+terminal state, not acceptance. PR285 corrected2f60682 adds required COPY plus
+actual-image CI; image gate passed, other gates/privacy integration pending.
+Prior staged rollback also incomplete, do not deploy it. Separate rollback
+packaging preparation is local-only. Migration committed/consumed; no repeats.
+
+Latest supersedes initial pending state below: restricted-runtime canary passed
+and cleaned; no extra privilege grants needed. API image-only rollout started,
+exact operation/health verification pending before PR285 merge/frontend release.
+Separate approved owner-only privacyPR286/9e0e446 hosted checks running; local
+147focusedbackend/569frontend/Chrome2/headless2 pass. Private receipts remain in
+the isolated release worktree, never push root or duplicate its collector.
+
+The approved sole20261115_0001 production migration committed, persisted column
+and version verified, task STOPPED/exit0, temporary definition deregistered.
+Do not repeat consumed migration/audit. Exact release/rollback images staged;
+restricted-runtime verification pending before API rollout, PR285 merge and
+frontend release. Read isolated full-coverage-map handoff, not old hold notes.
+Separate owner-only-coverage-diagnostics worktree addresses customer Dashboard
+gap report; SourceHealth already has UI/API operator gates. First100record map
+is not overall coverage. Root research/collector/CherryHill draft preserved;
+private production receipts remain internal, no implicit access grants.
+
