@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
+import socket
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -15,8 +16,13 @@ from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from app.models.webhook import WebhookDelivery, WebhookSubscription
-from app.schemas.webhook import WebhookSubscriptionCreate, WebhookSubscriptionUpdate
+from app.schemas.webhook import (
+    WebhookSubscriptionCreate,
+    WebhookSubscriptionUpdate,
+    is_allowed_secret_reference,
+)
 from app.services.audit_service import log_change
+from app.services.ingestion.connectors.base import _PinnedHTTPSConnection
 
 WEBHOOK_USER_AGENT = "BuildSignals-Webhooks/1.0"
 MAX_RESPONSE_EXCERPT = 2000
@@ -67,14 +73,12 @@ class WebhookQueueSnapshot:
 
 
 def resolve_secret_reference(secret_reference: str | None) -> str | None:
-    if not secret_reference:
+    # Re-checked here, not only at the API, so a row stored before the
+    # namespace rule existed can never resolve an application secret.
+    if not secret_reference or not is_allowed_secret_reference(secret_reference):
         return None
-    if ":" not in secret_reference:
-        return None
-    provider, name = secret_reference.split(":", 1)
-    if provider.strip().lower() not in {"env", "vercel"}:
-        return None
-    return os.environ.get(name.strip())
+    _provider, name = secret_reference.split(":", 1)
+    return os.environ.get(name.strip()) or None
 
 
 def canonical_webhook_body(delivery: WebhookDelivery) -> str:
@@ -115,21 +119,48 @@ def build_delivery_headers(delivery: WebhookDelivery, *, secret: str | None, tim
     return headers
 
 
-def urllib_webhook_transport(url: str, *, body: str, headers: dict[str, str], timeout_seconds: int) -> WebhookTransportResponse:
-    request = Request(url, data=body.encode("utf-8"), headers=headers, method="POST")
+def _public_delivery_address(url: str) -> tuple[str, int, str, str]:
+    """Return (host, port, path, address) for a target that is safe to call.
+
+    The stored URL is not trusted: it must be https, and every address the
+    host resolves to right now must be public. The caller connects to the
+    returned address, so a second DNS answer cannot redirect the request.
+    """
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname:
+        raise RuntimeError("Webhook target must be an https URL")
+    host = parts.hostname
+    port = parts.port or 443
     try:
-        with urlopen(request, timeout=timeout_seconds) as response:
-            return WebhookTransportResponse(
-                status_code=response.status,
-                body=response.read(MAX_RESPONSE_EXCERPT).decode("utf-8", errors="replace"),
-            )
-    except HTTPError as exc:
-        return WebhookTransportResponse(
-            status_code=exc.code,
-            body=exc.read(MAX_RESPONSE_EXCERPT).decode("utf-8", errors="replace"),
+        addresses = sorted(
+            {info[4][0].split("%", 1)[0] for info in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)}
         )
-    except URLError as exc:
-        raise RuntimeError(str(exc.reason)) from exc
+    except socket.gaierror as exc:
+        raise RuntimeError(f"Webhook target DNS lookup failed: {host}") from exc
+    if not addresses or any(not ipaddress.ip_address(address).is_global for address in addresses):
+        raise RuntimeError(f"Webhook target resolves to a non-public address: {host}")
+    path = parts.path or "/"
+    if parts.query:
+        path = f"{path}?{parts.query}"
+    return host, port, path, addresses[0]
+
+
+def urllib_webhook_transport(url: str, *, body: str, headers: dict[str, str], timeout_seconds: int) -> WebhookTransportResponse:
+    # Name kept for callers; this no longer uses urllib, which follows
+    # redirects and opens file:// URLs. Redirect responses are returned as-is.
+    host, port, path, address = _public_delivery_address(url)
+    connection = _PinnedHTTPSConnection(host, address, port=port, timeout=timeout_seconds)
+    try:
+        connection.request("POST", path, body=body.encode("utf-8"), headers=headers)
+        response = connection.getresponse()
+        return WebhookTransportResponse(
+            status_code=response.status,
+            body=response.read(MAX_RESPONSE_EXCERPT).decode("utf-8", errors="replace"),
+        )
+    except OSError as exc:
+        raise RuntimeError(str(exc)) from exc
+    finally:
+        connection.close()
 
 
 def create_subscription(
@@ -325,6 +356,20 @@ def attempt_webhook_delivery(
     body = canonical_webhook_body(delivery)
     timestamp = str(int(datetime.now(timezone.utc).timestamp()))
     secret = resolve_secret_reference(subscription.secret_reference)
+    if subscription.secret_reference and not secret:
+        # A subscriber that configured signing must never receive an unsigned
+        # payload it cannot authenticate. Retried, then dead-lettered.
+        mark_delivery_attempt(
+            delivery,
+            status="pending",
+            error_message=(
+                f"Webhook signing secret is not available for reference "
+                f"{subscription.secret_reference}; delivery was not sent"
+            ),
+        )
+        db.commit()
+        db.refresh(delivery)
+        return delivery
     headers = build_delivery_headers(delivery, secret=secret, timestamp=timestamp, body=body)
     sender = transport or urllib_webhook_transport
     try:

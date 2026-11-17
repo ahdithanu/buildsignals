@@ -1,3 +1,5 @@
+import ipaddress
+import re
 from datetime import datetime
 from typing import Literal
 
@@ -13,6 +15,37 @@ WEBHOOK_EVENT_TYPES = {
     "eval.run.completed",
     "eval.run.failed",
 }
+
+# Signing secrets are read from the server environment, so a reference may only
+# name a variable in the dedicated webhook namespace. Anything else (SECRET_KEY,
+# DATABASE_URL, ...) would let an org admin use an application secret as an HMAC key.
+SECRET_REFERENCE_PATTERN = re.compile(r"^(env|vercel):BUILD_SIGNALS_WEBHOOK_[A-Z0-9_]+$", re.IGNORECASE)
+
+
+def is_allowed_secret_reference(value: str) -> bool:
+    return bool(SECRET_REFERENCE_PATTERN.fullmatch(value.strip()))
+
+
+def validate_webhook_target_url(value: AnyUrl) -> AnyUrl:
+    """Reject targets that are obviously not a public HTTPS endpoint.
+
+    Hostnames are resolved and re-checked when a delivery is actually sent.
+    """
+    if value.scheme != "https":
+        raise ValueError("Webhook target URL must use https")
+    if value.username or value.password:
+        raise ValueError("Webhook target URL must not contain credentials")
+    host = (value.host or "").strip("[]").rstrip(".").lower()
+    if not host or host == "localhost" or host.endswith(".localhost"):
+        raise ValueError("Webhook target URL must be a public host")
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return value
+    if not address.is_global:
+        raise ValueError("Webhook target URL must be a public host")
+    return value
+
 
 WebhookStatus = Literal["active", "disabled"]
 WebhookDeliveryStatus = Literal["pending", "delivered", "failed"]
@@ -49,7 +82,17 @@ class WebhookSubscriptionCreate(BaseModel):
             return None
         if cleaned.startswith(("http://", "https://")):
             raise ValueError("Store webhook signing material as a secret reference, not a URL or raw value")
+        if not is_allowed_secret_reference(cleaned):
+            raise ValueError(
+                "Secret reference must look like env:BUILD_SIGNALS_WEBHOOK_<NAME> "
+                "or vercel:BUILD_SIGNALS_WEBHOOK_<NAME>"
+            )
         return cleaned
+
+    @field_validator("target_url")
+    @classmethod
+    def validate_target_url(cls, value: AnyUrl) -> AnyUrl:
+        return validate_webhook_target_url(value)
 
 
 class WebhookSubscriptionUpdate(BaseModel):
@@ -68,6 +111,11 @@ class WebhookSubscriptionUpdate(BaseModel):
     @classmethod
     def validate_secret_reference(cls, value: str | None) -> str | None:
         return WebhookSubscriptionCreate.validate_secret_reference(value)
+
+    @field_validator("target_url")
+    @classmethod
+    def validate_target_url(cls, value: AnyUrl | None) -> AnyUrl | None:
+        return validate_webhook_target_url(value) if value is not None else None
 
 
 class WebhookSubscriptionResponse(BaseModel):

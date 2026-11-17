@@ -19,7 +19,9 @@ router = APIRouter(tags=["pipeline"])
 
 class MoveStageRequest(BaseModel):
     stage: str = Field(..., min_length=1)
-    changed_by: str = Field(default="system", min_length=1)
+    # Accepted for older clients and ignored: who moved the deal comes from the
+    # session, not the request body.
+    changed_by: Optional[str] = None
 
 
 class PipelineEventResponse(BaseModel):
@@ -38,18 +40,25 @@ class PipelineEventResponse(BaseModel):
 @router.post(
     "/deals/{deal_id}/move-stage",
     response_model=PipelineEventResponse,
-    dependencies=[Depends(require_role(MemberRole.admin, MemberRole.editor))],
 )
 def move_stage(
     deal_id: str,
     payload: MoveStageRequest,
+    principal: Optional[dict] = Depends(require_role(MemberRole.admin, MemberRole.editor)),
     db: Session = Depends(get_db),
 ):
     deal = active_query(db.query(Deal), Deal).filter(Deal.id == deal_id).first()
     if not deal:
         raise HTTPException(status_code=404, detail="Deal not found.")
 
-    event = move_deal_stage(db, deal, payload.stage, changed_by=payload.changed_by)
+    user = principal["user"] if principal else None
+    event = move_deal_stage(
+        db,
+        deal,
+        payload.stage,
+        changed_by=user.email if user else "system",
+        actor_id=user.id if user else None,
+    )
     db.commit()
     db.refresh(event)
     return event

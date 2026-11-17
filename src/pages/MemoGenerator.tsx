@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Layout } from "@/components/Layout";
 import { useDeals } from "@/hooks/useDeals";
 import { useMemo as useDealMemo, useGenerateMemo, useUpdateMemo } from "@/hooks/useMemo";
@@ -10,6 +10,9 @@ import { useToast } from "@/hooks/use-toast";
 import type { Memo } from "@/types/memo";
 
 const fadeIn = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 } };
+
+// Stable identity while deals load, so effects depending on the list don't re-run every render.
+const NO_DEALS: never[] = [];
 
 const sections = [
   { key: 'executiveSummary', label: 'Executive Summary' },
@@ -26,7 +29,7 @@ type SectionKey = typeof sections[number]['key'];
 
 export default function MemoGenerator() {
   const { data: deals, isLoading: dealsLoading, error: dealsError, refetch: refetchDeals } = useDeals();
-  const dealList = deals ?? [];
+  const dealList = deals ?? NO_DEALS;
 
   const [selectedDealId, setSelectedDealId] = useState('');
   const [localMemo, setLocalMemo] = useState<Record<string, string>>({});
@@ -47,10 +50,21 @@ export default function MemoGenerator() {
   // Fetch memo from dedicated endpoint
   const { data: backendMemo, isLoading: memoLoading } = useDealMemo(selectedDealId);
 
-  // Seed local state from backend memo
+  // Drop the previous deal's memo when the selection changes. A deal with no
+  // memo returns 404 (backendMemo stays undefined), so without this reset the
+  // previous deal's text stayed on screen and "Save" wrote it to the new deal.
+  const seededDealRef = useRef<string | null>(null);
   useEffect(() => {
-    if (backendMemo) {
+    setLocalMemo({});
+    seededDealRef.current = null;
+  }, [selectedDealId]);
+
+  // Seed local state from the backend memo ONCE per deal, so a background
+  // refetch (e.g. window focus) does not wipe unsaved edits.
+  useEffect(() => {
+    if (backendMemo && seededDealRef.current !== selectedDealId) {
       setLocalMemo({ ...(backendMemo as unknown as Record<string, string>) });
+      seededDealRef.current = selectedDealId;
     }
   }, [backendMemo, selectedDealId]);
 

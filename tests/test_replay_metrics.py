@@ -1,7 +1,6 @@
 """JSON-only metric stubs: frequency, lead-time vs trailing baseline, reproducibility."""
 from __future__ import annotations
 
-import uuid
 from datetime import datetime, timezone
 
 import app.models  # noqa: F401
@@ -80,8 +79,11 @@ def _mem_session():
 
     from app.db import Base
 
+    # Plain "sqlite://" + StaticPool is a private in-memory database. The former
+    # "sqlite:///:memory:<hex>" URL is a relative *file* path and left a stray
+    # database in the working directory on every run.
     engine = create_engine(
-        f"sqlite:///:memory:{uuid.uuid4().hex}", connect_args={"check_same_thread": False},
+        "sqlite://", connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
     Base.metadata.create_all(bind=engine)

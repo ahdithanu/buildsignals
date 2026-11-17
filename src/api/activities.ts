@@ -1,7 +1,7 @@
 import { apiClient } from './client';
 import type { Activity, CreateActivityRequest } from '@/types/activity';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 function mapActivity(raw: any): Activity {
   const subject = raw.subject || '';
   const body = raw.body || '';
@@ -15,7 +15,7 @@ function mapActivity(raw: any): Activity {
     date: raw.created_at || '',
   };
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
+ 
 
 export const activitiesApi = {
   list: async (dealId: string): Promise<Activity[]> => {

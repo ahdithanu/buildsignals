@@ -36,7 +36,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
     // Also log to the browser console — devs debugging locally shouldn't
     // need a Sentry account to see the stack.
-    // eslint-disable-next-line no-console
+     
     console.error("[ErrorBoundary] Caught render error:", error, info.componentStack);
   }
 

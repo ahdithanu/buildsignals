@@ -158,7 +158,8 @@ def get_ai_insights(db: Session) -> list[dict[str, Any]]:
 
     # 2. Deals with no contacts
     deals_with_contacts_subq = (
-        db.query(Contact.deal_id).distinct().subquery()
+        # Active contacts only: a deal whose contacts are all soft-deleted has none.
+        active_query(db.query(Contact.deal_id), Contact).distinct().subquery()
     )
     no_contacts_query = active_query(db.query(Deal), Deal).filter(
         Deal.id.notin_(db.query(deals_with_contacts_subq.c.deal_id))

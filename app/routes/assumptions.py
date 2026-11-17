@@ -51,6 +51,8 @@ def update_assumptions(
     if deal.assumptions is None:
         # Create new assumptions from payload + defaults
         assumptions = DealAssumptions(deal_id=deal_id)
+        # Inherit the deal's tenant; the mixin default is the placeholder org.
+        assumptions.organization_id = deal.organization_id
         db.add(assumptions)
         db.flush()
         deal.assumptions = assumptions

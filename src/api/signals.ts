@@ -2,7 +2,7 @@ import { apiClient } from './client';
 import type { Signal, CreateSignalRequest } from '@/types/activity';
 import type { SignalConfidence, SignalImpact } from '@/types/common';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 export function mapSignal(raw: any): Signal {
   const severity = raw.severity || 0;
   let confidence: SignalConfidence = 'low';
@@ -26,7 +26,7 @@ export function mapSignal(raw: any): Signal {
     impact,
   };
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
+ 
 
 export const signalsApi = {
   list: async (skip = 0, limit = 50): Promise<Signal[]> => {

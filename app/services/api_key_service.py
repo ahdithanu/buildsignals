@@ -5,8 +5,10 @@ import json
 import secrets
 from datetime import datetime, timedelta, timezone
 
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.db import bind_session_org
 from app.models.api_key import OrganizationApiKey
 from app.schemas.organization import ApiKeyResponse
 from app.services.rate_limiter import PUBLIC_API_KEY_LIMIT, PUBLIC_API_KEY_WINDOW
@@ -109,8 +111,13 @@ def revoke_api_key(db: Session, *, api_key: OrganizationApiKey, actor_id: str) -
 
 def authenticate_api_key(db: Session, *, secret: str) -> OrganizationApiKey | None:
     now = datetime.now(timezone.utc)
+    key_hash = hash_api_key(secret)
+    if db.get_bind().dialect.name == "postgresql":
+        # No tenant is known yet. The api_key_hash_lookup policy exposes only
+        # the row matching this transaction-local hash (migration 20260928_0009).
+        db.execute(text("SELECT set_config('app.api_key_hash', :hash, true)"), {"hash": key_hash})
     api_key = db.query(OrganizationApiKey).filter(
-        OrganizationApiKey.key_hash == hash_api_key(secret),
+        OrganizationApiKey.key_hash == key_hash,
         OrganizationApiKey.revoked_at.is_(None),
     ).first()
     if api_key is None:
@@ -120,6 +127,9 @@ def authenticate_api_key(db: Session, *, secret: str) -> OrganizationApiKey | No
         expires_at = expires_at.replace(tzinfo=timezone.utc)
     if expires_at and expires_at <= now:
         return None
+    # The key is valid: everything else in this request, starting with the
+    # last_used_at update below, runs as the key's organization.
+    bind_session_org(db, api_key.organization_id)
     api_key.last_used_at = now
     db.add(api_key)
     db.commit()

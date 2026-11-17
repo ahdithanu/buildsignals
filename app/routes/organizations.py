@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
@@ -106,11 +106,11 @@ def list_my_organizations(
 @router.get("/{org_id}/members", response_model=list[MemberResponse])
 def list_members(
     org_id: str,
-    principal: dict = Depends(get_current_user),
+    # Any member can list (read-only), but only for the organization they are
+    # signed into, like every other route under /organizations/{org_id}.
+    principal: dict = Depends(require_role_of(*MemberRole, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
-    # Any member can list (read-only operation)
-    _ensure_membership(db, org_id=org_id, user_id=principal["user_id"])
 
     rows = (
         db.query(OrganizationMembership, User)
@@ -139,7 +139,7 @@ def list_members(
 def invite_member(
     org_id: str,
     payload: InviteMemberRequest,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     org = db.get(Organization, org_id)
@@ -199,7 +199,7 @@ def update_member_role(
     org_id: str,
     user_id: str,
     payload: UpdateMemberRequest,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     membership = _ensure_membership(db, org_id=org_id, user_id=user_id)
@@ -249,7 +249,7 @@ def update_member_role(
 def remove_member(
     org_id: str,
     user_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     membership = _ensure_membership(db, org_id=org_id, user_id=user_id)
@@ -287,7 +287,7 @@ def remove_member(
 @router.get("/{org_id}/api-keys", response_model=list[ApiKeyResponse])
 def list_api_keys(
     org_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     rows = (
@@ -311,7 +311,7 @@ def list_api_keys(
 def create_organization_api_key(
     org_id: str,
     payload: ApiKeyCreateRequest,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     if not db.get(Organization, org_id):
@@ -345,7 +345,7 @@ def create_organization_api_key(
 def revoke_organization_api_key(
     org_id: str,
     key_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     api_key = (
@@ -372,7 +372,7 @@ def revoke_organization_api_key(
 def get_organization_api_key_usage(
     org_id: str,
     key_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     api_key = (
@@ -392,7 +392,7 @@ def get_organization_api_key_usage(
 def rebuild_organization_api_key_usage_rollups(
     org_id: str,
     key_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     api_key = (
@@ -417,7 +417,7 @@ def rebuild_organization_api_key_usage_rollups(
 @router.get("/{org_id}/webhook-subscriptions", response_model=list[WebhookSubscriptionResponse])
 def list_webhook_subscriptions(
     org_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     if not db.get(Organization, org_id):
@@ -434,7 +434,7 @@ def list_webhook_subscriptions(
 def create_webhook_subscription(
     org_id: str,
     payload: WebhookSubscriptionCreate,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     if not db.get(Organization, org_id):
@@ -452,7 +452,7 @@ def update_webhook_subscription(
     org_id: str,
     subscription_id: str,
     payload: WebhookSubscriptionUpdate,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     if not db.get(Organization, org_id):
@@ -474,10 +474,10 @@ def list_webhook_deliveries(
     queue_status: str | None = None,
     event_type: str | None = None,
     event_id: str | None = None,
-    limit: int = 50,
-    skip: int = 0,
+    limit: int = Query(50, ge=1),
+    skip: int = Query(0, ge=0),
     max_attempts: int = 8,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     if not db.get(Organization, org_id):
@@ -532,7 +532,7 @@ def list_webhook_deliveries(
 @router.get("/{org_id}/webhook-delivery-summary", response_model=WebhookDeliverySummaryResponse)
 def get_webhook_delivery_summary(
     org_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     if not db.get(Organization, org_id):
@@ -544,7 +544,7 @@ def get_webhook_delivery_summary(
 def get_webhook_queue_snapshot(
     org_id: str,
     max_attempts: int = 8,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     if not db.get(Organization, org_id):
@@ -558,8 +558,8 @@ def get_webhook_queue_snapshot(
 @router.get("/{org_id}/webhook-dead-letters", response_model=list[WebhookDeliveryResponse])
 def list_webhook_dead_letters(
     org_id: str,
-    limit: int = 50,
-    skip: int = 0,
+    limit: int = Query(50, ge=1),
+    skip: int = Query(0, ge=0),
     principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
@@ -572,7 +572,7 @@ def list_webhook_dead_letters(
 def create_webhook_test_event(
     org_id: str,
     payload: WebhookTestEventRequest,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     if not db.get(Organization, org_id):
@@ -614,7 +614,7 @@ def create_webhook_test_event(
 def attempt_organization_webhook_delivery(
     org_id: str,
     delivery_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     delivery = (
@@ -647,7 +647,7 @@ def attempt_organization_webhook_delivery(
 def replay_organization_webhook_delivery(
     org_id: str,
     delivery_id: str,
-    principal: dict = Depends(require_role_of(MemberRole.admin)),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     replayed = replay_webhook_delivery(db, organization_id=org_id, delivery_id=delivery_id)
@@ -723,9 +723,14 @@ def switch_org(
             detail="Not a member of that organization",
         )
 
+    # Carry the user's current token_version: tokens minted with the default 0
+    # are rejected by /auth/refresh once the user has ever logged out everywhere
+    # or reset a password, which silently signed them out after switching org.
+    token_version = principal["user"].token_version
     token = create_access_token(
         user_id=principal["user_id"],
         org_id=payload.organization_id,
+        token_version=token_version,
     )
     # Rotate the refresh cookie so a silent refresh can't throw the user
     # back to the previous org.
@@ -733,6 +738,7 @@ def switch_org(
         response,
         user_id=principal["user_id"],
         org_id=payload.organization_id,
+        token_version=token_version,
     )
     return TokenResponse(
         access_token=token,

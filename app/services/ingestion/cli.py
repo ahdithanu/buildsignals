@@ -1300,9 +1300,5 @@ def main(argv: list[str] | None = None) -> int:
         db.close()
 
 
-def _latest_checkpoint(db, source_id: str) -> dict | None:
-    return resolve_resume_checkpoint(db, source_id)
-
-
 if __name__ == "__main__":
     raise SystemExit(main())

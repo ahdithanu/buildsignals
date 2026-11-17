@@ -1,7 +1,7 @@
 import { apiClient } from './client';
 import type { Memo, UpdateMemoRequest } from '@/types/memo';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 
 /** Parse markdown content into memo sections by looking for ## headings */
 export function mapMemo(raw: any): Memo {
@@ -91,7 +91,7 @@ function unmapMemoUpdate(data: UpdateMemoRequest): Record<string, string> {
   };
 }
 
-/* eslint-enable @typescript-eslint/no-explicit-any */
+ 
 
 export const memosApi = {
   get: async (dealId: string): Promise<Memo> => {

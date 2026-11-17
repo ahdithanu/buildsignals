@@ -26,6 +26,7 @@ from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session
 
 from app.db import get_db
+from app.models.organization_membership import OrganizationMembership
 from app.models.password_reset_token import PasswordResetToken
 from app.models.user import User
 from app.services.account_lockout import lockout
@@ -95,6 +96,23 @@ def _utcnow() -> datetime:
 
 def _hash_token(plaintext: str) -> str:
     return hashlib.sha256(plaintext.encode("utf-8")).hexdigest()
+
+
+def _audit_org_id(db: Session, user_id: str) -> str | None:
+    """Organization a reset is audited under: the one login would pick.
+
+    These endpoints are unauthenticated, so the request context is the
+    bootstrap organization. Filing the row there would hide it from the
+    user's own organization admins. None (no membership) keeps the
+    log_change default.
+    """
+    membership = (
+        db.query(OrganizationMembership)
+        .filter(OrganizationMembership.user_id == user_id)
+        .order_by(OrganizationMembership.is_default.desc(), OrganizationMembership.joined_at.asc())
+        .first()
+    )
+    return membership.organization_id if membership else None
 
 
 def _app_base_url() -> str:
@@ -183,6 +201,7 @@ def forgot_password(
             user.id,
             "password_reset_requested",
             actor_id=user.id,
+            organization_id=_audit_org_id(db, user.id),
             new_values={"ip": ip},
         )
         db.commit()
@@ -284,6 +303,7 @@ def reset_password(
         user.id,
         "password_reset_completed",
         actor_id=user.id,
+        organization_id=_audit_org_id(db, user.id),
     )
     db.commit()
 

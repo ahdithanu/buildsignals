@@ -58,8 +58,13 @@ def move_deal_stage(
     deal: Deal,
     new_stage: str,
     changed_by: str = "system",
+    actor_id: str | None = None,
 ) -> PipelineEvent:
     """Validate transition, update deal, create PipelineEvent + system activity log.
+
+    ``changed_by`` is a display label. ``actor_id`` is the audit actor and must be
+    a real ``users.id`` or None for system-generated moves: audit_logs.actor_id is
+    a foreign key, so a label such as "system" fails the insert on PostgreSQL.
 
     Returns the created PipelineEvent.
     """
@@ -102,7 +107,7 @@ def move_deal_stage(
     activity.organization_id = deal.organization_id
     db.add(activity)
 
-    log_change(db, "deal", deal.id, "stage_change", old_values={"status": old_stage}, new_values={"status": new_stage}, actor_id=changed_by)
+    log_change(db, "deal", deal.id, "stage_change", old_values={"status": old_stage}, new_values={"status": new_stage}, actor_id=actor_id)
 
     db.flush()
     return event

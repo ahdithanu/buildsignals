@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from typing import Any, Iterable, Optional
 
-from sqlalchemy import func, or_, select, union_all
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session, joinedload
 
 from app.models.contact import Contact
@@ -1313,34 +1313,3 @@ def _contact_excerpt(contact: Contact) -> str:
     return " | ".join(parts)
 
 
-def count_opportunity_connected_entities(db: Session, opportunity_id: str) -> int:
-    root_ids = [
-        link.entity_id
-        for link in active_query(db.query(GraphEntityLink), GraphEntityLink).filter(
-            GraphEntityLink.record_type == "deal",
-            GraphEntityLink.record_id == opportunity_id,
-        ).all()
-    ]
-    if not root_ids:
-        return 0
-
-    source_rows = (
-        select(GraphRelationship.target_entity_id.label("entity_id"))
-        .where(
-            GraphRelationship.is_current.is_(True),
-            GraphRelationship.source_entity_id.in_(root_ids),
-        )
-    )
-    target_rows = (
-        select(GraphRelationship.source_entity_id.label("entity_id"))
-        .where(
-            GraphRelationship.is_current.is_(True),
-            GraphRelationship.target_entity_id.in_(root_ids),
-        )
-    )
-    unioned = union_all(source_rows, target_rows).subquery()
-    return (
-        db.query(func.count(func.distinct(unioned.c.entity_id)))
-        .scalar()
-        or 0
-    )

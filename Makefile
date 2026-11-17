@@ -6,7 +6,7 @@ agent-status:
 	$(PYTHON) scripts/agent_status.py
 
 bench:
-	python eval/bench.py
+	$(PYTHON) eval/bench.py
 
 fallback-demo:
-	python eval/fallback_demo.py
+	$(PYTHON) eval/fallback_demo.py

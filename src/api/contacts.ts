@@ -1,7 +1,7 @@
 import { apiClient } from './client';
 import type { Contact, CreateContactRequest, UpdateContactRequest, FollowUp } from '@/types/contact';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 function mapContact(raw: any): Contact {
   return {
     id: raw.id || '',
@@ -28,7 +28,7 @@ function mapFollowUp(raw: any): FollowUp {
     completed: raw.completed || false,
   };
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
+ 
 
 export const contactsApi = {
   list: async (dealId: string): Promise<Contact[]> => {

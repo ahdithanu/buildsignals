@@ -237,7 +237,6 @@ Offline verification (no provider calls):
 
 ```bash
 OPENROUTER_API_KEY= python -m pytest -q
-OPENROUTER_API_KEY= python -m pytest -m "not requires_db" -q
 OPENROUTER_API_KEY= python -m pytest tests/test_llm_client.py tests/test_benchmark_harness.py tests/test_scoring_rubric.py tests/test_openrouter_route_failures.py -q
 npm run typecheck
 npm test

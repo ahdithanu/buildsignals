@@ -29,6 +29,11 @@ def _fmt_float(value: float | None, decimals: int = 2) -> str:
     return f"{value:.{decimals}f}"
 
 
+def _fmt_multiple(value: float | None) -> str:
+    """Format a ratio such as DSCR as ``1.25x``; missing values stay ``N/A`` (not ``N/Ax``)."""
+    return "N/A" if value is None else f"{_fmt_float(value)}x"
+
+
 def _recommendation(score: float | None) -> str:
     if score is None:
         return "Not available (deal has not been scored)"
@@ -84,10 +89,10 @@ def generate_memo_content(deal: Deal) -> str:
         lines.append(f"- **Purchase Price:** {_fmt_currency(outputs.total_project_cost)}")
         lines.append(f"- **NOI:** {_fmt_currency(outputs.noi)}")
         lines.append(f"- **Cap Rate:** {_fmt_pct(outputs.cap_rate)}")
-        lines.append(f"- **DSCR:** {_fmt_float(outputs.dscr)}x")
+        lines.append(f"- **DSCR:** {_fmt_multiple(outputs.dscr)}")
         lines.append(f"- **Cash-on-Cash Return:** {_fmt_pct(outputs.cash_on_cash)}")
         lines.append(f"- **IRR:** {_fmt_pct(outputs.irr)}")
-        lines.append(f"- **Equity Multiple:** {_fmt_float(outputs.equity_multiple)}x")
+        lines.append(f"- **Equity Multiple:** {_fmt_multiple(outputs.equity_multiple)}")
         lines.append(f"- **Net Cash Flow:** {_fmt_currency(outputs.net_cash_flow)}")
         lines.append(f"- **Exit Value:** {_fmt_currency(outputs.exit_value)}")
         lines.append(f"- **Profit:** {_fmt_currency(outputs.profit)}")

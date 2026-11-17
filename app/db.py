@@ -73,8 +73,29 @@ def _set_rls_org(session, transaction, connection):  # noqa: ARG001
 
     connection.execute(
         text("SELECT set_config('app.current_org', :org, true)"),
-        {"org": get_org_id()},
+        {"org": session.info.get(_SESSION_ORG_KEY) or get_org_id()},
     )
+
+
+_SESSION_ORG_KEY = "rls_org_id"
+
+
+def bind_session_org(session: Session, organization_id: str) -> None:
+    """Run the rest of this session as ``organization_id``.
+
+    For requests whose tenant is established by a database lookup rather than
+    a JWT (API keys). The request ContextVar cannot be used: FastAPI runs each
+    sync dependency and endpoint in its own context copy, so a value set while
+    authenticating would not reach the endpoint. The session is shared by both.
+
+    Applies to the transaction already open and to every later one.
+    """
+    session.info[_SESSION_ORG_KEY] = organization_id
+    if session.get_bind().dialect.name == "postgresql":
+        session.execute(
+            text("SELECT set_config('app.current_org', :org, true)"),
+            {"org": organization_id},
+        )
 
 
 def get_db():

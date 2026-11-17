@@ -58,7 +58,9 @@ def score_deal_vs_box(deal: Deal, box: BuyBox, deal_irr: Optional[float] = None)
         deal_tokens = {_normalize(deal.city), _normalize(deal.state)}
         deal_combo = _normalize(f"{deal.city} {deal.state}")
         for loc in box_locs:
-            if loc in deal_tokens or loc == deal_combo or loc in deal_combo:
+            # Exact city, state, or "city state" only. A substring test here made
+            # short locations match unrelated markets ("in" ⊂ "austin tx").
+            if loc in deal_tokens or loc == deal_combo:
                 points += 1
                 break
 

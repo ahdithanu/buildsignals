@@ -12,9 +12,12 @@ import type { Assumptions } from "@/types/assumptions";
 
 const fadeIn = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 } };
 
+// Stable identity while deals load, so effects depending on the list don't re-run every render.
+const NO_DEALS: never[] = [];
+
 export default function Underwriting() {
   const { data: deals, isLoading: dealsLoading, error: dealsError, refetch: refetchDeals } = useDeals();
-  const dealList = deals ?? [];
+  const dealList = deals ?? NO_DEALS;
 
   const [selectedDealId, setSelectedDealId] = useState('');
 
@@ -38,6 +41,13 @@ export default function Underwriting() {
   // refetch (e.g. window focus), silently wiping the user's unsaved slider
   // edits. The ref makes it seed only when the selected deal actually changes.
   const seededDealRef = useRef<string | null>(null);
+  // Clear the previous deal's values on selection change. A deal with no saved
+  // assumptions returns 404, so without this the sliders kept the previous
+  // deal's numbers and Save/Recalculate wrote them to the newly selected deal.
+  useEffect(() => {
+    setLocalAssumptions({});
+    seededDealRef.current = null;
+  }, [selectedDealId]);
   useEffect(() => {
     if (backendAssumptions && seededDealRef.current !== selectedDealId) {
       setLocalAssumptions({ ...backendAssumptions });

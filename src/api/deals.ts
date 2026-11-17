@@ -21,7 +21,7 @@ function financialOutput(value: unknown, multiplier = 1): number | null {
   return Number.isFinite(result) ? result : null;
 }
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 export function mapDeal(raw: any): Deal {
   const status = mapStatus(raw.status);
   const outputs = raw.outputs || {};
@@ -84,7 +84,7 @@ export function mapDeal(raw: any): Deal {
     subscores: null,
   };
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
+ 
 
 /** Build the backend request body from a frontend CreateDealRequest-like input */
 function buildCreateBody(data: CreateDealRequest): Record<string, unknown> {

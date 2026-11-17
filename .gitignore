@@ -58,3 +58,8 @@ htmlcov/
 eval/results.csv
 eval/results.md
 eval/results_full.jsonl
+
+# Local release-harness state and accidental SQLite files from a
+# "sqlite:///:memory:<id>" URL (a relative file path, not an in-memory DB).
+.release/
+:memory:*

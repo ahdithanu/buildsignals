@@ -21,6 +21,7 @@ import {
 } from "@/api/organizations";
 import type { MemberRole } from "@/types/auth";
 import { ApiError } from "@/api/client";
+import { queryKeys } from "@/lib/queryKeys";
 import { Users, UserPlus, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -62,13 +63,15 @@ export default function Team() {
   const [inviteRole, setInviteRole] = useState<MemberRole>("editor");
 
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ["org-members", orgId],
+    // Same key as useOrganizationMembers, so invite/role/remove here also
+    // refresh the assignee lists on the parcel and acquisition screens.
+    queryKey: queryKeys.organizations.members(orgId),
     queryFn: () => organizationsApi.listMembers(orgId),
     enabled: !!orgId,
   });
 
   const invalidate = () =>
-    queryClient.invalidateQueries({ queryKey: ["org-members", orgId] });
+    queryClient.invalidateQueries({ queryKey: queryKeys.organizations.members(orgId) });
 
   const inviteMutation = useMutation({
     mutationFn: () =>

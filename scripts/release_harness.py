@@ -216,10 +216,6 @@ def assert_read_only(method: str, authorized_mutation: bool) -> None:
         raise PermissionError("mutating adapter call refused without --allow-mutations")
 
 
-def command_signature(command_name: str) -> str:
-    return json.dumps(SUPPORTED_LOCAL_COMMANDS[command_name], separators=(",", ":"))
-
-
 def repair_signature(executor: str, task: str) -> str:
     if executor == "codex-local-repair":
         return json.dumps({"executor": executor, "task": task}, separators=(",", ":"))

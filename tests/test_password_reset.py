@@ -220,3 +220,46 @@ def test_reset_bumps_token_version_revoking_refresh(client, mock_send):
     client.cookies.set(REFRESH_COOKIE_NAME, original_refresh, path="/auth")
     refreshed = client.post("/auth/refresh")
     assert refreshed.status_code == 401
+
+
+# ── audit trail ──────────────────────────────────────────────────────────
+
+
+def _reset_audit_orgs(db, action):
+    from app.models.audit_log import AuditLog
+
+    return [row.organization_id for row in db.query(AuditLog).filter(AuditLog.action == action)]
+
+
+def test_reset_audit_rows_are_filed_under_the_users_organization(client, mock_send, db):
+    org_id = _register(client).json()["organization_id"]
+
+    assert client.post("/auth/password/forgot", json={"email": REGISTER["email"]}).status_code == 204
+    token = _extract_token(mock_send.call_args)
+    r = client.post("/auth/password/reset", json={"token": token, "new_password": NEW_PW})
+    assert r.status_code == 204, r.text
+
+    assert _reset_audit_orgs(db, "password_reset_requested") == [org_id]
+    assert _reset_audit_orgs(db, "password_reset_completed") == [org_id]
+
+
+def test_reset_audit_rows_use_the_default_membership(client, mock_send, db):
+    from app.models.organization import Organization
+    from app.models.organization_membership import MemberRole, OrganizationMembership
+    from app.models.user import User
+
+    first_org_id = _register(client).json()["organization_id"]
+    user = db.query(User).filter(User.email == REGISTER["email"]).one()
+    db.query(OrganizationMembership).filter_by(user_id=user.id).update({"is_default": False})
+    second = Organization(name="Second Co", slug="second-co")
+    db.add(second)
+    db.flush()
+    db.add(OrganizationMembership(
+        user_id=user.id, organization_id=second.id, role=MemberRole.viewer, is_default=True,
+    ))
+    db.commit()
+    assert second.id != first_org_id
+
+    client.post("/auth/password/forgot", json={"email": REGISTER["email"]})
+
+    assert _reset_audit_orgs(db, "password_reset_requested") == [second.id]

@@ -2,7 +2,7 @@ import { apiClient } from './client';
 import type { Assumptions } from '@/types/assumptions';
 import type { UnderwritingOutputs } from '@/types/outputs';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 
 /** Map backend snake_case assumptions to frontend camelCase */
 export function mapAssumptions(raw: any): Assumptions {
@@ -85,7 +85,7 @@ function mapOutputs(raw: any): UnderwritingOutputs {
   };
 }
 
-/* eslint-enable @typescript-eslint/no-explicit-any */
+ 
 
 export const assumptionsApi = {
   get: async (dealId: string): Promise<Assumptions> => {

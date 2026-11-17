@@ -12,6 +12,16 @@ Organization admins can configure webhook subscriptions with:
 - An optional secret reference, such as `vercel:BUILD_SIGNALS_WEBHOOK_SECRET`.
 - Active or disabled status.
 
+Safety rules enforced by the API and again at delivery time:
+
+- Target URLs must be `https`, carry no embedded credentials, and resolve only to public addresses. The worker
+  connects to the address it validated and does not follow redirects.
+- Secret references must be `env:BUILD_SIGNALS_WEBHOOK_<NAME>` or `vercel:BUILD_SIGNALS_WEBHOOK_<NAME>`. References
+  to any other environment variable are rejected and never resolved.
+- If a subscription has a secret reference that cannot be resolved, the delivery is not sent. It records an error,
+  retries on the normal schedule and dead-letters after the attempt limit. Payloads are never sent unsigned in
+  place of signed.
+
 Supported event types:
 
 - `deal.created`

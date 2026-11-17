@@ -20,7 +20,8 @@ def review_export_context(db: Session, deal_id: str) -> dict:
     ).order_by(DiligenceReview.created_at.desc(), DiligenceReview.id.desc()).limit(limit + 1).all()
     items = []
     for row in rows[:limit]:
-        evidence = row.snapshot.get("evidence", {})
+        snapshot = row.snapshot if isinstance(row.snapshot, dict) else {}
+        evidence = snapshot.get("evidence", {})
         text = evidence.get("text")
         if not isinstance(text, str) or hashlib.sha256(text.encode()).hexdigest() != evidence.get("text_sha256"):
             raise ValueError("Reviewed evidence integrity check failed")

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
 from sqlalchemy import func
@@ -14,25 +13,6 @@ def _date_bucket(value: datetime) -> date:
     if value.tzinfo is None:
         value = value.replace(tzinfo=timezone.utc)
     return value.astimezone(timezone.utc).date()
-
-
-@dataclass(frozen=True)
-class AiUsageAccumulator:
-    organization_id: str
-    usage_date: date
-    workflow: str
-    model: str
-    prompt_version: str
-    run_ids: set[str]
-    total_results: int = 0
-    known_cost_results: int = 0
-    known_token_results: int = 0
-    known_latency_results: int = 0
-    total_tokens_input: int | None = None
-    total_tokens_output: int | None = None
-    total_latency_ms: float | None = None
-    total_cost_usd: float | None = None
-    last_run_at: datetime | None = None
 
 
 def _add_optional_number(current: int | float | None, value: int | float | None) -> int | float | None:

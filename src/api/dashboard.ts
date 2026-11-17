@@ -4,7 +4,7 @@ import type { Signal } from '@/types/activity';
 import { mapSignal } from './signals';
 import { stageLabels } from '@/lib/formatters';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 
 function mapKpis(raw: any): DashboardKpis {
   return {
@@ -60,7 +60,7 @@ function mapAiInsight(raw: any): AiInsight {
   };
 }
 
-/* eslint-enable @typescript-eslint/no-explicit-any */
+ 
 
 export const dashboardApi = {
   getKpis: async (): Promise<DashboardKpis> => {

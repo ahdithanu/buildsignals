@@ -153,7 +153,10 @@ def search_graph_entities(
     limit: int = Query(20, ge=1, le=50),
     db: Session = Depends(get_db),
 ):
-    entity_type_enum = GraphEntityType(entity_type) if entity_type else None
+    try:
+        entity_type_enum = GraphEntityType(entity_type) if entity_type else None
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Unknown entity_type") from None
     return [
         GraphEntitySearchResponse(
             **GraphEntityResponse.model_validate(entity).model_dump(),
