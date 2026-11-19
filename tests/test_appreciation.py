@@ -125,8 +125,10 @@ def test_appreciation_service_enabled_withholds_projection_without_backtest(monk
     from app import config
 
     monkeypatch.setattr(config, "APPRECIATION_OUTLOOK_ENABLED", True)
-    snapshot = {"metros": [{"hpi": {2023: 100.0, 2025: 112.0}}]}
-    out = areas.appreciation(None, "36100", snapshot=snapshot)
+    # A single-vintage panel has no disjoint window. Passed as `history` so this
+    # is deterministic regardless of whether a real ladder artifact is packaged.
+    single_vintage = {"metros": [{"hpi": {2023: 100.0, 2025: 112.0}}]}
+    out = areas.appreciation(None, "36100", history=single_vintage)
     assert out["status"] == "insufficient_history"
     assert out["calibration"]["status"] == "insufficient_history"
     assert out["projection"]["status"] == "research_preview"   # still no forecast

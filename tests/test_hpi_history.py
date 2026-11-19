@@ -77,3 +77,18 @@ def test_load_history_snapshot_fails_closed_on_hash_mismatch(tmp_path):
     art, man = _write_artifact(tmp_path, payload)
     art.write_bytes(art.read_bytes() + b" ")  # tamper after the manifest was written
     assert hist.load_history_snapshot(art, man) is None
+
+
+def test_packaged_history_artifact_loads_and_feeds_an_evaluable_panel():
+    """The committed real FHFA ladder wires through to the gate. Asserts the panel
+    is evaluable, not a specific correlation (that is data, reported in docs)."""
+    from app.services import appreciation
+
+    snapshot = hist.load_history_snapshot()
+    if snapshot is None:
+        return  # artifact not packaged in this environment; nothing to assert
+    assert len(snapshot["metros"]) >= 100
+    report = appreciation.backtest(appreciation.observations_from_snapshot(snapshot))
+    assert report["observation_count"] > appreciation.MIN_OBSERVATIONS_PER_HORIZON
+    assert report["status"] in ("calibrated", "insufficient_history")
+    assert any(h["horizon_years"] == 2 for h in report["horizons"])

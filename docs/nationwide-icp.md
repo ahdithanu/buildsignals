@@ -162,13 +162,27 @@ touching the live ranking**.
   them. (Backward compatible: ≤3 vintages still give ≤1 observation.)
 - `investment_areas.appreciation` prefers the packaged history panel when present,
   else falls back to the single live snapshot (→ `insufficient_history`).
-- **The history artifact is absent by default**, so production stays dark and
-  honest. Packaging it is a separate, **gated** read-only FHFA capture:
-  `scripts/build_hpi_history_reference.py --capture-official` (written, NOT run).
-- Honesty held: more history only makes the gate *evaluable*. If the panel's rank
-  correlation misses `MIN_RANK_CORRELATION`, the gate stays shut — thresholds are
-  not tuned to force a pass. Even calibrated, the outlook serves a signal-band
-  distribution, never a single predicted return.
+- The history artifact is now **packaged** from the gated read-only FHFA capture
+  (`scripts/build_hpi_history_reference.py --capture-official`): 410 metros,
+  vintages 2009→2025 by 2, `app/data/hpi-history-reference.json` (hash-bound).
+
+**Actual backtest result (packaged ladder).** 1,640 non-overlapping observations
+at horizon 2yr (4 per metro — as-of 2011/2015/2019/2023): **rank correlation
+0.532**, tercile lift **0.105** (top-signal-third metros realized ~10.5pp more
+2-year-forward HPI growth than the bottom third). The gate **clears**
+(`MIN_RANK_CORRELATION = 0.2`). Thresholds were not tuned — this is the first run.
+
+What that does and does NOT mean:
+- It confirms the ranking's 2-year HPI momentum signal has genuine *forward*
+  association with metro home-price appreciation out of sample (price persistence).
+- It is NOT an expected investment return, nor parcel/retail return. HPI forward
+  growth ≠ realized acquisition return.
+- The four as-of cohorts are pooled; even non-overlapping, metros co-move within a
+  cohort and 2009–2023 was a momentum-friendly regime, so the effective
+  independent N is smaller than 1,640 and out-of-regime behavior is untested.
+- Even calibrated, the layer **still serves no number**: `appreciation_outlook`
+  returns `status: "research"` with a note that a signal-band *distribution* is the
+  next step, and the layer is flag-gated OFF, so default production is unchanged.
 
 Tests: `tests/test_hpi_history.py` (ladder, parser complete-quarter/year filter,
 snapshot ≥3-vintage rule, hash-bound loader + absent→None + tamper→None);
@@ -191,14 +205,15 @@ Model growth and coverage growth are one surface.
   projection and reports `insufficient_history` until multi-vintage HPI history
   clears the skill bar. No projection is served from the single-vintage reference.
 - ✅ **Multi-vintage HPI backtest panel (non-overlapping)** — increment 5 above.
-  The ladder parser, non-overlap tiling and hash-bound loader are built and
-  fixture-tested; the real history artifact is NOT yet packaged, so the gate still
-  reports `insufficient_history` in production until the gated FHFA capture runs.
-- Next: run the gated `build_hpi_history_reference.py` capture to package the real
-  ladder, read the actual rank correlation per as-of cohort, and — only if the
-  gate genuinely clears — render the realized forward-return distribution for a
-  signal band, never a single predicted return.
+  Built, fixture-tested, and the real FHFA ladder (410 metros, 2009→2025) is
+  packaged. The gate **clears** (rank corr 0.532, lift 0.105, 1,640 obs).
+- Next (now warranted, because the gate cleared): render the realized
+  forward-return **distribution for a signal band** — never a single predicted
+  return — behind the existing flag, with the cohort/regime caveats on the face of
+  it. Also worth doing: report rank correlation **per as-of cohort** (not just
+  pooled) so a single momentum-friendly regime cannot carry the result, and
+  consider restricting the panel to one observation per metro per non-overlapping
+  stride if cross-cohort dependence proves material.
 
-Not pushed / not merged / not deployed. No source activation or migration. The
-history capture is written but unrun — packaging real HPI history needs separate
-approval.
+Not merged / not deployed; the layer is flag-gated OFF. The real HPI history
+capture was run read-only against the official FHFA host with approval.

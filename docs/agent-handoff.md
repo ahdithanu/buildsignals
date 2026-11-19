@@ -9,14 +9,20 @@ artifact is packaged — the default). `appreciation.observations_from_snapshot`
 now tiles windows NON-OVERLAPPING (step past t2) so the panel is not
 autocorrelated; `investment_areas.appreciation(…, history=)` prefers the packaged
 ladder, else falls back to the single live snapshot (insufficient_history).
-`scripts/build_hpi_history_reference.py --capture-official` is the gated real FHFA
-capture — WRITTEN BUT NOT RUN; the history artifact is absent, so production stays
-`insufficient_history`. Live ranking untouched: `investment_inputs.py` /
-`investment_model.py` / the 2025 reference unchanged, `test_investment_reference`
-green. Verified: `test_hpi_history.py` + extended `test_appreciation.py`; broader
-investment suite 93 passed, ruff clean. Not committed / pushed / merged. Next:
-run the gated capture (separate approval), read actual per-cohort rank
-correlation, render a signal-band distribution only if the gate genuinely clears.
+The gated FHFA capture (`scripts/build_hpi_history_reference.py --capture-official`)
+was RUN with approval (read-only, official host): `app/data/hpi-history-reference.json`
+packaged — 410 metros, vintages 2009→2025. **Actual gate result: CALIBRATED** —
+1,640 non-overlapping obs at horizon 2yr, rank corr 0.532, tercile lift 0.105
+(not tuned). Caveats: HPI forward growth ≠ investment/parcel return; 4 pooled
+as-of cohorts in a momentum-friendly regime, effective N < 1,640. Even calibrated
+the layer serves NO number (status "research", distribution not yet built) and is
+flag-gated OFF, so default production is unchanged. Live ranking untouched
+(`investment_inputs`/`investment_model`/2025 reference unchanged,
+`test_investment_reference` green). Verified: `test_hpi_history.py` (incl. packaged-
+artifact guard) + extended `test_appreciation.py`; investment suite green, ruff
+clean. Committed `90a37c4` (code) + artifact commit. Not pushed / not merged.
+Next (warranted now): render the signal-band distribution behind the flag; report
+rank corr per as-of cohort, not just pooled.
 
 ## November18: Nationwide ICP track (branch codex/nationwide-icp, PR #287)
 
