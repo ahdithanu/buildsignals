@@ -139,6 +139,42 @@ Tests: `tests/test_appreciation.py` (rank correlation, calibrated-only-with-skil
 three-vintage requirement, insufficient on single vintage, disabled-by-default,
 enabled-withholds-projection), panel (+1: gate shown enabled / hidden disabled).
 
+## Increment 5 (this change) — multi-vintage HPI backtest panel
+
+Increment 4 built the gate but had nothing to feed it: the live reference holds a
+single HPI vintage pair. This increment packages the backtest input **without
+touching the live ranking**.
+
+- The 2025 reference pipeline is hash-bound (`investment_reference.code_version`
+  digests `investment_inputs.py` + `investment_model.py`) and its snapshot schema
+  fixes HPI to `{2023, 2025}`. So the ladder lives in a **separate, self-contained
+  `app/services/hpi_history.py`** — a vintage-generic FHFA HPI parser, a snapshot
+  builder, and a hash-bound loader. Nothing the ranking reads changed; the 2025
+  reference still loads byte-identically (`test_investment_reference` green).
+- `hpi_history` packages a 2-year vintage **ladder** (…2019, 2021, 2023, 2025).
+  Two-year spacing is deliberate: it is one as-of shift of the *exact* 2-year
+  momentum signal (`hpi[y]/hpi[y-2]-1`) the ranking uses, so the backtest
+  validates the live signal, not a proxy.
+- `appreciation.observations_from_snapshot` now tiles windows **non-overlapping**:
+  after a `(t0,t1,t2)` observation the next starts at `t2`, so no return interval
+  is reused. Overlapping windows would autocorrelate the panel and overstate its
+  effective N; non-overlap keeps observations independent at the cost of fewer of
+  them. (Backward compatible: ≤3 vintages still give ≤1 observation.)
+- `investment_areas.appreciation` prefers the packaged history panel when present,
+  else falls back to the single live snapshot (→ `insufficient_history`).
+- **The history artifact is absent by default**, so production stays dark and
+  honest. Packaging it is a separate, **gated** read-only FHFA capture:
+  `scripts/build_hpi_history_reference.py --capture-official` (written, NOT run).
+- Honesty held: more history only makes the gate *evaluable*. If the panel's rank
+  correlation misses `MIN_RANK_CORRELATION`, the gate stays shut — thresholds are
+  not tuned to force a pass. Even calibrated, the outlook serves a signal-band
+  distribution, never a single predicted return.
+
+Tests: `tests/test_hpi_history.py` (ladder, parser complete-quarter/year filter,
+snapshot ≥3-vintage rule, hash-bound loader + absent→None + tamper→None);
+`tests/test_appreciation.py` (+non-overlap tiling, +history panel calibrates only
+with out-of-sample skill, +wrapper uses history yet still withholds the forecast).
+
 ## Coverage registry = the anti-silo backbone
 
 `metro_coverage()` + `has_local_evidence` is the seed of the shared registry: adding
@@ -154,8 +190,15 @@ Model growth and coverage growth are one surface.
   built and ships dark behind `APPRECIATION_OUTLOOK_ENABLED`; it withholds any
   projection and reports `insufficient_history` until multi-vintage HPI history
   clears the skill bar. No projection is served from the single-vintage reference.
-- Next: package multi-vintage HPI history so the backtest has disjoint windows,
-  then (only if it calibrates) render the realized forward-return distribution for
-  a signal band — never a single predicted return.
+- ✅ **Multi-vintage HPI backtest panel (non-overlapping)** — increment 5 above.
+  The ladder parser, non-overlap tiling and hash-bound loader are built and
+  fixture-tested; the real history artifact is NOT yet packaged, so the gate still
+  reports `insufficient_history` in production until the gated FHFA capture runs.
+- Next: run the gated `build_hpi_history_reference.py` capture to package the real
+  ladder, read the actual rank correlation per as-of cohort, and — only if the
+  gate genuinely clears — render the realized forward-return distribution for a
+  signal band, never a single predicted return.
 
-Not pushed / not merged / not deployed. No source activation or migration.
+Not pushed / not merged / not deployed. No source activation or migration. The
+history capture is written but unrun — packaging real HPI history needs separate
+approval.

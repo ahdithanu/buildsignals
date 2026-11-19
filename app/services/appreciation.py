@@ -11,12 +11,14 @@ This module is that proof gate, not a forecast generator:
     ever returns a projection once the panel clears the skill bar.
 
 The packaged 2025 reference holds a single HPI vintage pair per metro (2023 &
-2025) — that pair IS the momentum signal, so there is no disjoint forward window
-to backtest. The outlook is therefore `insufficient_history` and NO appreciation
-number is produced. Emitting a figure before the gate clears would be a predicted
-return, which this product never makes. The layer is additionally gated OFF by
-default (APPRECIATION_OUTLOOK_ENABLED) so it stays dark until real multi-vintage
-history is packaged.
+2025) — that pair IS the momentum signal, so it alone gives no disjoint forward
+window to backtest. A multi-vintage HPI ladder (`hpi_history`) supplies the
+backtest panel instead; until that artifact is packaged (a separate, gated FHFA
+capture) the outlook is `insufficient_history` and NO appreciation number is
+produced. Even once the panel exists, a figure is emitted only if the gate
+clears — emitting one before then would be a predicted return, which this product
+never makes. The layer is additionally gated OFF by default
+(APPRECIATION_OUTLOOK_ENABLED) so it stays dark until explicitly enabled.
 """
 from __future__ import annotations
 
@@ -117,22 +119,32 @@ def observations_from_snapshot(snapshot):
     """Out-of-sample (signal as-of t1, realized return over the disjoint [t1, t2])
     observations derivable from a snapshot's HPI vintages. For vintages
     t0 < t1 < t2, the signal is the momentum known at t1 (hpi[t1]/hpi[t0]-1) and
-    the realized return is the strictly-later window (hpi[t2]/hpi[t1]-1), so the
-    two windows never overlap. The packaged 2025 reference holds a single pair
-    (2023 & 2025) per metro, which yields NO observations; this becomes nonempty
-    only when multi-vintage HPI history is packaged. Pure."""
+    the realized return is the strictly-later window (hpi[t2]/hpi[t1]-1).
+
+    Windows are tiled NON-OVERLAPPING: after emitting a (t0, t1, t2) observation
+    the next one begins at t2, so no return interval is ever reused across
+    observations (consecutive windows share only a single price level, never a
+    return period). Overlapping windows would autocorrelate the panel and
+    overstate its effective sample size; non-overlapping tiling keeps each
+    observation statistically independent at the cost of fewer of them.
+
+    The packaged 2025 reference holds a single pair (2023 & 2025) per metro, which
+    yields NO observations; this becomes nonempty only when a multi-vintage HPI
+    ladder is packaged (see `hpi_history`). Pure."""
     observations = []
     for metro in snapshot.get("metros", []):
         hpi = metro.get("hpi", {})
         vintages = sorted(y for y in hpi
                           if isinstance(y, int) and _number(hpi.get(y)) and hpi[y] > 0)
-        for i in range(len(vintages) - 2):
+        i = 0
+        while i + 2 < len(vintages):
             t0, t1, t2 = vintages[i], vintages[i + 1], vintages[i + 2]
             signal = hpi[t1] / hpi[t0] - 1          # momentum known AS OF t1
             realized = hpi[t2] / hpi[t1] - 1        # strictly-later, disjoint window
             if _number(signal) and _number(realized):
                 observations.append({"signal": signal, "realized_return": realized,
                                      "horizon_years": t2 - t1})
+            i += 2                                   # step past t2: non-overlapping returns
     return observations
 
 

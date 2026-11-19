@@ -1,5 +1,23 @@
 # Current Agent Handoff
 
+## November19: Increment 5 — multi-vintage HPI backtest panel (uncommitted)
+
+Follows increment 4. Feeds the appreciation gate a real backtest panel WITHOUT
+touching the live ranking. New `app/services/hpi_history.py` (vintage-generic FHFA
+HPI parser, 2-year ladder builder, hash-bound loader that returns None when no
+artifact is packaged — the default). `appreciation.observations_from_snapshot`
+now tiles windows NON-OVERLAPPING (step past t2) so the panel is not
+autocorrelated; `investment_areas.appreciation(…, history=)` prefers the packaged
+ladder, else falls back to the single live snapshot (insufficient_history).
+`scripts/build_hpi_history_reference.py --capture-official` is the gated real FHFA
+capture — WRITTEN BUT NOT RUN; the history artifact is absent, so production stays
+`insufficient_history`. Live ranking untouched: `investment_inputs.py` /
+`investment_model.py` / the 2025 reference unchanged, `test_investment_reference`
+green. Verified: `test_hpi_history.py` + extended `test_appreciation.py`; broader
+investment suite 93 passed, ruff clean. Not committed / pushed / merged. Next:
+run the gated capture (separate approval), read actual per-cohort rank
+correlation, render a signal-band distribution only if the gate genuinely clears.
+
 ## November18: Nationwide ICP track (branch codex/nationwide-icp, PR #287)
 
 Branch `codex/nationwide-icp` off `main`, PR #287 (open, APPROVED, CI pending,

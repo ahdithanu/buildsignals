@@ -142,13 +142,16 @@ def frontier(db, cbsa):
     }
 
 
-def appreciation(db, cbsa, *, snapshot=None):
+def appreciation(db, cbsa, *, snapshot=None, history=None):
     """Appreciation outlook, gated off by default. Ships dark; even enabled it
     withholds any projection until the signal is backtested against realized
-    price change (currently insufficient_history on the single-vintage reference).
-    `db` is accepted for call symmetry and a future tenant realized-outcome join;
-    today the outlook is derived purely from the public snapshot."""
+    price change. The backtest panel comes from the packaged multi-vintage HPI
+    ladder (`hpi_history`) when present; absent it (the default today), the single
+    live snapshot supplies no disjoint window, so the outlook is
+    insufficient_history. `db` is accepted for call symmetry and a future tenant
+    realized-outcome join; today the outlook is derived purely from public data."""
     from app import config
+    from app.services import hpi_history
     from app.services.appreciation import appreciation_outlook
 
     preview = {
@@ -159,8 +162,10 @@ def appreciation(db, cbsa, *, snapshot=None):
     }
     if not getattr(config, "APPRECIATION_OUTLOOK_ENABLED", False):
         return {"status": "disabled", "projection": preview}
-    snapshot = snapshot if snapshot is not None else current_snapshot()
-    return {**appreciation_outlook(snapshot, cbsa), "projection": preview}
+    panel = history if history is not None else hpi_history.load_history_snapshot()
+    if panel is None:  # no packaged history ladder -> single live snapshot (insufficient)
+        panel = snapshot if snapshot is not None else current_snapshot()
+    return {**appreciation_outlook(panel, cbsa), "projection": preview}
 
 
 def investment_area(db, cbsa, *, snapshot=None):
