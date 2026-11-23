@@ -189,6 +189,48 @@ snapshot ≥3-vintage rule, hash-bound loader + absent→None + tamper→None);
 `tests/test_appreciation.py` (+non-overlap tiling, +history panel calibrates only
 with out-of-sample skill, +wrapper uses history yet still withholds the forecast).
 
+## Increment 6 (this change) — signal-band distribution + per-cohort skill
+
+The gate cleared (increment 5), so — per the standing rule, *render the
+distribution only if it calibrates* — this surfaces the appreciation output as a
+**distribution**, never a single number, and adds the per-cohort check that the
+pooled figure can hide.
+
+- `appreciation.signal_band(observations, target_signal)` returns the realized
+  2-yr-forward **distribution** (p10/p25/median/p75/p90/mean) of the historical
+  metros whose as-of momentum sits in the same quintile band as the target metro's
+  current momentum. It is explicitly the outcomes of *comparable* metros, not a
+  forecast for the target; there is no `predicted_return` field by construction.
+- `appreciation.cohort_rank_correlations(observations)` reports rank correlation
+  **per as-of year**, not just pooled. Observations now carry `as_of`.
+- `investment_areas.appreciation` reads the metro's live 2-yr momentum (the same
+  ranking signal) as the band target and, when a band is produced, sets
+  `projection.status = "signal_band_distribution"`. Still no single number.
+- Frontend leads the appreciation section with the per-cohort skill line and the
+  band distribution (median + middle-80%), labelled historical, not a forecast.
+
+**Per-cohort finding (packaged ladder).** The pooled rank correlation (0.532)
+**hides strong regime dependence**:
+
+| as-of cohort | n | rank corr |
+|---|---|---|
+| 2011 | 410 | 0.092 |
+| 2015 | 410 | 0.814 |
+| 2019 | 410 | 0.728 |
+| 2023 | 410 | **0.193** |
+
+The signal predicted forward price change well in the 2015/2019 expansion but is
+near-zero at the 2011 post-GFC bottom and **below the 0.2 bar in the most recent
+(2023) cohort** — the one most relevant to a 2025 outlook. The pooled gate clears;
+the regime view says treat it with caution. This is surfaced in the API
+`cohorts`, the limitations, and on the panel. It is an open question (below)
+whether the gate should additionally require per-cohort stability.
+
+Tests: `tests/test_appreciation.py` (+as-of on observations, +per-cohort
+correlations, +signal_band distribution/band membership, +outlook adds band only
+with a target signal, +wrapper serves the band but never a single number);
+panel (+1: renders per-cohort skill and the band distribution, no point forecast).
+
 ## Coverage registry = the anti-silo backbone
 
 `metro_coverage()` + `has_local_evidence` is the seed of the shared registry: adding
@@ -207,13 +249,15 @@ Model growth and coverage growth are one surface.
 - ✅ **Multi-vintage HPI backtest panel (non-overlapping)** — increment 5 above.
   Built, fixture-tested, and the real FHFA ladder (410 metros, 2009→2025) is
   packaged. The gate **clears** (rank corr 0.532, lift 0.105, 1,640 obs).
-- Next (now warranted, because the gate cleared): render the realized
-  forward-return **distribution for a signal band** — never a single predicted
-  return — behind the existing flag, with the cohort/regime caveats on the face of
-  it. Also worth doing: report rank correlation **per as-of cohort** (not just
-  pooled) so a single momentum-friendly regime cannot carry the result, and
-  consider restricting the panel to one observation per metro per non-overlapping
-  stride if cross-cohort dependence proves material.
+- ✅ **Signal-band distribution + per-cohort skill** — increment 6 above. The
+  distribution renders behind the flag; the per-cohort breakdown exposed that the
+  pooled correlation is regime-dependent (strong 2015/2019, weak 2011/2023).
+- Open decision: should the gate additionally require **per-cohort stability**
+  (e.g. the most recent cohort to clear the bar), not just a pooled correlation?
+  On the packaged ladder that would currently *withhold* the band, because the
+  2023 cohort is 0.193 (< 0.2). That is a product-honesty call for the owner.
+- Later: a true out-of-sample holdout (train on pre-2019 cohorts, test on
+  2021/2023) rather than a pooled in-sample correlation.
 
 Not merged / not deployed; the layer is flag-gated OFF. The real HPI history
 capture was run read-only against the official FHFA host with approval.

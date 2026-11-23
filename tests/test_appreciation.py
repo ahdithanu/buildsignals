@@ -98,10 +98,71 @@ def test_appreciation_service_uses_history_panel_and_still_withholds_forecast(mo
     from app.services import investment_areas as areas
 
     monkeypatch.setattr(config, "APPRECIATION_OUTLOOK_ENABLED", True)
-    out = areas.appreciation(None, "12060", history=_skillful_history(60))
+    # target_signal=None exercises the no-band path (no comparable-momentum metro).
+    out = areas.appreciation(None, "12060", history=_skillful_history(60), target_signal=None)
     assert out["calibration"]["status"] == "calibrated"   # the gate has cleared
     assert out["status"] == "research"
+    assert "band" not in out
     assert out["projection"]["status"] == "research_preview"  # no point forecast served
+
+
+def _multi_cohort_history(n=60):
+    # Vintages 2015..2023 tile (non-overlapping) into two as-of cohorts, 2017 and
+    # 2021; realized forward return tracks the as-of signal, so each cohort is
+    # individually skillful.
+    metros = []
+    for i in range(n):
+        g = 1 + i / 300
+        levels = [100.0]
+        for _ in range(4):
+            levels.append(levels[-1] * g)
+        metros.append({"hpi": dict(zip((2015, 2017, 2019, 2021, 2023), levels))})
+    return {"metros": metros}
+
+
+def test_observations_carry_their_as_of_year():
+    obs = appr.observations_from_snapshot({"metros": [{"hpi": {2019: 100.0, 2021: 110.0, 2023: 121.0}}]})
+    assert obs[0]["as_of"] == 2021  # the t1 the signal is known as-of
+
+
+def test_cohort_rank_correlations_are_reported_per_as_of_year():
+    cohorts = appr.cohort_rank_correlations(appr.observations_from_snapshot(_multi_cohort_history(60)))
+    assert [c["as_of"] for c in cohorts] == [2017, 2021]
+    assert all(c["observations"] == 60 for c in cohorts)
+    assert all(c["rank_correlation"] >= appr.MIN_RANK_CORRELATION for c in cohorts)
+
+
+def test_signal_band_returns_a_realized_distribution_not_a_point_forecast():
+    obs = appr.observations_from_snapshot(_skillful_history(60))  # signal == realized == i/300
+    high = appr.signal_band(obs, target_signal=59 / 300)
+    assert high is not None and high["observations"] >= 10
+    dist = high["realized_return_distribution"]
+    assert dist["p10"] <= dist["median"] <= dist["p90"]
+    assert "predicted_return" not in high and "point_estimate" not in high
+    # A low-momentum target lands in a lower band with a lower realized median.
+    low = appr.signal_band(obs, target_signal=1 / 300)
+    assert low["realized_return_distribution"]["median"] < dist["median"]
+
+
+def test_appreciation_outlook_adds_band_only_when_a_target_signal_is_given():
+    hist = _skillful_history(60)
+    without = appr.appreciation_outlook(hist, "12060")
+    assert without["status"] == "research" and "band" not in without
+    assert without["cohorts"][0]["as_of"] == 2021
+    with_target = appr.appreciation_outlook(hist, "12060", target_signal=59 / 300)
+    assert with_target["band"]["realized_return_distribution"]["median"] is not None
+
+
+def test_appreciation_service_serves_band_distribution_but_never_a_single_number(monkeypatch):
+    from app import config
+    from app.services import investment_areas as areas
+
+    monkeypatch.setattr(config, "APPRECIATION_OUTLOOK_ENABLED", True)
+    out = areas.appreciation(None, "12060", history=_skillful_history(60), target_signal=59 / 300)
+    assert out["status"] == "research"
+    assert out["band"]["realized_return_distribution"]["median"] is not None
+    assert "predicted_return" not in out and "point_estimate" not in out
+    assert out["projection"]["status"] == "signal_band_distribution"
 
 
 def test_appreciation_outlook_reports_insufficient_history_on_single_vintage():

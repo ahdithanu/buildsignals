@@ -19,6 +19,10 @@ function dateLabel(value: string | null) {
   return Number.isNaN(date.getTime()) ? 'Unknown' : date.toLocaleDateString('en-US', { timeZone: 'UTC' });
 }
 
+function pct(value: number) {
+  return Number.isFinite(value) ? `${metric(value * 100)}%` : 'Unavailable';
+}
+
 function Metric({ label, value, percent = false }: { label: string; value: number | null; percent?: boolean }) {
   return <div className="min-w-0">
     <dt className="text-xs text-muted-foreground">{label}</dt>
@@ -159,6 +163,8 @@ export function InvestmentAreaPanel() {
                 <h3 className="text-sm font-medium">Appreciation outlook <span className="font-normal text-muted-foreground">{data.appreciation.status === 'research' ? 'Backtested' : 'Not yet backtested'}</span></h3>
                 <p className="mt-1 text-xs text-muted-foreground">{data.appreciation.status === 'research' ? data.appreciation.note : data.appreciation.required}</p>
                 {data.appreciation.calibration && <p className="mt-1 text-xs text-muted-foreground tabular-nums">Backtest: {metric(data.appreciation.calibration.observation_count)} out-of-sample observation(s) across {metric(data.appreciation.calibration.horizons.length)} horizon(s).</p>}
+                {data.appreciation.cohorts && data.appreciation.cohorts.length > 0 && <p className="mt-1 text-xs text-muted-foreground tabular-nums">Signal skill by as-of cohort (rank corr): {data.appreciation.cohorts.map((c) => `${c.as_of} ${c.rank_correlation === null ? 'n/a' : c.rank_correlation.toFixed(2)}`).join(' · ')}. Predictive power is regime-dependent and weakest in the most recent cohort.</p>}
+                {data.appreciation.band && <p className="mt-2 text-xs text-muted-foreground tabular-nums">Metros with comparable momentum, realized 2-yr forward price change (historical distribution, not a forecast for this metro): median {pct(data.appreciation.band.realized_return_distribution.median)}, middle 80% {pct(data.appreciation.band.realized_return_distribution.p10)} to {pct(data.appreciation.band.realized_return_distribution.p90)}, across {metric(data.appreciation.band.observations)} metros.</p>}
                 <p className="mt-2 text-xs text-muted-foreground">{data.appreciation.projection.note}</p>
               </div>}
               <details className="text-xs text-muted-foreground">

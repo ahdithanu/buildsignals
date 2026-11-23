@@ -167,6 +167,29 @@ it('shows the appreciation backtest gate when enabled, without a return number, 
   expect(screen.queryByText('Appreciation outlook')).not.toBeInTheDocument();
 });
 
+it('renders the calibrated signal-band distribution and per-cohort skill, never a single predicted return', async () => {
+  vi.spyOn(investmentAreasApi, 'get').mockResolvedValue({ ...fixture,
+    appreciation: { status: 'research', model_version: 'appreciation-backtest-v0.1',
+      calibration: { status: 'calibrated', observation_count: 1640,
+        horizons: [{ horizon_years: 2, observations: 1640, rank_correlation: 0.532, tercile_lift: 0.105, calibrated: true }] },
+      cohorts: [
+        { as_of: 2011, observations: 410, rank_correlation: 0.092 },
+        { as_of: 2023, observations: 410, rank_correlation: 0.193 }],
+      band: { signal_band: [0.113, 0.1975], band_index: 4, bands: 5, observations: 328,
+        realized_return_distribution: { p10: 0.062, p25: 0.1, median: 0.172, p75: 0.22, p90: 0.266, mean: 0.17 } },
+      projection: { status: 'signal_band_distribution',
+        note: 'Historical distribution of comparable-momentum metros, not a forecast for this metro.' },
+      note: 'Signal is backtested.', limitations: ['Regime-dependent.'] } });
+  setup();
+  expect(await screen.findByText('Appreciation outlook')).toBeInTheDocument();
+  expect(screen.getByText('Backtested')).toBeInTheDocument();
+  expect(screen.getByText(/by as-of cohort/)).toBeInTheDocument();
+  expect(screen.getByText(/2011 0.09/)).toBeInTheDocument();         // per-cohort, not just pooled
+  expect(screen.getByText(/regime-dependent/i)).toBeInTheDocument();
+  expect(screen.getByText(/median 17.2%/)).toBeInTheDocument();      // distribution, not a point forecast
+  expect(screen.getAllByText(/not a forecast for this metro/).length).toBeGreaterThan(0);
+});
+
 it('surfaces the nationwide ranked cohort in the metro picker', async () => {
   vi.spyOn(investmentAreasApi, 'get').mockResolvedValue(fixture);
   setup();

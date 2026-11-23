@@ -142,14 +142,30 @@ def frontier(db, cbsa):
     }
 
 
-def appreciation(db, cbsa, *, snapshot=None, history=None):
+_UNSET = object()  # distinguishes "compute the target signal" from an explicit None
+
+
+def _current_momentum(cbsa, snapshot):
+    """The metro's live 2-year HPI momentum — the exact signal the ranking uses —
+    so a calibrated outlook can place the metro in a comparable-momentum band.
+    Read-only; None when the metro is not in the ranked cohort."""
+    try:
+        live = snapshot if snapshot is not None else current_snapshot()
+        row = next((r for r in rank_metros(live) if r["cbsa"] == cbsa), None)
+        return row.get("price_momentum_2yr") if row is not None else None
+    except (LookupError, KeyError, TypeError, ValueError):
+        return None
+
+
+def appreciation(db, cbsa, *, snapshot=None, history=None, target_signal=_UNSET):
     """Appreciation outlook, gated off by default. Ships dark; even enabled it
-    withholds any projection until the signal is backtested against realized
-    price change. The backtest panel comes from the packaged multi-vintage HPI
-    ladder (`hpi_history`) when present; absent it (the default today), the single
+    withholds any point forecast. The backtest panel comes from the packaged
+    multi-vintage HPI ladder (`hpi_history`) when present; absent it the single
     live snapshot supplies no disjoint window, so the outlook is
-    insufficient_history. `db` is accepted for call symmetry and a future tenant
-    realized-outcome join; today the outlook is derived purely from public data."""
+    insufficient_history. When the gate clears, it serves the realized
+    forward-return DISTRIBUTION of metros whose momentum matched this metro's —
+    never a single predicted return. `db` is accepted for call symmetry and a
+    future tenant realized-outcome join; today the outlook is purely public."""
     from app import config
     from app.services import hpi_history
     from app.services.appreciation import appreciation_outlook
@@ -165,7 +181,18 @@ def appreciation(db, cbsa, *, snapshot=None, history=None):
     panel = history if history is not None else hpi_history.load_history_snapshot()
     if panel is None:  # no packaged history ladder -> single live snapshot (insufficient)
         panel = snapshot if snapshot is not None else current_snapshot()
-    return {**appreciation_outlook(panel, cbsa), "projection": preview}
+    if target_signal is _UNSET:
+        target_signal = _current_momentum(cbsa, snapshot)
+    outlook = appreciation_outlook(panel, cbsa, target_signal=target_signal)
+    projection = preview
+    if outlook.get("band") is not None:
+        projection = {
+            "status": "signal_band_distribution",
+            "note": ("Shown is the realized forward-return distribution of metros "
+                     "whose momentum was comparable to this metro's — a historical "
+                     "distribution, not a predicted return for this metro."),
+        }
+    return {**outlook, "projection": projection}
 
 
 def investment_area(db, cbsa, *, snapshot=None):

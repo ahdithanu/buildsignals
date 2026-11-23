@@ -35,6 +35,11 @@ MIN_OBSERVATIONS_PER_HORIZON = 30
 MIN_HORIZONS = 1
 MIN_RANK_CORRELATION = 0.2
 
+# Signal-band distribution: how many quantile bands to split the signal into, and
+# the minimum realized observations in a band before its distribution is shown.
+SIGNAL_BANDS = 5
+MIN_BAND_OBSERVATIONS = 10
+
 
 def _number(value) -> bool:
     return type(value) in (int, float) and math.isfinite(value)
@@ -143,9 +148,73 @@ def observations_from_snapshot(snapshot):
             realized = hpi[t2] / hpi[t1] - 1        # strictly-later, disjoint window
             if _number(signal) and _number(realized):
                 observations.append({"signal": signal, "realized_return": realized,
-                                     "horizon_years": t2 - t1})
+                                     "horizon_years": t2 - t1, "as_of": t1})
             i += 2                                   # step past t2: non-overlapping returns
     return observations
+
+
+def cohort_rank_correlations(observations):
+    """Rank correlation of (signal, realized_return) within each as-of year, not
+    just pooled. A result that holds across several distinct as-of cohorts is far
+    harder to explain away as one favorable regime carrying a pooled number. Pure."""
+    groups = defaultdict(list)
+    for obs in observations:
+        as_of = obs.get("as_of")
+        if isinstance(as_of, int) and _number(obs.get("signal")) and _number(obs.get("realized_return")):
+            groups[as_of].append((obs["signal"], obs["realized_return"]))
+    cohorts = []
+    for as_of in sorted(groups):
+        corr = rank_correlation(groups[as_of])
+        cohorts.append({"as_of": as_of, "observations": len(groups[as_of]),
+                        "rank_correlation": round(corr, 3) if corr is not None else None})
+    return cohorts
+
+
+def _percentile(ordered, q):
+    """Linear-interpolated percentile of a pre-sorted list, q in [0, 1]."""
+    if not ordered:
+        return None
+    if len(ordered) == 1:
+        return ordered[0]
+    pos = q * (len(ordered) - 1)
+    lo = math.floor(pos)
+    hi = math.ceil(pos)
+    if lo == hi:
+        return ordered[lo]
+    return ordered[lo] + (ordered[hi] - ordered[lo]) * (pos - lo)
+
+
+def signal_band(observations, target_signal, *, bands=SIGNAL_BANDS,
+                min_band_observations=MIN_BAND_OBSERVATIONS):
+    """The realized forward-return DISTRIBUTION of the historical observations whose
+    as-of signal sits in the same quantile band as `target_signal`. This is the
+    product's appreciation output: what metros with comparable momentum actually
+    went on to do, as a distribution — never a single predicted return for the
+    target metro. Returns None when there is too little history to band. Pure."""
+    obs = [o for o in observations if _number(o.get("signal")) and _number(o.get("realized_return"))]
+    if not _number(target_signal) or len(obs) < bands * min_band_observations:
+        return None
+    signals = sorted(o["signal"] for o in obs)
+    edges = [_percentile(signals, b / bands) for b in range(bands + 1)]
+    index = 0
+    while index < bands - 1 and target_signal >= edges[index + 1]:
+        index += 1
+    lo, hi = edges[index], edges[index + 1]
+    members = sorted(o["realized_return"] for o in obs if lo <= o["signal"] <= hi)
+    if len(members) < min_band_observations:
+        return None
+    return {
+        "signal_band": [round(lo, 4), round(hi, 4)],
+        "band_index": index, "bands": bands, "observations": len(members),
+        "realized_return_distribution": {
+            "p10": round(_percentile(members, 0.10), 4),
+            "p25": round(_percentile(members, 0.25), 4),
+            "median": round(_percentile(members, 0.50), 4),
+            "p75": round(_percentile(members, 0.75), 4),
+            "p90": round(_percentile(members, 0.90), 4),
+            "mean": round(mean(members), 4),
+        },
+    }
 
 
 _REQUIRED = (
@@ -159,26 +228,36 @@ _LIMITATIONS = (
     "Appreciation is the last and most gated layer: a projection is withheld until a backtest clears the skill bar.",
     "Research relative-growth signal, not an expected return; metro home-price research does not establish parcel or retail returns.",
     "The backtest needs multiple HPI vintages per metro to form disjoint signal and realized-return windows; the 2025 reference has one pair.",
-    "A calibrated outlook would present the realized forward-return distribution for a signal band, never a single predicted return.",
+    "A calibrated outlook presents the realized forward-return distribution for a signal band, never a single predicted return.",
+    "Signal skill is regime-dependent: on the packaged ladder the pooled rank correlation is carried by the mid-decade cohorts, while the earliest and most recent as-of cohorts are weak — read the per-cohort numbers, not just the pooled figure.",
+    "The band distribution is wide and bands overlap heavily; higher momentum shifts the distribution but does not narrow the uncertainty for any single metro.",
 )
 
 
-def appreciation_outlook(snapshot, cbsa):
-    """Research appreciation outlook for a metro. Returns a projection ONLY once
-    the signal is backtested as skillful; otherwise reports insufficient_history
-    with exactly what is missing. Never emits a naked forecast. Pure (snapshot
-    only — no tenant data, no clock)."""
-    report = backtest(observations_from_snapshot(snapshot))
+def appreciation_outlook(snapshot, cbsa, *, target_signal=None):
+    """Research appreciation outlook for a metro. Returns an outlook ONLY once the
+    signal is backtested as skillful; otherwise reports insufficient_history with
+    exactly what is missing. When calibrated it reports per-as-of-cohort rank
+    correlations and, given the metro's current `target_signal`, the realized
+    forward-return DISTRIBUTION of comparable-momentum metros — never a single
+    predicted return. Pure (snapshot only — no tenant data, no clock)."""
+    observations = observations_from_snapshot(snapshot)
+    report = backtest(observations)
     if report["status"] != "calibrated":
         return {"status": "insufficient_history", "model_version": MODEL_VERSION,
                 "cbsa": cbsa, "calibration": report, "required": _REQUIRED,
                 "limitations": list(_LIMITATIONS)}
-    # Calibrated path (not reachable with the current single-vintage reference):
-    # the gate has cleared, but turning calibration into a per-metro outlook is a
-    # later step, so this still withholds a point forecast.
-    return {"status": "research", "model_version": MODEL_VERSION, "cbsa": cbsa,
-            "calibration": report,
-            "note": ("Signal is backtested; a calibrated outlook presents the "
-                     "realized forward-return distribution for this signal band, "
-                     "not a single predicted return."),
-            "limitations": list(_LIMITATIONS)}
+    outlook = {
+        "status": "research", "model_version": MODEL_VERSION, "cbsa": cbsa,
+        "calibration": report,
+        "cohorts": cohort_rank_correlations(observations),
+        "note": ("Signal is backtested. Shown is the realized forward-return "
+                 "DISTRIBUTION of metros whose momentum was comparable — a "
+                 "historical distribution, not a single predicted return for this "
+                 "metro."),
+        "limitations": list(_LIMITATIONS),
+    }
+    band = signal_band(observations, target_signal) if target_signal is not None else None
+    if band is not None:
+        outlook["band"] = band
+    return outlook

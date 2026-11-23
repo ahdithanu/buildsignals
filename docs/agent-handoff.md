@@ -1,6 +1,29 @@
 # Current Agent Handoff
 
-## November19: Increment 5 — multi-vintage HPI backtest panel (uncommitted)
+## November22: Increment 6 — signal-band distribution + per-cohort skill
+
+Follows increment 5. The gate cleared, so the appreciation output is now a
+DISTRIBUTION, never a number. `appreciation.signal_band()` returns the realized
+2-yr-forward distribution (p10..p90) of historical metros with comparable as-of
+momentum; `cohort_rank_correlations()` reports rank corr per as-of year
+(observations now carry `as_of`); `investment_areas.appreciation` reads the
+metro's live momentum as the band target and sets
+`projection.status="signal_band_distribution"` when a band is produced. Frontend
+(`InvestmentAreaPanel`) leads with the per-cohort skill line + the band
+distribution, labelled historical/not a forecast.
+
+**Material finding:** the pooled rank corr 0.532 HIDES regime dependence — per
+as-of cohort it is 2011 0.092, 2015 0.814, 2019 0.728, 2023 **0.193** (< 0.2).
+Strong mid-decade, weak at the post-GFC bottom and in the most recent cohort.
+Surfaced in API `cohorts`, limitations and the panel. OPEN OWNER DECISION: should
+the gate require per-cohort stability (would currently withhold the band)?
+
+Live ranking still untouched (`investment_inputs`/`investment_model`/2025
+reference unchanged). Verified: backend 76 passed (appreciation+history+reference),
+panel vitest 13 passed, tsc + ruff clean. NOT YET COMMITTED. Next: owner call on
+the gate; later a real train/test holdout instead of pooled in-sample correlation.
+
+## November19: Increment 5 — multi-vintage HPI backtest panel (committed 90a37c4/b199f15)
 
 Follows increment 4. Feeds the appreciation gate a real backtest panel WITHOUT
 touching the live ranking. New `app/services/hpi_history.py` (vintage-generic FHFA
