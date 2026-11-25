@@ -120,6 +120,22 @@ def _multi_cohort_history(n=60):
     return {"metros": metros}
 
 
+def _recent_unstable_history(n=60):
+    # Two as-of cohorts: 2017 is skillful (signal == realized == i/300) but the
+    # most recent 2021 cohort is noise (realized is scrambled vs its signal). The
+    # pooled correlation still clears the bar, carried by the 2017 half.
+    metros = []
+    for i in range(n):
+        g = 1 + i / 300
+        l15 = 100.0
+        l17 = l15 * g
+        l19 = l17 * g                         # 2017 cohort: perfectly skillful
+        l21 = l19 * (1 + i / 300)             # 2021 signal rises with i
+        l23 = l21 * (1 + ((i * 7) % n) / 300)  # 2021 realized unrelated to signal
+        metros.append({"hpi": dict(zip((2015, 2017, 2019, 2021, 2023), [l15, l17, l19, l21, l23]))})
+    return {"metros": metros}
+
+
 def test_observations_carry_their_as_of_year():
     obs = appr.observations_from_snapshot({"metros": [{"hpi": {2019: 100.0, 2021: 110.0, 2023: 121.0}}]})
     assert obs[0]["as_of"] == 2021  # the t1 the signal is known as-of
@@ -144,13 +160,40 @@ def test_signal_band_returns_a_realized_distribution_not_a_point_forecast():
     assert low["realized_return_distribution"]["median"] < dist["median"]
 
 
-def test_appreciation_outlook_adds_band_only_when_a_target_signal_is_given():
-    hist = _skillful_history(60)
+def test_cohort_stability_requires_multiple_cohorts_and_a_skillful_recent_one():
+    stable = appr.cohort_stability(appr.observations_from_snapshot(_multi_cohort_history(60)))
+    assert stable["stable"] is True and stable["reason"] is None
+    assert stable["measurable_cohorts"] == 2 and stable["passing_cohorts"] == 2
+    assert stable["most_recent"]["as_of"] == 2021
+
+    # A single skillful cohort cannot evidence stability across regimes.
+    one = appr.cohort_stability(appr.observations_from_snapshot(_skillful_history(60)))
+    assert one["stable"] is False and "at least 2" in one["reason"]
+
+
+def test_cohort_stability_fails_when_the_most_recent_cohort_is_weak():
+    stab = appr.cohort_stability(appr.observations_from_snapshot(_recent_unstable_history(60)))
+    assert stab["stable"] is False
+    assert stab["most_recent"]["as_of"] == 2021
+    assert "most recent cohort (2021)" in stab["reason"]
+
+
+def test_appreciation_outlook_adds_band_only_when_skill_is_stable_across_cohorts():
+    hist = _multi_cohort_history(60)
     without = appr.appreciation_outlook(hist, "12060")
     assert without["status"] == "research" and "band" not in without
-    assert without["cohorts"][0]["as_of"] == 2021
+    assert without["stability"]["stable"] is True
+    assert [c["as_of"] for c in without["cohorts"]] == [2017, 2021]
     with_target = appr.appreciation_outlook(hist, "12060", target_signal=59 / 300)
     assert with_target["band"]["realized_return_distribution"]["median"] is not None
+
+
+def test_appreciation_outlook_withholds_band_when_skill_is_unstable():
+    out = appr.appreciation_outlook(_recent_unstable_history(60), "12060", target_signal=59 / 300)
+    assert out["status"] == "research"                     # pooled gate cleared
+    assert out["calibration"]["status"] == "calibrated"
+    assert out["stability"]["stable"] is False
+    assert "band" not in out and out["band_withheld"]      # distribution withheld
 
 
 def test_appreciation_service_serves_band_distribution_but_never_a_single_number(monkeypatch):
@@ -158,11 +201,23 @@ def test_appreciation_service_serves_band_distribution_but_never_a_single_number
     from app.services import investment_areas as areas
 
     monkeypatch.setattr(config, "APPRECIATION_OUTLOOK_ENABLED", True)
-    out = areas.appreciation(None, "12060", history=_skillful_history(60), target_signal=59 / 300)
+    out = areas.appreciation(None, "12060", history=_multi_cohort_history(60), target_signal=59 / 300)
     assert out["status"] == "research"
+    assert out["stability"]["stable"] is True
     assert out["band"]["realized_return_distribution"]["median"] is not None
     assert "predicted_return" not in out and "point_estimate" not in out
     assert out["projection"]["status"] == "signal_band_distribution"
+
+
+def test_appreciation_service_withholds_band_on_unstable_cohorts(monkeypatch):
+    from app import config
+    from app.services import investment_areas as areas
+
+    monkeypatch.setattr(config, "APPRECIATION_OUTLOOK_ENABLED", True)
+    out = areas.appreciation(None, "12060", history=_recent_unstable_history(60), target_signal=59 / 300)
+    assert out["status"] == "research"
+    assert "band" not in out
+    assert out["projection"]["status"] == "band_withheld_unstable"
 
 
 def test_appreciation_outlook_reports_insufficient_history_on_single_vintage():

@@ -78,6 +78,15 @@ export interface InvestmentAreaResponse {
       }[];
     };
     cohorts?: { as_of: number; observations: number; rank_correlation: number | null }[];
+    stability?: {
+      stable: boolean;
+      measurable_cohorts: number;
+      passing_cohorts: number;
+      most_recent: { as_of: number; observations: number; rank_correlation: number | null } | null;
+      min_rank_correlation: number;
+      min_cohorts: number;
+      reason: string | null;
+    };
     band?: {
       signal_band: [number, number];
       band_index: number;
@@ -87,7 +96,8 @@ export interface InvestmentAreaResponse {
         p10: number; p25: number; median: number; p75: number; p90: number; mean: number;
       };
     };
-    projection: { status: 'research_preview' | 'signal_band_distribution'; note: string };
+    band_withheld?: string;
+    projection: { status: 'research_preview' | 'signal_band_distribution' | 'band_withheld_unstable'; note: string };
     required?: string;
     note?: string;
     limitations?: string[];

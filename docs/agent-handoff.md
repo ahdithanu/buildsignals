@@ -1,5 +1,29 @@
 # Current Agent Handoff
 
+## November24: Increment 7 — per-cohort stability gate (owner chose "require per-cohort")
+
+Owner decision on the increment-6 open question: the gate now REQUIRES per-cohort
+stability before any band is shown, not just a pooled correlation. New pure
+`appreciation.cohort_stability()`: `stable` needs ≥ `MIN_STABLE_COHORTS` (2)
+measurable cohorts, the MOST RECENT measurable cohort clearing `MIN_RANK_CORRELATION`
+(0.2), and ≥ half the measurable cohorts clearing it; a single-cohort panel is
+never stable. `appreciation_outlook` always reports `stability`, attaches `band`
+only when stable, else sets `band_withheld` (reason); service maps this to
+`projection.status="band_withheld_unstable"`. Panel shows the stability verdict
+(withheld + reason, or "skill holds… historical range, not a forecast").
+
+**Effect on the packaged ladder:** pooled still clears (0.532, 1,640 obs) but
+stability is **False** (2023 cohort 0.193 < 0.2) → the distribution is now
+**withheld** with the reason surfaced. Stricter by design; the band returns only
+when a future vintage's recent cohort is itself skillful (or via a real holdout).
+
+Live ranking untouched (`investment_inputs`/`investment_model`/2025 reference
+unchanged). Verified: backend 38 passed (appreciation+history+investment_areas+
+frontier), panel vitest 14 passed, tsc + ruff clean. Real-artifact check confirms
+withheld. NOT YET COMMITTED (will commit this increment). Three prior increments
+(90a37c4/b199f15/0a099a2) also local, NOT pushed to PR #287. MERGE not approved.
+Next: a true train/test holdout (train pre-2019 cohorts, test 2021/2023).
+
 ## November22: Increment 6 — signal-band distribution + per-cohort skill
 
 Follows increment 5. The gate cleared, so the appreciation output is now a
@@ -15,8 +39,8 @@ distribution, labelled historical/not a forecast.
 **Material finding:** the pooled rank corr 0.532 HIDES regime dependence — per
 as-of cohort it is 2011 0.092, 2015 0.814, 2019 0.728, 2023 **0.193** (< 0.2).
 Strong mid-decade, weak at the post-GFC bottom and in the most recent cohort.
-Surfaced in API `cohorts`, limitations and the panel. OPEN OWNER DECISION: should
-the gate require per-cohort stability (would currently withhold the band)?
+Surfaced in API `cohorts`, limitations and the panel. (RESOLVED in increment 7:
+owner chose to require per-cohort stability; the band is now withheld.)
 
 Live ranking still untouched (`investment_inputs`/`investment_model`/2025
 reference unchanged). Verified: backend 76 passed (appreciation+history+reference),

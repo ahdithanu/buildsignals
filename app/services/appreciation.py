@@ -40,6 +40,16 @@ MIN_RANK_CORRELATION = 0.2
 SIGNAL_BANDS = 5
 MIN_BAND_OBSERVATIONS = 10
 
+# Per-cohort stability gate. A pooled rank correlation can be carried by a single
+# favorable regime, so clearing the pooled bar is necessary but not sufficient to
+# show a distribution. The band is served only when the signal is ALSO skillful
+# across as-of cohorts — in particular the most recent one, the regime nearest the
+# present and the one a current metro would extrapolate from. At least this many
+# measurable cohorts are needed to judge stability at all; a single-cohort panel
+# can never be called stable, because one regime cannot evidence cross-regime
+# stability. The per-cohort bar reuses MIN_RANK_CORRELATION.
+MIN_STABLE_COHORTS = 2
+
 
 def _number(value) -> bool:
     return type(value) in (int, float) and math.isfinite(value)
@@ -170,6 +180,43 @@ def cohort_rank_correlations(observations):
     return cohorts
 
 
+def cohort_stability(observations, *, min_rank_correlation=MIN_RANK_CORRELATION,
+                     min_cohorts=MIN_STABLE_COHORTS):
+    """Whether the signal's skill is STABLE across as-of cohorts, not carried by a
+    single regime. Pure. `stable` requires all of: at least `min_cohorts` cohorts
+    with a measurable rank correlation; the MOST RECENT measurable cohort clearing
+    the bar (it is the regime nearest the present); and at least half of the
+    measurable cohorts clearing it. A single-cohort panel is never stable — one
+    regime cannot evidence stability across regimes. `reason` names the first
+    unmet condition (None when stable)."""
+    cohorts = cohort_rank_correlations(observations)
+    measurable = [c for c in cohorts if c["rank_correlation"] is not None]
+    passing = [c for c in measurable if c["rank_correlation"] >= min_rank_correlation]
+    most_recent = max(measurable, key=lambda c: c["as_of"]) if measurable else None
+    recent_passes = most_recent is not None and most_recent["rank_correlation"] >= min_rank_correlation
+    enough = len(measurable) >= min_cohorts
+    majority = bool(measurable) and len(passing) * 2 >= len(measurable)
+    stable = enough and recent_passes and majority
+    if stable:
+        reason = None
+    elif not enough:
+        reason = (f"only {len(measurable)} measurable as-of cohort(s); at least "
+                  f"{min_cohorts} are required to judge stability across regimes")
+    elif not recent_passes:
+        reason = (f"the most recent cohort ({most_recent['as_of']}) rank correlation "
+                  f"{most_recent['rank_correlation']} is below the {min_rank_correlation} bar")
+    else:
+        reason = (f"only {len(passing)} of {len(measurable)} measurable cohorts clear "
+                  f"the {min_rank_correlation} bar")
+    return {
+        "stable": stable, "cohorts": cohorts,
+        "measurable_cohorts": len(measurable), "passing_cohorts": len(passing),
+        "most_recent": most_recent,
+        "min_rank_correlation": min_rank_correlation, "min_cohorts": min_cohorts,
+        "reason": reason,
+    }
+
+
 def _percentile(ordered, q):
     """Linear-interpolated percentile of a pre-sorted list, q in [0, 1]."""
     if not ordered:
@@ -230,34 +277,48 @@ _LIMITATIONS = (
     "The backtest needs multiple HPI vintages per metro to form disjoint signal and realized-return windows; the 2025 reference has one pair.",
     "A calibrated outlook presents the realized forward-return distribution for a signal band, never a single predicted return.",
     "Signal skill is regime-dependent: on the packaged ladder the pooled rank correlation is carried by the mid-decade cohorts, while the earliest and most recent as-of cohorts are weak — read the per-cohort numbers, not just the pooled figure.",
+    "The comparable-momentum distribution is shown only when per-cohort skill is STABLE across as-of cohorts, including the most recent; a strong pooled correlation carried by one regime does not clear this gate and the distribution is withheld.",
     "The band distribution is wide and bands overlap heavily; higher momentum shifts the distribution but does not narrow the uncertainty for any single metro.",
 )
 
 
 def appreciation_outlook(snapshot, cbsa, *, target_signal=None):
     """Research appreciation outlook for a metro. Returns an outlook ONLY once the
-    signal is backtested as skillful; otherwise reports insufficient_history with
+    signal clears the pooled backtest; otherwise reports insufficient_history with
     exactly what is missing. When calibrated it reports per-as-of-cohort rank
-    correlations and, given the metro's current `target_signal`, the realized
-    forward-return DISTRIBUTION of comparable-momentum metros — never a single
-    predicted return. Pure (snapshot only — no tenant data, no clock)."""
+    correlations and a `stability` verdict, and serves the realized forward-return
+    DISTRIBUTION of comparable-momentum metros (given `target_signal`) only when
+    that skill is STABLE across cohorts — never a single predicted return, and
+    never when a strong pooled figure rests on one regime. Pure (snapshot only —
+    no tenant data, no clock)."""
     observations = observations_from_snapshot(snapshot)
     report = backtest(observations)
     if report["status"] != "calibrated":
         return {"status": "insufficient_history", "model_version": MODEL_VERSION,
                 "cbsa": cbsa, "calibration": report, "required": _REQUIRED,
                 "limitations": list(_LIMITATIONS)}
+    stability = cohort_stability(observations)
+    if stability["stable"]:
+        note = ("Signal is backtested and its skill is stable across as-of cohorts, "
+                "including the most recent. Shown is the realized forward-return "
+                "DISTRIBUTION of metros whose momentum was comparable — a historical "
+                "distribution, not a single predicted return for this metro.")
+    else:
+        note = ("Signal clears the pooled backtest but its skill is NOT stable across "
+                "as-of cohorts (" + stability["reason"] + "), so the "
+                "comparable-momentum distribution is withheld.")
     outlook = {
         "status": "research", "model_version": MODEL_VERSION, "cbsa": cbsa,
         "calibration": report,
-        "cohorts": cohort_rank_correlations(observations),
-        "note": ("Signal is backtested. Shown is the realized forward-return "
-                 "DISTRIBUTION of metros whose momentum was comparable — a "
-                 "historical distribution, not a single predicted return for this "
-                 "metro."),
+        "cohorts": stability["cohorts"],
+        "stability": stability,
+        "note": note,
         "limitations": list(_LIMITATIONS),
     }
-    band = signal_band(observations, target_signal) if target_signal is not None else None
+    band = (signal_band(observations, target_signal)
+            if target_signal is not None and stability["stable"] else None)
     if band is not None:
         outlook["band"] = band
+    elif target_signal is not None and not stability["stable"]:
+        outlook["band_withheld"] = stability["reason"]
     return outlook

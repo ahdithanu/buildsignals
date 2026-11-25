@@ -223,13 +223,40 @@ The signal predicted forward price change well in the 2015/2019 expansion but is
 near-zero at the 2011 post-GFC bottom and **below the 0.2 bar in the most recent
 (2023) cohort** — the one most relevant to a 2025 outlook. The pooled gate clears;
 the regime view says treat it with caution. This is surfaced in the API
-`cohorts`, the limitations, and on the panel. It is an open question (below)
-whether the gate should additionally require per-cohort stability.
+`cohorts`, the limitations, and on the panel.
 
 Tests: `tests/test_appreciation.py` (+as-of on observations, +per-cohort
 correlations, +signal_band distribution/band membership, +outlook adds band only
 with a target signal, +wrapper serves the band but never a single number);
 panel (+1: renders per-cohort skill and the band distribution, no point forecast).
+
+## Increment 7 (this change) — per-cohort stability gate (owner decision)
+
+The owner chose to make per-cohort stability a **gate**, not just a disclosure.
+`appreciation.cohort_stability()` (pure) judges whether skill holds **across**
+as-of cohorts, and the band is served only when it does:
+
+- `stable` requires all of: ≥ `MIN_STABLE_COHORTS` (2) cohorts with a measurable
+  rank correlation; the **most recent** measurable cohort clearing
+  `MIN_RANK_CORRELATION` (0.2, the regime nearest the present); and at least half
+  of the measurable cohorts clearing it. A single-cohort panel is never stable —
+  one regime cannot evidence cross-regime stability.
+- `appreciation_outlook()` always reports `stability`; it attaches `band` only
+  when stable, otherwise sets `band_withheld` with the reason. The service maps
+  this to `projection.status = "band_withheld_unstable"` (vs
+  `signal_band_distribution` when shown).
+
+**Effect on the packaged ladder.** The pooled gate still clears (0.532, 1,640
+obs), but stability is **False** — the most recent 2023 cohort is 0.193 (< 0.2) —
+so the comparable-momentum distribution is now **withheld**, with the reason shown
+on the panel. A strong pooled figure carried by the 2015/2019 regime no longer
+surfaces a distribution. This is intentionally stricter: the band returns only if
+and when a future vintage's recent cohort is itself skillful.
+
+Tests: `tests/test_appreciation.py` (+cohort_stability requires multiple cohorts
+and a skillful recent one; +fails when the most recent cohort is weak; +outlook
+adds band only when stable; +outlook/service withhold the band on unstable
+cohorts); panel (band test now a stable fixture; +1 withheld-unstable test).
 
 ## Coverage registry = the anti-silo backbone
 
@@ -252,12 +279,12 @@ Model growth and coverage growth are one surface.
 - ✅ **Signal-band distribution + per-cohort skill** — increment 6 above. The
   distribution renders behind the flag; the per-cohort breakdown exposed that the
   pooled correlation is regime-dependent (strong 2015/2019, weak 2011/2023).
-- Open decision: should the gate additionally require **per-cohort stability**
-  (e.g. the most recent cohort to clear the bar), not just a pooled correlation?
-  On the packaged ladder that would currently *withhold* the band, because the
-  2023 cohort is 0.193 (< 0.2). That is a product-honesty call for the owner.
-- Later: a true out-of-sample holdout (train on pre-2019 cohorts, test on
-  2021/2023) rather than a pooled in-sample correlation.
+- ✅ **Per-cohort stability gate** — increment 7 above. Owner chose to require
+  stability across cohorts (incl. the most recent) before any band is shown; on
+  today's ladder the band is **withheld** (2023 cohort 0.193 < 0.2).
+- Next: a true out-of-sample holdout (train on pre-2019 cohorts, test on
+  2021/2023) rather than a pooled in-sample correlation — the principled way to
+  earn the band back rather than loosening the stability bar.
 
 Not merged / not deployed; the layer is flag-gated OFF. The real HPI history
 capture was run read-only against the official FHFA host with approval.

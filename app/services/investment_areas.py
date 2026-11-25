@@ -192,6 +192,13 @@ def appreciation(db, cbsa, *, snapshot=None, history=None, target_signal=_UNSET)
                      "whose momentum was comparable to this metro's — a historical "
                      "distribution, not a predicted return for this metro."),
         }
+    elif outlook.get("band_withheld"):
+        projection = {
+            "status": "band_withheld_unstable",
+            "note": ("The signal clears the pooled backtest but its skill is not "
+                     "stable across as-of cohorts (" + outlook["band_withheld"] +
+                     "), so no comparable-momentum distribution is served."),
+        }
     return {**outlook, "projection": projection}
 
 
