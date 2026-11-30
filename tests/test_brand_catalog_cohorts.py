@@ -53,7 +53,7 @@ def test_commercial_cohorts_are_bounded_and_tagged():
         entry for entry in catalog if entry.attributes.get("signal_cohort") == "major_builder"
     ]
 
-    assert len(national_retail) == 102
+    assert len(national_retail) == 103
     assert {entry.key for entry in major_builders} == EXPECTED_MAJOR_BUILDERS
     assert all("national_retail" in entry.attributes["watchlist_tags"] for entry in national_retail)
     assert all(

@@ -277,16 +277,19 @@ def detect_permit_brands(
 ) -> list[PermitBrandMatch]:
     opening_signal = _is_future_retailer_opening_signal(permit, raw)
     if permit.approval_stage not in {"pre_approval", "approved"}:
+        _retract_undetected_candidates(db, permit, raw, set())
         return []
     normalized_status = _normalize_text(permit.status or "")
     if permit.approval_stage == "pre_approval" and any(
         _contains(normalized_status, term)
         for term in TERMINAL_PREAPPROVAL_STATUS_TERMS
     ):
+        _retract_undetected_candidates(db, permit, raw, set())
         return []
     if not permit.address and not (
         permit.parcel_id and permit.city and permit.state
     ):
+        _retract_undetected_candidates(db, permit, raw, set())
         return []
 
     aliases = aliases if aliases is not None else _active_brand_aliases(db)
@@ -326,10 +329,23 @@ def detect_permit_brands(
         for term in MAJOR_BUILDER_CONTEXT_TERMS
     )
     best_by_brand: dict[str, Detection] = {}
+    project_name = _normalize_text(permit.project_name or "")
     for alias in aliases:
         cohort = _signal_cohort(alias.brand)
+        named_dealership_project = (
+            cohort == NATIONAL_RETAIL_COHORT
+            and not has_retail_context
+            and permit.approval_stage == "pre_approval"
+            and alias.brand.category == "vehicle_dealership"
+            and len(alias.normalized_alias.split()) >= 3
+            and alias.normalized_alias == _normalize_text(alias.brand.name)
+            and not {"former", "formerly", "near", "adjacent", "neighbor", "neighboring",
+                     "neighbour", "neighbouring", "opposite", "unrelated", "not"}.intersection(project_name.split())
+            and _contains(project_name, alias.normalized_alias)
+            and not _negative_alias_context(permit.project_name or "", alias.normalized_alias)
+        )
         if cohort == NATIONAL_RETAIL_COHORT:
-            if not has_retail_context or (
+            if not (has_retail_context or named_dealership_project) or (
                 permit.approval_stage == "approved" and not opening_signal
             ):
                 continue
@@ -371,7 +387,9 @@ def detect_permit_brands(
                 confidence=confidence,
                 matched_fields=matched_fields,
                 rule_ids=tuple(
-                    _rule_ids(opening_signal, cohort)
+                    (["pre_approval", "stable_location", "named_dealership_project",
+                      "exact_alias", "national_retail_cohort"] if named_dealership_project
+                     else _rule_ids(opening_signal, cohort))
                     + (["exact_applicant_alias"] if field == "applicant_name" else [])
                     + (
                         [f"applicant_{applicant_semantics}_source"]
@@ -379,6 +397,7 @@ def detect_permit_brands(
                         else []
                     )
                 ),
+                detector_version="named-dealership-project-v1" if named_dealership_project else DETECTOR_VERSION,
             )
             current = best_by_brand.get(alias.brand_id)
             if current is None or detection.confidence > current.confidence:
@@ -434,7 +453,15 @@ def detect_permit_brands(
                 match.detector_version = detection.detector_version
         matches.append(match)
 
-    detected_brand_ids = set(best_by_brand)
+    _retract_undetected_candidates(db, permit, raw, set(best_by_brand))
+    db.flush()
+    return matches
+
+
+def _retract_undetected_candidates(
+    db: Session, permit: PermitRecord, raw: RawSourceRecord, detected_brand_ids: set[str],
+) -> None:
+    now = utcnow()
     existing_matches = active_query(db.query(PermitBrandMatch), PermitBrandMatch).filter(
         PermitBrandMatch.permit_id == permit.id,
         PermitBrandMatch.review_status == "candidate",
@@ -446,7 +473,6 @@ def detect_permit_brands(
         match.latest_raw_record_id = raw.id
         match.last_seen_at = now
     db.flush()
-    return matches
 
 
 def backfill_brand_matches_batch(
