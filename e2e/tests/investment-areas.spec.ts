@@ -58,8 +58,14 @@ async function assertResearchPanel(panel: Locator, data: InvestmentAreaResponse)
   await expect(panel.getByText('Research only. This score is not an expected return or an investment recommendation.', { exact: true })).toBeVisible();
   await expect(panel.getByRole('heading', { name: 'Investment quality unavailable' })).toBeVisible();
   await expect(panel.getByText(/Insufficient data\. Missing: rent yield, vacancy, lease quality, capex, liquidity, parcel economics/)).toBeVisible();
-  await expect(panel.getByText('0 records | 0 geocoded', { exact: true })).toBeVisible();
-  await expect(panel.getByText('No local source evidence available.', { exact: true })).toBeVisible();
+  if (data.local_evidence.geography_match === 'unmapped') {
+    await expect(panel.getByText('Local evidence is not connected to this metro.', { exact: true })).toBeVisible();
+    await expect(panel.getByText('Unmapped does not mean there are no local filings.', { exact: true })).toBeVisible();
+    await expect(panel.getByText('0 records | 0 geocoded', { exact: true })).toHaveCount(0);
+  } else {
+    await expect(panel.getByText('0 records | 0 geocoded', { exact: true })).toBeVisible();
+    await expect(panel.getByText('No local source evidence available.', { exact: true })).toBeVisible();
+  }
   await expect(panel.getByText(/Not a complete metro inventory\. Source counts may overlap\./)).toBeVisible();
 
   const details = panel.locator('details');
@@ -191,7 +197,8 @@ test.describe('release-reference investment areas', () => {
         });
         expect(tampa.market.name).toContain('Tampa');
         await assertResearchPanel(panel, tampa);
-        await expect(panel.getByText('Research score Unavailable / 1', { exact: true })).toBeVisible();
+        await expect(panel.getByText('Research score Unavailable', { exact: true })).toBeVisible();
+        await expect(panel.getByText('Research score Unavailable / 1', { exact: true })).toHaveCount(0);
         await expect(panel.getByText('Insufficient aligned price and supply history', { exact: true })).toBeVisible();
         await expect(panel.getByLabel('Research score', { exact: true })).toHaveCount(0);
         for (const [label, value, percent] of [

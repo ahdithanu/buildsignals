@@ -1,5 +1,18 @@
 # End-to-end tests (Playwright)
 
+## Shareable Permit Recency
+
+`PYTHON=/path/to/project/.venv/bin/python E2E_API_PORT=8191 E2E_WEB_PORT=8192 npm exec -- playwright test -c e2e/permit-score.playwright.config.ts`
+
+After confirming the selected ports are free, this dedicated harness starts
+fresh disposable servers and reuses the existing synthetic CSV ingestion fixture:
+350 filings in four states, including 37 without coordinates. Desktop/mobile
+verify actual API aggregates, state filtering, exact copy text/keyboard activation,
+reload, availability-error recovery, scoped labels, no overflow/business writes,
+and external HTTP/WebSocket denial. The backend blocks external sockets too.
+No production data/source/model calls. Ordinary baseline E2E skips this opt-in
+fixture; CI includes the explicit dedicated step. Screenshots stay ignored.
+
 Browser-level critical journeys cover registration, login/logout, deal creation,
 dashboard activity, organization-scoped ingestion inventory, acquisition
 screening, and AI evaluations.

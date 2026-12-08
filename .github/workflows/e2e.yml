@@ -128,6 +128,21 @@ jobs:
           REDIS_URL: ""
         run: node node_modules/@playwright/test/cli.js test -c e2e/playwright.config.ts e2e/tests/permit-activity-map.spec.ts
 
+      - name: Run offline shareable permit-score E2E
+        env:
+          E2E_API_PORT: "8191"
+          E2E_WEB_PORT: "8192"
+          RUN_COVERAGE_MAP_E2E: "0"
+          RUN_SF_MAP_E2E: "0"
+          RUN_RESEARCH_E2E: "0"
+          RUN_CRITERIA_E2E: "0"
+          RUN_PARCEL_USE_E2E: "0"
+          RUN_PASSWORD_RECOVERY_E2E: "0"
+          DEMO_TEST_SNAPSHOT_DIR: ""
+          OPENROUTER_API_KEY: ""
+          REDIS_URL: ""
+        run: node node_modules/@playwright/test/cli.js test -c e2e/permit-score.playwright.config.ts
+
       - name: Run offline password recovery E2E
         env:
           RUN_PASSWORD_RECOVERY_E2E: "1"

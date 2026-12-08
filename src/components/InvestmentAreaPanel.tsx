@@ -28,7 +28,7 @@ function Metric({ label, value, percent = false }: { label: string; value: numbe
 
 function ResearchRank({ score, cohortSize }: { score: number | null; cohortSize: number }) {
   return <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y py-3 text-sm">
-    <span className="font-medium">Research score <span className="tabular-nums">{metric(score)} / 1</span></span>
+    <span className="font-medium">Research score <span className="tabular-nums">{metric(score)}{score !== null && ' / 1'}</span></span>
     {score !== null && <meter className="h-3 w-28 shrink-0" min={0} max={1} value={score} aria-label="Research score" />}
     {score === null && <span className="text-xs text-muted-foreground">Insufficient aligned price and supply history</span>}
     <span className="text-xs text-muted-foreground">Cohort: {metric(cohortSize)} metros</span>
@@ -96,9 +96,12 @@ export function InvestmentAreaPanel() {
               </div>
               <div>
                 <h3 className="text-sm font-medium">Local evidence</h3>
-                <p className="mt-1 text-xs">{metric(data.local_evidence.records)} records | {metric(data.local_evidence.geocoded)} geocoded</p>
+                <p className="mt-1 text-xs">{data.local_evidence.geography_match === 'unmapped'
+                  ? 'Local evidence is not connected to this metro.'
+                  : `${metric(data.local_evidence.records)} records | ${metric(data.local_evidence.geocoded)} geocoded`}</p>
                 <p className="mt-1 text-xs text-muted-foreground">{data.local_evidence.geography_match === 'declared_source_scope' ? 'Geography matched by declared source scope.' : 'Geography unmapped.'} Not a complete metro inventory. Source counts may overlap.</p>
-                {data.local_evidence.sources.length === 0 ? <p className="mt-3 text-xs text-muted-foreground">No local source evidence available.</p>
+                {data.local_evidence.sources.length === 0 ? <p className="mt-3 text-xs text-muted-foreground">{data.local_evidence.geography_match === 'unmapped'
+                  ? 'Unmapped does not mean there are no local filings.' : 'No local source evidence available.'}</p>
                   : <ul className="mt-2 divide-y">{data.local_evidence.sources.map(source => <li key={source.id} className="flex flex-wrap justify-between gap-2 py-2 text-xs">
                     <div className="min-w-0 break-words"><span className="font-medium">{source.name}</span>{source.context_only && <span className="text-muted-foreground"> | Context only</span>}</div>
                     <span className="text-muted-foreground">{metric(source.records)} records | Collected {dateLabel(source.last_collected_at)}</span>

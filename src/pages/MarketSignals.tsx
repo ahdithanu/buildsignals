@@ -8,6 +8,7 @@ import { DetectedActivity } from '@/components/DetectedActivity';
 import { SignalAssessmentPanel } from '@/components/SignalAssessmentPanel';
 import { OpportunityGraphPanel } from '@/components/OpportunityGraphPanel';
 import { InvestmentAreaPanel } from '@/components/InvestmentAreaPanel';
+import { PermitActivityScores } from '@/components/PermitActivityScores';
 import { useAuth } from '@/contexts/AuthContext';
 import { signalsApi } from '@/api/signals';
 import { cn } from '@/lib/utils';
@@ -39,6 +40,7 @@ export default function MarketSignals() {
   const hasFilters = !!(query.trim() || type);
   return <Layout>
     <div className="flex min-h-[calc(100vh-48px)] flex-col">
+      <div className="border-b border-border px-4"><PermitActivityScores /></div>
       <div className="border-b border-border px-4"><InvestmentAreaPanel /></div>
       <header className="flex flex-wrap items-center gap-3 border-b-2 border-foreground px-4 py-3">
         <h1 className="text-lg font-semibold">Market signals</h1>
