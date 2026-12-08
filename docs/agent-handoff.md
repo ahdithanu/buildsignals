@@ -1,5 +1,112 @@
 # Current Agent Handoff
 
+## November24: Increment 7 — per-cohort stability gate (owner chose "require per-cohort")
+
+Owner decision on the increment-6 open question: the gate now REQUIRES per-cohort
+stability before any band is shown, not just a pooled correlation. New pure
+`appreciation.cohort_stability()`: `stable` needs ≥ `MIN_STABLE_COHORTS` (2)
+measurable cohorts, the MOST RECENT measurable cohort clearing `MIN_RANK_CORRELATION`
+(0.2), and ≥ half the measurable cohorts clearing it; a single-cohort panel is
+never stable. `appreciation_outlook` always reports `stability`, attaches `band`
+only when stable, else sets `band_withheld` (reason); service maps this to
+`projection.status="band_withheld_unstable"`. Panel shows the stability verdict
+(withheld + reason, or "skill holds… historical range, not a forecast").
+
+**Effect on the packaged ladder:** pooled still clears (0.532, 1,640 obs) but
+stability is **False** (2023 cohort 0.193 < 0.2) → the distribution is now
+**withheld** with the reason surfaced. Stricter by design; the band returns only
+when a future vintage's recent cohort is itself skillful (or via a real holdout).
+
+Live ranking untouched (`investment_inputs`/`investment_model`/2025 reference
+unchanged). Verified: backend 38 passed (appreciation+history+investment_areas+
+frontier), panel vitest 14 passed, tsc + ruff clean. Real-artifact check confirms
+withheld. NOT YET COMMITTED (will commit this increment). Three prior increments
+(90a37c4/b199f15/0a099a2) also local, NOT pushed to PR #287. MERGE not approved.
+Next: a true train/test holdout (train pre-2019 cohorts, test 2021/2023).
+
+## November22: Increment 6 — signal-band distribution + per-cohort skill
+
+Follows increment 5. The gate cleared, so the appreciation output is now a
+DISTRIBUTION, never a number. `appreciation.signal_band()` returns the realized
+2-yr-forward distribution (p10..p90) of historical metros with comparable as-of
+momentum; `cohort_rank_correlations()` reports rank corr per as-of year
+(observations now carry `as_of`); `investment_areas.appreciation` reads the
+metro's live momentum as the band target and sets
+`projection.status="signal_band_distribution"` when a band is produced. Frontend
+(`InvestmentAreaPanel`) leads with the per-cohort skill line + the band
+distribution, labelled historical/not a forecast.
+
+**Material finding:** the pooled rank corr 0.532 HIDES regime dependence — per
+as-of cohort it is 2011 0.092, 2015 0.814, 2019 0.728, 2023 **0.193** (< 0.2).
+Strong mid-decade, weak at the post-GFC bottom and in the most recent cohort.
+Surfaced in API `cohorts`, limitations and the panel. (RESOLVED in increment 7:
+owner chose to require per-cohort stability; the band is now withheld.)
+
+Live ranking still untouched (`investment_inputs`/`investment_model`/2025
+reference unchanged). Verified: backend 76 passed (appreciation+history+reference),
+panel vitest 13 passed, tsc + ruff clean. NOT YET COMMITTED. Next: owner call on
+the gate; later a real train/test holdout instead of pooled in-sample correlation.
+
+## November19: Increment 5 — multi-vintage HPI backtest panel (committed 90a37c4/b199f15)
+
+Follows increment 4. Feeds the appreciation gate a real backtest panel WITHOUT
+touching the live ranking. New `app/services/hpi_history.py` (vintage-generic FHFA
+HPI parser, 2-year ladder builder, hash-bound loader that returns None when no
+artifact is packaged — the default). `appreciation.observations_from_snapshot`
+now tiles windows NON-OVERLAPPING (step past t2) so the panel is not
+autocorrelated; `investment_areas.appreciation(…, history=)` prefers the packaged
+ladder, else falls back to the single live snapshot (insufficient_history).
+The gated FHFA capture (`scripts/build_hpi_history_reference.py --capture-official`)
+was RUN with approval (read-only, official host): `app/data/hpi-history-reference.json`
+packaged — 410 metros, vintages 2009→2025. **Actual gate result: CALIBRATED** —
+1,640 non-overlapping obs at horizon 2yr, rank corr 0.532, tercile lift 0.105
+(not tuned). Caveats: HPI forward growth ≠ investment/parcel return; 4 pooled
+as-of cohorts in a momentum-friendly regime, effective N < 1,640. Even calibrated
+the layer serves NO number (status "research", distribution not yet built) and is
+flag-gated OFF, so default production is unchanged. Live ranking untouched
+(`investment_inputs`/`investment_model`/2025 reference unchanged,
+`test_investment_reference` green). Verified: `test_hpi_history.py` (incl. packaged-
+artifact guard) + extended `test_appreciation.py`; investment suite green, ruff
+clean. Committed `90a37c4` (code) + artifact commit. Not pushed / not merged.
+Next (warranted now): render the signal-band distribution behind the flag; report
+rank corr per as-of cohort, not just pooled.
+
+## November18: Nationwide ICP track (branch codex/nationwide-icp, PR #287)
+
+Branch `codex/nationwide-icp` off `main`, PR #287 (open, APPROVED, CI pending,
+NOT merged). Four stacked increments make the investment-area research panel one
+iterating surface where model and coverage grow together. See
+`docs/nationwide-icp.md` for the full per-increment record.
+
+- Increment 1 `5a03c31` — surface the nationwide ranked cohort (`ranked_markets`,
+  `GET /investment-areas/ranked`, searchable metro picker). Additive, no flag.
+- Increment 2 `92361dc` — ICP tiering (strong/emerging/stable) set only by the two
+  scored percentiles; population/migration are rationale context, never tier inputs.
+- Increment 3 `0fedc3a` — frontier hotspots, keyed by CBSA, from the tenant's own
+  geocoded permit evidence. Gated dark behind `FRONTIER_HOTSPOTS_ENABLED`; the
+  ranked-parcel step stays a `research_preview`.
+- Increment 4 (this change, uncommitted) — appreciation layer as a **backtest
+  gate** (`app/services/appreciation.py`). Pure `backtest()` +
+  `observations_from_snapshot()`; `investment_areas.appreciation()` gated off by
+  default behind `APPRECIATION_OUTLOOK_ENABLED`. The packaged 2025 reference has a
+  single HPI vintage pair, so the gate is `insufficient_history` and NO projection
+  is served. Next data task: package multi-vintage HPI history so disjoint
+  signal/realized windows exist, then render a distribution only if it calibrates.
+
+Honesty gates held throughout: relative research rank only,
+`investment_quality = insufficient_data`, no expected-return claim; tier/evidence
+flags never touch the score; hotspots and appreciation never fabricate.
+
+Verification (increment 4): `-k "investment or frontier or appreciation"` backend
+green, `ruff` clean, `tsc` clean, InvestmentAreaPanel vitest green. Local only;
+increments 1–3 pushed, increment 4 not yet committed/pushed. No source activation,
+migration, paid calls, merge or deploy. Root research/private collector untouched;
+Cherry Hill DRAFT/UNSENT.
+
+---
+
+## Historical handoff from `main` (other work streams, preserved during merge)
+
 ## November21: Password Recovery Release Preparation
 
 This isolated branch on current main contains only the recovery repair and
