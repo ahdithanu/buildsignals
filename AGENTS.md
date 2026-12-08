@@ -1,5 +1,14 @@
 # BuildSignals: Shared Agent Instructions
 
+December8 LOCAL permit recency/share slice is isolated on codex/permit-activity-score,
+based on released cdd7ee4. Read docs/permit-activity-score.md and newest handoff.
+This is stored filing recency, not investment quality or a Tampa metro backfill.
+Annual reference and source/currentness gates remain unchanged. Final3397backend/
+140skips,640frontend,14actualPG,Chrome3/reviewpass; runtimecd48aa0/c1b109e.
+Local acceptance only, no publication/merge/deployment/source/intake/paid authority.
+Wake remains separate/local with its live-anchor/currentness gates; Cherry Hill
+stays DRAFT/UNSENT. Preserve dirty root research/eval work and private receipts.
+
 November21 recovery-only release is being prepared on current main in isolated
 codex/password-recovery-release. Persisted membership scopes recovery audits;
 unconfigured deployed email returns uniform503 and the UI reports failures.

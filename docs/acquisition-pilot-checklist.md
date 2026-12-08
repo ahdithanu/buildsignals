@@ -2,6 +2,15 @@
 
 ## Local implementation, not deployed
 
+### December8: Shareable Permit Recency
+
+The isolated permit-activity-score slice adds all observed permit jurisdictions
+to Signals, rather than depending on the two-metro investment selector. Its
+explicitly descriptive recency score, date coverage and copy summary use current
+tenant inventory, including unmapped records. It is not an investment-quality
+model, market comparison, geographic expansion or live Tampa score. See
+`permit-activity-score.md` and newest handoff for exact tests and release gates.
+
 ### November16: Complete Observed Geographic Inventory
 
 Local `codex/full-coverage-map` replaces the default first-page-only map with

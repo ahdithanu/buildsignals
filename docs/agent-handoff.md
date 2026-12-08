@@ -1,5 +1,58 @@
 # Current Agent Handoff
 
+## December8: Permit Recency And Shareable Measured Areas (Local)
+
+Worktree `.worktrees/permit-activity-score`, branch `codex/permit-activity-score`,
+runtime checkpoints cd48aa0/c1b109e, base released cdd7ee4. User asked for a score/shareable output where permit data
+exists after investigating Tampa's unavailable investment rank. Read the task
+packet/decision in `docs/permit-activity-score.md` before continuing.
+
+Implemented one tenant/source-org-fenced SQL aggregate over current retained
+permit-table records, grouped by recorded state/jurisdiction, independent of map
+coordinates and the two-metro price reference. Recency is 180-day filed_at share
+of all non-future dated filings. Explicit undated/future counts; unknown geography
+or no valid dates returns null, not zero. Boolean-typed context flags fail closed
+on unknown types without dialect-specific coercion/errors. Historical records
+from disabled sources remain counted. No postal/CBSA inference, investment
+prediction, market-strength ranking or publisher-completeness claim.
+
+Panel on Signals shows state filter, bounded jurisdiction pages, exact counts,
+short UTC display dates and clipboard summaries with full ISO timestamps and
+limitations. Session/org/user/role/filter changes hide stale content. Tiny positive
+values rounded to zero display '<0.1 / 100'. Existing null annual research no longer
+shows '/ 1'; unmapped metros now show unknown local evidence rather than fake
+zero inventory. Its reference/weights remain unchanged. New dedicated E2E also runs
+the existing annual-reference journey; baseline skips the opt-in fixture.
+
+Verification so far: new backend23passed; broader focused136passed; actual
+restricted-role PostgreSQL14passed, including malformed JSON flag types, whitespace,
+read-only aggregation and cross-tenant RLS. Independent initial review's four
+findings were fixed; final independent re-review is clear. Deliberately allowing context=true made
+the intended regression fail; mutation restored and23tests passed again.
+Frontend640passed/87files; app/selected E2E TypeScript/build/scoped lint pass.
+Final actual Chrome3passed44.5s (new desktop/mobile + existing reference), with
+350 synthetic CSV-ingested filings across four states; Ohio37unmapped retained,
+clipboard keyboard/filter/reload/503 retry/zero business writes/external requests/
+overflow passed. Full viewport screenshots inspected; not production evidence.
+Owned disposable PG and volumes removed;62630/8191/8192 free. Schema drift check
+found no DDL changes (existing unrecognized geography-type SAWarning disclosed).
+Build retains existing Zod annotation/large-chunk warnings; vitest's intentional
+ErrorBoundary 'kaboom' stderr is not a test failure. Final backend3397passed/
+140skipped/zero failures/errors in570.00s. Relevant14actualPG checks passed
+separately; gated skips are not passes. No new coverage percentage claimed.
+Node26.8.1/Python3.12.5 used locally; hosted
+Python3.11/Node22 acceptance remains unverified.
+
+Nothing pushed, merged, deployed or production-verified. No source/model calls,
+new capture, source activation, production tasks/data/schedules/access changes.
+No live Tampa score or geographic expansion claimed. Existing production
+investment-quality model remains unavailable; permit recency does not replace it.
+Cherry Hill DRAFT/UNSENT. Root has concurrent research/eval edits and was not
+modified or published. Wake currentness/anchor approvals stay separate/pending;
+do not replay old capture grants. Runtime/tests/review accepted locally;
+publication/hosted checks/release remain unverified and need fresh applicable
+owner approval. Owned test sessions finished; no dev server left listening.
+
 ## November21: Password Recovery Release Preparation
 
 This isolated branch on current main contains only the recovery repair and

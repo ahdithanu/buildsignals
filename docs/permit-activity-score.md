@@ -67,4 +67,42 @@ review and a local checkpoint. Record skips honestly. No DB migration required.
 
 ## Verification
 
-Pending. This document is a task contract, not an acceptance or live-score claim.
+Local runtime checkpoints: backend cd48aa0 and frontend/harness c1b109e.
+New backend23passed; focused investment/reference/coverage/score136passed;
+actual restricted-role PostgreSQL14passed (source flag matrix, date aggregation,
+read-only and cross-tenant isolation). Context=true mutation was caught and
+restored. Independent review's findings were fixed and final re-review is clear.
+
+Frontend640passed/87files; app plus selected E2E TypeScript checks, scoped ESLint,
+Ruff app/scripts/tests, build, whitespace and staged Gitleaks passed. Initial
+standalone E2E tsc attempts lacked project aliases/Node types; the successful
+check uses the existing tsconfig plus Node types, not relaxed assertions.
+Final fresh Chrome3passed44.5s: desktop/mobile filing scores plus the existing
+annual-reference journey (both viewport sizes). Actual local API/350 synthetic
+CSV-ingested records, clipboard keyboard/share text, unmapped Ohio counts, filters,
+reload/503 retry, no external requests/business writes and no horizontal overflow.
+Screenshots inspected; synthetic local evidence is not live coverage.
+
+The initial full backend run passed3386/skipped131 in739.48s before the final
+review corrections. Final frozen-runtime full rerun:3397passed/140skipped in570.00s,
+zero failures/errors. DB-gated skips are not passes; the relevant14 real-PG checks
+were run separately as recorded above. No new coverage percentage. Local
+Python3.12.5/Node26.8.1; hosted Python3.11/Node22 acceptance unverified.
+Existing Zod annotation/large-bundle warnings and the schema-drift geography-type
+SAWarning are disclosed, not suppressed. No schema drift/new migration. Test
+PostgreSQL container/volumes removed and owned62630/8191/8192 ports clear.
+
+Security: existing strict reader roles, tenant/source fence and demo endpoint
+policy retained; only aggregate outputs/copy text, no raw/source/owner identifiers.
+Accessibility: labels, keyboard copy, bounded buttons and responsive layout tested;
+not a full WCAG/screen-reader audit. Error handling: explicit retry and no stale
+cross-scope rows; generic error bodies. Observability uses existing HTTP logging,
+not new provider calls or raw-data logs. Performance: one bounded-result aggregate,
+not a production-volume latency/load benchmark. Statistical scope is an exact
+descriptive percentage with explicit missingness, not calibrated investment value.
+Rollback is code-only; no migration, new dependency or data repair.
+
+No publication, merge, deployment, source capture/intake/activation, production
+task/data/schedule/access changes or paid calls. Production Tampa availability
+and current geographic counts were not measured by this slice. Cherry Hill stays
+DRAFT/UNSENT. New publication/release requires applicable owner approval.
