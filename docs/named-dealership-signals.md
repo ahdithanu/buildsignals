@@ -48,10 +48,16 @@ location tests cover ordinary retail as well as the new dealership case.
 ## Verification And Release Gates
 
 The tests use synthetic CSV transport with the observed public project text;
-those are regression fixtures, not live-data or production receipts. Separate
-retained-response ArcGIS replay and actual database/browser acceptance are
-recorded in `wake-real-parcel-acceptance.md`. No source request, catalog sync,
-worker activation or release follows automatically from a catalog edit.
+those are regression fixtures, not live-data or production receipts. Run the
+focused regression suite without model credentials:
+
+```sh
+OPENROUTER_API_KEY= REDIS_URL= python -m pytest -q tests/test_named_dealership_signals.py tests/test_brand_catalog_cohorts.py tests/test_brand_intelligence.py tests/test_brand_backfill.py tests/test_company_catalog.py tests/test_recurring_company_catalog.py tests/test_permit_activity_scores.py tests/test_investment_areas.py
+```
+
+No source request, catalog synchronization, worker activation or release follows
+automatically from a catalog edit. This change does not backfill existing records
+or establish live parcel coverage. Production reprocessing is a separate operation.
 
 No API/schema/interface or shared geometry-transform changes are required by
 this slice. A general unbranded-filing opportunity path is an alternative, but
