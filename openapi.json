@@ -14048,6 +14048,171 @@
         "title": "ParcelUseEvidence",
         "type": "object"
       },
+      "PermitActivityScore": {
+        "additionalProperties": false,
+        "properties": {
+          "dated": {
+            "minimum": 0.0,
+            "title": "Dated",
+            "type": "integer"
+          },
+          "future_dated": {
+            "minimum": 0.0,
+            "title": "Future Dated",
+            "type": "integer"
+          },
+          "jurisdiction": {
+            "title": "Jurisdiction",
+            "type": "string"
+          },
+          "recent": {
+            "minimum": 0.0,
+            "title": "Recent",
+            "type": "integer"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "missing_dates",
+              "unknown_geography"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "total": {
+            "minimum": 1.0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "undated": {
+            "minimum": 0.0,
+            "title": "Undated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "state",
+          "jurisdiction",
+          "total",
+          "dated",
+          "recent",
+          "undated",
+          "future_dated",
+          "score",
+          "status"
+        ],
+        "title": "PermitActivityScore",
+        "type": "object"
+      },
+      "PermitActivityScoresResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PermitActivityScore"
+            },
+            "maxItems": 100,
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "model_version": {
+            "const": "permit-recency-v1",
+            "default": "permit-recency-v1",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "offset": {
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "previous_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Offset"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "window_days": {
+            "const": 180,
+            "default": 180,
+            "title": "Window Days",
+            "type": "integer"
+          },
+          "window_start": {
+            "format": "date-time",
+            "title": "Window Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "measured_at",
+          "window_start",
+          "state",
+          "items",
+          "limit",
+          "offset",
+          "next_offset",
+          "previous_offset"
+        ],
+        "title": "PermitActivityScoresResponse",
+        "type": "object"
+      },
       "PermitBrandMatchEvidenceResponse": {
         "properties": {
           "brand": {
@@ -31866,6 +32031,95 @@
         "summary": "Parcel Use Context",
         "tags": [
           "nearby parcels"
+        ]
+      }
+    },
+    "/v1/permit-activity-scores": {
+      "get": {
+        "operationId": "list_permit_activity_scores_v1_permit_activity_scores_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitActivityScoresResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Permit Activity Scores",
+        "tags": [
+          "investment-areas"
         ]
       }
     },

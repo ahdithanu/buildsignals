@@ -1,5 +1,10 @@
 # BuildSignals / Claude Code
 
+December8: isolated LOCAL permit recency/share work; read newest handoff and
+docs/permit-activity-score.md. Do not publish/deploy root or infer investment
+quality, live Tampa coverage or release authority from local tests. Preserve
+concurrent root research/eval changes, separate Wake work and Cherry Hill DRAFT.
+
 November21 recovery-only release preparation: read newest handoff and password
 recovery runbook. Local3504backend/zero skips,613frontend/browser2 passed;
 hosted/deployed states remain separate and are recorded in PR/private receipts.

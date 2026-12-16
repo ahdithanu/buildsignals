@@ -60,6 +60,7 @@ There is no need to supply an OpenRouter key for ordinary unit tests.
 | Public demo | `docs/read-only-demo.md`, `docs/demo-readiness.md` |
 | Acquisition / parcel workflow | `docs/acquisition-pilot-checklist.md`, `docs/parcel-reference-resolution.md`, `docs/nearby_parcel_discovery.md` |
 | Coverage / ingestion | `docs/measured-coverage.md`, `docs/nationwide_source_coverage.md`, `app/services/ingestion/` |
+| Permit recency / sharing | `docs/permit-activity-score.md`, `app/services/permit_activity_scores.py`, `e2e/permit-score.playwright.config.ts`; separate from investment quality |
 | Deployment | `vercel.json`, `.github/workflows/deploy-aws.yml`, `docs/runbooks/deploy-aws.md`, `docs/runbooks/deploy.md` |
 | Security / recovery | SECURITY.md, `docs/security-evidence-release.md`, `docs/backups.md` |
 

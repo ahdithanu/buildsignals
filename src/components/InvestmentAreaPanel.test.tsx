@@ -109,6 +109,16 @@ it('shows available demand context without inventing an unavailable ranking', as
       price_momentum_2yr: null, supply_surge: null, population_growth_1yr: .03 } });
   setup();
   expect(await screen.findByText('Insufficient aligned price and supply history')).toBeInTheDocument();
+  expect(screen.getByText('Research score').parentElement).not.toHaveTextContent('/ 1');
   expect(screen.queryByRole('meter')).not.toBeInTheDocument();
   expect(screen.getByText('3%')).toBeInTheDocument();
+});
+
+it('does not present an unmapped metro as zero local inventory', async () => {
+  vi.spyOn(investmentAreasApi, 'get').mockResolvedValue({ ...fixture,
+    local_evidence: { records: 0, geocoded: 0, sources: [], geography_match: 'unmapped',
+      is_complete_metro_inventory: false } });
+  setup();
+  expect(await screen.findByText('Local evidence is not connected to this metro.')).toBeVisible();
+  expect(screen.queryByText('0 records | 0 geocoded')).not.toBeInTheDocument();
 });
