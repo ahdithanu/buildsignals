@@ -341,6 +341,7 @@ def detect_permit_brands(
             and alias.normalized_alias == _normalize_text(alias.brand.name)
             and not {"former", "formerly", "near", "adjacent", "neighbor", "neighboring",
                      "neighbour", "neighbouring", "opposite", "unrelated", "not"}.intersection(project_name.split())
+            and not any(_contains(project_name, context) for context in NEGATIVE_CONTEXTS)
             and _contains(project_name, alias.normalized_alias)
             and not _negative_alias_context(permit.project_name or "", alias.normalized_alias)
         )

@@ -27,6 +27,9 @@ when all conditions hold:
   future-opening provenance remain unchanged.
 - The alias occurs with word boundaries in the structured project name, with
   no former/neighbor/near/adjacent/negative tokens or existing negative phrases.
+  Negative phrases anywhere in that project name also block the exception, so
+  intervening wording such as "next to the dealership site of" cannot identify
+  the neighboring project as the dealership.
 - Existing confidence, minimum-field-match, source-evidence and candidate-review
   rules still apply. Owner/applicant/contractor/description-only text cannot
   supply this exception's project context.

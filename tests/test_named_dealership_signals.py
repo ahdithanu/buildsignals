@@ -271,6 +271,10 @@ def test_normal_retail_context_keeps_existing_description_alias_rules(
     "parcel adjacent to the dealership",
     "neighboring site to",
     "neighbor site of",
+    "parcel across from the site of",
+    "parcel next to the",
+    "parcel next to the dealership site of",
+    "parcel across from the dealership",
 ])
 def test_indirect_site_reference_does_not_identify_the_project_dealership(
     client, internal_operator, db, tmp_path, reference
