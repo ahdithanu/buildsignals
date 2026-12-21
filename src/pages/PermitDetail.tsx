@@ -20,6 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { PermitBrandEvidenceSheet } from '@/components/PermitBrandEvidenceSheet';
 import { usePermitDetail } from '@/hooks/usePermitDetail';
+import { PermitInvestigationBrief } from '@/components/PermitInvestigationBrief';
 import { PermitParcelReview } from '@/components/PermitParcelReview';
 
 function formatDateTime(value?: string | null) {
@@ -132,6 +133,7 @@ export default function PermitDetail() {
           <Metric icon={Store} label="Source stage" value={data.source_key.replace(/_/g, ' ')} />
         </section>
 
+        <PermitInvestigationBrief permitId={permit.id} />
         <PermitParcelReview permitId={permit.id} />
 
         <section className="rounded-md border bg-card p-4 card-shadow">

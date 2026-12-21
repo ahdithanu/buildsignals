@@ -152,6 +152,17 @@ jobs:
           REDIS_URL: ""
         run: node node_modules/@playwright/test/cli.js test -c e2e/password-recovery.playwright.config.ts
 
+      - name: Run offline investigation brief E2E
+        # This suite owns fresh synthetic data and loopback servers only.
+        # Separate output preserves evidence from the preceding browser suites.
+        env:
+          OPENROUTER_API_KEY: ""
+          OPENAI_API_KEY: ""
+          ANTHROPIC_API_KEY: ""
+          RESEND_API_KEY: ""
+          REDIS_URL: ""
+        run: npx playwright test -c e2e/investigation.config.ts --output=investigation-brief-results
+
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -160,4 +171,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            investigation-brief-results/
           retention-days: 14

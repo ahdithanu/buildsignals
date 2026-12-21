@@ -2906,6 +2906,338 @@
         "title": "BrandProfileResponse",
         "type": "object"
       },
+      "BriefCompany": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "needs_reverification": {
+            "title": "Needs Reverification",
+            "type": "boolean"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "review_status",
+          "confidence",
+          "needs_reverification"
+        ],
+        "title": "BriefCompany",
+        "type": "object"
+      },
+      "BriefCounterevidence": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "statement": {
+            "title": "Statement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "statement",
+          "evidence_ids"
+        ],
+        "title": "BriefCounterevidence",
+        "type": "object"
+      },
+      "BriefFact": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Id"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "evidence_id"
+        ],
+        "title": "BriefFact",
+        "type": "object"
+      },
+      "BriefHypothesis": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "confidence": {
+            "const": "unassessed",
+            "default": "unassessed",
+            "title": "Confidence",
+            "type": "string"
+          },
+          "statement": {
+            "title": "Statement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "statement",
+          "basis"
+        ],
+        "title": "BriefHypothesis",
+        "type": "object"
+      },
+      "BriefLimits": {
+        "additionalProperties": false,
+        "properties": {
+          "companies_truncated": {
+            "title": "Companies Truncated",
+            "type": "boolean"
+          },
+          "history_truncated": {
+            "title": "History Truncated",
+            "type": "boolean"
+          },
+          "payload_unavailable": {
+            "title": "Payload Unavailable",
+            "type": "boolean"
+          },
+          "related_entities_truncated": {
+            "title": "Related Entities Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "companies_truncated",
+          "related_entities_truncated",
+          "history_truncated",
+          "payload_unavailable"
+        ],
+        "title": "BriefLimits",
+        "type": "object"
+      },
+      "BriefObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "changed_fields": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Changed Fields",
+            "type": "array"
+          },
+          "current_raw_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Raw Id"
+          },
+          "kind": {
+            "enum": [
+              "first_observation",
+              "raw_changed",
+              "raw_unchanged",
+              "unavailable"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "other_fields_changed": {
+            "title": "Other Fields Changed",
+            "type": "boolean"
+          },
+          "previous_raw_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Raw Id"
+          },
+          "source_updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Updated At"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "changed_fields",
+          "other_fields_changed",
+          "current_raw_id",
+          "previous_raw_id",
+          "observed_at",
+          "source_updated_at",
+          "summary"
+        ],
+        "title": "BriefObservation",
+        "type": "object"
+      },
+      "BriefRelatedEntity": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "entity_type": {
+            "title": "Entity Type",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_current": {
+            "title": "Is Current",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "relationship_type": {
+            "title": "Relationship Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "entity_type",
+          "relationship_type",
+          "is_current",
+          "confidence",
+          "evidence_ids"
+        ],
+        "title": "BriefRelatedEntity",
+        "type": "object"
+      },
+      "BriefSource": {
+        "additionalProperties": false,
+        "properties": {
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Hash"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "source_name": {
+            "title": "Source Name",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "source_name",
+          "url",
+          "observed_at",
+          "content_hash"
+        ],
+        "title": "BriefSource",
+        "type": "object"
+      },
       "BuildSignalAssessmentDraft": {
         "additionalProperties": false,
         "properties": {
@@ -9458,6 +9790,155 @@
           }
         },
         "title": "IngestionSourceUpdate",
+        "type": "object"
+      },
+      "InvestigationBriefResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Stage"
+          },
+          "companies": {
+            "items": {
+              "$ref": "#/components/schemas/BriefCompany"
+            },
+            "title": "Companies",
+            "type": "array"
+          },
+          "counterevidence": {
+            "items": {
+              "$ref": "#/components/schemas/BriefCounterevidence"
+            },
+            "title": "Counterevidence",
+            "type": "array"
+          },
+          "evidence_fingerprint": {
+            "title": "Evidence Fingerprint",
+            "type": "string"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/BriefFact"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "filing_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filing Status"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "hypotheses": {
+            "items": {
+              "$ref": "#/components/schemas/BriefHypothesis"
+            },
+            "title": "Hypotheses",
+            "type": "array"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/BriefLimits"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "next_steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Next Steps",
+            "type": "array"
+          },
+          "observation": {
+            "$ref": "#/components/schemas/BriefObservation"
+          },
+          "permit_id": {
+            "title": "Permit Id",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "related_entities": {
+            "items": {
+              "$ref": "#/components/schemas/BriefRelatedEntity"
+            },
+            "title": "Related Entities",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/BriefSource"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unknowns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unknowns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "permit_id",
+          "generated_at",
+          "evidence_fingerprint",
+          "title",
+          "reference",
+          "location",
+          "filing_status",
+          "approval_stage",
+          "observation",
+          "facts",
+          "companies",
+          "related_entities",
+          "hypotheses",
+          "counterevidence",
+          "unknowns",
+          "next_steps",
+          "sources",
+          "limits"
+        ],
+        "title": "InvestigationBriefResponse",
         "type": "object"
       },
       "InvestmentImplication": {
@@ -28420,6 +28901,64 @@
           }
         },
         "summary": "Get Permit",
+        "tags": [
+          "ingestion"
+        ]
+      }
+    },
+    "/v1/ingestion/permits/{permit_id}/investigation-brief": {
+      "get": {
+        "operationId": "investigation_brief_v1_ingestion_permits__permit_id__investigation_brief_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "permit_id",
+            "required": true,
+            "schema": {
+              "title": "Permit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationBriefResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Investigation Brief",
         "tags": [
           "ingestion"
         ]
