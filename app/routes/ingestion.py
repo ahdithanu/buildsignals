@@ -42,6 +42,7 @@ from app.schemas.ingestion import (
     SourceHealthResponse,
     SourceSchedulePlanResponse,
 )
+from app.schemas.investigation_brief import InvestigationBriefResponse
 from app.schemas.measured_coverage import MeasuredCoverageResponse
 from app.schemas.national_coverage import (
     NationalParcelCoverageResponse,
@@ -690,3 +691,16 @@ def get_permit(permit_id: str, db: Session = Depends(get_db)):
         ),
         graph_related=graph_related,
     )
+
+
+@router.get("/permits/{permit_id}/investigation-brief", response_model=InvestigationBriefResponse, dependencies=[Depends(require_role_strict(MemberRole.admin, MemberRole.editor, MemberRole.viewer))])
+def investigation_brief(permit_id: str, response: Response, db: Session = Depends(get_db)):
+    from app.services.investigation_brief import build_brief_snapshot
+    response.headers["Cache-Control"] = "no-store"
+    if db.get_bind().dialect.name == "postgresql":
+        # Strict authentication has completed; release its read checkout before
+        # the dedicated snapshot so a single-connection pool cannot deadlock.
+        if db.new or db.dirty or db.deleted:
+            raise HTTPException(409, "Pending changes prevent a read-only brief")
+        db.rollback()
+    return build_brief_snapshot(db, permit_id)

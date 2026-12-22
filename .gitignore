@@ -59,3 +59,7 @@ htmlcov/
 eval/results.csv
 eval/results.md
 eval/results_full.jsonl
+
+# Disposable investigation-brief browser data and generated acceptance output.
+data/qualification/investigation-brief-local/
+investigation-brief-results/
