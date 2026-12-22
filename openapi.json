@@ -14048,6 +14048,69 @@
         "title": "ParcelUseEvidence",
         "type": "object"
       },
+      "PermitActivityRegion": {
+        "additionalProperties": false,
+        "properties": {
+          "jurisdictions": {
+            "minimum": 1.0,
+            "title": "Jurisdictions",
+            "type": "integer"
+          },
+          "state": {
+            "pattern": "^(?:[A-Z]{2}|__unknown__)$",
+            "title": "State",
+            "type": "string"
+          },
+          "total": {
+            "minimum": 1.0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "state",
+          "total",
+          "jurisdictions"
+        ],
+        "title": "PermitActivityRegion",
+        "type": "object"
+      },
+      "PermitActivityRegionsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/PermitActivityRegion"
+            },
+            "maxItems": 52,
+            "title": "Regions",
+            "type": "array"
+          },
+          "total_jurisdictions": {
+            "minimum": 0.0,
+            "title": "Total Jurisdictions",
+            "type": "integer"
+          },
+          "total_records": {
+            "minimum": 0.0,
+            "title": "Total Records",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "measured_at",
+          "total_records",
+          "total_jurisdictions",
+          "regions"
+        ],
+        "title": "PermitActivityRegionsResponse",
+        "type": "object"
+      },
       "PermitActivityScore": {
         "additionalProperties": false,
         "properties": {
@@ -16737,6 +16800,88 @@
           "reasons"
         ],
         "title": "ReliabilityWatchlistItemResponse",
+        "type": "object"
+      },
+      "ResearchMetro": {
+        "additionalProperties": false,
+        "properties": {
+          "cbsa": {
+            "pattern": "^[0-9]{5}$",
+            "title": "Cbsa",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "required": [
+          "cbsa",
+          "name",
+          "score"
+        ],
+        "title": "ResearchMetro",
+        "type": "object"
+      },
+      "ResearchMetrosResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "cohort_size": {
+            "minimum": 1.0,
+            "title": "Cohort Size",
+            "type": "integer"
+          },
+          "input_mode": {
+            "const": "release_reference",
+            "default": "release_reference",
+            "title": "Input Mode",
+            "type": "string"
+          },
+          "metros": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchMetro"
+            },
+            "maxItems": 2000,
+            "title": "Metros",
+            "type": "array"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model_version",
+          "year",
+          "captured_at",
+          "cohort_size",
+          "metros"
+        ],
+        "title": "ResearchMetrosResponse",
         "type": "object"
       },
       "ResearchRequest": {
@@ -29490,6 +29635,55 @@
         ]
       }
     },
+    "/v1/investment-areas/metros": {
+      "get": {
+        "operationId": "list_research_metros_v1_investment_areas_metros_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearchMetrosResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Research Metros",
+        "tags": [
+          "investment-areas"
+        ]
+      }
+    },
     "/v1/nearby-parcel-searches/{search_id}": {
       "get": {
         "operationId": "get_search_v1_nearby_parcel_searches__search_id__get",
@@ -32031,6 +32225,55 @@
         "summary": "Parcel Use Context",
         "tags": [
           "nearby parcels"
+        ]
+      }
+    },
+    "/v1/permit-activity-regions": {
+      "get": {
+        "operationId": "list_permit_activity_regions_v1_permit_activity_regions_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitActivityRegionsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Permit Activity Regions",
+        "tags": [
+          "investment-areas"
         ]
       }
     },

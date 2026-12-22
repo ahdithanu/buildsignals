@@ -9,6 +9,7 @@ from time import monotonic
 from sqlalchemy import func
 
 from app.models.ingestion import IngestionRun, IngestionSource, PermitRecord
+from app.schemas.research_metros import ResearchMetrosResponse
 from app.services.investment_model import MODEL_VERSION, observed_demand, rank_metros
 from app.utils.org_scope import active_query
 
@@ -70,6 +71,21 @@ def local_evidence(db, cbsa):
             "context_only": (source.settings or {}).get("context_only") is True,
             "last_collected_at": collected.isoformat() if collected else None})
     return result
+
+
+def research_metros(*, snapshot=None) -> ResearchMetrosResponse:
+    """List the whole packaged reference without fetching or guessing local joins."""
+    snapshot = snapshot if snapshot is not None else current_snapshot()
+    ranked = rank_metros(snapshot)
+    metros = {row["cbsa"]: {"cbsa": row["cbsa"], "name": row["name"],
+                            "score": row["score"]} for row in ranked}
+    for cbsa, context in snapshot.get("context_metros", {}).items():
+        metros.setdefault(cbsa, {"cbsa": cbsa, "name": context["name"], "score": None})
+    return ResearchMetrosResponse(
+        model_version=MODEL_VERSION, year=snapshot["year"], captured_at=snapshot["captured_at"],
+        cohort_size=len(ranked),
+        metros=sorted(metros.values(), key=lambda row: (row["name"].casefold(), row["cbsa"])),
+    )
 
 
 def investment_area(db, cbsa, *, snapshot=None):
