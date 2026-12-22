@@ -78,10 +78,34 @@ function ScopedScores({ organizationId, userId, role }: { organizationId: string
     gcTime: 0,
     staleTime: 0,
     retry: false,
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
   });
+  const regions = useQuery({
+    queryKey: ['permit-activity-regions', organizationId, userId, role],
+    queryFn: () => permitActivityScoresApi.regions(),
+    placeholderData: () => undefined, gcTime: 0, staleTime: 0, retry: false,
+    refetchInterval: 60_000, refetchIntervalInBackground: false,
+  });
+  const inventory = !regions.isFetching && !regions.error ? regions.data : undefined;
   // Never leave rows or copy outcomes visible during revalidation or an error.
   const report = !isFetching && !error ? data : undefined;
   return <>
+    <div className="mt-4 min-w-0 border-y py-3" aria-label="Measured permit regions">
+      {regions.error ? <div role="alert" className="text-sm">
+        <p>Permit region summary could not be loaded.</p>
+        <Button type="button" variant="outline" size="sm" className="mt-2" aria-label="Retry permit regions" onClick={() => void regions.refetch()}>Retry</Button>
+      </div> : !inventory ? <p role="status" className="text-sm text-muted-foreground">Loading permit regions...</p> : <>
+        <h3 className="text-sm font-medium">All regions: {count(inventory.total_records)} records | {count(inventory.total_jurisdictions)} jurisdictions</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Measured {date.format(new Date(inventory.measured_at))} (query time, not publisher freshness). Includes unlocated and undated records; excludes context-only evidence. Not complete regional coverage.</p>
+        {inventory.regions.length === 0 ? <p className="mt-2 text-sm">No stored permit regions.</p> : <dl className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+          {inventory.regions.map(region => <div key={region.state} className="flex min-w-0 flex-wrap items-baseline justify-between gap-2 border-b py-2 text-xs">
+            <dt><button type="button" aria-pressed={state === region.state} className="min-h-9 min-w-9 text-left underline underline-offset-4" onClick={() => { setState(region.state); setOffset(0); }}>{region.state === unknown ? 'Unknown state' : permitActivityStates.find(([code]) => code === region.state)?.[1] ?? region.state}</button></dt>
+            <dd className="tabular-nums text-muted-foreground">{count(region.total)} records | {count(region.jurisdictions)} jurisdictions</dd>
+          </div>)}
+        </dl>}
+      </>}
+    </div>
     <div className="mt-3 flex min-w-0 flex-wrap items-center gap-2">
       <label htmlFor={`${id}-state`} className="text-xs text-muted-foreground">State</label>
       <select id={`${id}-state`} value={state} onChange={event => { setState(event.target.value); setOffset(0); }}
@@ -90,7 +114,7 @@ function ScopedScores({ organizationId, userId, role }: { organizationId: string
         {permitActivityStates.map(([code, name]) => <option key={code} value={code}>{name} ({code})</option>)}
         <option value={unknown}>Unknown state</option>
       </select>
-      <IconButton label="Refresh permit activity scores" disabled={isFetching} onClick={() => void refetch()}>
+      <IconButton label="Refresh permit activity scores" disabled={isFetching || regions.isFetching} onClick={() => { void refetch(); void regions.refetch(); }}>
         <RefreshCw aria-hidden="true" className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
       </IconButton>
     </div>

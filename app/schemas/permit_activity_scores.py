@@ -32,3 +32,18 @@ class PermitActivityScoresResponse(BaseModel):
     offset: int = Field(ge=0, le=100000)
     next_offset: int | None
     previous_offset: int | None
+
+
+class PermitActivityRegion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    state: str = Field(pattern=r"^(?:[A-Z]{2}|__unknown__)$")
+    total: int = Field(ge=1)
+    jurisdictions: int = Field(ge=1)
+
+
+class PermitActivityRegionsResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    measured_at: datetime
+    total_records: int = Field(ge=0)
+    total_jurisdictions: int = Field(ge=0)
+    regions: list[PermitActivityRegion] = Field(max_length=52)

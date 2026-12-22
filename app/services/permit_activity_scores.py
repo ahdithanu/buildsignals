@@ -9,7 +9,10 @@ from sqlalchemy import and_, case, func, or_
 from sqlalchemy.orm import Session
 
 from app.models.ingestion import IngestionSource, PermitRecord
-from app.schemas.permit_activity_scores import PermitActivityScoresResponse
+from app.schemas.permit_activity_scores import (
+    PermitActivityRegionsResponse,
+    PermitActivityScoresResponse,
+)
 from app.services.map_coverage import STATE_LABELS, UNKNOWN, _filters
 from app.services.map_signals import current_record_predicate
 from app.utils.org_scope import active_query
@@ -35,6 +38,39 @@ def _non_context_source(db):
     return or_(kind.is_(None), kind == "null", false_flag)
 
 
+def _eligible_permits(db):
+    return active_query(db.query(PermitRecord), PermitRecord).join(IngestionSource, and_(
+        IngestionSource.id == PermitRecord.source_id,
+        IngestionSource.organization_id == PermitRecord.organization_id,
+    )).filter(current_record_predicate(PermitRecord), IngestionSource.record_type == "permit",
+              _non_context_source(db))
+
+
+def _geography_columns():
+    state = func.upper(_trimmed(PermitRecord.state))
+    return (case((state.in_(tuple(STATE_LABELS)), state), else_=UNKNOWN),
+            func.coalesce(func.nullif(_trimmed(PermitRecord.jurisdiction), ""), UNKNOWN))
+
+
+def get_permit_activity_regions(db: Session, *, now=None) -> PermitActivityRegionsResponse:
+    """Complete state summary, independent of the jurisdiction page or map limits."""
+    measured_at = now if now is not None else datetime.now(timezone.utc)
+    if measured_at.tzinfo is None:
+        raise ValueError("Measurement time must include a timezone")
+    geography, jurisdiction = _geography_columns()
+    with db.no_autoflush:
+        rows = _eligible_permits(db).with_entities(
+            geography.label("state"), func.count().label("total"),
+            func.count(func.distinct(func.lower(jurisdiction))).label("jurisdictions"),
+        ).group_by(geography).order_by(geography).limit(52).all()
+    return PermitActivityRegionsResponse(
+        measured_at=measured_at.astimezone(timezone.utc),
+        total_records=sum(row.total for row in rows),
+        total_jurisdictions=sum(row.jurisdictions for row in rows),
+        regions=[dict(row._mapping) for row in rows],
+    )
+
+
 def get_permit_activity_scores(
     db: Session, *, state=None, limit=25, offset=0, now=None,
 ) -> PermitActivityScoresResponse:
@@ -44,20 +80,11 @@ def get_permit_activity_scores(
         raise ValueError("Measurement time must include a timezone")
     measured_at = measured_at.astimezone(timezone.utc)
     start = measured_at - timedelta(days=180)
-    state_value = func.upper(_trimmed(PermitRecord.state))
-    geography = case((state_value.in_(tuple(STATE_LABELS)), state_value), else_=UNKNOWN)
-    jurisdiction = func.coalesce(func.nullif(_trimmed(PermitRecord.jurisdiction), ""), UNKNOWN)
+    geography, jurisdiction = _geography_columns()
     key = func.lower(jurisdiction)
     filed = PermitRecord.filed_at
     with db.no_autoflush:
-        query = active_query(db.query(PermitRecord), PermitRecord).join(IngestionSource, and_(
-            IngestionSource.id == PermitRecord.source_id,
-            IngestionSource.organization_id == PermitRecord.organization_id,
-        )).filter(
-            current_record_predicate(PermitRecord),
-            IngestionSource.record_type == "permit",
-            _non_context_source(db),
-        )
+        query = _eligible_permits(db)
         if state is not None:
             query = query.filter(geography == state)
         rows = query.with_entities(

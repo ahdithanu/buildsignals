@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { RefreshCw } from 'lucide-react';
+import { useIsFetching, useQuery } from '@tanstack/react-query';
+import { ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
 import { ApiError } from '@/api/client';
 import { investmentAreasApi } from '@/api/investmentAreas';
 import { useAuth } from '@/contexts/AuthContext';
@@ -35,51 +35,85 @@ function ResearchRank({ score, cohortSize }: { score: number | null; cohortSize:
   </div>;
 }
 
-export function InvestmentAreaPanel() {
+function ScopedResearch({ scope }: { scope: string }) {
   const id = useId();
-  const [cbsa, setCbsa] = useState('36100');
-  const { user, organizationId, role, isAuthenticated, isLoading: authLoading } = useAuth();
-  const enabled = isAuthenticated && !authLoading && !!organizationId;
-  const { data, error, isPending, isFetching, refetch } = useQuery({
-    queryKey: ['investment-areas', organizationId, user?.id, role, cbsa],
-    queryFn: () => investmentAreasApi.get(cbsa),
-    enabled,
-    retry: false,
+  const [cbsa, setCbsa] = useState('');
+  const [search, setSearch] = useState('');
+  const [page, setPage] = useState(0);
+  const [revision, setRevision] = useState(0);
+  const detailFetching = useIsFetching({ queryKey: ['investment-areas', scope] }) > 0;
+  const catalogue = useQuery({
+    queryKey: ['investment-area-metros', scope],
+    queryFn: () => investmentAreasApi.metros(),
+    retry: false, gcTime: 0, staleTime: 0, refetchInterval: false, placeholderData: () => undefined,
   });
-
-  return <section aria-labelledby={`${id}-title`} className="min-w-0 py-5">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 id={`${id}-title`} className="text-base font-semibold">Investment areas</h2>
-      <div className="flex flex-wrap items-center gap-2">
+  const available = !catalogue.error && !catalogue.isFetching ? catalogue.data : undefined;
+  const matches = (available?.metros ?? []).filter(metro => `${metro.name} ${metro.cbsa}`.toLowerCase().includes(search.trim().toLowerCase()));
+  const pageSize = 25;
+  const pageIndex = Math.min(page, Math.max(0, Math.ceil(matches.length / pageSize) - 1));
+  return <>
+      <div className="mt-3 flex min-w-0 flex-wrap items-center gap-2">
         <label htmlFor={`${id}-metro`} className="text-xs text-muted-foreground">Metro</label>
-        <select id={`${id}-metro`} value={cbsa} onChange={event => setCbsa(event.target.value)}
-          className="h-9 max-w-full rounded-md border bg-background px-2 text-xs">
-          <option value="36100">Ocala metro (36100)</option>
-          <option value="45300">Tampa metro (45300)</option>
+        <select id={`${id}-metro`} value={available ? cbsa : ''} disabled={!available} onChange={event => setCbsa(event.target.value)}
+          className="h-9 min-w-0 max-w-full flex-1 rounded-md border bg-background px-2 text-xs sm:flex-none sm:max-w-sm">
+          <option value="">All research metros</option>
+          {available?.metros.map(metro => <option key={metro.cbsa} value={metro.cbsa}>{metro.name} ({metro.cbsa})</option>)}
         </select>
         <TooltipProvider><Tooltip><TooltipTrigger asChild>
           <Button type="button" variant="outline" size="icon" className="h-9 w-9 shrink-0"
-            aria-label="Refresh investment areas" disabled={!enabled || isFetching} onClick={() => void refetch()}>
-            <RefreshCw aria-hidden="true" className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
+            aria-label="Refresh investment areas" disabled={catalogue.isFetching || detailFetching} onClick={() => { setRevision(value => value + 1); void catalogue.refetch(); }}>
+            <RefreshCw aria-hidden="true" className={`h-4 w-4 ${catalogue.isFetching || detailFetching ? 'animate-spin' : ''}`} />
           </Button>
         </TooltipTrigger><TooltipContent>Refresh investment areas</TooltipContent></Tooltip></TooltipProvider>
       </div>
-    </div>
-    <p className="mt-2 text-xs text-muted-foreground">Research only. This score is not an expected return or an investment recommendation.</p>
-    {authLoading ? <p role="status" className="mt-4 text-sm text-muted-foreground">Loading session...</p>
-      : !enabled ? <p className="mt-4 text-sm text-muted-foreground">Sign in to a workspace to view investment areas.</p>
-        : error ? <div role="alert" className="mt-4 text-sm text-destructive">
+      {catalogue.error ? <div role="alert" className="mt-4 text-sm text-destructive">
+        <p>Investment area research could not be loaded.</p>
+        <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => void catalogue.refetch()}>Retry</Button>
+      </div> : !available ? <p role="status" className="mt-4 text-sm text-muted-foreground">Loading metro research...</p> : <>
+        <p className="mt-3 text-xs text-muted-foreground">Annual reference | {available.year} | Captured {dateLabel(available.captured_at)} | {available.model_version}</p>
+        <p className="mt-1 text-xs text-muted-foreground">Public records. Newer releases are not checked here. Research rank is separate from permit recency; investment quality is unavailable.</p>
+        {!cbsa ? <>
+          <label className="mt-4 block text-xs text-muted-foreground">Search research metros
+            <input type="search" value={search} onChange={event => { setSearch(event.target.value); setPage(0); }}
+              className="mt-1 h-9 w-full rounded-md border bg-background px-3 text-sm sm:max-w-sm" />
+          </label>
+          <p className="mt-2 text-xs text-muted-foreground">Cohort: {metric(available.cohort_size)} metros. Unavailable scores have insufficient aligned price and supply history; context does not establish current permit coverage.</p>
+          {matches.length === 0 ? <p role="status" className="py-4 text-sm">No research metros match this search.</p> : <ul aria-label="Research metros" className="mt-3 divide-y border-y">
+            {matches.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize).map(metro => <li key={metro.cbsa} className="flex min-w-0 flex-wrap items-center justify-between gap-2 py-3 text-sm">
+              <button type="button" className="min-h-9 min-w-9 break-words text-left underline underline-offset-4" onClick={() => setCbsa(metro.cbsa)}>{metro.name} ({metro.cbsa})</button>
+              <span className="text-xs tabular-nums text-muted-foreground">Research score: {metro.score === null ? 'Unavailable' : `${metric(metro.score)} / 1`}</span>
+            </li>)}
+          </ul>}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs text-muted-foreground">{matches.length ? `Metros ${pageIndex * pageSize + 1}-${Math.min((pageIndex + 1) * pageSize, matches.length)} of ${matches.length}` : '0 metros'}</span>
+            <nav aria-label="Research metro pagination" className="flex gap-2">
+              <Button variant="outline" size="icon" aria-label="Previous metros" title="Previous metros" disabled={pageIndex === 0} onClick={() => setPage(pageIndex - 1)}><ChevronLeft className="h-4 w-4" /></Button>
+              <Button variant="outline" size="icon" aria-label="Next metros" title="Next metros" disabled={(pageIndex + 1) * pageSize >= matches.length} onClick={() => setPage(pageIndex + 1)}><ChevronRight className="h-4 w-4" /></Button>
+            </nav>
+          </div>
+        </> : available.metros.some(metro => metro.cbsa === cbsa) ? <MetroDetail key={cbsa} cbsa={cbsa} scope={scope} revision={revision} /> : null}
+      </>}
+  </>;
+}
+
+function MetroDetail({ cbsa, scope, revision }: { cbsa: string; scope: string; revision: number }) {
+  const { data: cached, error, isPending, isFetching, refetch } = useQuery({
+    queryKey: ['investment-areas', scope, cbsa, revision], queryFn: () => investmentAreasApi.get(cbsa),
+    retry: false, gcTime: 0, staleTime: 0, refetchInterval: false, placeholderData: () => undefined,
+  });
+  const data = !isFetching && !error ? cached : undefined;
+  return error ? <div role="alert" className="mt-4 text-sm text-destructive">
           <p>{error instanceof ApiError && error.status === 503
             ? 'Investment area research is temporarily unavailable.'
             : 'Investment area research could not be loaded.'}</p>
           <Button type="button" variant="outline" size="sm" className="mt-2" disabled={isFetching} onClick={() => void refetch()}>Retry</Button>
         </div>
-          : isPending ? <p role="status" className="mt-4 text-sm text-muted-foreground">Loading metro research...</p>
+          : isPending || isFetching ? <p role="status" className="mt-4 text-sm text-muted-foreground">Loading metro research...</p>
             : data ? <div className="mt-4 space-y-4">
               <div>
                 <h3 className="text-sm font-semibold">{data.market.name} <span className="font-normal text-muted-foreground">Metro / CBSA {data.market.cbsa}</span></h3>
                 <p className="mt-1 text-xs text-muted-foreground">Annual reference | {data.year} | Captured {dateLabel(data.captured_at)} | {data.model_version}</p>
-                <p className="mt-1 text-xs text-muted-foreground">Public records. Newer releases are not checked here; local evidence is queried from your workspace.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Public records. Newer releases are not checked here.</p>
               </div>
               <ResearchRank score={data.market.score} cohortSize={data.cohort_size} />
               <dl className="grid grid-cols-2 gap-4 md:grid-cols-3">
@@ -94,19 +128,6 @@ export function InvestmentAreaPanel() {
                 <h3 className="text-sm font-medium">Investment quality unavailable</h3>
                 <p className="mt-1 text-xs text-muted-foreground">Insufficient data. Missing: {data.investment_quality.missing.map(item => item.replace(/_/g, ' ')).join(', ') || 'Not specified'}.</p>
               </div>
-              <div>
-                <h3 className="text-sm font-medium">Local evidence</h3>
-                <p className="mt-1 text-xs">{data.local_evidence.geography_match === 'unmapped'
-                  ? 'Local evidence is not connected to this metro.'
-                  : `${metric(data.local_evidence.records)} records | ${metric(data.local_evidence.geocoded)} geocoded`}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{data.local_evidence.geography_match === 'declared_source_scope' ? 'Geography matched by declared source scope.' : 'Geography unmapped.'} Not a complete metro inventory. Source counts may overlap.</p>
-                {data.local_evidence.sources.length === 0 ? <p className="mt-3 text-xs text-muted-foreground">{data.local_evidence.geography_match === 'unmapped'
-                  ? 'Unmapped does not mean there are no local filings.' : 'No local source evidence available.'}</p>
-                  : <ul className="mt-2 divide-y">{data.local_evidence.sources.map(source => <li key={source.id} className="flex flex-wrap justify-between gap-2 py-2 text-xs">
-                    <div className="min-w-0 break-words"><span className="font-medium">{source.name}</span>{source.context_only && <span className="text-muted-foreground"> | Context only</span>}</div>
-                    <span className="text-muted-foreground">{metric(source.records)} records | Collected {dateLabel(source.last_collected_at)}</span>
-                  </li>)}</ul>}
-              </div>
               <details className="text-xs text-muted-foreground">
                 <summary className="cursor-pointer font-medium text-foreground">Data and limitations</summary>
                 <ul className="mt-2 space-y-3">{data.provenance.map((source, index) =>
@@ -116,6 +137,19 @@ export function InvestmentAreaPanel() {
                   </li>)}</ul>
                 <ul className="mt-3 list-disc space-y-1 pl-4">{data.limitations.map((limitation, index) => <li key={index}>{limitation}</li>)}</ul>
               </details>
-            </div> : null}
+            </div> : null;
+}
+
+export function InvestmentAreaPanel() {
+  const id = useId();
+  const { user, organizationId, role, isAuthenticated, isLoading } = useAuth();
+  const enabled = isAuthenticated && !isLoading && !!organizationId && !!user?.id && ['admin', 'editor', 'viewer'].includes(role ?? '');
+  const scope = JSON.stringify([organizationId, user?.id, role]);
+  return <section aria-labelledby={`${id}-title`} className="min-w-0 py-5">
+    <h2 id={`${id}-title`} className="text-base font-semibold">Investment areas</h2>
+    <p className="mt-2 text-xs text-muted-foreground">Research only. This score is not an expected return or an investment recommendation.</p>
+    {isLoading ? <p role="status" className="mt-4 text-sm text-muted-foreground">Loading session...</p>
+      : !enabled ? <p className="mt-4 text-sm text-muted-foreground">Sign in to a workspace to view investment areas.</p>
+        : <ScopedResearch key={scope} scope={scope} />}
   </section>;
 }

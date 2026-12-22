@@ -2,8 +2,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiClient } from '@/api/client';
-import { permitActivityScoresApi, type PermitActivityScoreResponse } from '@/api/permitActivityScores';
+import { permitActivityScoresApi, type PermitActivityRegionsResponse, type PermitActivityScoreResponse } from '@/api/permitActivityScores';
 import { PermitActivityScores } from '@/components/PermitActivityScores';
+import { InvestmentAreaPanel } from '@/components/InvestmentAreaPanel';
+import { investmentAreasApi } from '@/api/investmentAreas';
 
 const auth = vi.hoisted(() => ({ organizationId: 'org-a', user: { id: 'user-a' }, role: 'viewer', isAuthenticated: true, isLoading: false }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => auth }));
@@ -29,9 +31,10 @@ beforeEach(() => {
   vi.resetAllMocks();
   Object.assign(auth, { organizationId: 'org-a', user: { id: 'user-a' }, role: 'viewer', isAuthenticated: true, isLoading: false });
   vi.mocked(apiClient.get).mockResolvedValue(report());
+  vi.spyOn(permitActivityScoresApi, 'regions').mockResolvedValue({ measured_at: report().measured_at, total_records: 14, total_jurisdictions: 1, regions: [] });
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockResolvedValue(undefined) } });
 });
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('permit recency panel', () => {
   it('uses the actual API contract and exact counts without an investment proxy', async () => {
@@ -137,13 +140,14 @@ describe('permit recency panel', () => {
     if (condition === 'invalid-role') auth.role = 'unexpected';
     mount();
     expect(apiClient.get).not.toHaveBeenCalled();
+    expect(permitActivityScoresApi.regions).not.toHaveBeenCalled();
     expect(screen.getByRole('status')).toHaveTextContent(condition === 'loading' ? 'Loading session' : 'Sign in');
   });
 
   it('shows loading, safe error, explicit retry, and empty states', async () => {
     vi.mocked(apiClient.get).mockRejectedValueOnce(new Error('private provider URL'));
     mount();
-    expect(screen.getByRole('status')).toHaveTextContent('Loading permit activity');
+    expect(screen.getAllByRole('status').some(item => item.textContent?.includes('Loading permit activity'))).toBe(true);
     expect(await screen.findByRole('alert')).toHaveTextContent('Permit activity scores could not be loaded.');
     expect(screen.queryByText('private provider URL')).not.toBeInTheDocument();
     vi.mocked(apiClient.get).mockResolvedValue(report({ items: [] }));
@@ -232,5 +236,93 @@ describe('permit recency client', () => {
   it('forwards optional state with a fixed panel-sized page', async () => {
     await permitActivityScoresApi.get({ state: 'FL', offset: 25 });
     expect(apiClient.get).toHaveBeenCalledWith('/permit-activity-scores', { state: 'FL', offset: 25, limit: 25 });
+  });
+  it('requests the complete measured region summary separately from score pages', async () => {
+    vi.mocked(permitActivityScoresApi.regions).mockRestore();
+    await permitActivityScoresApi.regions();
+    expect(apiClient.get).toHaveBeenCalledWith('/permit-activity-regions');
+  });
+});
+
+const inventory: PermitActivityRegionsResponse = {
+  measured_at: '2026-12-07T12:00:00Z', total_records: 12345, total_jurisdictions: 81,
+  regions: [{ state: 'FL', total: 12000, jurisdictions: 60 }, { state: 'NC', total: 300, jurisdictions: 20 },
+    { state: '__unknown__', total: 45, jurisdictions: 1 }],
+};
+
+describe('measured regions', () => {
+  it('shows complete totals independent of the first score page and drills down without changing global totals', async () => {
+    vi.mocked(permitActivityScoresApi.regions).mockResolvedValue(inventory);
+    vi.mocked(apiClient.get).mockResolvedValue(report({ next_offset: 25 }));
+    const { query } = mount();
+    const regions = await screen.findByLabelText('Measured permit regions');
+    await within(regions).findByText('All regions: 12,345 records | 81 jurisdictions');
+    for (const button of within(regions).getAllByRole('button')) {
+      expect(button).toHaveClass('min-h-9', 'min-w-9', 'text-left');
+    }
+    expect(within(regions).getByText('12,000 records | 60 jurisdictions')).toBeVisible();
+    expect(within(regions).getByText('45 records | 1 jurisdictions')).toBeVisible();
+    expect(screen.getByText('Jurisdictions 1-1')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Next jurisdictions' }));
+    await waitFor(() => expect(apiClient.get).toHaveBeenLastCalledWith('/permit-activity-scores', { state: undefined, limit: 25, offset: 25 }));
+    fireEvent.click(within(regions).getByRole('button', { name: 'North Carolina' }));
+    await waitFor(() => expect(apiClient.get).toHaveBeenLastCalledWith('/permit-activity-scores', { state: 'NC', limit: 25, offset: 0 }));
+    expect(screen.getByRole('combobox', { name: 'State' })).toHaveValue('NC');
+    expect(within(regions).getByText('All regions: 12,345 records | 81 jurisdictions')).toBeVisible();
+    fireEvent.click(within(regions).getByRole('button', { name: 'Unknown state' }));
+    await waitFor(() => expect(apiClient.get).toHaveBeenLastCalledWith('/permit-activity-scores', { state: '__unknown__', limit: 25, offset: 0 }));
+    expect(permitActivityScoresApi.regions).toHaveBeenCalledTimes(1);
+    for (const entry of query.getQueryCache().getAll()) {
+      expect(entry.options).toMatchObject({ refetchInterval: 60_000, refetchIntervalInBackground: false });
+    }
+  });
+
+  it('keeps regional, jurisdiction and annual research errors independent, with explicit region retry', async () => {
+    vi.spyOn(investmentAreasApi, 'metros').mockRejectedValue(new Error('private research detail'));
+    vi.mocked(permitActivityScoresApi.regions).mockRejectedValueOnce(new Error('private region detail')).mockResolvedValue(inventory);
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><InvestmentAreaPanel /><PermitActivityScores /></QueryClientProvider>);
+    await screen.findByText('Investment area research could not be loaded.');
+    await screen.findByText('Permit region summary could not be loaded.');
+    expect(await screen.findByText('Ocala')).toBeVisible();
+    expect(screen.queryByText('private region detail')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry permit regions' }));
+    await screen.findByText('All regions: 12,345 records | 81 jurisdictions');
+    vi.mocked(apiClient.get).mockRejectedValue(new Error('score failure'));
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh permit activity scores' }));
+    await screen.findByText('Permit activity scores could not be loaded.');
+    expect(screen.getByText('All regions: 12,345 records | 81 jurisdictions')).toBeVisible();
+  });
+
+  it('refreshes both live reads and hides old region totals until the result is available', async () => {
+    vi.mocked(permitActivityScoresApi.regions).mockResolvedValue(inventory);
+    mount();
+    await screen.findByText('All regions: 12,345 records | 81 jurisdictions');
+    let finish!: (data: PermitActivityRegionsResponse) => void;
+    vi.mocked(permitActivityScoresApi.regions).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh permit activity scores' }));
+    await waitFor(() => expect(screen.queryByText('All regions: 12,345 records | 81 jurisdictions')).not.toBeInTheDocument());
+    await act(async () => finish({ ...inventory, total_records: 12346 }));
+    await screen.findByText('All regions: 12,346 records | 81 jurisdictions');
+    expect(apiClient.get).toHaveBeenCalledTimes(2);
+    expect(permitActivityScoresApi.regions).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(['organization', 'user', 'role', 'session'])('does not retain aggregate data across %s changes or late responses', async field => {
+    vi.mocked(permitActivityScoresApi.regions).mockResolvedValue(inventory);
+    const view = mount();
+    await screen.findByText('All regions: 12,345 records | 81 jurisdictions');
+    let finish!: (data: PermitActivityRegionsResponse) => void;
+    vi.mocked(permitActivityScoresApi.regions).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh permit activity scores' }));
+    if (field === 'organization') auth.organizationId = 'org-b';
+    if (field === 'user') auth.user = { id: 'user-b' };
+    if (field === 'role') auth.role = 'editor';
+    if (field === 'session') auth.isAuthenticated = false;
+    vi.mocked(permitActivityScoresApi.regions).mockImplementation(() => new Promise(() => {}));
+    view.update();
+    await act(async () => finish(inventory));
+    expect(screen.queryByText('All regions: 12,345 records | 81 jurisdictions')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'North Carolina' })).not.toBeInTheDocument();
   });
 });

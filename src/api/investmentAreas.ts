@@ -44,7 +44,18 @@ export interface InvestmentAreaResponse {
   limitations: string[];
 }
 
+export interface InvestmentAreaMetrosResponse {
+  model_version: InvestmentAreaResponse['model_version'];
+  input_mode: 'release_reference';
+  year: number;
+  captured_at: string;
+  cohort_size: number;
+  metros: { cbsa: string; name: string; score: number | null }[];
+}
+
 export const investmentAreasApi = {
+  metros: (): Promise<InvestmentAreaMetrosResponse> =>
+    apiClient.get<InvestmentAreaMetrosResponse>('/investment-areas/metros'),
   get: (cbsa: string): Promise<InvestmentAreaResponse> => {
     if (!/^\d{5}$/.test(cbsa)) {
       throw new Error('CBSA must be a five-digit metro code.');
