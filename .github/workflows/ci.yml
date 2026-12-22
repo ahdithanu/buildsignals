@@ -85,8 +85,8 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip==26.3.1 setuptools==84.2.1 wheel==0.48.0
-          pip install -r requirements.txt
-          pip install pytest httpx pip-audit pytest-cov ruff
+          pip install -c requirements-runtime-constraints.txt -r requirements.txt
+          pip install -c requirements-runtime-constraints.txt pytest httpx pip-audit pytest-cov ruff
 
       # Lint: a focused ruleset (pyflakes + import order) — see ruff.toml.
       # Catches real bugs (undefined names, unused imports); this is how the
@@ -108,6 +108,9 @@ jobs:
       # 0.111→0.139 bump; pyasn1 cleared by migrating python-jose→PyJWT.)
       - name: pip-audit — CVE scan
         run: pip-audit --strict --requirement requirements.txt
+
+      - name: Audit exact runtime dependency closure
+        run: pip-audit --strict --no-deps --disable-pip --requirement requirements-runtime-constraints.txt
 
       - name: Run Alembic migrations
         run: alembic upgrade head

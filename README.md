@@ -63,7 +63,7 @@ runtime libraries; no local PostgreSQL server is required just to build the driv
 ```bash
 python -m venv venv && source venv/bin/activate
 python -m pip install --upgrade pip==26.3.1 setuptools==84.2.1 wheel==0.48.0
-pip install -r requirements.txt
+pip install -c requirements-runtime-constraints.txt -r requirements.txt
 
 # Generate a dev signing secret and drop it into .env as SECRET_KEY:
 python -c 'import secrets; print(secrets.token_urlsafe(32))'
