@@ -144,6 +144,9 @@ it('defaults to the full dynamic catalogue with null scores and no automatic det
   setup();
   const list = await screen.findByRole('list', { name: 'Research metros' });
   expect(within(list).getAllByRole('listitem')).toHaveLength(2);
+  for (const button of within(list).getAllByRole('button')) {
+    expect(button).toHaveClass('min-h-9', 'min-w-9', 'text-left');
+  }
   expect(within(list).getByText('Research score: Unavailable')).toBeVisible();
   expect(within(list).getByText('Research score: 0.7 / 1')).toBeVisible();
   expect(screen.getByRole('combobox', { name: 'Metro' })).toHaveValue('');

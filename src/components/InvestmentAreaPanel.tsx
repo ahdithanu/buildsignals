@@ -80,7 +80,7 @@ function ScopedResearch({ scope }: { scope: string }) {
           <p className="mt-2 text-xs text-muted-foreground">Cohort: {metric(available.cohort_size)} metros. Unavailable scores have insufficient aligned price and supply history; context does not establish current permit coverage.</p>
           {matches.length === 0 ? <p role="status" className="py-4 text-sm">No research metros match this search.</p> : <ul aria-label="Research metros" className="mt-3 divide-y border-y">
             {matches.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize).map(metro => <li key={metro.cbsa} className="flex min-w-0 flex-wrap items-center justify-between gap-2 py-3 text-sm">
-              <button type="button" className="min-w-0 break-words text-left underline underline-offset-4" onClick={() => setCbsa(metro.cbsa)}>{metro.name} ({metro.cbsa})</button>
+              <button type="button" className="min-h-9 min-w-9 break-words text-left underline underline-offset-4" onClick={() => setCbsa(metro.cbsa)}>{metro.name} ({metro.cbsa})</button>
               <span className="text-xs tabular-nums text-muted-foreground">Research score: {metro.score === null ? 'Unavailable' : `${metric(metro.score)} / 1`}</span>
             </li>)}
           </ul>}

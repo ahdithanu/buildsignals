@@ -100,7 +100,7 @@ function ScopedScores({ organizationId, userId, role }: { organizationId: string
         <p className="mt-1 text-xs text-muted-foreground">Measured {date.format(new Date(inventory.measured_at))} (query time, not publisher freshness). Includes unlocated and undated records; excludes context-only evidence. Not complete regional coverage.</p>
         {inventory.regions.length === 0 ? <p className="mt-2 text-sm">No stored permit regions.</p> : <dl className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
           {inventory.regions.map(region => <div key={region.state} className="flex min-w-0 flex-wrap items-baseline justify-between gap-2 border-b py-2 text-xs">
-            <dt><button type="button" aria-pressed={state === region.state} className="underline underline-offset-4" onClick={() => { setState(region.state); setOffset(0); }}>{region.state === unknown ? 'Unknown state' : permitActivityStates.find(([code]) => code === region.state)?.[1] ?? region.state}</button></dt>
+            <dt><button type="button" aria-pressed={state === region.state} className="min-h-9 min-w-9 text-left underline underline-offset-4" onClick={() => { setState(region.state); setOffset(0); }}>{region.state === unknown ? 'Unknown state' : permitActivityStates.find(([code]) => code === region.state)?.[1] ?? region.state}</button></dt>
             <dd className="tabular-nums text-muted-foreground">{count(region.total)} records | {count(region.jurisdictions)} jurisdictions</dd>
           </div>)}
         </dl>}

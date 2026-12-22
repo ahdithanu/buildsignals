@@ -257,6 +257,9 @@ describe('measured regions', () => {
     const { query } = mount();
     const regions = await screen.findByLabelText('Measured permit regions');
     await within(regions).findByText('All regions: 12,345 records | 81 jurisdictions');
+    for (const button of within(regions).getAllByRole('button')) {
+      expect(button).toHaveClass('min-h-9', 'min-w-9', 'text-left');
+    }
     expect(within(regions).getByText('12,000 records | 60 jurisdictions')).toBeVisible();
     expect(within(regions).getByText('45 records | 1 jurisdictions')).toBeVisible();
     expect(screen.getByText('Jurisdictions 1-1')).toBeVisible();
