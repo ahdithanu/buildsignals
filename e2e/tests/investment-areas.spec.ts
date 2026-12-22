@@ -53,20 +53,21 @@ async function readResearch(response: Response): Promise<InvestmentAreaResponse>
 async function assertResearchPanel(panel: Locator, data: InvestmentAreaResponse) {
   await expect(panel.getByRole('heading', { name: new RegExp(`Metro / CBSA ${data.market.cbsa}`) })).toBeVisible();
   const capturedDate = new Date(data.captured_at).toLocaleDateString('en-US', { timeZone: 'UTC' });
-  await expect(panel.getByText(`Annual reference | ${data.year} | Captured ${capturedDate} | ${data.model_version}`, { exact: true })).toBeVisible();
-  await expect(panel.getByText('Public records. Newer releases are not checked here; local evidence is queried from your workspace.', { exact: true })).toBeVisible();
+  await expect(panel.getByText(`Annual reference | ${data.year} | Captured ${capturedDate} | ${data.model_version}`, { exact: true }).first()).toBeVisible();
+  await expect(panel.getByText(/Public records\. Newer releases are not checked here/).first()).toBeVisible();
   await expect(panel.getByText('Research only. This score is not an expected return or an investment recommendation.', { exact: true })).toBeVisible();
   await expect(panel.getByRole('heading', { name: 'Investment quality unavailable' })).toBeVisible();
   await expect(panel.getByText(/Insufficient data\. Missing: rent yield, vacancy, lease quality, capex, liquidity, parcel economics/)).toBeVisible();
-  if (data.local_evidence.geography_match === 'unmapped') {
-    await expect(panel.getByText('Local evidence is not connected to this metro.', { exact: true })).toBeVisible();
-    await expect(panel.getByText('Unmapped does not mean there are no local filings.', { exact: true })).toBeVisible();
-    await expect(panel.getByText('0 records | 0 geocoded', { exact: true })).toHaveCount(0);
-  } else {
-    await expect(panel.getByText('0 records | 0 geocoded', { exact: true })).toBeVisible();
-    await expect(panel.getByText('No local source evidence available.', { exact: true })).toBeVisible();
-  }
-  await expect(panel.getByText(/Not a complete metro inventory\. Source counts may overlap\./)).toBeVisible();
+  // Metro-local evidence is not a verified join. Inventory belongs to the
+  // independent recorded-jurisdiction panel, never the selected annual metro.
+  await expect(panel.getByRole('heading', { name: 'Local evidence', exact: true })).toHaveCount(0);
+  await expect(panel.getByText('0 records | 0 geocoded', { exact: true })).toHaveCount(0);
+  await expect(panel.getByText('No local source evidence available.', { exact: true })).toHaveCount(0);
+  await expect(panel.getByText(/not (?:joined|connected|linked)|no verified.*(?:join|metro)|separate.*permit|recorded jurisdictions/i).first()).toBeVisible();
+  const activity = panel.page().getByRole('region', { name: 'Permit activity', exact: true });
+  await expect(activity).toBeVisible();
+  await expect(activity.getByText(/Retained workspace records|recorded jurisdictions/i).first()).toBeVisible();
+  await expect(activity.getByText(/not complete city coverage|not a complete.*inventory/i).first()).toBeVisible();
 
   const details = panel.locator('details');
   if (!(await details.evaluate(element => (element as HTMLDetailsElement).open))) {
@@ -118,7 +119,7 @@ test.describe('release-reference investment areas', () => {
   test.describe.configure({ retries: 0 });
 
   // Real release artifact and disposable workspace, never live source fetches.
-  test('shows annual reference research and honest empty local evidence on /signals', async ({ page }, testInfo) => {
+  test('shows explicitly selected annual research separately from measured workspace inventory on /signals', async ({ page }, testInfo) => {
     test.setTimeout(120_000);
     const pageErrors: string[] = [];
     const externalRequests: string[] = [];
@@ -149,11 +150,14 @@ test.describe('release-reference investment areas', () => {
     for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
       await test.step(`${viewport.width}px: Ocala rank and Tampa demand-only context`, async () => {
         await page.setViewportSize(viewport);
-        const ocalaResponse = metroResponse(page, '36100');
         await page.goto('/signals');
         await expect(page).toHaveURL(`${webOrigin}/signals`);
         const panel = page.getByRole('region', { name: 'Investment areas', exact: true });
         await expect(panel).toBeVisible();
+        await expect(panel.getByLabel('Metro', { exact: true })).toHaveValue('');
+        await expect(panel.getByLabel('Research score', { exact: true })).toHaveCount(0);
+        const ocalaResponse = metroResponse(page, '36100');
+        await panel.getByLabel('Metro', { exact: true }).selectOption('36100');
         const ocala = await readResearch(await ocalaResponse);
         const ocalaReceipt = testInfo.outputPath(`investment-areas-ocala-${viewport.width}.json`);
         await writeFile(ocalaReceipt, JSON.stringify(ocala, null, 2));
