@@ -21,13 +21,14 @@ RUN python -m pip install --only-binary=:all: --upgrade \
     && python -m pip wheel --no-deps --no-build-isolation \
        --wheel-dir=/wheels /sources/psycopg2-2.9.13.tar.gz \
     && python -m pip install --only-binary=:all: --no-compile --find-links=/wheels \
-       --ignore-installed --prefix=/install -c requirements-runtime-constraints.txt -r requirements.txt \
+       --ignore-installed --prefix=/install -r requirements-runtime-constraints.txt -r requirements.txt \
     && PYTHONPATH=/install/lib/python3.11/site-packages python -m pip check
 
 FROM base AS runtime
 # Remove the actual installation tools and bundled bootstrap wheels, not their
-# metadata alone. Runtime code, apk inventory and dependency metadata remain.
-RUN python -m pip uninstall -y pip setuptools wheel \
+# metadata alone. Replace the inherited packaging helper with its locked copy.
+# Runtime code, apk inventory and dependency metadata remain.
+RUN python -m pip uninstall -y pip setuptools wheel packaging \
     && rm -rf /usr/local/lib/python3.11/ensurepip
 COPY --from=dependencies /install /usr/local
 WORKDIR /app

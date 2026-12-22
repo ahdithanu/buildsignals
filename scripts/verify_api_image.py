@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import bcrypt
+import openai
 import psycopg2
 import uvloop
 from cryptography.hazmat.backends.openssl.backend import backend
@@ -40,6 +41,8 @@ def main() -> None:
     assert libpq_version() >= 180007
     for library in ("/usr/lib/libpq.so.5", "/usr/lib/libssl.so.3", "/usr/lib/libcrypto.so.3"):
         subprocess.run(["apk", "info", "--who-owns", library], check=True, capture_output=True)
+    client = openai.OpenAI(api_key="synthetic-offline-constructor-check")
+    client.close()  # Constructor compatibility only; no API request.
     password = b"synthetic-native-runtime-check"
     assert bcrypt.checkpw(password, bcrypt.hashpw(password, bcrypt.gensalt(rounds=4)))
     loop = uvloop.new_event_loop()
