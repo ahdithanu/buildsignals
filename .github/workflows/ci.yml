@@ -16,12 +16,17 @@ jobs:
       - name: Import packaged API without network access
         run: >-
           docker run --rm --network none --entrypoint python
+          --mount type=bind,src=${{ github.workspace }}/scripts/verify_api_image.py,dst=/tmp/verify_api_image.py,readonly
           -e ENVIRONMENT=test -e TESTING=1
           -e DATABASE_URL=sqlite:///:memory:
           -e SECRET_KEY=ci-image-import-not-a-production-secret
           -e OPENROUTER_API_KEY= -e REDIS_URL=
           buildsignals-api-ci:${{ github.sha }}
-          -c 'import app.main; print("Packaged API import passed")'
+          /tmp/verify_api_image.py
+      - name: Verify packaged ingestion shell syntax without fetching sources
+        run: >-
+          docker run --rm --network none --entrypoint bash
+          buildsignals-api-ci:${{ github.sha }} -n scripts/daily-ingestion.sh
 
   test:
     runs-on: ubuntu-latest
@@ -71,6 +76,11 @@ jobs:
         with:
           python-version: "3.11"
           cache: "pip"
+
+      - name: Install PostgreSQL build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpq-dev build-essential
 
       - name: Install dependencies
         run: |

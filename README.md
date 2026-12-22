@@ -31,7 +31,8 @@ Switching coding agents? Start with [AGENTS.md](AGENTS.md) and the
 local checkpoint. [Agent onboarding](docs/agent-onboarding.md) covers Codex,
 Claude Code, Antigravity, Copilot, and a resume prompt for other tools.
 
-Prerequisites: **Python 3.11+**, **Node 18+**, and (optionally) a local Postgres.
+Prerequisites: **Python 3.11**, a supported **Node.js** version matching
+`package.json` (`^22.22.2 || ^24.15.0 || >=26.0.0`), and (optionally) a local Postgres.
 Without `DATABASE_URL` the backend uses a SQLite file, so you can run entirely
 locally with zero infra.
 
@@ -41,6 +42,23 @@ cp .env.example .env          # then edit — see notes below
 ```
 
 ### Backend (API on :8000)
+
+The PostgreSQL driver builds from source and links to the system `libpq` and
+OpenSSL libraries. Install a C compiler, PostgreSQL client headers, and `pg_config`
+before installing Python dependencies, including when using SQLite locally:
+
+```bash
+# Ubuntu/Debian
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends build-essential libpq-dev
+
+# macOS with Homebrew (requires Xcode Command Line Tools for the compiler)
+brew install libpq
+export PATH="$(brew --prefix libpq)/bin:$PATH"
+```
+
+The production Docker build supplies these prerequisites and retains the managed
+runtime libraries; no local PostgreSQL server is required just to build the driver.
 
 ```bash
 python -m venv venv && source venv/bin/activate
@@ -115,7 +133,7 @@ npm run typecheck
 # Load test (needs a running API; see loadtest/README.md)
 pip install locust && locust -f loadtest/locustfile.py --host http://localhost:8000
 
-# Browser E2E (needs Node 18+; see e2e/README.md)
+# Browser E2E (use the supported Node version above; see e2e/README.md)
 npm run e2e:install && npm run e2e
 ```
 

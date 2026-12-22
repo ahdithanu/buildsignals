@@ -1,25 +1,37 @@
-# Production image for the DealSignal API (FastAPI/uvicorn).
-# Used by any container host — AWS App Runner / ECS Fargate, Fly.io, Cloud Run.
-# (Render uses its native Python runtime, not this image.)
-#
-# Build:  docker build -t dealsignal-api .
-# Serve:  docker run -p 8000:8000 --env-file .env dealsignal-api
-# Migrate: docker run --env-file .env dealsignal-api migrate   # one-off, see runbook
-# Ingest: docker run --env-file .env dealsignal-api ingest     # daily cron, see runbook
-FROM python:3.11-slim AS base
+# Production API image. Keep the supported base and dependency closure explicit.
+FROM python:3.11-alpine3.24@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1 AS base
 
-# - PYTHONDONTWRITEBYTECODE/UNBUFFERED: standard container hygiene.
-# - No build-time DB access (the old image ran seed.py at build — removed).
+# The ingestion entrypoint uses Bash arrays and strict-mode syntax.
+RUN apk upgrade --no-cache && apk add --no-cache bash libpq
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-WORKDIR /app
+FROM base AS dependencies
+WORKDIR /build
+RUN apk add --no-cache build-base postgresql-dev
+COPY requirements.txt requirements-runtime-constraints.txt ./
+# Build only psycopg2 from its checksummed source so libpq/OpenSSL stay under
+# apk security maintenance. All other application dependencies require wheels.
+RUN python -m pip install --only-binary=:all: --upgrade \
+       pip==26.3.1 setuptools==84.2.1 wheel==0.48.0 \
+    && python -m pip download --no-deps --no-build-isolation --no-binary=:all: \
+       --dest=/sources psycopg2==2.9.13 \
+    && echo 'd36784fc2dae69523ba4b79c7d1d1b4d6e83e87836874f111262f4db940b16a6  /sources/psycopg2-2.9.13.tar.gz' | sha256sum -c - \
+    && python -m pip wheel --no-deps --no-build-isolation \
+       --wheel-dir=/wheels /sources/psycopg2-2.9.13.tar.gz \
+    && python -m pip install --only-binary=:all: --no-compile --find-links=/wheels \
+       --ignore-installed --prefix=/install -c requirements-runtime-constraints.txt -r requirements.txt \
+    && PYTHONPATH=/install/lib/python3.11/site-packages python -m pip check
 
-# Install deps first for layer caching. All wheels (psycopg2-binary, bcrypt,
-# cryptography) — no compiler needed on slim.
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+FROM base AS runtime
+# Remove the actual installation tools and bundled bootstrap wheels, not their
+# metadata alone. Runtime code, apk inventory and dependency metadata remain.
+RUN python -m pip uninstall -y pip setuptools wheel \
+    && rm -rf /usr/local/lib/python3.11/ensurepip
+COPY --from=dependencies /install /usr/local
+WORKDIR /app
+COPY requirements.txt requirements-runtime-constraints.txt ./
 
 # App code + migrations (the old image omitted alembic/, so it couldn't migrate).
 COPY app/ app/
@@ -32,7 +44,9 @@ COPY docker-entrypoint.sh .
 RUN chmod +x docker-entrypoint.sh scripts/daily-ingestion.sh
 
 # Run as non-root.
-RUN useradd --create-home --uid 10001 appuser && chown -R appuser:appuser /app
+RUN addgroup -S -g 10001 appuser \
+    && adduser -S -D -H -u 10001 -G appuser appuser \
+    && chown -R appuser:appuser /app
 USER appuser
 
 EXPOSE 8000
