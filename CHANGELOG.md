@@ -8,6 +8,14 @@ All notable changes to DealSignal are documented here. Format follows
 ### Added
 - Docker `ingest` entrypoint for AWS ECS scheduled ingestion tasks
 - AWS-first ingestion scheduling docs (`deploy-aws.md` §9)
+- Permit activity now shows a measured summary of stored permit records for every state in the signed-in workspace, including records with an unknown state, so people can see where filings actually exist before opening a shorter jurisdiction list. Clicking a state filters that list; the summary can be retried if it fails, refreshed by hand, and refreshes every 60 seconds while the page is in the foreground. ([#299](https://github.com/ahdithanu/buildsignals/pull/299))
+- Signed-in users can load the full packaged annual research metro list and a workspace-wide summary of stored permit records grouped by state, including undated and unlocated records. Annual research stays separate from current workspace permit activity, and the measured time is when the query ran, not when a publisher last updated the data. ([#299](https://github.com/ahdithanu/buildsignals/pull/299))
+
+### Changed
+- Investment areas now lets people search and page through all 387 packaged annual research metros, 25 at a time, including 360 scored metros and 27 shown without a score. These 387 metros are annual research entries, not 387 live covered cities, and annual inputs, weights, and capture date are unchanged. ([#299](https://github.com/ahdithanu/buildsignals/pull/299))
+
+### Fixed
+- Investment areas no longer limits the metro picker to Ocala and Tampa or opens on Ocala by default, so users can look up any packaged research metro instead of being stuck with those two choices. ([#299](https://github.com/ahdithanu/buildsignals/pull/299))
 
 ## [1.2.0] — 2026-07-31
 
