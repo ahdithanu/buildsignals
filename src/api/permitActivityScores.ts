@@ -41,7 +41,16 @@ export interface PermitActivityScoreResponse {
   items: PermitActivityScore[];
 }
 
+export interface PermitActivityRegionsResponse {
+  measured_at: string;
+  total_records: number;
+  total_jurisdictions: number;
+  regions: { state: string; total: number; jurisdictions: number }[];
+}
+
 export const permitActivityScoresApi = {
+  regions: (): Promise<PermitActivityRegionsResponse> =>
+    apiClient.get<PermitActivityRegionsResponse>('/permit-activity-regions'),
   get: ({ state, offset = 0 }: { state?: string; offset?: number } = {}): Promise<PermitActivityScoreResponse> =>
     apiClient.get<PermitActivityScoreResponse>('/permit-activity-scores', { state: state || undefined, limit: 25, offset }),
 };
