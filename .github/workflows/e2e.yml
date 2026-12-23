@@ -168,6 +168,16 @@ jobs:
           REDIS_URL: ""
         run: node node_modules/@playwright/test/cli.js test -c e2e/password-recovery.playwright.config.ts
 
+      - name: Run offline five-brand commercial evidence E2E
+        env:
+          E2E_API_PORT: "8197"
+          E2E_WEB_PORT: "8198"
+          OPENROUTER_API_KEY: ""
+          RESEND_API_KEY: ""
+          REDIS_URL: ""
+          DEMO_TEST_SNAPSHOT_DIR: ""
+        run: node node_modules/@playwright/test/cli.js test -c e2e/commercial.playwright.config.ts
+
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
