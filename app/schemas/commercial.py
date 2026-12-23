@@ -1,4 +1,5 @@
 """Explicit public contract for a conservative retained-evidence projection."""
+
 from datetime import datetime
 from typing import Literal
 
@@ -16,9 +17,9 @@ class CommercialEvent(BaseModel):
     company_id: str
     company_name: str
     category: str | None
-    event_type: Literal['building_permit']
+    event_type: Literal["building_permit"]
     development_status: str | None
-    verification_status: Literal['inferred', 'unverified']
+    verification_status: Literal["inferred", "unverified"]
     confidence: float = Field(ge=0, le=1)
     address: str | None
     state: str | None
@@ -40,8 +41,8 @@ class CommercialEvent(BaseModel):
 class CommercialEventPage(BaseModel):
     items: list[CommercialEvent]
     has_more: bool
-    predictive_status: Literal['unvalidated']
-    projection: Literal['current_permit_company_matches']
+    predictive_status: Literal["unvalidated"]
+    projection: Literal["current_permit_company_matches"]
 
 
 class CommercialRevision(BaseModel):
