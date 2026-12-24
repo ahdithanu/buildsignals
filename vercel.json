@@ -67,5 +67,10 @@
       "source": "/(.*)",
       "destination": "/"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "codex/loan-maturity-watchlist-pr": false
+    }
+  }
 }
