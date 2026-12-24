@@ -15,6 +15,7 @@ import DealDetail from "./pages/DealDetail";
 import Underwriting from "./pages/Underwriting";
 import MemoGenerator from "./pages/MemoGenerator";
 import Pipeline from "./pages/Pipeline";
+import LoanMaturityWatchlist from "./pages/LoanMaturityWatchlist";
 import MarketSignals from "./pages/MarketSignals";
 import PermitBrandReview from "./pages/PermitBrandReview";
 import BrandExpansion from "./pages/BrandExpansion";
@@ -157,6 +158,7 @@ const App = () => (
                 </RequireAuth>
               }
             />
+            <Route path="/loan-maturities" element={<RequireAuth><LoanMaturityWatchlist /></RequireAuth>} />
             <Route
               path="/brand-expansion"
               element={

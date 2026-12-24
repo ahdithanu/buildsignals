@@ -36,6 +36,7 @@ const navItems = [
   { title: "Deal Inbox", url: "/inbox", icon: Inbox },
   { title: "Underwriting", url: "/underwriting", icon: Calculator },
   { title: "Memo Generator", url: "/memo", icon: FileEdit },
+  { title: "Loan Maturities", url: "/loan-maturities", icon: FileText },
   { title: "Pipeline", url: "/pipeline", icon: Kanban },
   { title: "Market Signals", url: "/signals", icon: Radio },
   { title: "Retailer Signals", url: "/permit-review", icon: Store },
