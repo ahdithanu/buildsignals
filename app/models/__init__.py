@@ -72,3 +72,4 @@ from app.models.api_key import OrganizationApiKey  # noqa: F401
 from app.models.api_usage import OrganizationApiKeyUsageDailyRollup, OrganizationApiKeyUsageEvent  # noqa: F401
 from app.models.ai_usage import AiWorkflowUsageDailyRollup  # noqa: F401
 from app.models.webhook import WebhookDelivery, WebhookSubscription  # noqa: F401
+from app.models.loan_watchlist import WatchlistLoan  # noqa: F401
