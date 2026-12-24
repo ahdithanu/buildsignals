@@ -1,0 +1,8 @@
+{
+  "prediction_at": "2020-01-31T00:00:00+00:00",
+  "outcome_as_of": "2021-01-31T00:00:00+00:00",
+  "event_observations": ["2020-02-01T00:00:00+00:00"],
+  "horizon_months": 12,
+  "snapshot_id": "SYNTHETIC-example-not-a-qualified-snapshot",
+  "controls_available": false
+}

@@ -286,6 +286,7 @@ def main():
             "REDIS_URL": "",
             "SF_DERIVED_LOCATIONS_ENABLED": "true" if sf_map_enabled else "false",
             "DEMO_ENABLED": "true",
+            "COMMERCIAL_EXPANSION_ENABLED": "true" if os.environ.get("RUN_COMMERCIAL_E2E") == "1" else "false",
             "INTERNAL_OPERATIONS_USER_IDS": OPERATOR_USER_ID,
         })
         if (sf_map_enabled or research_enabled or permit_activity_enabled or password_recovery_enabled
@@ -355,6 +356,9 @@ def main():
                                 settings={"synthetic_e2e_fixture": True, "schedule": {"enabled": False}}),
             ])
             db.commit()
+            if os.environ.get("RUN_COMMERCIAL_E2E") == "1":
+                from e2e.commercial_fixture import seed_commercial_fixture
+                seed_commercial_fixture(db, OPERATOR_ORG_ID)
             _seed_retail_replay_fixture(db, directory)
             if sf_map_enabled:
                 _seed_sf_map_fixture(db)

@@ -32,6 +32,7 @@ from app.routes.audit import router as audit_router
 from app.routes.auth import router as auth_router
 from app.routes.brands import router as brands_router
 from app.routes.buy_box import router as buy_box_router
+from app.routes.commercial import router as commercial_router
 from app.routes.contacts import router as contacts_router
 from app.routes.dashboard import router as dashboard_router
 from app.routes.data_portability import router as data_portability_router
@@ -148,6 +149,7 @@ app.include_router(graph_opportunity_router, prefix=CURRENT_API_PREFIX)
 app.include_router(ingestion_router, prefix=CURRENT_API_PREFIX)
 app.include_router(ingestion_onboarding_router, prefix=CURRENT_API_PREFIX)
 app.include_router(brands_router, prefix=CURRENT_API_PREFIX)
+app.include_router(commercial_router, prefix=CURRENT_API_PREFIX)
 app.include_router(parcels_router, prefix=CURRENT_API_PREFIX)
 app.include_router(planning_router, prefix=CURRENT_API_PREFIX)
 app.include_router(temporal_router, prefix=CURRENT_API_PREFIX)

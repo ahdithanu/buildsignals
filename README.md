@@ -4,10 +4,11 @@ Real-estate acquisition intelligence — a multi-tenant platform for sourcing,
 underwriting, and tracking commercial real-estate deals. FastAPI backend,
 React/Vite frontend, Postgres.
 
-> **Status:** pilot. Security, auth, and CI are production-grade; track
-> readiness in [docs/enterprise_readiness.md](docs/enterprise_readiness.md).
-> Automated frontend gates (lint, typecheck, test, build, E2E) are green;
-> manual QA in [VALIDATION.md](VALIDATION.md) §2 remains before user-facing release.
+> **Status:** pilot. Readiness depends on the exact tested source, qualified data,
+> security checks and release approval. See [enterprise readiness](docs/enterprise_readiness.md)
+> and the [commercial expansion audit and implementation plan](docs/commercial-expansion-audit.md).
+> Commercial expansion indicators are research hypotheses, not validated forecasts
+> or investment recommendations.
 
 ---
 

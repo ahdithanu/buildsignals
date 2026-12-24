@@ -74,6 +74,7 @@ export default function BrandExpansion() {
           <div>
             <div className="flex items-center gap-2">
               <HeadingIcon className="h-5 w-5" />
+              {import.meta.env.VITE_COMMERCIAL_EVENTS_ENABLED === "true" && <Link to="/commercial-radar" className="text-sm underline">Commercial evidence radar</Link>}
               <h1 className="font-display text-xl font-semibold">{cohortConfig.heading}</h1>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">

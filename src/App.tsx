@@ -18,6 +18,7 @@ import Pipeline from "./pages/Pipeline";
 import MarketSignals from "./pages/MarketSignals";
 import PermitBrandReview from "./pages/PermitBrandReview";
 import BrandExpansion from "./pages/BrandExpansion";
+import CommercialRadar from "./pages/CommercialRadar";
 import PlanningSignals from "./pages/PlanningSignals";
 import PermitDetail from "./pages/PermitDetail";
 import IngestionOperations from "./pages/IngestionOperations";
@@ -89,6 +90,7 @@ const App = () => (
             />
 
             {/* Authenticated routes */}
+            {import.meta.env.VITE_COMMERCIAL_EVENTS_ENABLED === "true" && <Route path="/commercial-radar" element={<RequireAuth><CommercialRadar /></RequireAuth>} />}
             <Route path="/demo" element={<RequireAuth><DemoWorkspace /></RequireAuth>} />
             <Route path="/admin/evals" element={<RequireAuth><Evaluations /></RequireAuth>} />
             <Route path="/admin/observability" element={<RequireInternalOperator><Observability /></RequireInternalOperator>} />
