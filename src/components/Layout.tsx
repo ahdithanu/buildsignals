@@ -24,6 +24,7 @@ const primaryNavigation = [
   { label: "Brands", href: "/brand-expansion" },
   { label: "Map", href: "/map" },
   { label: "Watchlist", href: "/inbox" },
+  { label: "Loan Maturities", href: "/loan-maturities" },
   { label: "Pipeline", href: "/pipeline" },
   { label: "Coverage", href: "/" },
   { label: "Operations", href: "/source-health", operatorOnly: true },
@@ -87,6 +88,7 @@ export function Layout({ children }: LayoutProps) {
         </nav>
 
         <div className="ml-auto flex min-w-0 items-center gap-2 md:gap-3">
+          <Link to="/loan-maturities" className="rounded border border-border px-2 py-2 text-xs font-medium lg:hidden" aria-label="Loan Maturities">Loans</Link>
           <Link
             to="/graph"
             className="hidden h-7 w-52 items-center gap-2 border border-foreground bg-background px-2 text-left text-[10px] text-muted-foreground xl:flex"

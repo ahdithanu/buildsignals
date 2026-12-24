@@ -11,3 +11,9 @@ __pycache__/
 tests/
 run_tests.py
 .claude/
+
+# Keep recursive caches and private local work out of any build context.
+**/__pycache__/**
+**/*.pyc
+.worktrees/
+data/qualification/

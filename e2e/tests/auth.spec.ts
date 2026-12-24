@@ -27,7 +27,7 @@ test("log out then log back in", async ({ page }) => {
   await page.locator("#password").fill(PASSWORD);
   await page.getByRole("button", { name: /sign in/i }).click();
 
-  await expect(page).toHaveURL("http://localhost:8080/");
+  await expect(page).toHaveURL(`http://localhost:${process.env.E2E_WEB_PORT || 8080}/`);
   await expect(
     page.getByRole("heading", { name: "Dashboard" }).first(),
   ).toBeVisible();

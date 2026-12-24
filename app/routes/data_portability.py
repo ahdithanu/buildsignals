@@ -41,6 +41,7 @@ from app.models.deal_distribution import DealDistribution
 from app.models.deal_outputs import DealOutputs
 from app.models.diligence_review import DiligenceReview
 from app.models.document import Document
+from app.models.loan_watchlist import WatchlistLoan
 from app.models.memo import Memo
 from app.models.organization import Organization
 from app.models.organization_membership import MemberRole, OrganizationMembership
@@ -81,6 +82,7 @@ _ORG_SCOPED_MODELS: list[tuple[str, type]] = [
     ("acquisition_screen_snapshots", AcquisitionScreenSnapshot),
     ("diligence_reviews", DiligenceReview),
     ("audit_logs", AuditLog),
+    ("watchlist_loans", WatchlistLoan),
 ]
 
 # Allowlist public profile fields so future credential columns cannot leak.

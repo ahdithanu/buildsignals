@@ -411,7 +411,8 @@ def test_only_export_locks_and_both_refresh_cached_retirement(client, db, owned_
 
 def test_retirement_migration_is_nullable_additive_and_single_head(monkeypatch):
     scripts = ScriptDirectory.from_config(Config("alembic.ini"))
-    assert scripts.get_heads() == ["20261115_0001"]
+    assert scripts.get_heads() == ["20261224_0001"]
+    assert scripts.get_revision("20261224_0001").down_revision == "20261115_0001"
     migration = scripts.get_revision("20261115_0001")
     assert migration.down_revision == "20260928_0008"
     add_column = Mock()
