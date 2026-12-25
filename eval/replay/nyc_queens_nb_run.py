@@ -36,14 +36,21 @@ from sqlalchemy.orm import sessionmaker  # noqa: E402
 from sqlalchemy.pool import StaticPool  # noqa: E402
 
 import app.models  # noqa: E402,F401
+import eval.replay.dv_signal as dv  # noqa: E402  (registers development-velocity-v0)
 from app.db import Base  # noqa: E402
 from eval.replay.driver import BaselineRun, replay  # noqa: E402
+from eval.replay.dv_outcomes import (  # noqa: E402
+    METRICS_OUTCOME_PROJECTION,
+    compute_sustained_outcomes,
+    corpus_end,
+)
+from eval.replay.evaluate import evaluate_outcomes, load_protocol  # noqa: E402
 from eval.replay.manifest import freeze, load_fixture, load_thresholds  # noqa: E402
 from eval.replay.metrics import evaluate  # noqa: E402
-import eval.replay.dv_signal as dv  # noqa: E402  (registers development-velocity-v0)
 
 FIXTURE = ROOT / "eval/replay/fixtures/nyc_dob_queens_nb/devvelocity_v0_known_then.nyc_queens_nb.jsonl"
 THRESHOLDS = ROOT / "eval/replay/fixtures/thresholds.devvelocity-v0.json"
+PROTOCOL = ROOT / "eval/replay/fixtures/dv_v0_evaluation_protocol.json"
 OUT = ROOT / "eval" / "replay_results"
 
 # Documented stable evaluation band (gap-free, under the 50k cap, pre-COVID).
@@ -117,11 +124,48 @@ def main() -> int:
             yrs = Counter(s.as_of.year for s in fired)
             print(f"fired                 = {len(fired)} ; by year = {dict(sorted(yrs.items()))}")
 
+        # ── Predeclared-outcome scoring (sustained_elevated_activity) ──────────
+        protocol = load_protocol(PROTOCOL)
+        horizon = protocol["outcome_definition"]["value"]["horizon_windows_H"]
+        data_end = corpus_end(db)
+        outcomes = compute_sustained_outcomes(
+            db, run, baseline_params=BASELINE_PARAMS,
+            horizon_windows=horizon, data_end=data_end,
+        )
+        # Runtime projection so evaluate.py's scalar helpers can tally the boolean
+        # outcome we already computed (the predeclared file is never edited). Drop
+        # the nested structured rule so _outcome_spec falls through to the scalar
+        # outcome_threshold/direction that matches our 1.0/0.0 encoding; every gate
+        # value (sample floors, tolerance, P0.8 preconditions) is left intact.
+        metrics_protocol = {
+            k: v for k, v in protocol.items() if k not in ("outcome", "outcome_definition")
+        }
+        metrics_protocol.update(METRICS_OUTCOME_PROJECTION)
+        outcome_eval = evaluate_outcomes(
+            run, outcomes=outcomes, protocol=metrics_protocol, baseline=baseline,
+        )
+        fired_positive = sum(
+            1 for s in fired if outcomes.get(s.as_of.replace(microsecond=0).isoformat()) == 1.0
+        )
+        fired_evaluable = sum(1 for s in fired if s.as_of.replace(microsecond=0).isoformat() in outcomes)
+        fpr = outcome_eval["false_positive_rate"]
+        hr = outcome_eval["hit_rate"]
+        print("\n── predeclared outcome: sustained_elevated_activity (H=%d x 30d) ──" % horizon)
+        print(f"evaluable outcomes    = {len(outcomes)} (fired evaluable = {fired_evaluable})")
+        print(f"fired & sustained     = {fired_positive} / {fired_evaluable}")
+        print(f"false_positive_rate   = {fpr['false_positive_rate']} "
+              f"(fp={fpr['false_positives']}/n={fpr['n']}, tolerance={fpr['tolerance']})")
+        print(f"hit_rate              = {hr['hit_rate']} (hits={hr['hits']}/n={hr['n']})")
+        print(f"VERDICT               = {outcome_eval['verdict']['verdict']}")
+        print(f"  reason              = {outcome_eval['verdict']['reason']}")
+
         OUT.mkdir(parents=True, exist_ok=True)
         out_dir = OUT / manifest.run_id
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "manifest.json").write_text(json.dumps(manifest.to_json(), sort_keys=True, indent=2))
         (out_dir / "metrics.json").write_text(json.dumps(metrics, sort_keys=True, indent=2))
+        (out_dir / "outcome_evaluation.json").write_text(json.dumps(outcome_eval, sort_keys=True, indent=2, default=str))
+        (out_dir / "outcomes.json").write_text(json.dumps(outcomes, sort_keys=True, indent=2))
         with (out_dir / "signals.jsonl").open("w") as handle:
             for signal in run.signals:
                 handle.write(json.dumps(signal.canonical(), sort_keys=True) + "\n")

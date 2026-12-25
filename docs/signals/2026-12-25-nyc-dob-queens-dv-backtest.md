@@ -91,11 +91,48 @@ The firings now span **both real NYC construction booms — 2004-2007 and
 in the downturn: a qualitatively sensible result, and the first DV backtest that
 runs cleanly end-to-end over a full economic cycle.
 
-Caveat / still open: the metrics here are the fast `signal_frequency` /
-`lead_time` view from `eval/replay/metrics.py`. The **predeclared
-`sustained_elevated_activity` outcome** (did each firing precede H=3 consecutive
-elevated windows? false-positive rate vs the 0.33 tolerance?) is scored by
-`evaluate_outcomes` against `dv_v0_evaluation_protocol.json`, which is the heavier
-`columbus_snapshot.py`-style path and has NOT been run here. So this is a strong
-"the signal is coherent and now fully observable" result — not yet a pass/fail on
-the predeclared protocol. That end-to-end scoring is the next step.
+## Update 2 (same day): predeclared-outcome scoring wired and run
+
+The predeclared `sustained_elevated_activity` outcome is now scored end-to-end.
+`eval/replay/dv_outcomes.py` is a cutoff-safe extractor implementing the exact
+rule from `fixtures/dv_v0_evaluation_protocol.json` — a firing at T is POSITIVE
+iff the per-window permit count is ≥ the trailing baseline mean known at T in
+EACH of the next H=3 consecutive 30-day windows, read only through the hardened
+`activity_baseline` at `as_of = T + H·30 + lag` (so it uses only information
+available strictly after T; a later correction cannot leak in). The runner feeds
+those outcomes to `eval/replay/evaluate.py::evaluate_outcomes`.
+
+Measured on the 19 firings (all evaluable; reproducible):
+
+| metric | value | predeclared bar |
+|---|---|---|
+| fired & sustained | **10 / 19** | — |
+| false-positive rate | **0.474** (9/19, Wilson [0.27, 0.68]) | ≤ 0.33 → **exceeds** |
+| hit rate | 0.526 (Wilson [0.32, 0.73]) | — |
+| subsequent-outcome, fired vs non-fired | **0.526 vs 0.234** (median 1.0 vs 0.0) | — |
+| formal verdict | **`corpus_not_qualified` (HOLD)** | — |
+
+Two honest reads:
+- **The signal carries real information.** A fired cutoff is followed by sustained
+  elevated activity 0.53 of the time versus 0.23 for a non-fired cutoff — more
+  than double. It is not noise.
+- **But at the predeclared firing threshold (score ≥ 70) it misses the predeclared
+  bar:** 47% of firings revert within 3 months, above the 0.33 false-positive
+  tolerance. The threshold was predeclared and hashed, so this is a genuine
+  fail-on-tolerance, not something tunable after the fact.
+
+The formal `verdict` is `corpus_not_qualified` → HOLD regardless, because the
+protocol declares the P0.8 precondition (an independently coverage-attested,
+rights-cleared historical corpus) and the NYC set is a local eval corpus without
+that attestation. So no validation claim is made; the value here is the measured
+discrimination and the measured threshold miss.
+
+Outputs: `eval/replay_results/<run_id>/outcome_evaluation.json` + `outcomes.json`
+(gitignored; regenerate with `python -m eval.replay.nyc_queens_nb_run`). Extractor
+regression tests: `tests/test_dv_outcomes.py`.
+
+Next levers (clear, measured): the signal discriminates but is too trigger-happy
+at 70 — a threshold-vs-false-positive sweep would quantify where the 0.33 bar is
+met (reported as analysis, never retrofit into the predeclared protocol); and a
+second qualified market would test cross-market generalization. Independent P0.8
+corpus attestation remains required before any "validated" claim.
