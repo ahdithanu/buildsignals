@@ -131,8 +131,39 @@ Outputs: `eval/replay_results/<run_id>/outcome_evaluation.json` + `outcomes.json
 (gitignored; regenerate with `python -m eval.replay.nyc_queens_nb_run`). Extractor
 regression tests: `tests/test_dv_outcomes.py`.
 
-Next levers (clear, measured): the signal discriminates but is too trigger-happy
-at 70 — a threshold-vs-false-positive sweep would quantify where the 0.33 bar is
-met (reported as analysis, never retrofit into the predeclared protocol); and a
-second qualified market would test cross-market generalization. Independent P0.8
-corpus attestation remains required before any "validated" claim.
+## Update 3 (same day): exploratory threshold sweep
+
+`python -m eval.replay.dv_threshold_sweep`. **Exploratory only — the predeclared,
+hashed threshold stays 70; no value below is adopted.** The
+`sustained_elevated_activity` outcome is a per-cutoff property computed once and
+independent of any threshold, so a candidate threshold only reselects which scored
+cutoffs count as "fired". Over all 228 scored cutoffs:
+
+| thr | fired | freq | revert | fp_rate | ≥min(5) | ≤tol(0.33) |
+|----:|------:|-----:|-------:|--------:|:--:|:--:|
+| 55 | 73 | 0.320 | 38 | 0.521 | ✓ | ✗ |
+| 60 | 45 | 0.197 | 23 | 0.511 | ✓ | ✗ |
+| 65 | 27 | 0.118 | 12 | 0.444 | ✓ | ✗ |
+| **70** | **19** | **0.083** | **9** | **0.474** | ✓ | ✗ (predeclared) |
+| 75 | 8 | 0.035 | 3 | 0.375 | ✓ | ✗ |
+| 85 | 5 | 0.022 | 2 | 0.400 | ✓ | ✗ |
+| 90 | 4 | 0.018 | 1 | 0.250 | ✗ | ✓ |
+| 95 | 2 | 0.009 | 1 | 0.500 | ✗ | ✗ |
+
+**Conclusion — the sweep reinforces the HOLD, it does not rescue it.** There is no
+threshold with an adequate sample (≥5 fires) that gets the false-positive rate to
+≤ 0.33: the only row under tolerance (thr=90, fpr 0.25) has just 4 fires, below
+the predeclared `min_fired_signals` floor → `inconclusive_insufficient_sample`.
+The FP rate is roughly flat at ~0.4–0.5 across the whole usable range, so raising
+the threshold mostly just shrinks the sample rather than improving precision. This
+is not a "miscalibrated at 70" problem: at every adequately-sampled operating
+point ~half of fires revert within H=3 windows. The signal has real discriminative
+lift (fired 0.53 vs non-fired 0.23 sustained) but is not precise enough, at any
+adequately-sampled threshold, to meet the predeclared bar on this cohort.
+
+Next levers: this is now a signal-design question, not a threshold-choice one —
+e.g. a longer/different persistence definition, a smoothing or trend requirement
+on the score, or seasonal control — each a change to the method that would need
+its own predeclared protocol and fresh evaluation. A second qualified market would
+test whether the ~0.5 revert rate is Queens-specific. Independent P0.8 corpus
+attestation remains required before any "validated" claim regardless.
