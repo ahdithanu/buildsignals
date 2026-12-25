@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { authApi } from '@/api/auth';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -79,13 +81,14 @@ function mount() {
     defaultOptions: { queries: { retry: false, staleTime: Infinity }, mutations: { retry: false } },
   });
   return render(
-    <QueryClientProvider client={client}>
+    <MemoryRouter><QueryClientProvider client={client}>
       <Settings />
-    </QueryClientProvider>,
+    </QueryClientProvider></MemoryRouter>,
   );
 }
 
 beforeEach(() => {
+  vi.spyOn(authApi, 'myOrganizations').mockResolvedValue([]);
   Object.assign(auth, { organizationId: 'org-a', role: 'admin' });
   vi.spyOn(organizationsApi, 'listApiKeys').mockResolvedValue([key]);
   vi.spyOn(organizationsApi, 'createApiKey').mockResolvedValue(created);

@@ -1,7 +1,9 @@
 """Real migration/data round trips; never connect to the application database.
 
 TEST_SCHEMA_RECONCILIATION_POSTGRES_URL opts into PostgreSQL using a disposable
-database with PostGIS and postgis_topology already provisioned. The role must own its tables and
+database with PostGIS and postgis_topology already provisioned. The public-schema
+isolation regression uses the current-head public schema provisioned by CI.
+The role must own its tables and
 have CREATE SCHEMA, but must NOT be superuser/BYPASSRLS. Each test creates and
 removes only a uniquely named schema. SQLite always uses pytest's tmp_path.
 """
@@ -27,10 +29,14 @@ from app.db import Base
 ROOT = Path(__file__).resolve().parents[1]
 PREVIOUS = "20260927_0001"
 REVISION = "20260923_0002"
-HEAD_REVISION = "20261115_0001"
+HEAD_REVISION = "20261225_0004"
 PG_URL = os.environ.get("TEST_SCHEMA_RECONCILIATION_POSTGRES_URL")
 PATH = ROOT / "alembic/versions/20260923_0001_reconcile_schema.py"
 POST_RECONCILIATION_TABLES = {
+    "property_reviews",
+    "property_evidence_claims",
+    "property_buy_boxes",
+    "property_intake_records",
     "ai_workflow_usage_daily_rollups",
     "organization_api_keys",
     "organization_api_key_usage_daily_rollups",
@@ -98,7 +104,9 @@ def database(request, tmp_path):
             "options": f"-csearch_path={schema},public",
         }).render_as_string(hide_password=False)
         _alembic(url, "upgrade", PREVIOUS)
-        engine = sa.create_engine(url)
+        engine = sa.create_engine(url, execution_options={"reconciliation_test_schema": schema})
+        with engine.connect() as connection:
+            _historical_absence(connection)
         yield url, engine
     finally:
         if engine is not None:
@@ -114,10 +122,20 @@ def _org(connection, tenant):
                            {"org": f"org-{tenant}"})
 
 
+def _fixture_schema(connection):
+    if connection.dialect.name != "postgresql":
+        return None
+    expected = connection.get_execution_options().get("reconciliation_test_schema")
+    current = connection.exec_driver_sql("SELECT current_schema()").scalar_one()
+    assert expected and current == expected, "Historical fixture lost its owned schema"
+    return expected
+
+
 def _seed(engine):
     """Two tenants, every rebuilt table, and children outside the revision."""
     now = datetime(2026, 1, 2, 3, 4, 5, tzinfo=timezone.utc)
     with engine.begin() as connection:
+        _historical_absence(connection)
         for tenant in ("a", "b"):
             _org(connection, tenant)
             rows = {
@@ -168,9 +186,30 @@ def _seed(engine):
                 connection.execute(table.insert().values(**values))
 
 
+def _historical_absence(connection):
+    """These named later tables must not exist at PREVIOUS or REVISION.
+
+    This is an explicit migration-era manifest, not a skip for missing tables:
+    every other current model table is still queried/reflected below, so an
+    unexpectedly missing historical table fails the preservation checks.
+    """
+    actual = set(sa.inspect(connection).get_table_names(schema=_fixture_schema(connection)))
+    assert not actual.intersection(POST_RECONCILIATION_TABLES), (
+        "Historical reconciliation fixture unexpectedly includes later tables",
+        sorted(actual.intersection(POST_RECONCILIATION_TABLES)),
+    )
+    required = set(Base.metadata.tables).difference(POST_RECONCILIATION_TABLES)
+    assert not required.difference(actual), (
+        "Historical reconciliation fixture is missing private tables",
+        sorted(required.difference(actual)),
+    )
+    return sorted(POST_RECONCILIATION_TABLES)
+
+
 def _snapshot(engine):
     result = {}
     with engine.begin() as connection:
+        result["later_tables_absent"] = _historical_absence(connection)
         for tenant in ("a", "b"):
             _org(connection, tenant)
             for name, table in Base.metadata.tables.items():
@@ -197,15 +236,17 @@ def _schema(engine):
 
     with engine.connect() as connection:
         inspector = sa.inspect(connection)
-        result = {"tables": sorted(inspector.get_table_names())}
+        schema = _fixture_schema(connection)
+        result = {"tables": sorted(inspector.get_table_names(schema=schema)),
+                  "later_tables_absent": _historical_absence(connection)}
         for table in Base.metadata.tables:
             if table in POST_RECONCILIATION_TABLES:
                 continue
             result[table] = (
                 [(c["name"], str(c["type"]), c["nullable"], c["default"])
-                 for c in inspector.get_columns(table)],
-                stable(inspector.get_indexes(table)), stable(inspector.get_unique_constraints(table)),
-                stable(inspector.get_foreign_keys(table)), stable(inspector.get_check_constraints(table)),
+                 for c in inspector.get_columns(table, schema=schema)],
+                stable(inspector.get_indexes(table, schema=schema)), stable(inspector.get_unique_constraints(table, schema=schema)),
+                stable(inspector.get_foreign_keys(table, schema=schema)), stable(inspector.get_check_constraints(table, schema=schema)),
             )
         if connection.dialect.name == "postgresql":
             result["rls"] = connection.execute(sa.text(
@@ -215,12 +256,65 @@ def _schema(engine):
             result["policies"] = connection.execute(sa.text(
                 "SELECT * FROM pg_policies WHERE schemaname = current_schema() ORDER BY tablename, policyname"
             )).all()
-            result["enums"] = inspector.get_enums()
+            result["enums"] = inspector.get_enums(schema=schema)
         else:
             result["triggers"] = connection.exec_driver_sql(
                 "SELECT name, sql FROM sqlite_master WHERE type='trigger' ORDER BY name"
             ).all()
         return result
+
+
+@pytest.mark.parametrize("database", ["postgresql"], indirect=True)
+def test_historical_inventory_is_private_despite_current_public_schema(database):
+    _, engine = database
+    _seed(engine)
+    original = _snapshot(engine)
+    with engine.connect() as connection:
+        schema = _fixture_schema(connection)
+        inspector = sa.inspect(connection)
+        public_tables = set(inspector.get_table_names(schema="public"))
+        public_enums = inspector.get_enums(schema="public")
+        assert POST_RECONCILIATION_TABLES <= public_tables, (
+            "Provision the disposable public schema at current head, as CI does"
+        )
+        # Reproduce the hosted search path: public future tables are visible,
+        # but are not part of this privately owned historical fixture.
+        assert POST_RECONCILIATION_TABLES <= set(inspector.get_table_names())
+        assert _historical_absence(connection) == sorted(POST_RECONCILIATION_TABLES)
+        assert inspector.has_table("memos", schema="public")
+
+    with engine.begin() as connection:
+        connection.exec_driver_sql(
+            f'ALTER TABLE "{schema}".memos RENAME TO hidden_historical_memos'
+        )
+    with engine.connect() as connection:
+        inspector = sa.inspect(connection)
+        assert inspector.has_table("memos")  # The PUBLIC fallback still exists.
+        assert not inspector.has_table("memos", schema=schema)
+    for inspect_historical in (_snapshot, _schema):
+        with pytest.raises(AssertionError, match="missing private tables"):
+            inspect_historical(engine)
+    with engine.begin() as connection:
+        connection.exec_driver_sql(
+            f'ALTER TABLE "{schema}".hidden_historical_memos RENAME TO memos'
+        )
+    assert _snapshot(engine) == original
+
+    with engine.connect() as connection:
+        transaction = connection.begin()
+        try:
+            connection.exec_driver_sql(
+                f'CREATE TABLE "{schema}".property_reviews (id INTEGER PRIMARY KEY)'
+            )
+            with pytest.raises(AssertionError, match="unexpectedly includes later tables"):
+                _historical_absence(connection)
+        finally:
+            transaction.rollback()
+    assert _snapshot(engine) == original
+    with engine.connect() as connection:
+        inspector = sa.inspect(connection)
+        assert set(inspector.get_table_names(schema="public")) == public_tables
+        assert inspector.get_enums(schema="public") == public_enums
 
 
 def test_fresh_head_has_no_model_drift(database):

@@ -348,6 +348,10 @@ export class ApiClient {
     return this.request<T>(endpoint, { method: 'DELETE' });
   }
 
+  async postForm<T>(endpoint: string, body: FormData): Promise<T> {
+    return this.request<T>(endpoint, { method: 'POST', body }, false);
+  }
+
   async upload<T>(endpoint: string, file: File, fieldName = 'file'): Promise<T> {
     const formData = new FormData();
     formData.append(fieldName, file);

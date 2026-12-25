@@ -223,42 +223,42 @@ def register(
         is_active=True,
         is_superuser=False,
     )
-    db.add(user)
-    db.flush()
-
-    # Public signup always creates a tenant; joining one requires an admin grant.
-    org_name = (payload.organization_name or "").strip()
-    if not org_name:
-        owner_name = " ".join(payload.full_name.split())
-        suffix = "'s workspace"
-        org_name = (
-            f"{owner_name[:255 - len(suffix)].rstrip()}{suffix}"
-            if owner_name else "Personal workspace"
-        )
-    org_id = str(uuid4())
-    # 63 characters + separator + UUID fit the 100-character slug column.
-    # The UUID also keeps concurrent same-name signups from sharing a slug.
-    slug_base = _slugify(org_name)[:63].rstrip("-")
-    org = Organization(
-        id=org_id,
-        name=org_name,
-        slug=f"{slug_base}-{org_id}",
-        is_active=True,
-    )
-    db.add(org)
-    db.flush()
-    role = MemberRole.admin
-
-    # Membership
-    membership = OrganizationMembership(
-        id=str(uuid4()),
-        organization_id=org.id,
-        user_id=user.id,
-        role=role,
-        is_default=True,
-    )
-    db.add(membership)
     try:
+        db.add(user)
+        db.flush()
+
+        # Public signup always creates a tenant; joining one requires an admin grant.
+        org_name = (payload.organization_name or "").strip()
+        if not org_name:
+            owner_name = " ".join(payload.full_name.split())
+            suffix = "'s workspace"
+            org_name = (
+                f"{owner_name[:255 - len(suffix)].rstrip()}{suffix}"
+                if owner_name else "Personal workspace"
+            )
+        org_id = str(uuid4())
+        # 63 characters + separator + UUID fit the 100-character slug column.
+        # The UUID also keeps concurrent same-name signups from sharing a slug.
+        slug_base = _slugify(org_name)[:63].rstrip("-")
+        org = Organization(
+            id=org_id,
+            name=org_name,
+            slug=f"{slug_base}-{org_id}",
+            is_active=True,
+        )
+        db.add(org)
+        db.flush()
+        role = MemberRole.admin
+
+        # Membership
+        membership = OrganizationMembership(
+            id=str(uuid4()),
+            organization_id=org.id,
+            user_id=user.id,
+            role=role,
+            is_default=True,
+        )
+        db.add(membership)
         db.commit()
     except IntegrityError:
         # Two concurrent registrations with the same email both pass the
@@ -379,15 +379,20 @@ def login(
     limiter.reset(rl_key)
     lockout.reset(email_key)
 
-    # Pick the default membership, or the first one
+    # Pick the default active workspace, or the earliest active membership.
     membership = (
         db.query(OrganizationMembership)
-        .filter(OrganizationMembership.user_id == user.id)
-        .order_by(OrganizationMembership.is_default.desc(), OrganizationMembership.joined_at.asc())
+        .join(Organization, Organization.id == OrganizationMembership.organization_id)
+        .filter(
+            OrganizationMembership.user_id == user.id,
+            Organization.is_active.is_(True),
+        )
+        .order_by(OrganizationMembership.is_default.desc(), OrganizationMembership.joined_at.asc(),
+                  OrganizationMembership.id.asc())
         .first()
     )
     if not membership:
-        raise HTTPException(status_code=403, detail="User has no organization membership")
+        raise HTTPException(status_code=403, detail="User has no active organization membership")
 
     token = create_access_token(
         user_id=user.id, org_id=membership.organization_id,
@@ -468,6 +473,10 @@ def refresh(
     )
     if not membership:
         return _refresh_failure("Membership revoked")
+
+    organization = db.get(Organization, org_id)
+    if not organization or not organization.is_active:
+        return _refresh_failure("Organization no longer active")
 
     access = create_access_token(
         user_id=user_id, org_id=org_id, token_version=user.token_version,

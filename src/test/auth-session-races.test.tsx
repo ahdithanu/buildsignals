@@ -7,7 +7,7 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import type { MeResponse, TokenResponse } from "@/types/auth";
 
 vi.mock("@/api/auth", () => ({
-  authApi: { me: vi.fn(), login: vi.fn(), register: vi.fn(), logout: vi.fn() },
+  authApi: { me: vi.fn(), login: vi.fn(), register: vi.fn(), logout: vi.fn(), switchOrg: vi.fn() },
 }));
 
 function deferred<T>() {
@@ -43,6 +43,44 @@ async function mountAuthenticated() {
 }
 
 describe("AuthProvider session races", () => {
+  it('switches only after confirming the same user and requested workspace', async () => {
+    const { result } = await mountAuthenticated();
+    vi.mocked(authApi.switchOrg).mockImplementationOnce(async () => {
+      expect(getAccessToken()).toBe('old.token');
+      return { ...token('old'), access_token: 'shared.token', organization_id: 'shared', role: 'editor' };
+    });
+    vi.mocked(authApi.me).mockResolvedValueOnce({ ...me('old'), organization_id: 'shared', role: 'editor' });
+    await act(async () => { await result.current.switchOrganization('shared'); });
+    expect(result.current.organizationId).toBe('shared');
+    expect(result.current.role).toBe('editor');
+    expect(getAccessToken()).toBe('shared.token');
+    expect(result.current.isLoading).toBe(false);
+  });
+
+  it('does not restore a pending workspace switch after logout', async () => {
+    const { result } = await mountAuthenticated();
+    const pending = deferred<TokenResponse>();
+    vi.mocked(authApi.switchOrg).mockReturnValueOnce(pending.promise);
+    let assertion!: Promise<unknown>;
+    act(() => { assertion = expect(result.current.switchOrganization('shared')).rejects.toThrow(/superseded/i); });
+    await act(async () => { await result.current.logout(); });
+    await act(async () => { pending.resolve({ ...token('old'), organization_id: 'shared' }); await assertion; });
+    expect(result.current.user).toBeNull();
+    expect(getAccessToken()).toBeNull();
+  });
+
+  it.each(['denied', 'wrong-user', 'wrong-org', 'wrong-confirmation'])('fails closed for workspace switch %s', async kind => {
+    const { result } = await mountAuthenticated();
+    if (kind === 'denied') vi.mocked(authApi.switchOrg).mockRejectedValueOnce(new Error('Not a member'));
+    else {
+      vi.mocked(authApi.switchOrg).mockResolvedValueOnce({ ...token(kind === 'wrong-user' ? 'new' : 'old'), organization_id: kind === 'wrong-org' ? 'other' : 'shared' });
+      vi.mocked(authApi.me).mockResolvedValueOnce(me('old'));
+    }
+    await act(async () => { await expect(result.current.switchOrganization('shared')).rejects.toThrow(); });
+    expect(result.current.user).toBeNull();
+    expect(getAccessToken()).toBeNull();
+    expect(result.current.isLoading).toBe(false);
+  });
   it.each([undefined, false, true])('uses only the explicit operator flag from /auth/me (%s)', async flag => {
     vi.mocked(authApi.me).mockResolvedValue({ ...me('new'), is_internal_operator: flag });
     const { result } = renderHook(() => useAuth(), { wrapper });
