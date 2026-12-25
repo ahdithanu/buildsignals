@@ -66,3 +66,36 @@ touches the live DV route's service and its tests, so it is proposed, not applie
 
 Reproduce: `python -m eval.replay.nyc_queens_nb_run`. Rebuild the set:
 `python eval/replay/fixtures/nyc_dob_queens_nb/build_known_then.py <raw_dir> <out.jsonl>`.
+
+## Update (same day): cap fixed → full span now evaluable
+
+The proposed unlock was implemented: `activity_baseline` now bounds the cohort to
+the window span `[start, end)` *after* choosing the latest interpretation (so
+`MAX_COHORT_ROWS` limits the records a 210-day window needs, not cumulative
+history), with equal-time ambiguity still detected over the full latest set.
+Cutoff-safety unchanged; 116 replay/activity/velocity tests pass. (This also
+resolves Mecklenburg finding #3.)
+
+Re-running the same cohort (reproducible `run_fingerprint 0db0cf08…`):
+
+| | before fix | after fix |
+|---|---|---|
+| Eligible cutoffs | 78 (ends 2007-06) | **228 (full 2001-2019)** |
+| Unavailable | 150 | **0** |
+| Fired | 7 (boom only) | **19** |
+| `signal_frequency` | 0.09 | 0.083 |
+
+The firings now span **both real NYC construction booms — 2004-2007 and
+2015-2019** — while the **2008-2013 bust shows no firings and sub-50 scores**
+(2008-06: 49.2, 2011-06: 49.8). The signal tracks the real cycle and goes quiet
+in the downturn: a qualitatively sensible result, and the first DV backtest that
+runs cleanly end-to-end over a full economic cycle.
+
+Caveat / still open: the metrics here are the fast `signal_frequency` /
+`lead_time` view from `eval/replay/metrics.py`. The **predeclared
+`sustained_elevated_activity` outcome** (did each firing precede H=3 consecutive
+elevated windows? false-positive rate vs the 0.33 tolerance?) is scored by
+`evaluate_outcomes` against `dv_v0_evaluation_protocol.json`, which is the heavier
+`columbus_snapshot.py`-style path and has NOT been run here. So this is a strong
+"the signal is coherent and now fully observable" result — not yet a pass/fail on
+the predeclared protocol. That end-to-end scoring is the next step.

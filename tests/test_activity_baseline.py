@@ -97,7 +97,10 @@ def test_half_open_complete_windows_and_evidence(db, cohort):
     assert report["score"] is None and report["status"] == "coverage_unverified"
     assert report["sources"][0]["status"] == "needs_coverage_review"
     assert report["sources"][0]["baseline_mean_observed_records"] == 1
-    assert report["sources"][0]["diagnostics"]["outside_window"] == 2
+    # The too-old (before start) and current-unfinished-day (== end) records are
+    # excluded by the window prefilter in the query now, before the diagnostic
+    # loop — so they are simply absent from the cohort rather than counted here.
+    assert report["sources"][0]["diagnostics"].get("outside_window", 0) == 0
 
 
 @pytest.mark.parametrize("correction", [
@@ -170,6 +173,27 @@ def test_sources_separate_and_fingerprints_reproducible(db, cohort):
     assert all(s["windows"][-1]["observed_records"] == 1 for s in report["sources"])
     assert report["request_fingerprint"] == replay["request_fingerprint"]
     assert report["sources"] == replay["sources"]
+
+
+def test_out_of_window_history_does_not_count_against_cohort_cap(db, cohort, monkeypatch):
+    """The cohort cap bounds only the window span, not all cumulative history.
+
+    A long-lived source accumulates far more latest records than any single 210-day
+    window needs. The cap must apply to the in-window cohort, so a source stays
+    evaluable no matter how long it has existed (the NYC DOB Queens finding:
+    MAX_COHORT_ROWS tripped on cumulative history mid-series, blacking out the
+    rest of the span even though each window held only a few hundred records).
+    """
+    source, add = cohort()
+    for index in range(3):
+        add(f"in-window-{index}", END - timedelta(days=3))   # all in the current window
+    for index in range(5):
+        add(f"old-{index}", END - timedelta(days=400))        # known by as_of, far before the window
+    monkeypatch.setattr(baseline, "MAX_COHORT_ROWS", 4)
+    report = baseline.activity_baseline(db, request_for(source))
+    # 8 cumulative latest records would exceed the cap of 4; only 3 are in-window.
+    assert report["status"] == "coverage_unverified"
+    assert counts(report) == [0, 0, 0, 3]
 
 
 def test_row_limit_returns_no_partial_baseline(db, cohort, monkeypatch):
