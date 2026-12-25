@@ -29,7 +29,10 @@ def test_postgres_baseline_corrections_and_history_bounds(monkeypatch):
             add("remaining")
             report = baseline.activity_baseline(db, request_for(source))
             assert counts(report) == [0, 0, 0, 1]
-            assert report["sources"][0]["diagnostics"]["missing_or_cleared_date"] == 1
+            # The cleared-date correction (effective_at NULL) is now excluded by the
+            # window prefilter in the query, before the diagnostic loop, so it is
+            # absent from the cohort rather than counted as missing_or_cleared_date.
+            assert report["sources"][0]["diagnostics"].get("missing_or_cleared_date", 0) == 0
             monkeypatch.setattr(baseline, "MAX_HISTORY_ROWS", 2)
             bounded = baseline.activity_baseline(db, request_for(source))
             assert bounded["status"] == "bounded_query_exceeded" and bounded["sources"] == []

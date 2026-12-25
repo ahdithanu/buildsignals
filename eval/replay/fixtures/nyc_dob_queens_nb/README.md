@@ -54,8 +54,11 @@ therefore unobservable, so the predeclared `sustained_elevated_activity` outcome
 cannot be scored end-to-end. Verdict: HOLD, blocked by the counting layer's
 cumulative-cohort cap, NOT by a data/coverage confound (the cohort is clean).
 
-The unlock is a product-code change: `activity_baseline` bounds on *all* history ≤ T
-but only needs the ~210-day window `[start, as_of]`. Bounding the eligible query to
-that window would keep per-cutoff cohort size in the hundreds and make the full
-2001-2019 band (and any high-volume source) evaluable. Write-up:
+**Update (same day): the cap was fixed.** `activity_baseline` now bounds the cohort
+to the window span `[start, end)` after choosing the latest interpretation, so
+`MAX_COHORT_ROWS` limits what a 210-day window needs rather than cumulative history.
+Re-running this cohort is now **228/228 cutoffs evaluable (0 unavailable), 19 fired**
+(`run_fingerprint 0db0cf08…`) — firings span both real construction booms (2004-2007,
+2015-2019) and the 2008-2013 bust stays quiet (sub-50 scores). The predeclared
+`sustained_elevated_activity` outcome scoring is still the next step. Full write-up:
 `docs/signals/2026-12-25-nyc-dob-queens-dv-backtest.md`.

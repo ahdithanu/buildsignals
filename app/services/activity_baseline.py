@@ -95,27 +95,50 @@ def activity_baseline(db: Session, request: ActivityBaselineRequest) -> dict:
     # Bound input to window ranking, not just output. The count comes from the
     # same statement/snapshot; an overflow withholds all sampled results.
     ranked = select(
-        eligible.c.id, eligible.c.external_record_id,
+        eligible.c.id, eligible.c.source_id, eligible.c.external_record_id,
         select(func.count()).select_from(eligible).scalar_subquery().label("history_count"),
         func.dense_rank().over(
             partition_by=(eligible.c.source_id, eligible.c.external_record_id),
             order_by=eligible.c.recorded_at.desc(),
         ).label("recency"),
     ).subquery()
-    rows = db.execute(select(observation, ranked.c.external_record_id, ranked.c.history_count).join(
-        ranked, ranked.c.id == observation.id,
-    ).where(ranked.c.recency == 1, observation.organization_id == org_id).order_by(
-        observation.source_id, ranked.c.external_record_id, observation.id,
+    # Equal-time ambiguity (two latest interpretations tied on recorded_at) must be
+    # detected over the FULL latest set, before any window filter, so a tie where
+    # one interpretation is in-window and the other is cleared/out-of-window is not
+    # silently resolved by dropping one side. ``latest_multiplicity`` counts the
+    # recency==1 rows per (source, external_record_id) across all of them.
+    latest = select(
+        ranked.c.id, ranked.c.external_record_id, ranked.c.history_count,
+        func.count().over(
+            partition_by=(ranked.c.source_id, ranked.c.external_record_id),
+        ).label("latest_multiplicity"),
+    ).where(ranked.c.recency == 1).subquery()
+    # Bound the cohort to the window span [start, end) AFTER choosing the latest
+    # interpretation. This is deliberately not pushed into the eligible CTE: the
+    # latest known interpretation must be selected over ALL history first, so a
+    # correction that clears or moves an event date removes the old count instead
+    # of resurrecting a stale in-window revision. Applying the event-time window
+    # here keeps MAX_COHORT_ROWS a bound on the records a 210-day window actually
+    # needs, not on everything the source has ever filed — so a long-lived,
+    # high-volume source stays evaluable across its whole span (a cleared/NULL or
+    # out-of-window latest date drops out, exactly as the Python window loop below
+    # would have excluded it). Cutoff safety is unchanged: the window is <= as_of.
+    rows = db.execute(select(
+        observation, latest.c.external_record_id, latest.c.history_count, latest.c.latest_multiplicity,
+    ).join(latest, latest.c.id == observation.id).where(
+        observation.organization_id == org_id,
+        observation.effective_at >= start, observation.effective_at < end,
+    ).order_by(
+        observation.source_id, latest.c.external_record_id, observation.id,
     ).limit(MAX_COHORT_ROWS + 1)).all()
     if len(rows) > MAX_COHORT_ROWS or (rows and rows[0].history_count > MAX_HISTORY_ROWS):
         result.update(status="bounded_query_exceeded")
         result["warnings"].append("Cohort exceeds the latest-record or history-row limit; no partial counts were calculated. Narrow the source cohort.")
         return result
 
-    rows = [(row, key) for row, key, _ in rows]
-    multiplicity = Counter((row.source_id, external_id) for row, external_id in rows)
+    rows = [(row, key, mult) for row, key, _, mult in rows]
     for pin in pins:
-        source_rows = [(row, key) for row, key in rows if row.source_id == pin.source_id]
+        source_rows = [(row, key, mult) for row, key, mult in rows if row.source_id == pin.source_id]
         windows = [dict(
             start=start + duration * index, end=start + duration * (index + 1),
             role="current" if index == request.baseline_periods else "baseline",
@@ -123,8 +146,8 @@ def activity_baseline(db: Session, request: ActivityBaselineRequest) -> dict:
         ) for index in range(request.baseline_periods + 1)]
         diagnostics = Counter()
         ambiguous = set()
-        for row, external_id in source_rows:
-            if multiplicity[(row.source_id, external_id)] > 1:
+        for row, external_id, latest_multiplicity in source_rows:
+            if latest_multiplicity > 1:
                 ambiguous.add(external_id)
                 continue
             geo = row.geography if isinstance(row.geography, dict) else {}
@@ -154,7 +177,7 @@ def activity_baseline(db: Session, request: ActivityBaselineRequest) -> dict:
             if len(window["evidence_observation_ids"]) < EVIDENCE_SAMPLE_SIZE:
                 window["evidence_observation_ids"].append(row.id)
         diagnostics["ambiguous_latest_records"] = len(ambiguous)
-        diagnostics["latest_source_records"] = len({key for _, key in source_rows})
+        diagnostics["latest_source_records"] = len({key for _, key, _ in source_rows})
         baseline_total = sum(window["observed_records"] for window in windows[:-1])
         status = "needs_coverage_review"
         if baseline_total < request.minimum_baseline_records:
@@ -166,6 +189,6 @@ def activity_baseline(db: Session, request: ActivityBaselineRequest) -> dict:
             status=status, windows=windows,
             baseline_mean_observed_records=baseline_total / request.baseline_periods,
             diagnostics=dict(diagnostics),
-            evidence_fingerprint=fingerprint([(row.id, row.content_hash) for row, _ in source_rows]),
+            evidence_fingerprint=fingerprint([(row.id, row.content_hash) for row, _, _ in source_rows]),
         ))
     return result
