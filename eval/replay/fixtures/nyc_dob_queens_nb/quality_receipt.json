@@ -1,0 +1,56 @@
+{
+  "source": "NYC Open Data DOB Permit Issuance (ipu4-2q9a), legacy BIS",
+  "cohort": "job_type=NB, borough=QUEENS, one event per job at earliest issuance_date",
+  "pulled_permit_rows": 180874,
+  "distinct_nb_jobs": 30715,
+  "observations_emitted": 30713,
+  "P0_8_floor_checks": {
+    "event_date_completeness": 0.9999,
+    "event_date_completeness_floor": 0.95,
+    "event_date_completeness_pass": true,
+    "duplicate_project_rate": 0.0,
+    "duplicate_rate_note": "job__ is unique by construction (collapsed to earliest issuance per job).",
+    "month_gaps_full_span": 13,
+    "month_gaps_stable_band": 0,
+    "month_gaps_band_ceiling": 0,
+    "month_gaps_band_pass": true
+  },
+  "span": {
+    "first_month": "1989-06",
+    "last_month": "2026-09"
+  },
+  "stable_evaluation_band": {
+    "years": "2001-2019",
+    "months": 228,
+    "jobs_in_band": 22778,
+    "note": "Excludes 1989-1999 dataset onboarding ramp and the COVID-19 construction shutdown (2020-04 had 0 jobs, 2020-05 had 1) and the post-2021 DOB NOW migration taper (2022:191, 2023:78, 2024:30 jobs) \u2014 both coverage artifacts, not real activity. Cumulative stays under activity_baseline's 50k MAX_HISTORY_ROWS cap across the whole band, so every cutoff is evaluable."
+  },
+  "min_evaluable_periods_floor": 12,
+  "outcome_fields_available_for_future_protocol": {
+    "has_expiration_date": 30713,
+    "has_job_start_date": 30713,
+    "permit_status_top": [
+      [
+        "ISSUED",
+        30000
+      ],
+      [
+        "RE-ISSUED",
+        609
+      ],
+      [
+        "NULL",
+        102
+      ],
+      [
+        "REVOKED",
+        1
+      ],
+      [
+        "IN PROCESS",
+        1
+      ]
+    ]
+  },
+  "honesty_note": "first_observed_at/recorded_at = earliest issuance_date (documented PROXY; issuance is a public record knowable that day). No independently captured feed latency. Unlike Mecklenburg, this cohort has genuine economic variation (2004-2007 construction boom, 2008 crash visible), not a coverage ramp \u2014 so firings in the stable band reflect activity, not source onboarding."
+}
