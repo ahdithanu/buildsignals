@@ -53,4 +53,16 @@ test("create a deal and see it in the inbox list", async ({ page }) => {
   // The new deal should appear in the list.
   await expect(page.getByRole("cell", { name: dealName })).toBeVisible();
   await expect(page.getByRole("region", { name: "Detected activity", exact: true })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('cell', { name: dealName, exact: true })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Coverage', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
+  await expect(page.getByText('Total Deals', { exact: true })).toBeVisible();
+  await expect(page.getByText('Not scored', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Scored This Week|All enriched|High Priority|\+2 this week|\+3 vs last week|\+N\/A/)).toHaveCount(0);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.screenshot({ path: test.info().outputPath(`registered-dashboard-${width}.png`), fullPage: true });
+  }
 });

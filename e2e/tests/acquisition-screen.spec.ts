@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { registerAndLogin, uniqueEmail } from './helpers';
 
+const apiURL = `http://localhost:${process.env.E2E_API_PORT || 8000}`;
+
 // Uses real local API responses in the disposable test database, not production.
 for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
   test.describe(`acquisition screening ${viewport.width}px`, () => {
@@ -9,7 +11,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
       const registration = page.waitForResponse(res => res.url().includes('/auth/register') && res.request().method() === 'POST');
       await registerAndLogin(page, uniqueEmail());
       const credentials = await (await registration).json();
-      const created = await page.request.post('http://localhost:8000/v1/deals', {
+      const created = await page.request.post(`${apiURL}/v1/deals`, {
         headers: { Authorization: `Bearer ${credentials.access_token}` },
         data: { name: 'Screening QA fixture', city: 'Columbus', state: 'OH', asking_price: 2500000,
           sq_ft: 15000, units: 24, year_built: 1990, property_type: 'Retail', source: 'Local browser test' },

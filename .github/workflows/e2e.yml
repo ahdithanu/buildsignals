@@ -50,9 +50,20 @@ jobs:
         run: npm run e2e:install
 
       - name: Run E2E
+        env:
+          RUN_PILOT_WORKSPACE_E2E: "1"
+          RUN_PROPERTY_INTAKE_E2E: "1"
+          RUN_PROPERTY_BUY_BOX_E2E: "1"
+          RUN_PROPERTY_EVIDENCE_E2E: "1"
+          RUN_PROPERTY_REVIEW_E2E: "1"
+          RUN_PROPERTY_BRIEF_E2E: "1"
+          OPENROUTER_API_KEY: ""
+          REDIS_URL: ""
+          RESEND_API_KEY: ""
+          RESEND_FROM_ADDRESS: ""
         # The config's `webServer` boots both the FastAPI backend (:8000,
         # migrated throwaway DB, rate limits raised) and the Vite dev server
-        # (:8080). No manual server startup needed here.
+        # (:8080). Pilot flags also deny external backend sockets for this run.
         run: npm run e2e
 
       - name: Run offline criteria editing E2E
@@ -168,6 +179,33 @@ jobs:
           REDIS_URL: ""
         run: node node_modules/@playwright/test/cli.js test -c e2e/password-recovery.playwright.config.ts
 
+      - name: Run offline pilot workflow E2E
+        env:
+          E2E_API_PORT: "8231"
+          E2E_WEB_PORT: "8232"
+          RUN_PILOT_WORKSPACE_E2E: "1"
+          RUN_PROPERTY_INTAKE_E2E: "1"
+          RUN_PROPERTY_BUY_BOX_E2E: "1"
+          RUN_PROPERTY_EVIDENCE_E2E: "1"
+          RUN_PROPERTY_REVIEW_E2E: "1"
+          RUN_PROPERTY_BRIEF_E2E: "1"
+          RUN_SF_MAP_E2E: "0"
+          RUN_RESEARCH_E2E: "0"
+          RUN_CRITERIA_E2E: "0"
+          RUN_PASSWORD_RECOVERY_E2E: "0"
+          DEMO_TEST_SNAPSHOT_DIR: ""
+          OPENROUTER_API_KEY: ""
+          REDIS_URL: ""
+          RESEND_API_KEY: ""
+          RESEND_FROM_ADDRESS: ""
+        run: >-
+          node node_modules/@playwright/test/cli.js test -c e2e/playwright.config.ts
+          e2e/tests/auth.spec.ts e2e/tests/deal.spec.ts
+          e2e/tests/pilot-workspace.spec.ts e2e/tests/property-intake.spec.ts
+          e2e/tests/property-buy-box.spec.ts e2e/tests/property-evidence.spec.ts
+          e2e/tests/property-review.spec.ts e2e/tests/property-brief.spec.ts
+          --retries=0 --trace=on --output=pilot-workflow-test-results
+
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -176,4 +214,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            pilot-workflow-test-results/
           retention-days: 14

@@ -165,7 +165,7 @@ export default function Team() {
           </div>
           <p className="text-sm text-muted-foreground mt-0.5">
             {isAdmin
-              ? "Invite teammates and manage their roles."
+              ? "Add registered teammates and manage their roles."
               : "Everyone on your workspace. Only admins can add or remove members."}
           </p>
         </motion.div>
@@ -223,7 +223,8 @@ export default function Team() {
               </form>
               <p className="text-xs text-muted-foreground mt-3">
                 The teammate must already have a BuildSignals account with this
-                email. Ask them to register first if they haven't yet.
+                email. Ask them to register first if they haven't yet. No invitation
+                email is sent. They can select this workspace in Settings after being added.
               </p>
             </CardContent>
           </Card>

@@ -27,10 +27,14 @@ from app.db import Base
 ROOT = Path(__file__).resolve().parents[1]
 PREVIOUS = "20260927_0001"
 REVISION = "20260923_0002"
-HEAD_REVISION = "20261115_0001"
+HEAD_REVISION = "20261225_0004"
 PG_URL = os.environ.get("TEST_SCHEMA_RECONCILIATION_POSTGRES_URL")
 PATH = ROOT / "alembic/versions/20260923_0001_reconcile_schema.py"
 POST_RECONCILIATION_TABLES = {
+    "property_reviews",
+    "property_evidence_claims",
+    "property_buy_boxes",
+    "property_intake_records",
     "ai_workflow_usage_daily_rollups",
     "organization_api_keys",
     "organization_api_key_usage_daily_rollups",
@@ -168,9 +172,25 @@ def _seed(engine):
                 connection.execute(table.insert().values(**values))
 
 
+def _historical_absence(connection):
+    """These named later tables must not exist at PREVIOUS or REVISION.
+
+    This is an explicit migration-era manifest, not a skip for missing tables:
+    every other current model table is still queried/reflected below, so an
+    unexpectedly missing historical table fails the preservation checks.
+    """
+    actual = set(sa.inspect(connection).get_table_names())
+    assert not actual.intersection(POST_RECONCILIATION_TABLES), (
+        "Historical reconciliation fixture unexpectedly includes later tables",
+        sorted(actual.intersection(POST_RECONCILIATION_TABLES)),
+    )
+    return sorted(POST_RECONCILIATION_TABLES)
+
+
 def _snapshot(engine):
     result = {}
     with engine.begin() as connection:
+        result["later_tables_absent"] = _historical_absence(connection)
         for tenant in ("a", "b"):
             _org(connection, tenant)
             for name, table in Base.metadata.tables.items():
@@ -197,7 +217,8 @@ def _schema(engine):
 
     with engine.connect() as connection:
         inspector = sa.inspect(connection)
-        result = {"tables": sorted(inspector.get_table_names())}
+        result = {"tables": sorted(inspector.get_table_names()),
+                  "later_tables_absent": _historical_absence(connection)}
         for table in Base.metadata.tables:
             if table in POST_RECONCILIATION_TABLES:
                 continue

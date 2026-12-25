@@ -86,10 +86,12 @@ export default function DemoWorkspace() {
       {
         label: 'Mapped locations',
         value: data.mapped_permits.toLocaleString(),
-        status: data.mapped_permits > 0 ? 'ready' : data.derived_geocoded_permits > 0 ? 'partial' : 'blocked',
-        detail: data.mapped_permits > 0
+        status: data.mapped_permits > data.derived_geocoded_permits ? 'ready' : data.derived_geocoded_permits > 0 ? 'partial' : 'blocked',
+        detail: data.mapped_permits > data.derived_geocoded_permits
           ? 'Located filings can be inspected on the map; estimated pins remain labeled separately from source coordinates.'
-          : 'No filing coordinates are qualified yet, so the map cannot show permit proximity in this demo cohort.',
+          : data.derived_geocoded_permits > 0
+            ? 'Only street-range estimates are available. They support map exploration, not surveyed parcel locations or verified proximity.'
+            : 'No filing coordinates are qualified yet, so the map cannot show permit proximity in this demo cohort.',
         action: 'map',
       },
       {

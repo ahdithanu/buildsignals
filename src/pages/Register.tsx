@@ -93,7 +93,7 @@ export default function Register() {
                 className="mt-1.5 h-11 w-full border-2 border-foreground bg-card px-3 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-[#1a63c7]"
               />
               <p className="text-xs text-muted-foreground">
-                A named workspace makes you its administrator.
+                You’ll be the administrator of your own workspace.
               </p>
             </label>
             {error && (

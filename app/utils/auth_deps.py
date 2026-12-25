@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app import config
 from app.db import get_db
+from app.models.organization import Organization
 from app.models.organization_membership import MemberRole, OrganizationMembership
 from app.models.user import User
 from app.services.demo_access import DEMO_USER_ID, is_demo_identity, valid_demo_claims
@@ -67,6 +68,10 @@ def get_current_user(
     user = db.get(User, user_id)
     if not user or not user.is_active:
         raise HTTPException(status_code=401, detail="User not found or inactive")
+
+    organization = db.get(Organization, org_id)
+    if not organization or not organization.is_active:
+        raise HTTPException(status_code=403, detail="Organization not found or inactive")
 
     membership = (
         db.query(OrganizationMembership)
@@ -208,6 +213,10 @@ def require_role_of(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Cannot act on a different organization",
             )
+
+        organization = db.get(Organization, path_org_id)
+        if not organization or not organization.is_active:
+            raise HTTPException(status_code=403, detail="Organization not found or inactive")
 
         membership = (
             db.query(OrganizationMembership)

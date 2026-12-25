@@ -136,8 +136,6 @@ export default function Login() {
               <ArrowRight className="h-4 w-4" />
             </button>
 
-            <div className="flex items-center gap-3 text-[9px] text-muted-foreground"><span className="h-px flex-1 bg-border" />OR<span className="h-px flex-1 bg-border" /></div>
-            <button type="button" className="h-11 w-full border-2 border-foreground bg-card px-4 text-left text-xs font-semibold">Continue with SSO (SAML)</button>
 
             <p className="text-center text-xs text-muted-foreground">
               No account?{' '}

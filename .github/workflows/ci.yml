@@ -156,6 +156,34 @@ jobs:
           echo "SNAPSHOT_TEST_POSTGRES_URL=$research_url" >> "$GITHUB_ENV"
           echo "SNAPSHOT_TEST_RUN_ID=$run_id" >> "$GITHUB_ENV"
 
+      - name: PostgreSQL pilot schema drift check
+        run: |
+          test -n "$SNAPSHOT_TEST_POSTGRES_URL"
+          test -n "$SNAPSHOT_TEST_RUN_ID"
+          DATABASE_URL="$SNAPSHOT_TEST_POSTGRES_URL" python -m alembic check
+
+      - name: Run guarded PostgreSQL pilot workflow acceptance
+        # Every connection verifies the nonce-marked disposable database and
+        # restricted role. Keep this explicit gate as well as the full suite.
+        run: |
+          test -n "$SNAPSHOT_TEST_POSTGRES_URL"
+          test -n "$SNAPSHOT_TEST_RUN_ID"
+          pytest -q --junitxml=pilot-workflow-postgres.xml \
+            tests/test_pilot_workspace_postgres.py \
+            tests/test_property_intake_postgres.py \
+            tests/test_property_buy_box_postgres.py \
+            tests/test_property_evidence_postgres.py \
+            tests/test_property_review_postgres.py \
+            tests/test_property_brief_postgres.py
+          python - <<'PY'
+          from xml.etree import ElementTree
+          cases = list(ElementTree.parse("pilot-workflow-postgres.xml").iter("testcase"))
+          rejected = any(case.find(tag) is not None for case in cases for tag in ("skipped", "failure", "error"))
+          if len(cases) < 6 or rejected:
+              raise SystemExit("Pilot PostgreSQL acceptance requires at least six passing cases and zero skips")
+          print(f"Verified {len(cases)} pilot PostgreSQL cases with zero skips")
+          PY
+
       # Coverage gate: floor is set below current (~88%) so it passes with
       # headroom but fails if a meaningful chunk of new code lands untested.
       # Raise the floor deliberately as coverage improves — don't chase 100%.
