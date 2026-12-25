@@ -1,0 +1,108 @@
+{
+  "source": "Mecklenburg County BuildingPermits_Accela FeatureServer/0",
+  "pulled_total_records": 67460,
+  "records_with_issue_date": 62376,
+  "observations_emitted": 62376,
+  "P0_8_floor_checks": {
+    "event_date_completeness": 0.9335,
+    "event_date_completeness_floor": 0.95,
+    "event_date_completeness_pass": false,
+    "raw_duplicate_key_rate_before_dedupe": 0.0095,
+    "raw_duplicate_key_rows_before_dedupe": 601,
+    "duplicate_project_rate": 0.0,
+    "duplicate_rate_ceiling": 0.1,
+    "duplicate_rate_pass": true,
+    "month_gaps": 0,
+    "month_gaps_ceiling": 0,
+    "month_gaps_pass": true
+  },
+  "span": {
+    "first_month": "2024-01",
+    "last_month": "2026-12",
+    "n_months": 36
+  },
+  "evaluable_monthly_cutoffs_estimate": 27,
+  "min_evaluable_periods_floor": 12,
+  "outcome_fields_available_for_future_protocol": {
+    "is_finaled_Y": 39881,
+    "has_completion_date": 39775,
+    "co_required_YES": 12870
+  },
+  "permit_status_distribution_top": [
+    [
+      "Closed - Complete",
+      32245
+    ],
+    [
+      "Inspection Phase",
+      15760
+    ],
+    [
+      "Closed - COC Issued",
+      5882
+    ],
+    [
+      "Permit Expired",
+      4234
+    ],
+    [
+      "Cancelled",
+      1442
+    ],
+    [
+      "Building Finaled",
+      852
+    ],
+    [
+      "Permits Issued",
+      621
+    ],
+    [
+      "All Finaled",
+      458
+    ]
+  ],
+  "permit_family_top": [
+    [
+      "RES-CHG",
+      25970
+    ],
+    [
+      "RES-NEW",
+      8791
+    ],
+    [
+      "RES-ALT",
+      6252
+    ],
+    [
+      "COM-CHG",
+      5382
+    ],
+    [
+      "COM-ALT",
+      2460
+    ],
+    [
+      "RES-ADD",
+      2440
+    ],
+    [
+      "COM-GBLD",
+      1891
+    ],
+    [
+      "COM-SCP",
+      1704
+    ],
+    [
+      "RES-DEM",
+      1339
+    ],
+    [
+      "RES-POOL",
+      1292
+    ]
+  ],
+  "honesty_note": "first_observed_at/recorded_at are set to issue_date (a documented PROXY: a permit issuance is a public record knowable on its issue day). This corpus has NO independently captured feed-latency timestamp, so it reconstructs known-then state from government event dates only. completion_date/is_finaled are captured as a richer FUTURE outcome but are NOT fed into the predeclared v0 'sustained_elevated_activity' outcome (which measures persistence of issuance counts only)."
+}
