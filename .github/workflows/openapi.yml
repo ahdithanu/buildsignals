@@ -27,6 +27,9 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # psycopg2 links to the maintained system libpq/OpenSSL.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpq-dev
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 

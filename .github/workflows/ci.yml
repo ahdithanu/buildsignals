@@ -74,9 +74,12 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # psycopg2 links to the maintained system libpq/OpenSSL.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpq-dev
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest httpx pip-audit pytest-cov ruff
+          pip install -c requirements-runtime-constraints.txt pytest httpx pip-audit pytest-cov ruff
 
       # Lint: a focused ruleset (pyflakes + import order) — see ruff.toml.
       # Catches real bugs (undefined names, unused imports); this is how the
