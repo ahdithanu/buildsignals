@@ -19,6 +19,10 @@ paths = [
   '''tests/.*\.py$''',
   '''e2e/.*''',
   '''loadtest/.*''',
+  # Synthetic cutoff-safe eval fixtures (public permit samples, receipts,
+  # builders). The canonical-observation "key" field, e.g. "nycdob-400013622",
+  # trips the generic-api-key rule but is a permit identifier, not a secret.
+  '''eval/replay/fixtures/.*''',
   '''\.github/workflows/.*\.yml$''',
   '''docs/.*\.md$''',
   '''README\.md$''',
