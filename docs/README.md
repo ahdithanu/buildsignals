@@ -15,6 +15,7 @@ permit intelligence pipeline.
 - [Customer ingestion dispatcher](./customer_ingestion_dispatcher.md)
 - [Public API](./public-api.md)
 - [Permit ingestion decision log](./permit_ingestion.md)
+- [Evidence-linked investigation brief](./investigation-brief.md)
 - [Nearby parcel discovery](./nearby_parcel_discovery.md)
 - [Planning and meeting intelligence](./planning_intelligence.md)
 - [Acquisition Radar](./acquisition_radar.md)

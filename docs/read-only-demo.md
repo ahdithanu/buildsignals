@@ -51,8 +51,8 @@ for-sale claims.
   tokens naming the reserved demo identity/tenant are rejected.
 - Central auth middleware rejects all demo mutations except logout. Reads are
   deny-by-default, with exact audited patterns for profile, summary, bounded
-  parcel-reference pages, map locations, permit pages/details and individual
-  graph evidence. New routes are blocked
+  parcel-reference pages, map locations, permit pages/details, investigation
+  brief reads, and individual graph evidence. New routes are blocked
   automatically. Settings, users, invites, API keys, billing, organization
   management, raw data, and export/download endpoints are not in the allowlist.
 - PostgreSQL retains `app.current_org` transaction scoping and existing forced
