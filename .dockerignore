@@ -11,3 +11,9 @@ __pycache__/
 tests/
 run_tests.py
 .claude/
+
+# Local operational receipts, agent state and nested worktrees never enter builds.
+data/qualification/
+.release/
+.worktrees/
+.codex/

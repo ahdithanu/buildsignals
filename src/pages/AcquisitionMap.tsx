@@ -480,6 +480,7 @@ function AcquisitionMapWorkspace() {
                       <button
                         key={item.zip3}
                         type="button"
+                        aria-label={`ZIP3 ${item.zip3} ${item.pre_approval_signals} pre-approval · ${item.parcel_candidate_count} candidates`}
                         onClick={() => { setSelectedZip3(item.zip3); setSelectedSignalId(''); setSelectedParcelId(''); }}
                         className={cn(
                           'shrink-0 border border-input bg-card px-3 py-2 text-left text-[10px]',
