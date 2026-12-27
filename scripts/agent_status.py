@@ -19,24 +19,50 @@ REQUIRED = (
 )
 
 
+def git_observation(*args: str) -> tuple[bool, str]:
+    try:
+        result = subprocess.run(
+            ["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=10,
+        )
+    except subprocess.TimeoutExpired:
+        return False, "unavailable (git command timed out after 10s)"
+    except OSError:
+        return False, "unavailable (git command could not start)"
+    return (True, result.stdout.strip()) if result.returncode == 0 else (False, "unavailable")
+
+
 def git(*args: str) -> str:
-    result = subprocess.run(
-        ["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=10,
-    )
-    return result.stdout.strip() if result.returncode == 0 else "unavailable"
+    return git_observation(*args)[1]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Fail if shared handoff files are missing or adapters drift")
+    parser.add_argument("--check", action="store_true", help="Fail if required Git observations or shared handoff checks are unavailable")
     args = parser.parse_args()
     print("BuildSignals agent status (offline; no environment values or cloud calls)")
-    print(f"Branch: {git('rev-parse', '--abbrev-ref', 'HEAD')}")
-    print(f"HEAD: {git('log', '-1', '--format=%h %s')}")
-    print(f"Upstream: {git('rev-parse', '--abbrev-ref', '@{upstream}')}")
-    print("Working tree:\n" + (git("status", "--short") or "clean"))
-    print("Recent commits:\n" + git("log", "-5", "--oneline"))
-    problems = []
+    observations = {
+        "branch": git_observation("rev-parse", "--abbrev-ref", "HEAD"),
+        "HEAD": git_observation("log", "-1", "--format=%h %s"),
+        "upstream": git_observation("rev-parse", "--abbrev-ref", "@{upstream}"),
+        "working tree": git_observation("status", "--short"),
+        "recent commits": git_observation("log", "-5", "--oneline"),
+    }
+    branch, head, upstream, working_tree, commits = (
+        observations[name][1]
+        for name in ("branch", "HEAD", "upstream", "working tree", "recent commits")
+    )
+    print(f"Branch: {branch}")
+    print(f"HEAD: {head}")
+    print(f"Upstream: {upstream}")
+    print("Working tree:\n" + (working_tree or "clean"))
+    print("Recent commits:\n" + commits)
+    # An absent upstream is normal for a local branch. Required observations
+    # must remain explicit unknowns and must not pass a checked status report.
+    problems = [
+        f"{name}: Git observation unavailable"
+        for name, (available, _) in observations.items()
+        if name != "upstream" and not available
+    ]
     for name in REQUIRED:
         exists = (ROOT / name).is_file()
         print(f"{'OK' if exists else 'MISSING'} {name}")

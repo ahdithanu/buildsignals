@@ -1,5 +1,9 @@
 # Acquisition pilot checklist
 
+For the current buyer, ordered feature gaps and acceptance gates, use the
+[paid pilot roadmap](paid-pilot-roadmap.md). The entries below preserve historical
+implementation evidence and do not establish current production readiness.
+
 ## Local implementation, not deployed
 
 ### Demo acquisition workflow readiness (2026-09-28)

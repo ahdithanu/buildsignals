@@ -1,5 +1,10 @@
 # Enterprise product roadmap (stubs)
 
+**First paying pilot priority:** follow the [paid pilot roadmap and feature
+gaps](paid-pilot-roadmap.md) before expanding this enterprise backlog. It selects
+one multifamily acquisition workflow and distinguishes existing implementation,
+integration gaps, unreleased features and operational acceptance gates.
+
 Items requiring product/engineering investment beyond operational readiness.
 Track status in [enterprise_readiness.md](enterprise_readiness.md) tier I.
 

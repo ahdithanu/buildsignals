@@ -3,7 +3,77 @@ from __future__ import annotations
 import csv
 import json
 
+from app.services.scoring_service import score_rubric_text
 from eval import bench
+
+
+def test_prompt_extraction_is_byte_identical_to_inlined_prompts():
+    """Versioning prompts into eval/prompts/*.v1.txt must not change the bytes
+    sent to models. These literals are the prompts as they were inlined in
+    _prompt() before extraction; keep this test if you add a new version."""
+
+    expected_score_system = (
+        "You score commercial real-estate deals. Return only JSON with keys "
+        "score, risk_level, and breakdown. Score must be 0-100. risk_level "
+        "must be low for score >= 70, medium for score >= 40 and < 70, "
+        f"otherwise high. Use this rubric exactly: {score_rubric_text()}. "
+        "For each breakdown item return max and earned."
+    )
+    expected_enrich_system = (
+        "You enrich commercial real-estate deal records. Return only JSON with "
+        "property_type, units, sq_ft, year_built, asking_price, address, city, "
+        "state, zip_code. Preserve known values. Use null when evidence is missing."
+    )
+    expected_memo_system = (
+        "You are BuildSignals' real-estate investment memo analyst. Return only "
+        "markdown. Include Executive Summary, Property Overview, Risk Assessment, "
+        "and Recommendation. Do not invent unavailable facts."
+    )
+
+    score_system, score_user = bench._prompt(  # noqa: SLF001
+        {"task": "score", "input": {"units": 10}}
+    )
+    enrich_system, enrich_user = bench._prompt(  # noqa: SLF001
+        {"task": "enrich", "input": {"units": 10}}
+    )
+    memo_system, memo_user = bench._prompt(  # noqa: SLF001
+        {"task": "memo", "input": {"units": 10}}
+    )
+
+    assert score_system == expected_score_system
+    assert enrich_system == expected_enrich_system
+    assert memo_system == expected_memo_system
+    assert score_user == 'Score this deal JSON:\n{"units": 10}'
+    assert enrich_user == 'Enrich this deal JSON:\n{"units": 10}'
+    assert memo_user == 'Generate a concise memo from this deal JSON:\n{"units": 10}'
+
+
+def test_golden_set_loads_and_covers_adversarial_cases():
+    rows = bench._load_jsonl(bench.GOLDEN_PATH)  # noqa: SLF001
+    ids = {row["id"] for row in rows}
+
+    # Original seeds preserved.
+    assert "score_seed_parkview" in ids
+    # New adversarial coverage present with provenance.
+    assert "score_adv_boundaries" in ids
+    assert "enrich_adv_mostly_null" in ids
+    assert "memo_adv_cap_not_provided" in ids
+    for row in rows:
+        if "_adv_" in row["id"]:
+            assert row["source"] == "synthetic"
+            assert row["intent"]
+
+
+def test_deterministic_arm_passes_new_score_rows():
+    rows = {
+        row["id"]: row
+        for row in bench._load_jsonl(bench.GOLDEN_PATH)  # noqa: SLF001
+        if row["task"] == "score" and "_adv_" in row["id"]
+    }
+    assert rows, "expected adversarial score rows"
+    for row in rows.values():
+        result = bench._run_one(None, "deterministic", row, 1)  # noqa: SLF001
+        assert result.passed is True, row["id"]
 
 
 def test_load_models_includes_deterministic_arm_and_pinned_haiku():

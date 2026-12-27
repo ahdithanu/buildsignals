@@ -1,5 +1,10 @@
 # Institutional Intelligence Roadmap
 
+**Near-term commercial sequence:** the [paid pilot roadmap and feature
+gaps](paid-pilot-roadmap.md) governs the first customer workflow. The institutional
+research gates below remain in force; the assisted pilot does not require or
+establish validated proprietary signals.
+
 ## Scope and Evidence
 
 Audit date: September 14, 2026. Tracked baseline: `ca95615` in

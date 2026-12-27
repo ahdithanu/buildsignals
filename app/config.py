@@ -283,3 +283,8 @@ OPENROUTER_MAX_RETRIES = _require_int("OPENROUTER_MAX_RETRIES", "2")
 SCORING_MODE = os.environ.get("SCORING_MODE", "deterministic").strip().lower()
 if SCORING_MODE not in {"deterministic", "llm"}:
     raise RuntimeError("SCORING_MODE must be 'deterministic' or 'llm'")
+
+# Optional ElevenLabs API access (text-to-speech, voices, etc.). Server-side
+# only: the key must never reach the browser. Read from the environment the
+# same way every other secret is (populated from .env / the deploy platform).
+ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()

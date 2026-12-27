@@ -27,6 +27,18 @@ from app.services.scoring_service import (  # noqa: E402
 HERE = Path(__file__).resolve().parent
 GOLDEN_PATH = HERE / "golden.jsonl"
 MODELS_PATH = HERE / "models.json"
+PROMPTS_DIR = HERE / "prompts"
+# Active prompt version per task. Bump a value (and add the matching
+# prompts/<task>.<version>.txt) to try a new prompt; the hillclimb ledger
+# records whether the change is kept or reverted. See
+# docs/signals/2026-12-01-build-eval-hillclimb-proposal.md.
+PROMPT_VERSIONS = {"score": "v1", "enrich": "v1", "memo": "v1"}
+RUBRIC_TOKEN = "{{score_rubric}}"
+USER_PROMPT_PREFIX = {
+    "score": "Score this deal JSON:\n",
+    "enrich": "Enrich this deal JSON:\n",
+    "memo": "Generate a concise memo from this deal JSON:\n",
+}
 RESULTS_CSV = HERE / "results.csv"
 RESULTS_FULL = HERE / "results_full.jsonl"
 RESULTS_MD = HERE / "results.md"
@@ -74,33 +86,22 @@ def _load_models(path: Path) -> list[str]:
     return ["deterministic", *list(data["models"])]
 
 
+def _system_prompt(task: str) -> str:
+    version = PROMPT_VERSIONS.get(task)
+    if version is None:
+        raise ValueError(f"Unsupported task: {task}")
+    template = (PROMPTS_DIR / f"{task}.{version}.txt").read_text(encoding="utf-8").rstrip("\n")
+    if task == "score":
+        template = template.replace(RUBRIC_TOKEN, score_rubric_text())
+    return template
+
+
 def _prompt(example: dict[str, Any]) -> tuple[str, str]:
     task = example["task"]
+    if task not in USER_PROMPT_PREFIX:
+        raise ValueError(f"Unsupported task: {task}")
     payload = json.dumps(example["input"], sort_keys=True)
-    if task == "score":
-        system = (
-            "You score commercial real-estate deals. Return only JSON with keys "
-            "score, risk_level, and breakdown. Score must be 0-100. risk_level "
-            "must be low for score >= 70, medium for score >= 40 and < 70, "
-            f"otherwise high. Use this rubric exactly: {score_rubric_text()}. "
-            "For each breakdown item return max and earned."
-        )
-        return system, f"Score this deal JSON:\n{payload}"
-    if task == "enrich":
-        system = (
-            "You enrich commercial real-estate deal records. Return only JSON with "
-            "property_type, units, sq_ft, year_built, asking_price, address, city, "
-            "state, zip_code. Preserve known values. Use null when evidence is missing."
-        )
-        return system, f"Enrich this deal JSON:\n{payload}"
-    if task == "memo":
-        system = (
-            "You are BuildSignals' real-estate investment memo analyst. Return only "
-            "markdown. Include Executive Summary, Property Overview, Risk Assessment, "
-            "and Recommendation. Do not invent unavailable facts."
-        )
-        return system, f"Generate a concise memo from this deal JSON:\n{payload}"
-    raise ValueError(f"Unsupported task: {task}")
+    return _system_prompt(task), f"{USER_PROMPT_PREFIX[task]}{payload}"
 
 
 def _parse_json(content: str) -> dict[str, Any]:

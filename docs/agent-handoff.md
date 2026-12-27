@@ -1,4 +1,1703 @@
+December27 PR303 CORRECTED TIME RUN TERMINAL/CONSUMED:
+UUID34b8756f-10f3-4cdf-8c44-4402a4783f63 STOPPED CONFIG_COLLECTION after2attempt/
+2wire/token1/registryGET1/storage0. ActualtokenHTTP200/COMPLETE/validatedTRUE and
+serverDatepolicyBOUND/TOKEN_TIME_VALIDATED/all5TRUE. RegistryresponseHTTPstatus/
+failedcheck UNKNOWN; configprojectionNULL/noidentity/platformattest. GrantCONSUMED/
+NEVERinvokecontroller/consumeragain/noretry/resume/unusedbudgetreuse. Exit1/
+1.506482958s/notimeout/ownedgroupterminated+reaped. Result21e23ca9/watch689b0d7d/
+claimfc044ef1/eventsc34c0985. Offlinepostpacket+nextresponse-diagnosticprep inprogress
+NEWq/config-response-investigation only; no furthercloud/credentials/DB/merge/deploy.
+Alloldexecutedsource/receiptsunchanged. Privateharness/receiptsNEVERpublish.
+
+December27 PR303 BOUNDED TOKEN TIME-POLICY LOCAL FINAL a95495b:
+ForgeOSdisjointpure+runner+independentreview COMPLETE. NEWprivateq/token-time-policy
+NONEXEC:148normal+148optimizedPASS(23policy/21diag/35guard/12wire/45host/12contract);
+independent20+20PASS/39unsafepacket+8manifestvariantsREFUSED/mode(countsoverlap);
+5fullownedprocess/modePASS inclpositiveoffsettoken→SERVERsignedredirect/storage.
+Canonicalsource-onlynormal/O0network0creds0claimsPASS. UniqueoriginalstrictGMTDate
+memoryonly; noextraquery/fallback. Allcandidateendpointdistances server[D,D+1] vs
+localwall/projectionenvelope<=300; wall-monoprogressdifference<=1; age<=60.
+Fixedexpiry<=D+43200+1precision;300NOTTTLgrace. Freshness>D+1+TOTALmonoage inclrequest
+latency; recheckbeforeRegistry/storage. Sameboundedtime fororiginalsignedURLguards,
+max3600/strictone307/noauthcrosshost unchanged. SDKrawexpiry<=1usprecision/minused.
+Contextsprovenancechecked/immutable/redacted/nonserializable; outputfixed8policy
+facts+5tokendiag only, noDates/expiry/clocks/offsets/tokens/URL/body/errorvalues.
+Fixedmin-distance/latency/factcontradictions/forgedcontext/redirectclockmismatch;
+legacyexecutedsourcesunchanged. Syntheticpositiveoffsetpassesnewpolicywhereold
+localoraclefails; actualEA5wrongbytes STOPPED/nullprojection, NOliveconfig/platform
+claim. Historical2f09clock/issuercause/ec3causeUNKNOWN. All5oldgrants CONSUMED/NOreuse.
+Newgrantkind/outputscope+timepolicysourcebinding; ONEfuturemax3bundle token→conditional
+exactEA5GET→optionalstrictstorage. Packet0721d708/basefd5f044e/26roles;
+policy7ad73d87/core02089bdc/wirec02bde18/controller3e6dc96e. AllfutureapprovalsFALSE/
+observationsNULL/newgrantNULL/launchNULL/executableFALSE/releaseFALSE; no canonical
+authority/target/binding/identity/claims/results. Newexplicitbundledapproval+
+fresh900sbindings requiredbeforeactualreads. Old24+84+54+56rolesimmutable; localOCI
+1249/344/53/28/2132+541roles532pathsPASS. ExistingauditsrevalidatedNOTrescanned/local
+b15only; NO freshDocker/runtime/EA5packageclaim. No production/ECR/DBtask/realAWScreds/
+merge/deploy/push/CIrestart/sourcecapture/intake/repair/paid. App/underwritingUNCHANGED.
+Native/vendor/static/Render/runtime/DB/rollback/customer/release OPEN. Readisolated
+ docs/pr303-token-time-policy-review.md +q/token-time-policy/contract/approval-packet.json.
+Root/privateharness/receipts NEVERpublish. Localobjectivecomplete; remainingliveproof
+requiresnewboundedapproval, no microapprovalsforroutinecoding/testing.
+
+December27 PR303 APPROVED BUNDLED TOKEN OBSERVATION FINAL/CONSUMED:
+ROOTsoleUUID2f09b6ce-75d9-465f-abb3-5256e79859d4 TERMINAL/CONSUMED:STOPPED/
+TOKEN_REQUEST after1attempt/1wire/ECRtoken1/registry0/storage0. NEWactualHTTP200+
+EXPIRY/EXPIRY_WINDOW_REJECTED/validatedFALSE: finiteexpiresAt > SAMEsampledlocalnow
++43200s. Exactexpiry/delta/serverDate/clockorissuercauseUNKNOWN. Base64checkAFTER
+expirybranch,encodingNOTvalidated. PriorEC3causeUNKNOWN. NOconfig/platformobserved.
+Result03a1e22e/watch0ab7b821/claime0f4cd75/events6cbbd2f2. Exit1/.972222292s/
+notimeout/ownedgroupterminated+reaped. NEVERinvokecontroller/consumer/workeragain;
+NOretry/resume/reuse evenunused2slots. All5grants216a/d686/47b/ec3/2f09 consumed.
+Preactivation114normal/O PASS; root+2independentactualdrynormal/O0network0creds/
+0claims;39unsafeapprovalvariantsREFUSED/mode. Actualreceipt+16syntheticgroups/mode
+PASS; terminal4groups/mode +independent10/mode/70unsafepacket+10manifesthashvariants
+REFUSED(countsoverlap). Independentexactsourcepredicate+boundaryproofPASS. Old24+
+84+54roles/541roles532paths preserved; actualOCI1249/344/53/28/2132PASS. Existing
+advisoriesrevalidatedNOTrescanned/localb15only; nofreshDocker/runtime/EA5claim.
+SeparateOFFLINEpolicysuggestion: memory-onlyuniquestrictserverDate/boundedproximity/
+wall-monotonicstability/server-relative12hprecision; thresholdsPROPOSEDnotAWS
+facts. No executedvalidatorrelaxed/changed. RawresponseNOTreconstructed.
+Terminalpostpacket70e18ab6/56frozenroles; allFUTUREapprovalsFALSE/newgrantNULL/
+launchNULL/executableFALSE/releaseFALSE/configobsNULL/platformNULL. Initialapproval
+HISTORICAL/notremainingauthority. Nootherprod/DBtask/merge/deploy/push/CIrestart/
+sourcecapture/intake/repair/paidcalls. Product/underwritingUNCHANGED. Native/vendor/
+static/Render/config/platform/runtime/DB/rollback/customer/release OPEN. Readisolated
+docs/pr303-bundled-token-observation-review.md +q/token-investigation-execution/
+post-observation/approval-packet.json +offline_expiry_review.md. Root/privateharness/
+receipts NEVERpublish. Nextlocalwork isreviewedtime-policycorrection beforefuture
+bundledread; thisgrantclosed,noextraapprovalrequestsforroutinecoding/testing.
+
+December27 PR303 BUNDLED TOKEN INVESTIGATION LOCAL FINAL a95495b:
+ForgeOSboundedpacket/disjointpure+runner+independentreview COMPLETE. NEWprivate
+q/token-investigation NONEXEC:114normal+114optimizedPASS(21pure/25guard/12wire/
+45host/11contract); independent19+19PASS/37unsafepacket+6manifestvariantsREFUSED/mode
+(countsoverlap);3fullownedprocess/modePASS. Canonicalsource-onlynormal/O0network/
+0creds0claimsPASS. LegacyTOKEN_REQUEST retained; newexact5diagnosticfields fixed
+kind/stage/reason/optionalobservedHTTPstatus/token_validated only. NOserviceerrorbody/
+IAMinference/rawheaders/expiry/token/URL/config/exceptiontext. Fixedfirstfailure/
+closeclassification/clock-oraclecontradictions/invalidstatus/successflags; raworacle
+unchanged. FaithfulSDKurllib3fakeHTTP classes+privacyPASS. ActualEA5wrongblob2/3wires
+STOPPED/nullprojection withsynthetictokenonlyvalidated; HTTP5001wire TOKEN_REQUEST+
+HTTP_NON_200/500/false. Noactualpreimage/livecompatibility/platformclaim.
+ONEfutureapprovalbundleMAX3: regionaltoken diagnostic→conditionalexactEA5configGET→
+optionalsingleapprovedstrict307starportGET. Noapprovalbetweenpreplannedstages;
+no retry/resume/automaticredirect/challenge/HEAD/tag/manifest/layer/child/otherAWS.
+Newgrantkind/outputscope+diagnosticssourcebinding; all4oldgrants216a/d686/47b/ec3
+CONSUMED/NEVERreuse. ec3historicalHTTP/causeUNKNOWN. Parentchildfresh900s/source/
+claimbeforestaticsharedfile/privatepipe/ownedsupervisor/replaycleanup retained.
+Packetcb124e1b/base60467ec9/24roles; pureddE7e81d/core47f721f0/wirebd98396e/
+controller39295ca3. AllfutureapprovalsFALSE/observationsNULL/newgrantNULL/launchNULL/
+executableFALSE/releaseFALSE; canonicalauth/target/binding/identity/claims/results
+NOTcreated. FreshGH22:45a954/base565/sixgreen/autoOFF/deployments[]; local22:44OCI
+1249/344/53/28/2132+541roles532pathsPASS. Old22+84+54rolesimmutable; currentaudits
+revalidatedNOTrescanned/localb15only. NO freshDocker/runtime/EA5packageclaim.
+No production/ECR/DBtask/realcreds/merge/deploy/push/CIrestart/sourcecapture/intake/
+repair/paidcalls. Product/underwritingUNCHANGED. Native/vendorstatic/Render/runtime/
+DB/rollback/customer/release OPEN. Readisolateddocs/pr303-token-investigation-review.md
++q/token-investigation/contract/approval-packet.json. Root/privateharness/receipts
+NEVERpublish. BundleisreadyforONEfutureboundedapproval; nofurtherlocalapprovalneeded.
+
+December27 PR303 APPROVED IMAGE-CONFIG OBSERVATION FINAL/GRANTCONSUMED:
+ROOTsoleguardedrun UUIDec3bc9de-a884-4eb2-b914-a23f950e0083 TERMINAL/CONSUMED:
+STOPPED/TOKEN_REQUEST/1attempt/1outboundwireattempt/ECRtoken1/registry0/storage0.
+No configGET/blob/platformobservation. HTTPstatus/rootcauseUNKNOWN/rawunretained;
+NO IAMdenial/expiry/parsercause inference. Resultda58d699/watch1af40d0a/claimf7dcfb16/
+eventsf5f3f239. Exit1/1.060017625s/notimeout/ownedgroupterminated+reaped. NEVERinvoke
+ANYcontroller/consumer/workeragain; NOretry/resume/reuse evenunused2slots. Initial
+approvalHISTORICAL,notremainingauthority. AllfutureapprovalsFALSE/newgrantNULL/
+launchNULL/executableFALSE/releaseFALSE/configobsNULL/platformNULL.
+Fresh22:38 GH exacta954/base565/sixgreen/autoOFF/deployments[]; localOCI1249/344/53/
+28/2132+541roles532pathsPASS. ExistingauditsrevalidatedNOTrescanned/localb15ONLY;
+noEA5package/freshDocker/runtimeclaim. Source80normal/OpreactivationPASS; root+
+2independent actualdrynormal/O0network0creds0claims;38unsafevariantsREFUSED/mode.
+Independentactualreceipt+12syntheticgroups/modePASS; terminal4normal/O +independent
+8groups/mode/59unsafepacket+10manifesthashvariantsREFUSED(countsoverlap).
+OfflinefaithfulSDK/urllib3valid200PASS;4differentfakefailures sameTOKEN_REQUEST;
+NOdeterministicbug/livecauseestablished. DeniedlocalSDKsocketconstructorprobe is
+NOTconnect/DNS; no provider/credential activity offline. Allold22prepared+84historic
+roles/6oldclaim-eventfilesUNCHANGED. Actualclaimconsumption precedesstaticsharedfile;
+noSSO/AssumeRole/providerrefresh/newsecretfiles. Newpostpacketd27dd3d1/54frozenroles.
+Nootherprod/DBtask/merge/deploy/push/CIrestart/sourcecapture/intake/repair/paidcalls.
+Product/underwritingUNCHANGED. Native/vendorstatic/Render/registryconfig/platform/
+runtime/DB/rollback/customer/releaseOPEN. Readisolateddocs/pr303-image-config-
+observation-review.md +q/image-config-execution/post-observation/approval-packet.json.
+Futureliveinvestigation needsnewboundedauthority/freshbindings; bundlewholeremaining
+readonlyscope, noapprovalsneededforroutinecoding/testing/offlineprep. Root/private
+harness/receipts NEVERpublish.
+
+December27 PR303 GUARDED IMAGE-CONFIG RUNNER LOCAL FINAL a95495b:
+ForgeOSboundedpacket/disjointcore+host+independentreview COMPLETE. NEWprivate
+q/image-config-runner NONEXEC:80normal+80optimizedPASS(28corewire/44host/8contract);
+independent17+17PASS/35unsafepacket+6manifestvariantsREFUSED/mode(countsoverlap).
+3host+3independentfullownedprocess/modePASS. ActualtargetEA5+15layers preserved:
+fake direct2wires/307storage3/token5001 correctlySTOPPED/nullprojection; synthetic
+success separate, noEA5preimage/livecompatibilityclaim. ActualSDKfakeHTTP/raw64KiB
+preparsecap/originalduplicateheaders checksPASS. Canonicalsource-onlynormal/O
+0network0creds0claimsPASS. Fixedfalseclockfallback/numericaliases/old84manifestpin/
+originalheadercollapse/preclaimcredentialenv. Parent+childfreshsource/evidence;
+durableclaim beforestaticsharedfilecallback; noenvcredentialforwarding/provider
+refresh. Ownedheldgroup/privatepipe/singleusecapability/timeoutkillreap/replayPASS;
+60sNOMINAL/notharddeadline. FutureMAX3 token+exactconfigGET+optionalstrict307starport
+S3GET; noautoredirect/retry/HEAD/challenge/tag/manifest/layer/childexpansion. Tokens+
+signedURLs memoryONLY/noauth-cookiecrosshost. Rawconfig1MiB/projection8KiB/result16KiB.
+Packet0ed012ee/base24ae1558/22roles/controller3441bc32/corec88cb1f6/wirea11cd979.
+AllfutureapprovalsFALSE/configobsNULL/platformNULL/newgrantNULL/launchNULL/
+executableFALSE/releaseFALSE; canonicalauth/identity/binding/target/claim/results
+NOTcreated. Priorgrants216a/d686/47b CONSUMED/NEVERreuse. Old84roles+6claim-eventfiles
+UNCHANGED. FreshGH22:08 exacta954/base565/sixgreen/autoOFF/deployments[]; local22:08
+OCI1249/344/53/28/2132+541roles532pathsPASS; retained19:40auditsrevalidatedNOTrescanned.
+NO freshDocker/runtime orEA5packageclearanceclaim. Native/vendorstatic/Render/
+registryconfig/runtime/DB/rollback/customer/release OPEN. No production/ECR/DBtask/
+realcreds/merge/deploy/push/CIrestart/sourcecapture/intake/repair/paidcalls. Product/
+underwritingUNCHANGED. Fresh900sbindings+separateexpandedapproval/newdurableidentity
+required foractualread. Readisolateddocs/pr303-image-config-runner-review.md +newq/
+contract/approval-packet.json. Root/privateharness/receipts NEVERpublish.
+
+December27 PR303 IMAGE-CONFIG VERIFICATION LOCAL FINAL a95495b:
+NEWprivate image-config-verification NONEXEC proposal binds ACTUAL consumedECR
+result222f/post13f/configEA5/15layers; NOconfigfetched. Codec+transport+contract
+26normal+26optimizedPASS; independent19+19PASS/35unsafepacketvariantsREFUSED/mode
+(countsoverlap). ActualSDKfakeHTTP/preparse65537refusal/syntheticstream-hash-codec
+E2E PASS. IndependentreceiptlinkfindingFIXED: opens+hashesactualhistoricalreceipts,
+notlabels only. Canonicalsource-onlynormal/O0network0creds. ProposedfutureMAX3:
+regionalECRtoken+exactregistryconfigGET+optionalstrict307regionalstarportS3GET;
+NOauto redirect/retry/challenge/layerAPIassumption/auth-cookiecrosshost. IAMtoken
+broad; token+signedURLmemoryONLY. PurehelpersNOTproductiontransport; realendpoint
+compatibilityUNKNOWN. Config1MiB/token64KiB/URL16KiB/output8KiB/depth32/collections
+4096; exactbyteshashbeforeJSON; declarationsNOTplatform/runtime/publisherattest.
+Packetb0ea105c/manifest3ae991ee; allfutureapprovalsFALSE/configobsNULL/platformNULL/
+newgrantNULL/launchNULL/executableFALSE/releaseFALSE. Guardedrunner+fresh900sbindings+
+expandedapproval/durableidentity/supervisor/deadlines/cleanup remainREQUIRED.
+SourceOCI1249/344/53/28/2132+541roles532pathsPASS; existingauditsrevalidatedNOT
+rescanned; NOremotehead/freshDocker/runtimeclaim. AllconsumedgrantsPRESERVED/NOreuse.
+No prod/ECR/DBtask/realcreds/merge/deploy/push/CIrestart/sourcecapture/intake/repair/
+paidcalls. Product/underwritingUNCHANGED. Native/registryconfig/runtime/DB/rollback/
+Render/customer/releasegatesOPEN. Readisolateddocs/pr303-image-config-verification-
+review.md +q/image-config-verification/contract/approval-packet.json. Root/private
+harness/receipts NEVERpublish. Previousapproval wasECRmanifestONLY/CONSUMED.
+
+December27 PR303 APPROVED ECR MANIFEST OBSERVATION COMPLETE/GRANTCONSUMED:
+ROOTONEsupervisedBatchGetImage UUID47b2b7e0-41c1-490b-b619-0853efe0fb9f TERMINAL/
+CONSUMED. COMPLETEexit0/1attempt/1wire/1ECRread/0ECSDBotherprod/1.1507075s/no timeout/
+groupterminated+reaped. DO NOTinvokeANYcontroller/worker/consumeragain; NOretry/
+resume/newnonce/reuse evenunusedbudget. ActualMANIFEST_BOUND+target/digestTrue:
+repo dealsignal-api/digest367b6a34...7408a DockerV2 IMAGE_MANIFEST/15layerdescriptors/
+configdescriptorEA5a34e1...706132c. NOconfig/layer/childbytesfetched, norawmanifest/
+tag/URIARN/errors/bodyhashretained. ExactrawUTF8hashcheckedinreviewedcollector;
+independentrawrehashIMPOSSIBLEbecauseunretained; receiptsemantics/code/linkagesPASS.
+Narrowregistrymanifestidentityverified; ORIGINALbroadregistry_verifiedFalse retained,
+NOpublisher/platform/API/activeworker/b15deployment/rollback/releaseattest. EA5!=b15
+configADDRESScomparisonONLY, NOTcurrentruntime/layerdrift. Result222fbb7e/watch
+A4f5a588/4events attempt/wire/proj/result. Newexecutionrootq/ecr-verification-execution;
+exec40f90d23/bindf8ee330b; actualindependentsnapshotnormal/O19testsbaseline+receipts
+PASS. Terminalpostpacket13f23d3c/84roles; root11normal/O +independent64packet/6manifest
+unsafevariantsREFUSED/mode(countsoverlap). AllFUTUREapprovalsFALSE/newgrantNULL/
+launchNULL/executableFALSE/releaseeligibleFALSE; initialauth/approvalHISTORICAL.
+Original24preparedfiles/907 andold216a+d686 claims/packetsUNCHANGED. Source/OCI
+1249/344/53/28/2132+541roles532pathsPASS; GH21:03 exacta954/base565/6green/Cursorneutral/
+autoOFF/deployments[];19:40zeroauditsrevalidatedNOTrescanned DBNextDec28 13:24.
+ThoseauditsLOCALb15ONLY/no registrytargetpackageclearance/freshDocker/runtimeclaim.
+Newcontext173normal/O+6fullfake/modePASS. StaticAWScredentialsONLYafterdurableclaim/
+attempt, noSSO/AssumeRole/providerrefresh/retainedcredentialvalues/newsecretfiles.
+Useraudit21:02:43/grantmaterialized21:06:41/actualusermsgtimeNULL. Nootherprod/DBtask/
+merge/deploy/registrywrite/push/CIrestart/sourcecapture/intake/repair/paidcalls. App/
+underwritingunchanged. Paidpilotroadmap updatednarrowmanifestmilestone; release/
+customer/cohort/time-savings/native/vendorstatic/Render/DB/runtime/rollbackOPEN.
+Readisolateddocs/pr303-ecr-manifest-observation-review.md +newq/post-observation/packet.
+OnlyREADsanitizedreceipts; NEVERpublishroot/privateharness/receipts orreplaygrant.
+
+December27 PR303 GUARDED ECR RUNNER LOCAL FINAL a95495b:
+ForgeOSboundedtaskpacket/disjointcore+host+independentreview complete. NEWprivate
+q/ecr-verification-runner:173normal+173optimizedPASS(125core/48host/39actualSDKfake);
+independent32+32,39SDK+6fullTEMPownedprocess/modePASS (countsoverlap). 25unsafepacket+
+5manifestvariantsREFUSED/mode; canonicalsource-onlyroot+independentnormal/-Odry
+0network/0creds/0ECR/prodPASS. Old4consumedclaim-eventfiles/oldpackets unchanged.
+Packet907bb21c/based1f0cf3a/controller95ffb4c7/24roles. FreshGH+actualOCI/source/
+541roles532paths20:53Z exacta954/base565/6CIgreen/CursorNEUTRALnoapproval/autoOFF/
+deployments[]; 1249/344/53/28/2132 closure. Copiedcurrent19:40zeroauditsrevalidated
+NOTrescanned/DBNextDec28 13:24; nofreshDocker/runtime/registrytargetauditclaim.
+ONEfutureBatchGetImage observed4pinexact3params(digest367b6a34...7408a) pinned3source
+SHA(candidate088a/resultf3cc/posta9c). NewECRkind/flag/digest_addressed_manifest_summary_v1
+scope; bothold216a+d686UUIDs/ECSkinds/scopes DENY. No tag/mediaoverride/Describe/List/
+ECS/child/config/layer/pages/retry/resume. Raw256KiB/manifest128KiB/proj16KiB/result
+24KiB/ledger64KiB; exactUTF8SHA256beforeparse, supportedOCI/Dockerv2subset. COMPLETE
+=collectiondone, NOTverification; needsMANIFEST_BOUND+target/digesttrue. No runtime/
+platform/b15/registryattest; indexneverchooseschild. OwnedFDhandoffoldenvmismatch
+REPRODUCED+FIXED ECR_MANIFEST_CAP_FD; actualpipepositive/legacynegative+fullpathPASS.
+Durableclaimbeforefixedlazystaticcallback; heldleadercleanup/replayrefusal verified.
+AllfutureapprovalsFALSE/registryobsNULL/selectedNULL/newgrantNULL/launchNULL/
+executableFALSE/releaseeligibleFALSE; no canonicalauth/target/binding/identity/
+execmanifest/claims/results created. No prod/ECR/DBtask/realcreds/merge/deploy/
+sourcecapture/intake/repair/paid/push/CIrestart. App/underwritingunchanged. Governing
+paidpilotroadmap nowexplicit hostedengineeringacceptance vs OPENcustomer/production
+checkboxes; firstbuyer/permitted25cohort/time-savingsproof stillneeded. No moreUI
+features started. Native/vendorstatic/Render/registry/runtime/DB/rollback/producer/
+customer-source/releaseOPEN. Fresh900sbindings+newexplicitECRapproval/identity required.
+Readisolateddocs/pr303-ecr-verification-runner-review.md +newq/contract/approval-packet.
+Root/privateharness/receipts NEVERpublish; oldgrantsCONSUMED noinvoke/replay/reuse.
+
+December27 PR303 ECR DIGEST VERIFICATION LOCAL FINAL a95495b:
+ForgeOSboundedtaskpacket/disjointcodec+SDK+independentreview complete. NEWprivate
+q/ecr-digest-verification PREPONLY:125normal+125optimizedPASS(78codec/34actualSDKfake/
+13contract); independent26+26PASS incl25unsafepacket+6manifestvariantsREFUSED/mode
+(countsoverlap). Actualcanonicalroot+independentsource-onlynormal/-Odry0network/
+0creds/0ECR/prodPASS; old4claim-eventfiles/resultf3cc/posta9c unchanged. TargetONLY
+observedconfiguredpin repo dealsignal-api/digest367b6a34...7408a, NOtag/selectorguess.
+ONEfutureBatchGetImage exact3params/digestonly; NOacceptedMediaTypesoverride/
+Describe/List/ECS/pages/retry/resume/child/config/layerfetch. RawmanifestUTF8SHA256
+beforeJSONparse/normalization; strictsupportedOCI/Dockerv2image/indexsubset, raw
+256KiB/manifest128KiB/output16KiB/depth32/layers64/children16. Outputminimalconfig
+address/counts+flags only; no rawmanifest/tag/URI/ARN/errors/bodyhash/childdetails.
+EVENimageplatformunverified/confignotfetched; indexneverchooseschild/platform.
+Packet8bbd6b83/manb35bf6db/23roles; allfutureapprovalsFALSE/registryobsNULL/newgrant
+NULL/launchNULL/executableFALSE/releaseeligibleFALSE; NOexecutor/claimconsumer/
+canonicalauth/controller/claims. Old216a+d686 CONSUMED/terminal/noreplayorreuse.
+ExistinglocalactualOCI/source1249/344/53/28/2132+old541roles532pathsPASS; copiedfresh
+advisoryreportsrevalidatedNOTrescanned, no remotehead/freshDocker/runtimeclaim.
+App/underwritingunchanged. No prod/ECR/DBtask/realcreds/merge/deploy/sourcecapture/
+intake/repair/paid/push/CIrestart. FutureguardedonecallECRrunner+fresh900sbindings+
+newexplicitapproval/durableclaim/supervisor required. Native/vendorstatic/Render/
+registry/runtime/activeworker/DB/rollback/producer/customer-source/releaseOPEN.
+Readisolateddocs/pr303-ecr-digest-verification-review.md +q/ecr-digest-verification/
+contract/approval-packet.json. Root/privateharness/receipts NEVERpublish.
+
+December27 PR303 APPROVED SELECTOR OBSERVATION COMPLETE/GRANTCONSUMED:
+ROOTONEsupervisedrun UUIDd6864d94-307b-46ec-91e1-1b847fcf0347 TERMINAL/CONSUMED;
+COMPLETEexit0/1attempt/1wire/1.086952s/notimeout/groupterminated+reaped. NOretry/
+resume/reuse/newnonce evenunusedbudget; DO NOTinvokecontroller/worker/consumeragain.
+Actual1container worker; immutableconfiguredPIN_CANDIDATE repo dealsignal-api/
+sha256:367b6a34...7408a. selected_containerNULL; NOTregistryexistence/manifest/
+activeworker/APIbytes/b15deployment/rollbackproof. NoECR/DB/merge/deploy. Result
+1105B/f3cc1e33,watchdog28c42ec2;4events attempt/wire/projection/result. Independent
+actualnormal/O receipt/privacy/linkage/cleanupPASS. AllFUTUREapprovalsFALSE; initial
+approval/authfilesHISTORICALnotremainingauthority. Postpacketa9c549d3/94roles,
+newgrantNULL/launchNULL/executableFALSE/releaseeligibleFALSE/registry_pinsNULL.
+Newexecutionrootq/container-selector-execution preservesALL23preparedfiles/old
+56b/53df/4f4/97ad/f667/974f/5e80+consumed216a unchanged. Exec707890f5/bindea298856.
+FreshpublicscansALL0(40OS53Py/pip53+3/full+prodnpm), newDBNextDec28 13:24Z. Actual
+OCI/source1249/344/53/28/2132+old541roles532paths independentlyPASS; nofreshDocker/
+deployedruntimeclaim. Newcanonicalpath/fresh9raw-proofcheckerONLY; guard/wire/
+codec/models/supervisor/statichelper unchanged. Freshproof14normal/O+136regression/
+5fullcomposedpermodePASS; terminal10normal/O+independent63packet/6manifestunsafe
+variantsREFUSED/mode(countsoverlap). ActualAWSstaticcallback onlyAFTERdurableclaim,
+noSSO/AssumeRole/providerrefresh/retainedcredentials/newsecretfiles. Initialpublic
+scannerDockerhelperlookupFAILEDno returnedvalues; successfulfetchusedemptyconfig;
+doNOTclaimzeroallprovideractivity. Useraudit19:36:31 vsgrantmaterialized19:45:02,
+unknownusermsgtimestampNULL. No registrywrite/push/CIrestart/sourcecapture/intake/
+repair/paidcalls. App/underwritingunchanged. Native/vendorstatic/registry/runtime/
+activeworker/DB/rollback/producer/Render/customer-source/releaseOPEN. Readisolated
+docs/pr303-container-selector-observation-review.md +newq/post-observation/packet.
+OnlyREADsanitizedreceipts; NEVERpublishroot/privateharness/receipts orreplaygrant.
+
+December27 PR303 GUARDED SELECTOR RUNNER LOCAL FINAL a95495b:
+ForgeOSboundedtaskpacket/disjointcore+host+independentreview complete. NEWprivate
+container-selector-runner:136normal+136optimizedPASS(95core/41host/22actualSDKfake);
+independent33+33,22SDK+5fullownedprocess/modePASS (countsoverlap). 25unsafepacket+
+5manifestvariantsREFUSED/mode; oldkinds/flags/scopes/bool-list-scope/intaliases/
+injectedselector refused with validpositivecontrols. Source/model/wire/codec e011
+pins; NEWexpandednames+imagereference scope, target3fieldsexact NOselectorprereq.
+OneECSwire/raw256KiB/projection16KiB/result24KiB/ledger64KiB/0retryresume; <=16names
+NOselection/default EVENsingleton, allattestationsfalse. Parent+childfreshsource/
+rawGH/OCI/protected532paths; ownedheldleader/privateoneuseFDcapability/nonblocking
+EOF; durableclaimbeforestaticlocalcallback; timeoutcleanup/replayrefusalPASS.
+Root+independentcanonicalnormal/-Odry0network/0creds/0newclaimsPASS. Packet56b1c8aa/
+base09b35ae9/controllereb73b5ea;23exactroles. FreshGH/local18:45Zexacta954/base565/
+6CIgreen/CursorNEUTRAL/noapproval/automergeOFF/deployments[]. ActualretainedOCI47e0/
+b15archive1249context/344source/53METADATA/28native/2132Python+541roles532pathsPASS;
+independentPASS. Existingzeroauditscurrent<24h/DBNextUpdate19:10:49Z,NOTrescanned;
+NO freshDocker/deployedruntimeclaim. AllfutureapprovalsFALSE/prodobsNULL/candidates
+NULL/selectedNULL/registrypinsNULL/newgrantNULL/launchNULL/executableFALSE/release
+eligibleFALSE. No canonicalauth/target/binding/identity/executionmanifest/claims/
+resultscreated. Old6packets53df/4f4/97ad/f667/974f/5e80 +2CONSUMEDUUID216a files
+UNCHANGED/HISTORICAL/NOinvokeorreuse. No prod/ECR/DBtasks/realcreds/merge/deploy/
+sourcecapture/intake/repair/paid/push/CIrestart. Fresh900sactivationbindings+
+separateexpandedoutputapproval/newdurableidentity required; enumerationneedslater
+humanselectorreview/ECRseparateapproval. Native/registry/API/activeworker/DB/
+rollback/Render/customer-source/releaseOPEN. Readisolateddocs/pr303-container-
+selector-runner-review.md +q/container-selector-runner/contract/approval-packet.json.
+Root/privateharness/receipts NEVERpublish. Priorpreparationsremainhistorical.
+
+December27 PR303 SELECTOR+IMAGE DIAGNOSTIC LOCAL FINAL a95495b:
+ForgeOSboundedtaskpacket/disjointcodec+SDK+independentreview complete. NEWprivate
+container-selector-diagnostic:132normal+132optimizedPASS(101codec/19actualSDKfake/
+12contract); independent20+20PASS incl20unsafepacket+5manifestvariantsREFUSED/mode
+(countsoverlap). Canonicalroot+independentsource-onlynormal/-Odry0network/0creds;
+old2claimfilesunchanged. Purebounded enumeration <=16 strictunique container_names
++perrow immutableECRcandidateorHOLD/null; NOselection/default EVENsingleton.
+NamesareNEWfutureapprovalscope; priorhashonlyCONSUMEDgrant DOESNOTtransfer.
+Malformed/duplicates/target/caps globalHOLD/no partialrows. UTF8input256KiB/depth32/
+ordinary8192/command65536/output16KiB; expectedregion64/ARN2048 before regex fixPASS.
+Packet53dfc879/man4741ccbf; allfutureapprovalsFALSE/prodobsNULL/containercandidates
+NULL/selectedNULL/registrypinsNULL/newgrantNULL/launchNULL/executableFALSE.
+NOcloudexecutor/claimconsumer; futureguardedrunner+fresh900sbindings+expandedoutput
+approval+newdurableidentity/claim/supervisor remainrequired. Oldv2=4f4d/v1=97ad/
+f667/974fpackets+CONSUMEDUUID216a preserved/noinvokeorreuse. Localarchiveb15/OCI47e0
+reconstructed1249context/344source/53METADATA/28native/2132Python+541roles532paths;
+independentPASS. Existingauditscurrent/revalidatedNOTrescanned; no remotehead/
+freshDocker/runtimeclaim. Product/underwritingunchanged. No prod/ECR/DBtask/real
+credential/merge/deploy/sourcecapture/intake/repair/paid/push/CIrestart. Native/
+registry/runtime/DB/rollback/Render/customer-source/releasegatesOPEN. Readisolated
+docs/pr303-container-selector-diagnostic-review.md +q/container-selector-diagnostic/
+contract/approval-packet.json. Root/privateharness/receipts NEVERpublish.
+
+December27 FORGEOS CONTINUATION LOCAL FINAL a95495b:
+Adoptedexistingforgeos-profile+delivery-loop read; boundedpacket/repro/minimalfix/
+disjointlanes/independentreview/gates/reassess applied. Newimage-reference-runner-v2:
+strict exactapproval+identityschema/types/linkage; bool/floataliasesREFUSED (no
+wirebudgetincrease).109normal+109optimizedPASS(36host/12SDK); independent20unsafe
+actualCLIvariantsREFUSED/mode with rebuilttransitivehashes+schemavisitwitness;
+4fullownedprocess/modePASS. Canonicalnormal/-Odry0network/0creds/0claimsPASS.
+V2packet4f4d9ab2/base338fa1e6/controller856b69eb; freshGH/local06:54Z(900srevalidate).
+V197ad/base7f67+oldf667+CONSUMEDUUID216a artifactsUNCHANGED/HISTORICAL/NOreuse.
+AllfutureapprovalsFALSE/prodobsNULL/realcontainerselectorNULL/registrypinsNULL/
+newgrantNULL/launchNULL/executableFALSE. No canonicalauth/claims/resultscreated.
+Currentroot+reviewerstatusharness timeoutprivacyfix+structuredsuccessflags avoid
+falseclean AND validbranch'unavailable' sentinelcollision:12normal/O +independent
+36cases/modePASS; actualchecksPASS. HistoricalForgechecktimeoutRETAINED/notfixedin
+oldcheckout. Native6normal/O+rootreproduction:5exactRECORDmemberships/3binaryhashes/
+2execgroups; compilercomments/buildIDs DONOTprove libgccrelease/advisoryclearance.
+NativegateOPEN/vendorbuildprovenanceabsent. Publicationaudit corrected currenthead/
+backend1065.19s;831historical. Noapp/underwritingchange/prod/ECR/DBtask/realcreds/
+merge/deploy/sourcecapture/paid/push/CIrestart/oldgrantreuse. Reviewedselector+
+separateauthority/registry/runtime/DB/rollback/native/Render/customer-evidenceOPEN.
+Readisolateddocs/pr303-forgeos-continuation-review.md; q/pr303-forgeos-continuation/
+task-packet.md +newv2/qualification-summary.json. Neverpublishroot/privateharness/
+receipts. Stopconditionsareactualcompletion/userpause/limits/allremainingexternal;
+do not invent polish or burnusage. Existingexplicitrestrictionsremainunchanged.
+
+December27 PR303 GUARDED ONECALL IMAGE-REFERENCE RUNNER LOCAL FINAL a95495b:
+NEWprivate image-reference-runner NONEXEC;103normal+103optimizedPASS(73core+30host),
+12actualSDKfakeHTTPcases/mode; independent29+29,12SDK+4fullownedprocess/mode PASS
+(countsoverlap). Canonicalsource-only normal/-Odry+independentPASS0network/0creds.
+25unsafepacket/manifestvariantsREFUSEDeachmode; no canonicalauth/target/binding/
+identity/executionmanifest/claim/resultscreated.
+OneECSdescribeonly/fixedendpoint+action+body/models/1wire/256KiB/8KiB/0retryresume;
+explicitreviewedcontainerrequired. Parent+childfreshmanifest/source/rawGH/OCI/
+541roles532pathschecks; durableclaim before staticlocalcallback. Ownedheldleader/
+singleuseprivatepipeworker capability/timeoutcleanup+replayrefusalPASS. FixedUTF16/
+bindingpath/directworker/blockingpipe/duplicatechecks/protectedmap gaps; noassertion
+removed. FutureallapprovalsFALSE/newgrantNULL/selectorNULL/prodobsNULL/launchNULL/
+executableFALSE/releaseeligibleFALSE. Packet97ad7c56/base7f6741c0/controllerd18a8f77.
+FreshGH06:27Zexacta954/base565/sixSUCCESS/CursorNEUTRAL/automergeOFF/deployments[].
+Actualarchiveb15/OCI47e0 verified1249context/344source/53METADATA/28native/2132Python;
+existingzeroauditscurrent<24h/DBNextUpdatefuture,NOTrescanned. DockerUNAVAILABLE/
+nofreshruntimeinspectionclaim. OldUUID216a CONSUMED/terminal+diagnosticf667preserved;
+DO NOTinvokeoldcontroller. No production/ECR/credential/DBtask/push/CIrestart/merge/
+deploy/sourcecapture/intake/repair/paidcalls. Freshbindings+exactreviewedselector+
+separateapproval/newdurableidentity remainrequired; registry/API/activeworker/
+rollback/DB/native5libgcc/vendorstatic/Render/customer-source/releaseOPEN. Readisolated
+docs/pr303-image-reference-runner-review.md +q=image-reference-runner/contract/.
+Root/privateharness/receipts NEVERpublish. ECRrequiresseparatescope+review+approval.
+
+December27 PR303 IMAGE-REFERENCE DIAGNOSTIC LOCAL FINAL a95495b:
+Separate private NONEXEC proposal/packet:76normal+76optimizedPASS(incl6actualSDK/
+fakeHTTP each), independent9+9PASS(countsoverlap). Strict explicitcontainer/ECR
+immutable syntax; tag-only/missing/foreign/ambiguous HOLD/allpinsNULL. No rawURI/
+command/env/ARN/bodyhashoutput. No first-container/default/tagresolution/inference.
+No production/credential/ECR/DBtask calls. PriorUUID216a412f CONSUMED/terminal;
+old541/postpacket/resultUNCHANGED, nocontrollerreuse. Local actualOCI47e0/configb15
+verified1249context/344source/53METADATA/28native/2132Pythonhashes; independent
+networkdeniedreconstructionPASS. Fixedpinconstants/source-onlyverifiedverifier/
+fullPythonhashcomparison. No remotefreshness/advisoryrefresh/runtimeclaim. New
+packet allapprovalsFALSE/prodobsNULL/newgrantNULL/launchNULL/executableFALSE.
+Nine-rolemanifestchecked; reviewedcontainerselectorUNKNOWN and freshbindings+
+guardedonecallrunner/claim/supervisor+separateapproval remainOPEN. APIbytes/active
+worker/registryexistence/rollback/DB/native5libgcc/vendorstatic/Render/releaseOPEN.
+No push/merge/deploy/sourcecapture/intake/repair/paidservices/CIrestart. Readisolated
+docs/pr303-image-reference-diagnostic-review.md; q=image-reference-diagnostic/.
+Root/privateharness/receipts NEVERpublish. FutureECRrequiresseparatereview+approval.
+
+December26 PR303 APPROVED FOUR-METADATA OBSERVATION COMPLETE/GRANTCONSUMED:
+Rootsoleguardedrun exactpublisheda95495b/localcandidateb15 used4attempts/4wires/
+4acceptedHASHONLYprojections: STSidentity,AppRunnerdescribe,listoperations,ECSdescribe.
+ResultCOMPLETE/exit0/1.813s, ownedprocessgroupterminated+reaped. Account/APIservice/
+taskdefinition target_matchesTRUE; operationshistoryTRUNCATED(onepage/max5/no follow).
+Actualmanagementmetadatahashesrecorded; freshness/runtimebytes/rollbackattestation
+remainFALSE. Registrydigest/repository,liveb15bytes,activeworkerschedule,DBtarget/
+schema/role/network/TLS,rollback/producerimage remainNULL/UNKNOWN. NOECR/DBtasks.
+UUID216a412f-c7f2-41db-a1b7-83897dac15ff canonicalclaim+13eventledger CONSUMED;
+NOretry/resume/reuse evenunusedbudget. AllFUTUREapprovalsFALSE; oldinitialapproval
+recordisHISTORICALnotremainingauthority. Executionmanifest99c29fdd/binding42c96a0c/
+controller5b5b73cb(root--consume-approvedONLY), postpacket974fa111; result58026afd.
+Context1preserved; onlycontext2actuallyconsumedafterfullfreshsource/OCI/audits/GH
+andindependentnormal/-Odryvalidation(0calls/0creds). No credentialproviderrefresh/
+SSO/AssumeRole; staticlocalcredentialcallback afterdurableclaim; no newsecretfiles.
+Runner56normal+56-O/15SDKFAKEHTTP PASS, independentreview67+67 and79+79(countsoverlap).
+Actualreceipts28checksnormal/-OPASS;12unsafevariantsREFUSEDEACHmode. Sourceclean.
+Newq=.worktrees/pr303-production-preflight-local/data/qualification/pr303-preflight/
+approved-four/: results/,runner/claims/,post-observation/approval-packet.json +reviews.
+Prior541packet5e80/805packet30dfandalloldboundartifactsUNCHANGED/notreplayed.
+No register/registrywrite/push/merge/deploy/sourcecapture/intake/repair/paidservices/
+CIrestart. ECRreadsfuture+DBtaskrequireSEPARATEreviewedpins/authority/attestation;
+no implicitcontinuation. Native5libgcc/vendorstatic/Render+prodreleaseholdsOPEN.
+Read isolated docs/pr303-four-metadata-observation-review.md. Root/privateharness/
+receipts NEVERpublish. DO NOTinvokecontrolleragain; outputpaths+claimareterminal.
+
+December26 PR303 PRODUCTION PREFLIGHT LOCAL FINAL a95495b: isolated
+.worktrees/pr303-production-preflight-local/codexsame clean/pushDISABLED/sourceunchanged.
+Exactconfigb15ef8eb/OCI47e0/archive d8b7 rehashedactualGit1249/packaged344/53METADATA/
+28native/2132Python. FreshTrivy40OS+53Py0/runtime53pip0/builder3pip0/full+prodnpm0;
+noignores/exceptions; native5libgcc/vendorstaticreachability/RenderOPEN. Source/CI
+freshGitHuba954/base565/sixSUCCESS/CursorNEUTRALquota-agentDIDNOTstart/deployments[].
+NEWNONEXEC541artifactpacket5e80d0bc/proposalf914f576:104normal+104optimizedPASS0skip;
+independentfresh-BLIVE normal/-OPASS/60unsafevariantsREFUSEDEACHmode. TTL900s,
+GitHubobs22:03:36Z; revalidatebeforelaterreview. Prior805packet30df/grantsunchanged.
+PROPOSEDPhase1A4metadatareads(STS/AppRunner2/ECS), HISTORICALselectors/identity
+crosscheck; Phase1B2ECRHELDuntilfreshreviewedimmutabledigest+separateapproval,
+noimplicitcontinuation/retry/resume. AllapprovalsFALSE/prodobservationsNULL/
+launchNone/executableFALSE/releaseeligibleFALSE; actualprodAWS/DBcalls0.
+Metadata127normal+127-O/13actualSDKFAKEHTTP PASS; realvendorawarelocaldatetimeUTC
+normalization/onewire500429/initial4closed/unknownregistryNone/ECS65Kboundedtested.
+Exactimagecollector85normal+85-O PASS;12actualPGcontractcases/11DDLrefusal+restore
+pairs/2connectedwatchdogs. 59fixedmetadataSELECT+4SET/8tables/0businessrows/RRRO/
+rollback/SQL8192bytecaps+8193refusals/defaultidentitygenerated/RLS PASS; output1025B.
+Actualwatchdogsuccess.407s/timeout5.250total4.118postkillDBreconcile, NOproduction
+SLA/hardaggregate-deadlineclaim. Owned62665container/network/tmpfsremoved/portclear/
+recursiveenv0. APIserveimageNOTpackageddiagnosticproducer; future1DBtaskproducer/
+registry/taskattestation+freshtarget/TLS/schema/role/network/rollback/durableclaim/
+terminalreconciliation+separateapproval remainOPEN. No productiontransportqualified.
+No push/merge/deploy/registrywrite/sourcecapture/intake/repair/paidservices/CIrestart.
+Read isolated docs/pr303-production-preflight-review.md +ignoredq=data/qualification/
+pr303-preflight/contract/{approval-packet,proposal}.json. Root/privateharness/receipts
+NEVERpublish; no consumedgrantreuse. Earlierpreparation/runningnotes arehistorical.
+
+December26 PR303 REMEDIATION PUBLICATION FINAL a95495b: exactly2approved
+commits fe17aba+a95495b PUBLISHED/12sanitizedfiles; PR303 OPEN/READY/MERGEABLE/
+CLEAN/base565cca2/automergeOFF; ALL6currentCIchecksSUCCESS. CursorrouterNEUTRAL
+weeklyquota/agentDIDNOTstart; no automated/human/Bugbot/SecurityAgentapprovalclaim.
+Freshreviews0/inlinefindings0. Backend3726PASS/0skip/624warn/92.02%/1065.19s;
+explicitguardedPG6PASS9.96s. Frontend755/99files/type/build/lint/policy/prodnpm0;
+pilotbrowser17PASS/0retry, default32PASS25existingoptinSKIP, specializedallPASS
+(countsoverlap). All53appversionsmatchlocalb15image incldotenv1.2.5; Linuxsource
+psycopg2build+audits/schema/imageimportPASS. CImerge14956eatree4c6eff EXACTequal
+a954tree; public1249sourcehashesverified/clean. Noimagebyte/deployedruntimeclaim.
+ParentSOLEwatch99339DONEexit0; no fixcommit/push/CIrestart needed. PRdescription
+updatedmetadataonly; finalGitHubdeployments[]/Vercel EXACTbranchdisabled/AWSmanual.
+Publiccheckout .worktrees/pilot-workflow-pr clean; privateignored q=data/qualification/
+pr303-remediation-publication/ publication-summary.json+backend-runtime-parity.json.
+Independentfrontend/backend/E2E/source/receipt reviewsPASS; receipt24normal+24-O.
+Original a954/b15/OCI47e0/archive d8b7 localimage+frozen805packet preserved: old
+NOT_RUNhistorical, newreceipt supersedesONLYhostedobservation/notproductiongrants.
+Native5libgcc/vendorstaticreachability/Renderprereqs/registry/freshprod/rollback/
+customer-source rights/release approvals remainOPEN/FALSE; prodobservationsNULL.
+No merge/deploy/sourcecapture/registrywrite/productioncalls/intake/repair/paidservices.
+SourcepublicationgrantCONSUMEDfor2commits only. Neverpublishroot/privateharness/
+receipts orreuseoldgrants. EarlierUNPUSHED/runningnotes arehistorical.
+
+December26 PR303 ADVISORY REMEDIATION LOCAL FINAL a95495b: isolated
+.worktrees/pr303-advisory-remediation/codexsame/base83156bf; exactly2localcommits
+fe17aba(PythonDockerCI)+a95495b(npmUI),12sourcefiles, clean/pushDISABLED/UNPUSHED.
+ExactfreshAMD64configb15ef8eb/OCI47e0a4ab/archive d8b7f8d9; Git1249context/
+344packaged/53METADATA verified. FreshTrivy40OS+53Python0findings, actualruntime53
+pipaudit0/builder3audit0/full+prodnpm0; noignores/exceptions. 53exactconstraints
+incldotenv1.2.5 matchhostfullsuite, actualbootstrapremoved, managedPQ18.7/SSL3.5.10,
+crypto51.0.1SSL4.1.1/Fernetold50bothdirectionsPASS. Native28measured;5libgcc
+origin/version/advisoryUNKNOWN/vendorstaticreachability+nativeRenderprereqsOPEN.
+Fullhost3726PASS/0skip/624warn/92.02%/577.89s +2actualownedPGDBs; all1249source
+hashesunchanged. NOTfullsuiteinsideimage/nohostnativebyteequivalenceclaim.
+Exactimage261PASS/0skip94.83s(incl19PG)+dotenv2PASS; actualproductionfrontend14assets/
+17browserPASS44.1s/0retry/globalproxyCONNECT403. Runtimeorigin810/831/866hashes
+matchOCI/nooverlays. Freshmigration/drift/down-up4nonemptytablecontentPASS;
+networknone/read-only/nonroot/noautomigration health200/deep200/ready503empty,
+migratedall200/OpenAPI216. Frontend755/99files/type/build/lintPASS/allassertionskept.
+805artifactNONEXECpacket134normal+134optimizedPASS/0skip; independentliveclock
+normal/-OreviewPASS/33unsafevariantseachrefused. TTL900s/revalidatebeforelaterreview.
+AllapprovalsFALSE/prodobservationsNULL/launchNone/releaseeligibleFALSE. Native/
+registry/productionbindings/rollback/customer+source rights/release remainOPEN.
+FreshGitHubPR303stillready831; newheadpublication+hostedNOTRUN; nooldgreenclaim.
+Owned62663/62664/8235/8236resourcesclean/recursiveenvremoved; exactimagesarchives
+intentionallyretained. Ruff/twocommitGitleaks0/harnesschecksPASS. No push/merge/
+deploy/registrywrite/productioncalls/sourcecapture/intake/repair/paidservices.
+Read isolated docs/pr303-advisory-remediation-review.md +ignored q=data/qualification/
+pr303-remediation/. Root/privateharness/receipts NEVERpublish; nooldimage/grantreuse.
+
+December26 PR303 RELEASEPREP LOCAL83156bf: exactAMD64configd05fd47a/
+OCI3a2e4bee/archive d042c04e; cleanGit1247context/343packaged/56METADATA
+verified, source unchanged/pushDISABLED. Actualimage261PASS/0skip/79.28s+
+dotenv2PASS; productionfrontend14assets/browser17PASS46.5s/0retry. RestrictedPG
+fresh/drift/down0003/up0004 +nonemptypriorrowcontentpreservation PASS; nonroot
+readonly/networknone health200/deep200/ready503empty, migratedall200/OpenAPI216.
+SECURITYBLOCKED freshTrivy243instances(233OS+10Python,55HIGH/29UNKNOWN),
+installer15rawadvisories/fullnpm18nodes(2critical/4high)/runtime53pip0/prodnpm0.
+Noignores/exceptions; native38sharedobjects/vendor/static/reachabilityOPEN.
+HostedruntimeDRIFT: dotenvimage1.2.5/hosted1.2.4(other52match); full3726hosted
+NOTinsideimage/nofullportabilityclaim. Final runtimeoriginproof811/832/867modules hashesmatchactualOCI/0overlays;
+239testfilesbyteidenticalGit/globalbrowserproxyCONNECT403PASS. Historicalattempts
+retained. 773artifact nonexecpacket114normal+114optimizedPASS/0skip; independentnormal/-O
+liveclockreviewPASS, unsafe28/19refused. Allaction
+approvalsFALSE/prodobservationsNULL/launchNone/releaseeligibleFALSE. FreshPR303
+ready831/sixCIgreen/CursorNEUTRALquota-agentDIDNOTstart/noapprovalclaim; noCIrerun.
+Owned62662/8233/8234clean/credentialsremoved; failedharnessattemptsretained.
+Read isolated docs/pr303-release-review.md +ignored data/qualification/pr303-release/.
+No productioncalls/registrywrite/push/merge/deploy/sourcecapture/paidservices.
+Root/privateharness/receipts NEVERpublish; oldPRimages/grants doNOTapply.
+
+December25 PROPERTY BRIEF LOCAL ACCEPTED: authoritative clone
+.worktrees/reviewer-readiness, codex/pilot-property-brief/base565cca2; inherited
+uncommitted workspace/intake/buybox/evidence/review work preserved. Read-only
+brief combines recordedfit/evidence/review/manual research steps in one snapshot.
+Markdown human evidence summary +full source/history appendix and JSON exports
+bind to displayed full fingerprint; stale409 requires explicit successfulrefresh.
+Backend3569PASS/156SKIP/509warnings/413.4s; focused16+readguards6PASS.
+UI755PASS/99files/19focused/type/build/lint; final restrictedPG19PASS/0skip7.01s
+and browser17PASS/0skip/0retry57.0s (Chromium1440/390). ActualRR/read-only25006,
+committed mid-read writer coherence, roles/tenant and unchanged outputs PASS.
+3725 tests collected beforefullrun; 965 source/config hashes match before/after
+and runtime. Scope11newfiles+8wiring/links; all existing services unchanged.
+101 schema/model/dependency files and8protected sources unchanged. No new table,
+migration/dependency. Earlier19PG priorvariant retained; final19 afterMDsummary.
+Owned8227/8228/62660 clear; ownedPG directories removed. No commit/push/merge/
+deploy/sourcecapture/paidservices/productioncalls. No archive/signature/live
+permit/loan integration/autoactions claimed. Customer/source rights/production/
+release gates OPEN. Old images/consumed grants do NOT transfer. Read isolated
+docs/property-brief.md and ignored data/qualification/property-brief/. Root,
+private harness and receipts NEVER publish. Skips remain skips.
+
+December25 PROPERTY REVIEW QUEUE LOCAL ACCEPTED: authoritative clone
+.worktrees/reviewer-readiness, codex/pilot-property-review/base565cca2; inherited
+uncommitted workspace/intake/buybox/evidence work preserved. Separate current
+review state: unreviewed/saved/dismissed/follow_up, note/date, version CAS.
+Backend3547PASS/154SKIP/509warnings/449.42s; focused20+transport/portability9PASS.
+UI736PASS/97files/16focused +type/build/lint. Actual restrictedPG18PASS/0skip6.49s
++historicalschema69PASS/0skip42.22s; final browser15PASS/0skip/0retry55.1s.
+Independent draft-loss finding fixed: own-row cache updates, explicitrefresh
+for order/pages, other drafts retained; independent final reviews PASS.
+Initial PG length-exception and browser textarea-locator failures retained;
+test expectations corrected/assertions kept; no app change for those failures.
+Final954source hashes match runtime; seven protected source files unchanged,
+including underwriting and intake/evidence/buybox services; no new dependencies.
+Finalcollection3702 vs default-run3701: new guardedPG case synchronized after
+collection, separately executed in accepted18PG suite; skips remain skips.
+Owned8225/8226/62658/62659 clear; owned PG directories removed. No commit/push/
+merge/deploy/sourcecapture/paidservices/productioncalls. Read isolated
+docs/property-review.md and ignored data/qualification/property-review/.
+Current disposition only: no audit ledger/assignment/automated reminders.
+Production/customer/image/release gates OPEN; old images/consumed grants NOT
+transferable. Root/private harness/receipts NEVER publish.
+
+December25 UNIFIED EVIDENCE LOCAL ACCEPTED: .worktrees/reviewer-readiness,
+codex/pilot-property-evidence/base565cca2, inherited uncommitted work preserved.
+Sourced field claims/conflicts/missing/history and bound JSON exports. Imported
+facts/fit/underwriting unchanged. Core31/UI720/root104/PG17+historical69PASS.
+Firstbrowser13run2stalls; tracedunchangedrerun13PASS44s, priorcauseunknown.
+Fullfirst3513PASS1oldJWTexpiredFAIL154SKIP after15mwalljump; noTTLweakening.
+Independentpool1starvation fixed; auth-read checkout released before snapshot;
+pendingORMwritespreserved503. Finalfocus31PASS; actualPG17PASS and browser13PASS
+on exactfixedsource/0retries, allowned8223/8224/62657clear. Final backend3518PASS/154gatedSKIP/509warnings/473.32s.
+Final source939hashes match runtime; underwriting baseline hashes unchanged. Read isolated docs/property-evidence.md. No push/merge/deploy/source/
+paid/prodcalls/newdeps; oldimages/consumedgrants NOTreusable. Neverpublishroot,
+privateharness/receipts. Production/customer/release gates remainOPEN.
+
+December25 SAVED PROPERTY BUY BOX LOCAL ACCEPTED: authoritative clone
+.worktrees/reviewer-readiness, branch codex/pilot-property-buy-box/base565cca2;
+prior uncommitted workspace/intake/reviewer fixes preserved. Separate table/API/UI,
+fit/excluded/unknown/not_configured and inclusive state/county/unit criteria;
+versionCAS, draft/applied separation, version-bound source CSV with unreviewed/
+notverified metadata. OldBuyBox/underwriting unchanged. New16KiB PUTguard,
+cache/portability/erasure registered. Backend26PASS, UI704PASS/type/build/lint;
+root100PASS/9PGoptinSKIP. FinalCSVmetadataPG16PASS/0skip and browser11PASS/0retry; historicalcompat69PASS
+(incl9PGoptins), allclustersremoved/owned8221/8222/62656clear. Buybox full backend 3481PASS/153gatedSKIP/509warn/386.28s. See isolated docs/property-buy-box.md and
+ignored data/qualification/property-buy-box/ receipts. Vitest excludes private
+receipts; application assertions retained. No commit/push/merge/deploy/source/
+paidservices/productioncalls/newdeps. Release/customer/provisioning remainOPEN;
+PR302images/pins/consumedgrants do NOT transfer. Neverpublishroot/privateharness.
+
+December25 CSV PROPERTY INTAKE LOCAL: isolated `.worktrees/reviewer-readiness`,
+branch `codex/pilot-property-intake`/base565cca2; inherited uncommitted workspace
+and reviewer fixes preserved. Separate property_intake_records table/API/page,
+migration20261225_0001(parent20261115_0001), no deal/calculation/assumption changes.
+Server preview + row errors + connected exact-identity duplicate/conflict groups;
+tenant/file/state fingerprint, atomic new-only commit, stale/race409; source CSV
+page exports, org portability/erasure. Raw request2MiB/CSV1MiB/500rows. Added exact
+python-multipart0.0.32 via OFFLINE existingcache (not fresh advisory clearance).
+Core21+transport/portability/underwriting34PASS; finalfrontend690/56focused/type/
+build/lintPASS. RestrictednativePG15PASS/0skip including concurrentHTTPdedup,
+forcedRLS, freshmigration/drift/down-up; owned62655stopped/removed. Browser9PASS
+32.3s then final Inbox-entry desktop/mobile2PASS8.5s (rerun, not11unique tests).
+Defensive file-change pending-state fix retained; first mobile failure preserved.
+Initialfull3442PASS/7oldfixtureFAIL/152SKIP; fixturefix60PASS/9PGoptinSKIP.
+Property intake full backend 3449PASS/152gatedSKIP/509warn/372.93s.
+Extra historical-schema PostgreSQL69PASS/0skip(incl9previousoptins), realPUBLIC
+PREVIOUS baseline+privateUUIDschemas; setupfailuresretained/owned62655cleaned.
+Synthetic25propertyHTTPcohortPASS: preview0writes/import25/reimport0/export25
+withsources, no deals/assumptions/outputs created. Allowned8219/8220/62655clear. Read isolated docs/property-intake.md for
+current acceptance/limits and ignored data/qualification/property-intake/ receipts.
+No edit/merge adjudication, rawCSVledger, fuzzyparcel match or verifiedinventory.
+No commit/push/merge/deploy/sourcecapture/paidservices/productioncalls. Registry/
+release/provisioning/realcustomer acceptance remainOPEN; PR302images/grants do NOT
+transfer, consumed grants stayconsumed. Root/privateharness/receipts NEVERpublish.
+
+December25 PILOT WORKSPACE LOCAL implementation: isolated clone
+`.worktrees/reviewer-readiness`, branch `codex/pilot-workspace-onboarding`,
+base565cca2; prior uncommitted reviewer fixes preserved. Adds Settings membership
+workspace selector + safe auth session switch, register-first Team guidance,
+private empty-workspace onboarding, Columbus manual-entry option; active-org
+login/refresh/switch/admin guards and switch token_version preservation.
+Read isolated docs/pilot-workspace-onboarding.md. Frontend677PASS/type/build;
+backend58focused+124additional+53auth/deal/underwriting; restricted nativePG14PASS
+zero skips/fresh migrations/owned62654stopped+removed; new desktop/mobile2PASS23s,
+existingauth/deal5PASS12s,recoveryerror/retry2PASS7.4s(simulated transport,NOTmail).
+First full3419PASS150gatedSKIP1harnessfailure: temp runtime missing.git; restored
+independent local Git context (true baseHEAD, uncommitted source), harness44PASS;
+full corrected rerun 3420PASS/151gatedSKIP/509warn/343.77s. Never claim skips pass or production readiness.
+Manual synthetic saved opportunities only: realcustomer provisioning/maildelivery,
+property-list import/nearby-parcel shortlist/release remainOPEN. Legacy read tokens
+can remain readable until expiry; no universal instant revocation claim.
+No commit/push/merge/deploy/sourcecapture/paidservices/prodcalls; private receipts
+ignored data/qualification/pilot-workspace/. Root/privateharness NEVERpublish;
+PR302 source/image/consumedgrants untouched and do not apply to this branch.
+
+December25 PR302 NEW ONECALL ECS SHAPE FINAL GRANTCONSUMED/COMPLETE19:27:16Z:
+EXACT1attempt/1wire/1.253s/exit0/notimeout/childreaped. Newgrant58bec718CONSUMED;
+no retry/resume/old6reuse. FreshSDK_NORMALIZED analysiscomplete,originalprojection
+acceptedFALSE,ONLYSTRING_LIMIT at $.taskDefinition.containerDefinitions[0].command[2]
+(string/over_limit):8192CHARACTER originalcap exceeded inFRESHresponse. No command
+contents/exactlength/rawbody/bodyhashretained; result700B/nontruncated. Discardedold
+responsecauseSTILLUNKNOWN. No projectorweakening orcustomer-facingfailureinference.
+Newpost-observationpacket123normal+123-O PASS/164evidencehashes; independentactual
+normal/OreviewPASS+40unsafevariantsrefusedeachmode; receipt16checksPASS. Allfuture
+approvalsFALSE,productionreleasepinsNULL/OPEN. Old6grant/protected24+all16executed
+roles/code/contextunchanged. NoDBtasks/merge/deploy/sourcecapture/intake/repair/
+registry/paid/businesswrites. Freshsourcee082/localimage671728af/OCIa1dcc/archive
+1471/Git1187/runtime326/52metadata/native28+7hosted/advisories0 revalidated. New
+LIVE16manifest7b401cad...611 independent+actualexecutiondryrunPASSbeforecall. Current
+canonicalpacket preflight/ecs-shape-runner/post-observation/approval-packet.json;
+readableobservations/one-call-report.md undernewrunner. DoNOTinvokeconsumeragain,
+canonicalnewclaimconsumed. No sourcecommit/push/CIrestart; privateharness/receipts
+NEVERpublish. Registry/runtime/DBrole/network/rollback/nativevendor/RendergatesOPEN.
+Shovelscomparisonusespublicvendorpages/repolocalanalysisonly, noadditionalAWSreads.
+
+December25 PR302 GUARDED ONECALL ECS RUNNER LOCALFINALe082/image671728af:
+built+tested INACTIVE inprivatepreflight/ecs-shape-runner. Guard57normal+57-O incl14
+actualSDKfakeHTTP/modeloverride cases; host57+57-O incl15ownedprocess/12CLIcases;
+independent84+84-O; realpacket/proposaltamper85+85-O PASS0skip. Finalindependent
+normal/-Oactualpacket+SDKPythonprepared13-rolemanifestdryrunPASS +37unsafevariants
+refusedeachmode. Separatetempcomposedreplay delegatesREALpacketvalidator/selector,
+unchangedhost/controller/guard/core+realSDKFactory/FAKEHTTP:1wirecompletion(original
+projectionFalse)orHTTP500STOPPED; consumedreplay0wire; normal/O PASS. No actualQroot
+authorization/binding/targetfilescreated. Old6grantCONSUMED/24protectedfiles+old
+transitivepostpacketunchanged. No AWSproductioncalls/AWScredentialreads/DBtasks/
+merge/deploy/sourcecapture/intake/repair/registry/paid/push/CIrestart. FreshGitHubhead
+7green+localOCI/Git1187/runtime326/52METADATA/native28+publicadvisoryTrivy40OS52Py0/
+pip52+51+3zero/full+prodNPM0 bound(noignores). HistoricaltargetNOTfreshproductionpin.
+Newguardoneecs/describe-task-definition ONLY/fixedendpoint/action/body/builtinSDK
+models/staticcreds/1wire/256KiB/8KiB/32findings/owned60swatchdog/0retryorresume.
+VerifiedSOURCEnotpyc +23packagingfiles; safedefaultdryrun; outputdirprechecked;
+STOPPED/timeoutCLI nonzero, structuraldiagnosticoriginalFalse remainsDIAGsuccess.
+CanonicalNONEXEC contract/approval-packet.json+proposal.json+BASEexecution-manifest.json
+innewrunner; allapprovalsFALSE/prodobsNULL/launchNone/newgrantNone. NEWseparateuser
+approval+UUID/auth/binding/target+16-rolemanifest andfresh900sbindings neededbefore
+anyproductionread. DoNOTexecute/reuseoldgrant. Nativevendor/Render/registry/runtime/
+DBrole/network/rollbackreleasegatesOPEN; historicalECSfieldcauseUNKNOWN. Readnew
+runner/README.md; root/privateharness/receipts NEVERpublish. Publicsourceclean e082.
+
+December25 PR302 ECS SHAPE LOCALFINALe082/image671728af: privateboundeddiagnostic
+prepared+tested,NOproduction/provider/network/realcredential/DBtask/merge/deploy/
+sourcecapture/intake/repair/paid calls. Originalprojector+consumedgrant11parent/10
+reviewprotectedhashesUNCHANGED. Core176normal+176-O; exactAMD64networknone/core
+176+176-O/read-onlytools/noappoverlay. SDK60+60-O incl19actualSDKfakeHTTP+1urllib3
+fakemanager/DNS-TCP-UDP attempts0. Independent84+84-O privacy/parity; proposal73+
+73-O PASS +independentactualnormal/-Ovalidation/32unsafevariantsrefusedeachmode.
+Caps256KiBwire+normalized/8KiBoutput/32findings; fixedcodes/paths/types/shapes ONLY
+(no rawkeys/names/values/ARN/images/commands/env/secrets/errors/bodyhashes). WIRE
+andSDK_NORMALIZED stages distinct; originalbytepinnedoracle NOTweakened. Historical
+ECSfieldcauseSTILLUNKNOWN; no previousresponse reconstructed/no actualnewobservation.
+NONEXECfutureONEecs/describe-task-definition exacthistoricalimmutableARNselector,
+noTAGS/pagination/retry/resume/60snominal. AllapprovalsFALSE/prodobsNULL/launchNone;
+old6grantCONSUMED/no budgetreuse. Freshseparateapproval+head/image/advisory/target
+bindings/newdurableclaim/staticcreds/liveconsumer/ownedwatchdog/transport remainOPEN.
+Canonicalartifact .worktrees/pr302-advisory-remediation/data/qualification/pr302-
+remediation/preflight/ecs-shape-diagnostic/contract/proposal.json; README.mdinparent.
+900sTTLrevalidatebeforelaterreview. OfflineGit1187/runtime326/52+OCIverified;
+NOremotehead/advisory/prodbindingrefreshclaim. Trackedsourceclean/no push/CIrestart;
+rootresearchpreserved/privateharness+receiptsNEVERpublish. Nativevendor/RenderholdsOPEN.
+
+December24 PR302 APPROVED6METADATA FINAL GRANTCONSUMED/STOPPED23:47:56Z:
+exactpublishede082/image671728af/OCIa1dcc/archive1471/source+advisories+7hosted
+revalidated. ONEboundedPRODUCTIONrun2.136s:4attempts/4wires/3sanitizedprojections
+(STSaccount+APIservicematch;AppRunneroperationhistoryTRUNCATED). ECSdescribe-task-
+definition4stopped LOCALPROJECTION; exactfield/HTTPstatus/causeUNKNOWN(rawnot
+retained), noIAM/accessdenialinference. ECR2NOTattempted; NOretry/resume/reuseof
+remainingbudget. Durablecanonicalclaim/events/result/watchdogreceiptshashesverified.
+PriorstalehashlocalcontrollerrefusalwasBEFOREPopen/credentials/claim/providercalls0;
+correctreviewedmanifestthenFIRSTproviderattemptconsumedgrant. NoDBtask/register/
+registry/merge/deploy/sourcecapture/intake/repair/paid/businesswrites. Runtimebytes/
+taskdefinition/registry/schema/role/network/rollbackUNKNOWN; allfutureapprovalsFALSE.
+Guard31/31-O+credentials24/24-O+watchdog8/8-O+refreshedpacket150/150-O PASS.
+PostobservationNONEXECpacket90normal+90optimizedPASS; independentreceipt+final
+packetreviewPASS(+14unsafevariantsrefused), actualnormal/-OvalidationPASS. Current
+packet in .worktrees/pr302-advisory-remediation/data/qualification/pr302-remediation/
+preflight/approved-metadata/post/post-metadata-approval-packet.json; readableparent
+approved-metadata/README.md. Originalexpiredpreflightbeforefilespreserved. No source
+commit/push/CIrestartneeded; publicPR302unchangede082/all7green. Privateharness/
+receiptsNEVERpublish. NEVERreplayconsumedgrant; freshproductionpins/diagnostic
+producer/registry/runtime/DB/rollback/nativevendor/Render/separateapprovalsremainOPEN.
+
+December24 PR302 PREFLIGHT LOCALFINALe0825b1/image671728af/OCIa1dcccea/archive1471d47a:
+exactpublishedhead/all7hostedgreen unchanged;fresh1187Git/326runtime/52METADATA/
+28nativehashes+actualOCI/currentimage revalidated. FreshTrivy40OS52Py0/pip52+51+3zero/
+full+prodNPM0(noignores/exceptions). PrivateNONEXEC packet150normal+150optimizedPASS,
+independentactualreviewPASS(additional8unsafevariantsrefused). ExactAMD64collector
+59normal+59optimized/0skip;6restrictedPGcontractcases+6REALfixtureDDLdriftrefusals+
+6restoredmatches;2connectedwatchdogPASS(localtimeout5.26s,totalnot hardproductionSLA).
+Metadata88normal+88optimized including7+7actualSDKfakeHTTP cases; no externalAWS
+transport/proddeadlineclaim. Collector13fixedmetadataSELECT+4SET/RR/READONLY/
+128rowsperquery/16KiBoutput/alwaysrollback/no businessrows; scopedwatchlist_loans/deals.
+Sixmetadatareadproposal separatelybound/max6calls/1page/256KiBresponse/60s/no retry/
+resume; digest-onlyECR needsfreshimmutablepin, tagsnotdigests. AllapprovalsFALSE,
+prodobservationsNULL/launchNone/productioncalls0. Freshregistry/runtime/schema/config/
+role/network/rollback/pins+diagnosticproducerattestation+durableclaim+productiontask/
+connectionreconcile/deadline+separateapprovalsOPEN; nativevendor+RenderprereqsOPEN.
+Owned62655/container/network/tmpfs/envfilesclean; trackedsourceunchanged/publicclean.
+No push/CIrestart/merge/deploy/sourcecapture/paid/prod/registrypub. CanonicalNEWpacket:
+pr302-advisory-remediation/data/qualification/pr302-remediation/preflight/contract/
+approval-packet.json +proposal.json; readablepreflight/README.md; originalunpublished
+packetpreservedhistorical. 900sTTL AND independent900sfreshness revalidatebeforelater
+review. Privateharness/receiptsNEVERpublish; no priorPR301image/grants reused.
+
+December24 PR302 REMEDIATION PUBLICATIONFINALe0825b1: exactly2approvedcommits
+published;OPEN/READY/MERGEABLE/CLEAN/automergeOFF,ALL7newheadchecksSUCCESS.
+Hostedbackend3596PASS/zeroskips/624warn1075.54s/91.72%;all52runtimeversionsmatch
+hostedinstallation. Frontend670/88files;browser42PASS25existingoptinskips/0flaky;
+image/offlineimport/precommit/gitleaks/audits/migrations/driftPASS. NewCursorcheck
+3m24PASS;reviewentryremainsold79(no newhuman/Bugbot/SecurityAgentclaim). Parent
+solewatch44025DONEexit0; no correctivecommit/CIrestartneeded. Publiccheckoutclean,
+PRdescriptionupdated; independentfinalsource+hostedreviewPASS. Vercel exactbranch
+deploymentdisabled/freshGitHubdeployments[]. No merge/deploy/sourcecapture/paid/
+registrypublication/prodcalls. Privateharness/receiptsNOTpublished; receiptsignored
+publiccheckout data/qualification/loan-watchlist-remediation-publication/.
+Local671728af/OCIa1dcccea/archive1471d47a unchanged; oldNONEXECpacketunpublished
+observationhistorical, future registry/release/prodapprovalsFALSE/prodobsNULL.
+Nativevendorcoverage+RenderprereqsOPEN; Ubuntu sourcebuildhostedPASS. Rootresearch
+preserved; PR301images/grantsNOTreused. Read isolatedpr302-advisory-remediation/
+docs/pr302-advisory-remediation-review.md. Earlierpendinghostednotes superseded.
+
+## December24: PR302 retry — Docker works, security findings unchanged
+
+Retry verified Docker responsiveness and unchanged exact79c96a3/image5b808e9e,
+archive861e720f/OCI518bb06d,325packagedGit files/55distribution metadata.
+Fresh advisory database scan still reports224image instances(214OS/10Python).
+Fresh pip audit:15raw records/8unique pairs across2packages; fullnpm18nodes,
+productionnpm0. All final tool outputs parsed successfully; initial sandbox DNS/
+socket denials were retried with authorized escalation and preserved separately.
+
+Previous expired packet/advisories were archived before refresh. The current
+nonexecuting packet binds fresh reports and freshly queried exact-head GitHub
+metadata (PRready/all7green,auto-mergeoff).64normal+64optimized tests passed;
+independent packet validation passed. Functional qualification remains accepted
+from the unchanged image's72tests/2browser runs; these were not needlessly rerun.
+Security remains BLOCKED and native coverage OPEN. Every action approvalfalse,
+production observationnull, launchNone. No release authority is created.
+
+Ignored retry evidence: release checkout
+`data/qualification/pr302-release/rechecks/20261224T2028Z/recheck-summary.json`.
+Full explanation: `docs/pr302-release-recheck.md` and priorrelease-review.md.
+No source/image changes, rebuild, daemon restart, CI restart, push, merge,
+deployment, source capture, production call or paid service. Current900sTTL
+packet requires revalidation before later use. Remediation requires a new source/
+build candidate; original image and all receipts remain preserved.
+
+## December24: PR302 exact release image prepared; security gate blocked
+
+Local checkout `.worktrees/loan-watchlist-release-local`, branch
+`codex/loan-watchlist-release-local`, exact published79c96a3/base565cca2.
+Read that checkout's `docs/pr302-release-review.md` for the review and artifact links.
+
+Image config5b808e9e, OCI manifest518bb06d, archive861e720f; clean Git context1185
+files,325 packaged source files and55 distribution metadata entries verified from
+actual OCI bytes. All52 application package versions match the successful hosted
+backend log. Exact image acceptance72passed/zero skips; restricted PostgreSQL RLS,
+migration/drift/down-up,2 real production-build desktop/mobile browser tests,
+nonroot/default-serve/no-automatic-migration health checks, pip check and exact
+OpenAPI205 match passed. All owned containers/networks/tmpfs and generated local
+DB envfiles removed; ports62653/8211/8212 verified bindable.
+
+Packet64normal +64optimized tamper tests passed; expected optimized pytest warning.
+Independent review passed for local nonexecuting binding. All approvalsfalse,
+production observationsnull, launchNone, execution/release eligibilityfalse.
+Packet/hosted metadata TTL900seconds; revalidate before later review/approval.
+
+SECURITY BLOCKED: Trivy224 instances (214OS/10Python,55HIGH/19UNKNOWN); pip-audit
+exact55installed packages has15raw records/8unique pairs across2packages; fullnpm
+18affected dependency nodes(2critical/4high), productionnpm0. Counts overlap and
+are not unique exploitable vulnerabilities. No ignores/exemptions. Selected
+native inventory17wheel files/8systembindings is measured, not exhaustive vendor/
+static/reachability clearance. Remediation queue prepared; no candidate/source
+change applied. Native coverage and registry/runtime/production release gates stay
+OPEN. Future image/source changes require a new qualification; no PR301 reuse.
+
+Private ignored artifacts are in release checkout `data/qualification/pr302-release/`:
+release-summary.json, packet/approval-packet.json +verification.json, raw scans,
+findings ledger and remediation queue, OCI/source/inventory/acceptance receipts.
+Failed private harness attempts preserved; no assertions weakened. No sourcepush,
+merge, deployment, production calls, source capture, registry write or paid service.
+Public PR302 checkout remains clean/READY/all7green on unchanged79; no CI restart.
+Root research and original feature/PR301 lanes preserved. Never publish private lane.
+
+## December24: PR302 ready for review — all seven checks passed
+
+[PR302](https://github.com/ahdithanu/buildsignals/pull/302) is OPEN/non-draft,
+MERGEABLE/CLEAN, auto-merge OFF on unchanged published79c96a3/base565cca2.
+All seven current hosted checks passed. Newly triggered Cursor approval check
+passed in3m21s and recorded APPROVED on the exact current commit. The router's
+review explicitly says Bugbot and Security Agent did not run; no separate
+coverage or human approval is claimed. No inline findings, PR comments or
+requested changes. Independent backend/UI rereviews found no blocking issues.
+
+Parent sole readiness watch40372 completed exit0. No source change, commit/push
+or CI restart was needed. Original six engineering checks remain green on this
+same head: backend3596/zero skips/624warnings/91.72%, frontend670/88files,
+browser42passed/25existing opt-in baseline skips, image/audits/schema/security.
+The PR description now reflects ready status; publication source checkout
+`.worktrees/loan-maturity-watchlist-pr` remains clean.
+
+Private ignored readiness receipts: publication checkout
+`data/qualification/loan-watchlist-publication/ready-summary.json`, final PR,
+review/inline/deployment observations and ready-watch.log. Root and original
+local feature harness updated; private receipts remain unpublished. No merge,
+deployment, source capture, production calls or paid services. Vercel exactbranch
+Git deployment remains disabled; fresh GitHub deployment query for this SHA
+returned empty. Release image/registry/production preflight and action approvals
+remain unqualified/false; PR301 images and grants cannot be reused for PR302.
+
+## December24: Standalone loan maturity watchlist draft — all hosted checks passed
+
+[Draft PR302](https://github.com/ahdithanu/buildsignals/pull/302), exact published
+head `79c96a35498df2605154380d1f9c523908e01ded`, main base `565cca2`.
+Publication checkout `.worktrees/loan-maturity-watchlist-pr`, branch
+`codex/loan-maturity-watchlist-pr`, clean. No PR301 ancestry or commercial feature
+dependency. Only inherited gate fixes pypdf7.2.0/es-toolkit1.54.0 were needed.
+Private AGENTS/CLAUDE/handoff/release receipts were excluded from publication.
+
+All six hosted checks SUCCESS: backend/image/frontend/E2E/pre-commit/gitleaks.
+Backend3596passed/zero skips/624warnings/91.72%/797.99s; frontend670/88files;
+browser42passed across default/offline steps,25existing opt-in baseline skips,
+no retries/flaky failures reported. The new desktop/mobile watchlist tests run
+unguarded in the default suite. Audit/migration/drift gates passed. Source/head
+binding and independent final review accepted. No new coverage or production
+claim beyond these receipts; CI image import is not release-image attestation.
+
+Parent sole watch8535 completed exit0; no hosted rerun or post-publication fix.
+PR remains OPEN/DRAFT/MERGEABLE/CLEAN with auto-merge OFF and no review approvals.
+Vercel Git deployment is disabled only for the exact publication branch; fresh
+GitHub deployment query for this SHA returned empty. No merge, deployment, source
+capture, production calls or paid services. Local owned ports8205/8206/62652 clear.
+
+Private ignored receipts live in publication checkout
+`data/qualification/loan-watchlist-publication/`: final metadata, hosted logs,
+publication-summary.json and PR body. Do not publish root/private receipts.
+Original local feature checkpoint2ae62a7/root research/PR301 work remain preserved.
+Release image/registry/production metadata/schema/role/network/preflight approvals
+are unqualified/false; PR301's image and consumed grants do not apply to PR302.
+Future ready-for-review or release steps need their own applicable authorization.
+See the public feature doc for manual evidence/CSV/history limits and commands.
+
+## December24: Loan maturity watchlist continuation
+
+Active local feature: `.worktrees/loan-maturity-watchlist`, branch
+`codex/loan-maturity-watchlist`, checkpoint `2ae62a7`, based on unmerged PR301 `5b7266f`.
+Read that checkout's `docs/loan-maturity-watchlist.md` and newest agent handoff for
+implementation, exact executed validation and remaining limits. Root research/eval
+edits are preserved. No merge, deployment, publication, source capture or paid calls.
+PR301 bounded preflight work was paused for this task; its private proposals remain
+nonexecuting and carry no production execution grant.
+
+PR301 REMEDIATION PUBLICATIONFINAL5b7266f: exactly5commits published,OPEN/
+READY/MERGEABLE/CLEAN/automergeOFF; ALL9newheadchecksSUCCESS. Hostedbackend3577
+PASS/zeroskips/624warn758.03s; frontend663/88files; allbrowsergreen including
+fivebrand2/10.7s; image/security/precommitPASS. NewCursorcheck3m24PASS; review
+entryremainsoldfcb7(no newhuman/Bugbot/SecurityAgentcoverageclaim). Parentwatch
+13005DONEexit0,no correctivecommit/CIrestartneeded. Vercelignoredbuildstep
+skippedPreview; no deployment/merge/registry/sourcecapture/paidservices. Local
+image70bb/OCI6e3/archive9499unchanged; priorpacketHOSTEDNOTRUNishistorical,
+newboundpublicationreceiptsupersedesonlyhostedobservation,notproductiongrants.
+Privateharness/receiptsNOTpublished; publicationcheckoutclean.
+
+PR301 REMEDIATION PUBLISHED5b7266f: exactly5approvedcommits/7sourcefiles,
+OPEN/READY/automergeOFF. NewheadhostedchecksRUNNING; parentsolewatchnewhead
+private/tmp/pr301-remediation-newhead-watch.log. Priorwatch33089finishedoldhead
+beforesignalsregistered; doNOTclaimold9greennewhead/no duplicatewatch. No merge/
+prod/sourcecapture/paid/registrypublication. Privateharness/receiptsnotpublished.
+Image70bb/OCI6e3/archive9499 stilllocalqualified; prodobservationsNULL.
+
+PR301 REMEDIATION LOCAL FINAL5b7266f (5commits NOPUSH): exactAMD64image70bb2911/
+OCI6e3bbfe/archive9499fbda. 324cleanGitcontext/322runtimehashes matchfinal;
+40OS52PythonfreshTrivy0;actualruntime52audit0/installer3audit0/full+prodNPM0;
+noignores/exceptions. NativePQ18.7SSL3.5.10/crypto51SSL4.1.1;5libgcccoverage
+limits explicit. Full3427PASS150gatedSKIP509warn369.52s(notinsideimage),539
+backendhashesunchanged+52runtimeclosure; exact36/PG34zeroskips/browser2/663UI/
+Node22npm10cleanCI/type/build/lint/FernetbothwaysPASS. Owned62649/8201/8202clean.
+PublicPR301stillfcb7/newheadhostedNOTRUN; packetnonexecallprod/registry/source/
+paid/featureapprovalsFALSE/nullobservations. No push/merge/prod/capture/paid.
+Read isolatedpr301-advisory-remediation/docs/pr301-advisory-remediation-review.md.
+Intermediateimagesnotqualified; earlierfailed224imagepreserved; oldgrantsnotreused.
+
+PR301 EXACTIMAGE LOCAL28735ef/fcb7c4e BUILT: approvedDockerrestartDONE;
+323context/321runtimeGit+OCIverified;36exactimageauth/commercialPASS;34actualPG
+PASSzeroskips/22.56s; desktopmobile2PASS5s exactAPI+publishedfrontendlock.
+OwnedPG/browserresourcesremoved62648/8199clear. FrontendOFF/ONbuild14assetseach
+priorqualifiedseparately. SECURITYBLOCKED freshscan224instances/55HIGH/123advisories/
+49packagegroups, noignores/exceptions; remediationledgerprepared, no sourcepatch.
+Nonexecpacketbindsactualimage/OCI/archive/tests/advisory; allproduction/registry/
+activationapprovalsFALSE/observationsNULL/nolaunch. No merge/prod/source/paid.
+Read isolatedcommercial-expansion-slice/docs/pr301-release-review.md; oldDocker
+blockednotes supersededforthiscandidateonly. NeverreuseotherPRimage/grants.
+
+PR301 RELEASEPREP LOCAL exactfcb7c4e: DockerBLOCKED(info15s/status7s/ping5s
+timeouts; correctcontext/socket/runningprocesses). NOimage/build/pull/container/
+networkmutation; daemonNOTrestarted. Source323APIcontexthashes/1185frontendhashes
+verified; frontendOFF+ONbuilds14assetseach/typecheck/UI3PASS; packet+evidence20PASS.
+ConcreteNONEXECpacketboundactualevidence; image/OCI/archive/runtime/advisory/PG/
+imagebrowserNULLorOPEN; allapprovalsFALSE/prodobservationsNULL/launchNone.
+Ready/open9hostedgreenunchanged; no sourcepush/merge/prod/sourcecapture/paid.
+Read isolatedcommercial-expansion-slice/docs/pr301-release-review.md. Restore
+responsiveDockerbeforeexactimagegates; neverreusePR298image/grants.
+
+PR301 READYFINAL fcb7c4e unchanged: OPEN/nonDRAFT/MERGEABLE/CLEAN,
+automergeOFF, all9currentchecksSUCCESS includingnewCursorapproval. Automated
+APPROVED; Bugbot/SecurityAgentDIDNOTrun(noseparatecoverageclaim). No inline
+findings/requestedchanges; independentcodereviewPASS. Watch36282DONEexit0; no
+sourcecommit/push/CIrestart needed. No merge/productiondeploy/sourcecapture/paid.
+Privateacceptancereceiptsignored; root/reviewerworkpreserved.
+
+December23 PR301 PUBLICATIONFINAL fcb7c4e/base565cca2: OPEN/DRAFT/CLEAN,
+automergeOFF, all8currenthostedchecksSUCCESS. Backend3577passed/624warnings/
+763.93s; frontend663/88files; allbrowserstepsgreen inclfivebrand2/10.9s. Image/
+precommit/gitleaks/auditsPASS. Fixedhostedruffformat +newadvisorieses-toolkit
+1.54.0lockonly/pypdf7.2.0exact; nogate/assertionremoval. Parentwatch56460DONEexit0.
+VercelignoredbuildstepcanceledPreview; no deployment/merge/sourcecapture/paidcalls.
+Publiccheckout commercial-expansion-pr clean; privateharness/receiptsNOTpublished.
+Read commercial-expansion-slice/docs/commercial-publication-local.md. No CIrestart.
+
+December22 commercial slice PUBLISHED DRAFT PR301/headfe73c4f/base565cca2;
+20sanitizedfeaturefiles/privateharness excluded. Publiccheckout commercial-expansion-pr.
+Parenthostedwatch56460 RUNNING, no duplicatewatch/CIrestart. IndependentdiffreviewPASS;
+defaultbrowseroptin guardfixedbeforepush/allassertionsretained. No merge/production
+deploy/sourcecapture/paidservices. Read commercial-expansion-slice/docs/commercial-
+publication-local.md; finalhostedacceptancePENDING.
+
+December22 commercial expansion LOCAL in .worktrees/commercial-expansion-slice,
+codex/commercial-expansion-slice/base565cca2. Fivebrand retainedpermit-evidence
+radar/API +offline researchcoveragegate; no migration/sourcecapture/paid/prod/merge.
+139broaderbackend+9finalcommercial/6research/663frontend/type/build/lint/2actualAPI
+desktopmobile PASS; notfullbackend/PG/hosted/live proof. Audit+PRreconciliation:
+docs/commercial-expansion-audit.md in isolatedcheckout. Reviewer-readiness work
+preserved separately; no productionreviewerworkspace provisioned. Neverpublishroot
+orprivateops; consumedPR298grant remainsconsumed.
+
+December22 PR298 APPROVED6METADATA GRANTCONSUMED/STOPPED19:15:17Z:
+exactpublished0180142/image915/OCIarchive/source/advisory revalidated;9hostedgreen.
+Oneboundedrun1.725s:4operationsATTEMPTED/3sanitizedprojections(account+APIservice
+match;AppRunneroperationhistoryTRUNCATED). ECSdescribe-task-definitionattempt4
+REFUSEDgenericbounded_metadata_refused; exactHTTP/shape/parse/targetcauseUNKNOWN.
+ECR2readsNOTattempted; NOretry/resume/reuseofremainingbudget. No DBtask/register/
+registrypush/merge/deploy/sourcecapture/intake/repair orproductionwrites. Runtime
+bytes/registrydigest/schema/role/network/rollbackUNKNOWN; allfutureapprovalsFALSE.
+14newhostcollector/actualSDKfake-transporttestsPASS; previous115exactimage+3PG+
+2watchdog unchanged. Independentpartialreceipt reviewPASS; privateclaim/result/
+statushashesverified. Read .worktrees/investigation-brief-release-local/
+metadata-observation-review.md and preflight-v2-artifacts/post-metadata-approval-
+packet.json. PriorpreflightNONEXECproposalnotexecutionauthority; consumedgrant
+MUSTNOTreplay. Root/privateops/receiptsNEVERpublish; noCIrerun needed.
+
+December22 PR298 PREFLIGHTV2 LOCAL0180142/image9151ba1: exactpublishedhead+
+OCI/archive/source/advisory evidence rehashed; nonexecuting bounded6metadatareads+
+future1separateRO DBtask prepared, NOproductioncalls/register/launch/registrypush.
+115exactAMD64offlineguards/zeroskips +3actualimagePG(valid/revisiondrift/columndrift)
++2actualDBwatchdog(success/timeout) PASS; independentreview closed-O/digestswapgaps.
+WatchdoglocalconnectionreconcilePASS(timeout5.45stotal/4.30saftertermination), NOT
+hardrealtime/productiondeadlinequalified. Collector23metadataSELECT+4SET/always
+rollback/zero businessrows. AllapprovalsFALSE/prodobservationsNULL/launchNULL;
+APIserveimageNOTpackageddiagnosticproducer. Freshproductionpins/schema/config/
+role/network/rollback/liveimage/registry/producerattestation/durableclaim/task+
+connectionreconciliation andseparateapprovals remainOPEN. Owned62646DB/networks/
+tmpfsremoved/portclear. Current9hostedgreen unchanged/noCIrerun/push/merge/deploy/
+sourcecapture/intake/repair. Read .worktrees/investigation-brief-release-local/
+preflight-v2-review.md; 15minproposalTTL(revalidatebeforelaterapproval), oldpreflight
+expired/mismatched. Neverpublishroot/privateops/receipts orreplayoldgrants.
+
+December22 PR298 PUBLICATIONFINAL0180142: exactly4approvedcommitsPUSHED,
+OPEN/READY/MERGEABLE/CLEAN/base9f193fc/automergeOFF; ALL9HOSTEDSUCCESS.
+Backend3562/zeroskips/624warnings/91.72%/989.51s; frontend646/88files;
+browser39pass/23existingbaseline skips inclbrief2/16.5s; image/native/audits/
+drift/security/precommitPASS. Cursorcheck3m25PASS(reviewentryold0a; nohumanclaim).
+ApprovedautomaticPreviewSUCCESS/production_environmentFALSE/exact018 verified.
+Parentwatch87229DONE/exit0; NOrestart/fixcommit/merge/PRODUCTIONdeploy/source/
+intake/repair/prodpreflight. ArtifactregistrypublicationstillUNAPPROVED; local
+915image/OCIde12217/archive100e994 unchanged, nonexecallregistry/releaseapprovals
+FALSE/prodobservationsNULL. Oldpreflightexpired/mismatched; neverreplaygrants.
+Read .worktrees/investigation-brief-release-local/remediation-review.md and
+isolatedbrief-advisory-remediation private publication-summary.json. No root/
+receiptpublication. EarlierNOPUSH/noPreviewholds supersededONLYfor4sourcecommits
+andautomaticPreview. Currentheadcheckscomplete; no duplicatewatch/CIrerun.
+
+December22 PR298 approvedSOURCEPUBLICATION DONE0180142: exactly4remediation
+commits pushedto codex/investigation-brief-pr; OPEN/READY/base9f193fc/automergeOFF.
+AutomaticPreviewAPPROVED; parentsolehostedwatch87229 ongoing. CurrentrunsCI51129988077,
+E2E51129987830,frontend51129987107,precommit51129987865,security51129987595.
+No merge/PRODUCTIONdeploy/sourcecapture/intake/repair/prodpreflight. Artifact
+registrypublicationstillFALSE; local915image/OCIde12217/archive100e994 unchanged.
+DoNOTduplicatewatch/restartCI/pushroot/privateops. Resumeisolated
+.worktrees/brief-advisory-remediation private remediation/publish-watch.log.
+EarlierNOPUSH/noPreviewholds supersededONLYforsourcePRupdate+automaticPreview.
+
+December22 PR298 advisory remediation FINAL LOCAL0180142 (4commits;NOPUSH):
+isolated.worktrees/brief-advisory-remediation/codexsame; AMD64image9151ba1/
+OCIde12217/archive100e994.321runtime/323contexthashesmatchGit;52/52runtime
+versionsmatchfullqualifiedbackend. FreshTrivy40OS52Py0findings/nativePy52zero/
+full+prodNPMzero/installer3zero; noignores/exceptions. ManagedPQ18.7SSL3.5.10,
+crypto51SSL4.1.1; oldnativeSSLholdsclosed; residuallibgcccoverageexplicit.
+3562backend/zeroskips/624warnings/91.72%/760.84s,646frontend,17exactimagePG+MFA,
+2imagebrowser9.5s,73guardtests,OpenAPI198/Fernetbothways/nativeCI/reviewsPASS.
+Fullsuiteexecuted1e,all538sourcehashesunchangedfinal018+exact52imageclosure;
+notclaimingall3562insideimage. Allowned62643/62644/62645/8189/8190nolisteners.
+PublicPRupdateheldtoavoidautomaticPreviewdeployment; NOmerge/deploy/source/
+intake/repair/prodpreflight/push. NonexecpacketallapprovalsFALSE/prodobservations
+NULL; hostednewhead/registry/freshprodTLS+schema/config/role/rollback/livegatesOPEN.
+Oldpreflightexpired/artifactmismatch; neverreplaygrants. Read local
+.worktrees/investigation-brief-release-local/remediation-review.md. Previous
+running/blockednotes supersededfornewcandidateonly; neverpublishroot/receipts.
+
+December22 PR298 remediation LOCAL checkpoints2a23b63+1e01210(finalhead) on isolated
+.worktrees/brief-advisory-remediation; exactAMD64f33fdd9/OCIfed0278/archivece18b58.
+FreshTrivy40OS/52Python0findings, nativepip52zero, full/prodNPMzero;
+nativeobsoleteSSLholdsclosed(managedPQ18.7/SSL3.5.10,crypto51/SSL4.1.1).
+646frontend/17exactimagePG+MFA/2browser+Fernetbothdirections/73offlineguardsPASS.
+FULLBACKEND notaccepted: localpassword/briefDBnameguardcollision surfaced;
+private2targetroutingcorrected27PASS, finalfull owned62644 ongoing82%green. Parent62643/API/8189/8190cleaned. PublicPRnotpushed:
+keepno-preview/no-deploymentboundary. Pendingpacket correctlyREFUSES fullsuite.
+No merge/deploy/sourcecapture/intake/repair; no freshprodpreflight. Allaction
+approvalsFALSE; oldpreflightboundoldhead/image and expired. Neverpublishroot.
+
+December22 PR298 advisory scan COMPLETE but releaseSECURITYBLOCKED:
+Exact5b852c3/c4b565a/db69e2d unchanged; freshofficialTrivy0.77.0 DB/scanner/
+archive/inventory/lock bindingverified. OS87/301instances(63HIGH/19UNKNOWN),
+Python71inclvendor/10instances(2HIGHinside setuptools);pip55/15raw/8unique
+advisorypairs in pip/setuptools; npm18nodes(2critical/4high), prod-only0.
+Noignore/noexceptions/nofalsegreen. Allfindingsledger+remediationqueueprepared.
+BoundedNONEXECpreflight6metadatareads+future1separateDBtask prepared, NOTRUN;
+freshprodobservationsNULL/allapprovalsFALSE/launch+executionreadyFALSE/
+aggregate-deadlinequalifiedFALSE. Collector exactAMD64PG3pass,68offlineguards
+pass; independentreviewgapsfixed. Owned62642/8189/8190nolisteners/resourcesremoved.
+Read .worktrees/investigation-brief-release-local/advisory-review.md and
+preflight-review.md;15minproposalexpires/revalidatebeforelaterapproval.
+No productioncalls/merge/deploy/sourcecapture/intake/repair/push. Neverpublish
+root/privateops/receiptlanes; previous advisory-pendingnotes supersededbyBLOCKED.
+
+December21 PR298 exactAMD64 release candidate prepared LOCALONLY:
+config5b852c3/OCImanifestc4b565a/archive db69e2d;320exactruntimefiles/19directspecs/
+pipcheck/nonrootdefaultserve/networknonehealth200deep200ready503emptyDB PASS.
+ExactimagePG6/6.60s + desktopmobile2/8.2s,fixtureAPIhealth/deep/ready200/anon401;
+37OCI+packet tampertests PASS/independentreviews accepted. Cacheddependencybase
+provenance explicit; notfreshupstreambuild/registry/deployedattestation.
+Nonexecutingapprovalpacket allapprovalsFALSE; freshadvisory/registry/prodschema/
+config/rollback/liveimage+releaseapproval remainOPEN. No push/merge/deploy/source/
+intake/repair. Standarddeployworkflowrunsmigrations: DONOTinvoke. PR298stillREADY/
+OPEN/CLEAN/all9green/head0a274af/automergeOFF. Owned62641/8189/8190nolisteners.
+Read local .worktrees/investigation-brief-release-local/approval-review.md;
+privateartifacts ignoredinpublicationcheckout. Neverpublishroot/receiptlanes.
+
+December21 PR298 READY FOR REVIEW on unchanged0a274af/base9f193fc:
+OPEN/nonDRAFT/MERGEABLE/CLEAN/automergeOFF; ALL9currentchecksSUCCESS.
+New Cursor approval4m24s PASS/APPROVED; Bugbot/SecurityAgent did NOT run.
+No requestedchanges/comments; independentbackend/UI rereviews no blockers.
+Optional graphroot ordering nit deferred: truncation disclosed and fingerprint
+binds actual returned subset; no tenant/write/snapshot correctness blocker.
+Parentwatch8565 DONE/exit0; no sourcecommit/push/CIrestart required.
+Harness current/private receipts ignored. No merge/deployment/sourcecapture/
+intake/repair. Previous draft/pending status historical; neverpublishroot/receipts.
+
+December21 FINAL investigation brief standalone DRAFT PR298/head0a274af/base9f193fc:
+ALL8HOSTEDGREEN; backend3562passed/zero skips/624warnings/91.72%/1163.94s,
+frontend646/88files; browser39passed/23baseline skips, dedicated brief2/18.6s.
+Parentwatch77649 DONE/exit0; no retry/assertion removal. OPEN/DRAFT/MERGEABLE/CLEAN,
+automergeOFF. PRdescription updated, public featurecheckout clean; independent
+scope/security/CI/log reviews PASS. Private receipts remain ignored, root/private
+implementation lanes NEVERpush. Harness current; older pending checks superseded.
+Vercel automatic Preview only; no manual/prod deployment, merge, source capture,
+intake or repair. Owned62640/8189/8190 clear. Resume public draft PR298; no CI restart.
+
 # Current Agent Handoff
+
+December21 investigation brief published as standalone DRAFT PR298,
+https://github.com/ahdithanu/buildsignals/pull/298, head0a274af/base9f193fc,
+auto-merge off. Publication checkout: /Users/ahdithebomb/.codex/worktrees/
+investigation-brief-pr/DealSignal. Fresh-main integration keeps private local
+handoffs and business strategy out; adds hosted PG6 and dedicated brief browser
+step. Local646frontend/19focused/6PG/desktopmobile2 pass. Hosted frontend/image/
+precommit/gitleaks passed; backend/e2e still running in parent-owned watch77649.
+Vercel automatically created Preview only; no production rollout/manual deploy.
+No merge/source capture/intake/repair. Do not restart CI or publish root/private
+receipt branches. Resume publication checkout private receipts, not old localbase.
+
+December21 LOCAL investigation brief implemented in isolated checkout
+/Users/ahdithebomb/.codex/worktrees/investigation-brief/DealSignal,
+branch codex/investigation-brief, checkpoint6a12fde on main9f9403c. Permit evidence brief + Markdown
+export; strict authenticated reads, PostgreSQL RR/READ ONLY snapshot, tenant/byte/
+depth/query bounds, updated-only != project progress. 1621 backend pass/69 skips,
+371 frontend pass,6 actual PG checks, desktop/mobile2 pass; independent review.
+Read that checkout's tasks/investigation-brief-handoff.md and docs/investigation-brief.md.
+No push/merge/deploy/source capture/production intake/repair. Owned62639/8189/8190
+resources cleaned. Wake release packet unchanged/historical; root research preserved.
+Never publish root/broadWake/private receipts. Pilot/financing qualification remain gated.
+
+December16 exactAMD64 API/task releasepacket prepared LOCALONLY: distinctserve/task
+OCIartifacts+manifest/config/layer/archivepins, APIhealth/nonroot/inventorysmokePASS,
+28packet/OCItampertestsPASS. Privateapprovalsheetnonexecuting/allapprovalsFALSE.
+Freshregistry/advisoryscan/prodschema+config+rollback+target+prestate+role/liveimage/
+alltenantpause+repairapproval remainOPEN. No cloud/sourcecalls/push/merge/deploy/
+intake/repair. Read isolated wake-real-parcel-acceptance/docs/wake-amd64-release-
+approval.md. Privateartifactsignored/ownedAPIcontainerremoved/nohostports.
+Neverpublishroot/broadWake/receipts; standarddeployworkflowrunsmigrations.
+
+December16 updated-only filing contract requalified LOCAL, strict exactfull/narrow/
+stable8pins; historicaldefault unchanged.131focused/1PGrollbackisolation/5PGdeadline/
+9ARM64+9AMD64image pass; independentreview accepted. AMD64 purePythondependency
+reconciled from verifiedcachedcandidate,19directreqspecs pass; no successfulpull.
+No productionpayloadreplay/productioncalls/merge/deploy/intake/repair.62637/62638
+ownedtargets removed/portsclear. Read isolated wake-real-parcel-acceptance/docs/
+wake-updated-filing-reprocessing.md. Privatecontract NONEXEC; neverpublishroot.
+
+December16 ONEapproved Wake production field comparison DONE/STOPPEDexit0/attachment
+DELETED/grantCONSUMED. ONLY updated integer changed;8otherbaselinefields exact incl
+OBJECTID/status/geometry. Exactrawlatestatobservation;fresh target/image/actualproducer
+verified, postconfigunchanged.37offline/reviewsPASS;source0/businesswrites0. No fresh
+crosscount/freshnessclaim/repairrepin/merge/deploy/intake/repair. Read isolated
+wake-real-parcel-acceptance/docs/wake-filing-field-comparison.md; privatepinsignored.
+Neverrerunconsumedtask; neverpublishroot/broadWake/receipts.
+
+December16 bounded read-only Wake field comparison prepared/tested in isolated
+wake-real-parcel-acceptance:24offline/6actualPG/5exactAMD64image; independent review
+PASS. Exact observed raw version/hash, bounded redacted fielddiff. NOT executed in
+production; actual changedfield UNKNOWN, previous grant consumed. Read isolated
+docs/wake-filing-field-comparison.md. No merge/deploy/intake/repair/sourcecalls.
+Private pins/code ignored; owned localDB/networks removed. Neverpublishroot.
+
+December16 newlyapprovedONEreadOnlyWake diagnosticDONE/STOPPEDexit0/attachmentDELETED;
+producerimage/taskdef/command/schemaverified. FreshprivateDBpinsvalid/RR-RLS/
+cross5zero/sourcecalls0/businesswrites0; sourceconfigunchanged. GrantCONSUMED,
+NOretry. NEW narrowfilingpinFALSE (Dec8TRUE), changedfieldUNKNOWN; canonicalstored
+point/statusmatchbutoldrepair/workercontractBLOCKED. Catalog/matches/graph0, anchor/
+currentnessstillheld.14offlinevalidation+5launcherguards pass. Read isolatednewest
+handoff/wake-production-pin-observation.md. No merge/deploy/intake/repair/IAM/schedule.
+Privateops/rootresearch/CherryHillDRAFT/PR291preserved; neverpublishroot/broadreceipts.
+
+December16 PR296/e523d3c READY/MERGEABLE/CLEAN/all8currentchecksSUCCESS/automergeoff;
+newCursorcheck3m28passed/watch77129done, no CIrestart/merge/deploy. FreshreadonlyAWS
+image/metadata prepared; workerimmutabledigest/cachematch, APIruntimebytesUNKNOWN.
+RawtaskdefhashdifferenceprovedregisteredAt timezoneonly/semanticconfigunchanged.
+Collector17offline+PG1+exactconfiguredAMD64/schema/prestate/entrypointpass; contract/
+parser18+launcher5pass. ProductionDBpinsnotcollected/newREADONLYtaskNOTlaunched:
+priorDec8grantconsumed; preparedone-taskapprovalneeded. Read isolatednewesthandoff/
+wake-production-pin-readiness.md. Owned62635targetcleaned/portclear. No source/
+intake/repair/IAM/schedule/paidupgrade changes. Rootresearch/privateops/CherryHill
+DRAFT/PR291 preserved. Neverpublishroot/broadWake/receiptbranches.
+
+December16 PR296/e523d3c OPEN/DRAFT/CLEAN/all7currenthostedgreen:3600backend/
+zeroskips/624warnings; no CIrestart,mergeorproddeploy. WriterexclusionLOCALqualified
+382aea4:20tables inclplanning/refs,81PG/0skips +parent5PGfailure/deadline+6currentPR
+imagechecks. Explicit all-tenant writepause—not tenantlocal—needs freshrole/pins/
+imageattestation/globalpause+repair approval beforeproduction. Nominalactive10/idle3
+not hardrealtimeSLA. Owned62634targetremoved/portclear. Read isolated newesthandoff/
+wake-writer-exclusion-strategy.md. PR291/CherryHillDRAFT/rootresearch/privateops
+preserved. Neverpublishroot/broadWake/testorreceiptbranches. No sourcecalls,
+prodintake/repair/IAM/schedule/paidupgrade changes.
+
+December15 LOCAL Wake continuation accepted in isolated wake-real-parcel-acceptance:
+5b9d893/8438289 qualify retained refreshed26/no reusablecursor/18nearby;3989backend
+pass157skips, actualPG3+20/repair1, exactworker9/repairimage5, combinedbrowser2/28.8s.
+Standalone catalogmatcher1bd9114/cdd7ee4 fivefiles/noPR291dependency:3433pass130skips,
+localAPIimageaccepted/notpushed. Privateadapter18offline+5imagechecks; productionpins
+null, writer-exclusion/currentness/rights/anchor/release/repair/intakegatesremain.
+AllownedDB/Dockerresourcescleaned/ports62629/62630/62631/8187/8188clear. Read isolated
+newesthandoff/wake-refreshed-release-preparation.md. No source/prod calls, push/merge/
+deploy/intake/repair/IAM/schedule/paidupgrade. PR291/CherryHillDRAFT/rootresearch
+preserved; privateopsignored. Never publish this root checkout.
+
+December8 Wake approved READ ONLY diagnostic completed in isolated wake-real-parcel-acceptance:
+one actual ECS task STOPPED/exit0; catalog0/companymatches0/companygraph0. Nativepoint/
+status/narrowrawpin match; fullpin differs/additional reviewed fields. RLS rolechecks pass,
+cross-tenant fivecounts0; no sourcecalls/businesswrites. Existing configuration unchanged
+before/after. Local-only catalog/matcher and unchanged-record rematch skip require separate
+repair/reprocessing authority. Anchor/snapshot/currentness/intake remain gated.10offline
+cases/reviews pass. Read isolated newest handoff/wake-production-verification. No merge,
+deploy,intake,push,IAM/network/schedule/paid-upgrade changes; PR291 untouched/CherryHillDRAFT.
+Root dirty research preserved; private receipts ignored. Older pending diagnostic superseded.
+
+## November29: Wake Production Anchor And Source Transport Drift
+
+Resume `.worktrees/wake-real-parcel-acceptance` on its existing branch and read
+that worktree's newest handoff plus `docs/wake-production-verification.md`.
+Fresh normal Chrome confirms the actual Raleigh filing/address, In Review, but
+zero company matches: the worker's required live anchor gate fails.
+
+A fresh bounded source comparison consumed8GETattempts/133412HTTPbytes/53feature
+rows with no uncertain transfer. Same26PINs/situs/geometries and spatial membership,
+but all26OBJECTIDs rotated. Full payloads0/26unchanged; excluding transport ID26/26
+unchanged. This is not26newparcels and the old corpus/cursor pin cannot substitute
+for fresh provenance. Raleigh's exact narrow filing/native point still agrees;
+Wake lacks a layer edit marker. Publisher currentness/atomicity remain unknown.
+
+79offline comparison/transport/prepared-diagnostic tests and independent review
+pass. Product runtime unchanged since1e9b2f8; old3970backend/157skip/image9results
+remain historical, not fresh intake acceptance. No source claims reset or retried.
+Read-only existing Raleigh schedule/task metadata were checked, but no production
+task launched. A fresh bounded READ ONLY diagnostic approval was requested and
+remains PENDING; verify the user's reply and independently review the task before
+launch. Actual production raw/native/catalog/graph/role audit and new snapshot/
+image qualification remain next gates. No source/data/access/schedule/paid/push/
+merge/deployment change. Cherry Hill DRAFT/UNSENT; private receipts ignored and
+dirty root research preserved. Never publish/deploy this root checkout.
+
+## November29: Local Wake Worker And Image Qualification
+
+Resume only `.worktrees/wake-real-parcel-acceptance` on its existing branch.
+Runtime checkpoints1017d69/f1ddddb/d915c49 add explicit tenant/run-fenced snapshot
+replay and the pinned manual Wake worker/image. Read that checkout's newest handoff
+and `docs/wake-parcel-worker.md` for exact decisions and receipts.
+
+Final backend3,970passed/157skipped554.19s; actual restricted-PG worker3cases,
+native20cases and exact-image9checks passed. Same26realPINs/18nearby centroids,
+raw/graph preservation, repeat0, atomic rollback, cross-tenant/privileged-role
+denial and post-claim anchor fencing. Exact capture/publisher time stays unknown;
+labelled conservative capture-day lower bound prevents raw/parcel/graph timewashing.
+Independent review, harness15tests/7ForgeOS pins, lint/secret/whitespace checks and
+owned local resource cleanup pass. Private corpus/claims/operational receipts stay
+ignored; no new HTTP filing/parcel capture or paid model call.
+
+No push/merge/deployment, production task/intake/settings/source/schedule/access
+change. PR291 untouched by this work, remote metadata not freshly rechecked.
+Current production anchor/currentness and separately authorized publication/intake
+remain next gates. Cherry Hill stays DRAFT/UNSENT; dirty root research preserved.
+Do not publish/deploy this root checkout or replay consumed one-shot approvals.
+
+## November29: Local Wake Real Journey Accepted
+
+Resume `.worktrees/wake-real-parcel-acceptance` on its existing
+`codex/wake-real-parcel-acceptance` branch, runtime checkpoint8d82cca. Read that
+worktree's newest handoff and `docs/wake-real-parcel-acceptance.md` for receipts.
+Approved single replacement Raleigh GET succeeded; aggregate6GETs/101779HTTPbytes,
+all capture grants consumed. Real filing/same26PINs ->18nearby -> saved opportunity/
+reload/retry passed actual desktop/mobile; fresh restricted PostgreSQL/direct SQL
+isolation and read-only browser checks pass. Full backend3813passed157skipped,
+no new local coverage percentage. New named-dealership context/lifecycle fix is
+local-only. No production coverage expansion, source activation, push/merge/deploy
+or paid calls. PR291 freshly remainsOPEN/ready/head5d1e1c7/unmerged/auto-mergeoff.
+Owned test services stopped/status/PID/ports confirmed; private corpus/claims and
+dirty root research preserved. Next worker/snapshot/image/anchor/attribution and
+production gates remain open. Cherry Hill inquiry stays DRAFT/UNSENT.
+
+## November24: PR291 Ready For Review — Fresh Verification
+
+User renewed authorization to fix/publish/rerun and prepare merge readiness,
+explicitly no merge/deployment. Fresh read found the already-published correction
+5d1e1c7 and completed green hosted checks, so no duplicate code change/push/CI rerun
+was made. Independent read-only review reconfirmed all50 original assertions
+verbatim/in order,54 total; one spec6 additions/zero removals. GitHub exact head
+5d1e1c7/basecdd7ee4 unchanged. Marked ready for review (isDraft=false); still OPEN,
+mergeable/CLEAN, autoMergeRequest=null. Readiness triggered one new Cursor
+Approval Agent check, which completed SUCCESS. Sole watch19452finishedexit0.
+All nine current checks/statuses SUCCESS, including image/backend/frontend/E2E/
+precommit/Gitleaks/Vercel/approval. Exact head/base remain unchanged. No manual
+CI rerun or new public commit was needed. Ready for owner merge decision.
+No merge, release, source call/intake, task/schedule/access/paid changes.
+Local-only receipt branch and root research remain unpublished/preserved.
+
+## November24 Final: PR291 All Hosted Green; Wake Local Prerequisite Accepted
+
+Freshapproval: fixrace/pushcorrection/followhostedchecks, no merge/deployment.
+Public5d1e1c7 is1spec/6adds/0cuts;all50oldassertionsplus4waits. LocalREDreproduced,
+finalbrowser2/17.6s,697frontend/type/build/specTS/directlint/review/Gitleakspass.
+ALLhostedGREEN:3592backend/zero skips/63subtests/623warnings/795.82s/91.73%,
+697frontend/86files,retaildesktop/mobile2passed38.2s. Baseline19pass23gatedskips,
+existingdedicated/image/security/previewpass. Watch97496readreset/exited,sole
+replacement20345doneexit0;noCImanualrerun.PublicPRmetadataupdated,draftOPEN,
+auto-mergeoff/mainunchanged.No merge/deployment.
+Successorretail-current-main-integration nowLOCALONLYretail-pr-291-correction-
+receipts;NEVERpushreceipts/rootresearch. Publicheadexcludes4201511privatehistory.
+SeparateWakeLOCALcheckpointb438903:548offline/20actualrestrictedPGsyntheticpass,
+source-localnativecentroid/evidence/hashmethod,legacy1m/globaltransformunchanged.
+Independentreviewfindingfixed/rereviewaccepted,Ruff/Gitleakspass. OwnedPG62626
+stopped/status3/PIDabsent/portfree. No sourcecalls/intake;notlivecoverage.
+All26realpayloadnotretained,freshcaptureapprovalstillneeded;no newlivecoverage,
+worker/sourceactivation/intake/access/schedule/paidchanges.CherryHillDRAFT/UNSENT.
+Readbothnewesthandoffs;historical291failuredoesnotdescribecurrentnewrun.
+
+## November23: Review-Only PR291 Published, Hosted Checks Complete
+
+Fresh owner approval covered exactly seven commits through8bc2c35, PR creation
+and hosted-check completion, no merge/deployment. Feature branch was pushed and
+draftPR291 opened on unchanged basecdd7ee4, OPEN/auto-merge unset. Independent
+publication audit, seven-commit Gitleaks and diff checks passed. Sole current-chat
+watch52009finishedexit1; no duplicate collectors or reruns.
+https://github.com/ahdithanu/buildsignals/pull/291
+
+Authoritative successor .worktrees/retail-current-main-integration is now on
+LOCALONLY codex/retail-pr-291-receipts for handoff/results updates. NEVERpush that
+receipt branch or root research; keep the published seven-commit head frozen.
+Hostedbackend3592passed/zero skips/63subtests/623warnings/780.83s/91.73%;frontend
+697/86files/type/lint/build,image/precommit/Gitleakspass. E2EFAIL:newdesktop
+response-body/navigation race atspec159, mobilepasses. Baseline19pass23gatedskips,
+existingdedicatedgatespass. Exacthostedinterleavingunproven; independentreview
+identified test's unawaitedpromotionnavigation competingwithreload/refetch.
+NOTreadytomerge; nofix/headedit/rerunperformed. Freshscope needed to publish a
+synchronizationfix, retainingallassertions. AutomaticVercelPRpreviewpassed;
+no productiondeploydispatched. No merge, production release,
+source activation/intake/settings/access/paid changes. Cherry Hill DRAFT/UNSENT.
+
+## November22 Final: Real Retail Workflow Accepted Locally
+
+Authoritative successor .worktrees/retail-current-main-integration is clean at
+8bc2c35, after capture checkpoint1c87237. Fresh approved capture retained one real
+ALDI sign filing and62distinct parcel IDs,3physical GET/20,107bytes; bounded
+transfer-limited subset, not complete or new production coverage. Grant consumed.
+Actual connectors/normalization/raw/company/graph replay and exact-reference
+review ->47nearby candidates/map ->shortlist ->saved/reload/idempotent retry pass.
+Review actor is agent/local test, not human-qualified confidence. False-zero
+property facts/invented medium risk fixed locally with durable regression.
+Real browser2/21.7s, final readonly source/graph/unknowns2/15.1s, synthetic2/13.9s,
+697frontend/type/build,6restricted-PG negative cases/93demo write denials pass.
+Fullbackend3592 is historical, not rerun; backend unchanged. Final schema/role/
+drift and cleanup verified: owned local PG/volumes removed and all browser ports
+clear, unowned processes preserved. See successor's newest handoff and
+real-retail-parcel-acceptance.md; private corpus/targets/receipts remain ignored.
+No push/PR/merge/deploy, production/source/schedule/access/paid change. Cherry
+Hill DRAFT/UNSENT. Next gate: separately authorized publication/hosted checks and
+release; no automatic capture repeat or activation. Root research preserved.
+
+## November22: Fresh Local Parcel Capture Completed
+
+Owner approved one new local capture <=100parcel rows/6GET/2MiB. It completed
+with3physical GET/20,107bytes,one real ALDI sign filing and62distinct county parcel
+IDs (63rows including the repeated anchor). Provider flagged a transfer-limited
+subset; no full neighborhood, listing, opening or currentness claim. Grant is
+consumed, do not replay. The successor .worktrees/retail-current-main-integration
+owns real ingestion/review/search/shortlist/promotion/browser acceptance now in
+progress. Parent owns docs/integration, Gauss private replay, Pascal fresh owned
+local PG, Averroes private browser proof. No overlapping writer or collector.
+Production unchanged; Cherry Hill DRAFT/UNSENT. Existing root changes preserved.
+
+## November22 Final: Private Database And Local Retail Integration
+
+Production DB public-addressing removal is complete and verified; only that flag
+changed, restore DB/API/access and all23 schedules preserved. Three API health
+checks and scoped demo summary/map reads passed200. Exact security receipts remain
+internal; do not replay the flag mutation, reset email or earlier grants.
+
+Authoritative next product checkout is now .worktrees/retail-current-main-integration,
+branch codex/retail-current-main-integration, local checkpointb9b5695 on released
+maincdd7ee4. Five focused commits preserve the released recovery work and isolate
+query projection, backend anchors, frontend, E2E gates and ForgeOS harness. This
+is a clean independent clone because original fetch failed on a malformed duplicate
+ref; no original ref/history was deleted or rewritten. Root research and the
+original dirty retail feature were preserved; original metadata fix654896c is local.
+
+Current-main acceptance:3592backend/zero skips/3existing geography warnings811.93s,
+91.7268110130981% coverage;7actualrestricted-PG anchor cases included. All524
+runtime/test hashes unchanged; actual imports bound to successor checkout.
+Frontend673/86files5.79s, type/build3.58s, synthetic retail2/13.1s and recovery2/
+6.5s with zero skips/retries passed. Not a new full baseline browser or hosted CI
+claim. Ruff/YAML/OpenAPI197paths/harness/7ForgeOSpins/review/Gitleaks pass.
+OwnedPG and volumes removed,62620clear; four browser ports clear. Unowned8000
+and Docker containers untouched. Private receipts remain under original retail
+nov22-local and successor nov22-frontend ignored qualification folders.
+
+One REAL retained ALDI filing passed existing local ingestion/catalog matching/
+graph/idempotency on restricted PG; native coordinates remain absent. Real parcel
+cohort and actual real-data search/shortlist/promotion remain NOT VERIFIED. The
+first capture stopped at a response-validation gate and retained no parcel response;
+exact failure reason/row count unknown. Fresh <=100parcelrows/6GET/2MiB capture
+decision was requested and is still pending. Do not repeat the consumed capture.
+No retail publication/release/source activation/paid calls authorized. Next is
+the real parcel corpus gate, then independently authorized PR/release. Cherry
+Hill inquiry remains DRAFT/UNSENT. No additional unblocked implementation invented.
+
+## November22: Database Private, Retail Acceptance Resumed
+
+Owner approved disabling only production DB public addressing. Guarded request
+omitted ApplyImmediately, required no pending DB modifications and made one call.
+Fresh persisted PubliclyAccessible=false/available accepted; complete stable DB
+metadata differs only in that flag. Restore DB, API configuration, original
+network/access rules and all23 schedule fingerprints unchanged. Health/deep/
+ready200 and db=ok; canonical www frontend proxy demo auth and populated summary/
+map reads200. Initial apex308 and generic graph-list demo403 were expected
+route/policy mismatches, not DB failures; scoped demo endpoints passed. Private
+guard21tests/Ruff passed. No migration, paid upgrade, worker/source/task/schedule
+or credential change; do not automatically re-enable public addressing.
+
+Local retail resumed in forgeos-retail-workflow with frozen earlier authors.
+Parent fixed permit_parcel_candidates joined raw payload hydration: scalar raw
+ID/timestamps, unchanged source/tenant filters and outputs. Cold SQL regression
+properly RED on selected payload, then related118GREEN; frontend668/type/build
+pass. Fresh owned localPG/fullsuite and synthetic browser checks ongoing.
+Previously approved local capture consumed3GET, failed parcel-response gate;
+one actual filing retained, parcel response not retained. Exact guard reason and
+received parcel count unverified, not assumed truncation. No re-fetch/replay;
+fresh bounded local capture decision requested while safe local checks continue.
+Keep Cherry Hill DRAFT/UNSENT and root research/private receipts unchanged.
+
+## November22 Final: Recovery Live And Inbox Delivery Confirmed
+
+PR289 mergedcdd7ee4869064c84020e72ca742080dcaf2a95ae; actual buildsignals.ai
+Vercel production alias READY on that commit. Recovery API image+two email
+bindings SUCCEEDED/exact full configuration verified; direct health/deep/ready
+200 and db=ok. ONE actual app-triggered reset request for the approved owner
+address reached Resend delivered status and the correct Gmail Inbox, unread at
+11:05AM Pacific. Narrow inbox search and provider list prove delivery; no reset
+link/token/body was copied or password entered. User must personally open the
+newest link and set/submit a new password. Actual reset/new login remain UNVERIFIED.
+Do not automatically resend, replay key/DNS/SSM/grants or infer further authority.
+
+Approved API-only IPv6 qualification succeeded with exact CloudTrail provenance
+for one active interface; unobserved second subnet is not HA proof. Actual SDK
+send now establishes public HTTPS delivery from the released runtime; it is not
+a packet capture. All23 schedule configs, inherited DB config/access and original
+IPv4 network rules unchanged; no migration, worker/source/task/schedule or paid
+upgrade. Inherited RDS public-addressing=true with restricted access is still a
+separate pending owner decision, not a private-flag claim. Detailed receipts and
+safe screenshots stay internal. Release worktree is now LOCAL-ONLY branch
+codex/password-recovery-release-receipts; NEVER PUSH its operational handoff.
+Root research and unrelated retail work preserved; Cherry Hill DRAFT/UNSENT.
+Next: owner completes password entry; await separate database-addressing decision.
+
+## November22: API Released, Frontend Building
+
+Approved isolated IPv6 network update SUCCEEDED; exact old-image/network-only
+config, active subnet IPv6 and pinned networking-role CloudTrail creation proof
+accepted. Only one active subnet observed; second configured subnet is not HA
+runtime proof. Provider's RequesterManaged=false is real; helper now requires
+exact successful creation-event provenance and rejects tag-only attribution.
+Private transport/network suite78passed/Ruff/independent review pass. Automatic
+shared IPv6 ACL/SG allow additions were removed, original IPv4/network access
+preservation verified. No paid NAT/upgrade, workers or schedule changes.
+
+Recovery API image+two email bindings subsequently SUCCEEDED/exact configuration
+verified; health/deep/ready200 and db=ok. PR289 mergedcdd7ee4, frontend Vercel
+production build running; alias still93435f6. Parent owns remaining alias/browser
+and ONE real reset send/inbox proof. No actual mail request yet. Final all23
+schedule fingerprints and database configuration/access rules unchanged. The
+inherited RDS public-addressing flag is stilltrue/restricted; separate decision
+pending, no private-flag claim or unapproved DB change. Private receipts stay
+ignored in password-recovery-release. Root research/retail/CherryHillDRAFT intact.
+
+## November22: Scoped IPv6 Approval, Qualification In Progress
+
+Owner approved the isolated IPv6 setup, preserving ingestion and no paid upgrade,
+then recovery deployment and actual inbox verification. Parent owns cloud writes
+only from password-recovery-release. PR289/7794a50 remains all-green/open; no API
+update, merge or actual reset request yet. CLI stdin JSON was rejected during a
+read-only baseline attempt; private temporary-file transport now passes29 fake
+tests/Ruff and independent review. Private0600 requests are removed on ordinary
+failure/timeout, not guaranteed after power loss. Fresh baseline capture underway.
+
+Read-only discovery: production RDS public-addressing flag is true, despite SG
+restrictions and existing private VPC API/ingestion paths. Separate owner decision
+to disable addressing is pending; do not change it or claim it already private.
+Do not touch restore databases. Network approval excludes NAT/paid upgrades,
+migrations, worker/source/schedule changes or new tasks. Detailed receipts stay
+ignored/private. Root research, retail and Cherry Hill DRAFT/UNSENT preserved.
+
+## November21: Green CI, Network Approval Dependency
+
+PR289 head7794a50/base93435f6 all hosted gates SUCCESS, OPEN/UNMERGED. Actual
+hostedbackend3504passed/zero skips/623warnings1036.41s; hostedrecoverybrowser
+2passed13.2s. Baseline19pass21feature-gatedskips, separately enabled criteria/
+research/module/zoning/inventory/privacy/activity suites passed. Parentwatch
+89278finishedexit0; publicPRbody updated with sanitized receipts and generic
+production hold, not infrastructure identifiers. No extra commit/CIrestart.
+
+Production API/source/connector and Vercelmain93435f6 remain unchanged; no reset
+request or inbox proof. Resend restricted sending key exists and is safely stored
+in standardSSM; new exactread grant is verified, no key value retained locally.
+Non-secret browser proof `/private/tmp/buildsignals-recovery-sending-key-created.jpg`.
+Fresh owner decision pending for isolated no-NAT-fee IPv6 egress qualification;
+normal transfer charges disclosed. Native AppRunner IPv6 outgoing is officially
+supported, but current deployment is not qualified. No network/relay/detach/paid
+upgrade may be inferred from earlier release approval. Private plan in release
+worktree requires real provider-ENI/runtime/SDK proof and rollback; parent review
+corrected false frontend health-proxy assumptions and reserved new-password
+entry/submission for the USER. No production migration/task/worker/source/
+schedule change. Root research/retail/CherryHillDRAFT preserved. Do not replay
+key/SSM/grants or deploy merely because CI is green.
+
+## November21: Delivery Egress Hold
+
+Read-only production inspection found the actual AppRunner connector's IPv4-only
+subnets have only an internet-gateway default route, no NAT in that VPC, no IPv6
+assignment and no private endpoints. Outbound SG permits IPv4; public inbound
+and database health do not establish public HTTPS reachability from AppRunner.
+The available NAT belongs to a different VPC and must not be assumed usable.
+AWS's VPC documentation requires supported egress for public service requests;
+enabling a key would mark transport configured even if delivery times out.
+
+Independent review requires HOLD on the combined image/email-binding rollout.
+No API update, merge, frontend production release or reset email request has
+occurred. Finish existing PR289 hosted watch89278 but green CI does not clear
+this infrastructure dependency. Hegel is qualifying official native IPv6 egress
+support and prerequisites read-only; no network changes authorized. Owner's
+no-paid-upgrade restriction remains binding. No NAT, relay, connector detachment,
+cross-VPC reuse or network mutation may be introduced under the current grant.
+Next consolidate a supported, scoped network/cost decision after qualification;
+do not claim recovery live. Key/SSM/exactread policy already created safely.
+Operational identifiers/receipts remain ignored in the release worktree.
+
+## November21: PR289 Hosted Gates Running
+
+Recovery-only PR289 is OPEN on7794a50/base93435f6; parent owns active hosted
+watch session89278. Original runtime63fd376 passed full3504/zero skips including
+21restrictedPG cases; pytest870.21s/harness command896.46s,91.65918074020841%
+coverage/three existing geography warnings. Owned containers/volumes removed,
+62610 clear; prior unrelated8000listener preserved. Documentation-only7794a50
+has identical runtime/tests. Frontend613/browser2/image/audits/reviews pass.
+Exact7794a50image rebuilt, network-disabled smoke passed and staged to existing
+ECR under unique tag; running API remains unchanged. No production mail sent.
+
+Next owned sequence: finish exact-head hosted CI, guarded API image+two email
+bindings update, verify exact operation/config preservation and health, merge
+approved PR for frontend, then one app reset request and narrow inbox proof.
+Do not invoke migration workflow or duplicate release/collector. No worker,
+source, schedule, network or paid upgrades. Key/standardSSM/exactpermission grants
+already created; never repeat creation. Detailed receipt stays ignored in the
+release worktree; root research/retail/CherryHillDRAFT preserved.
+
+## November21: Approved Recovery Release In Progress
+
+Owner authorized domain-restricted sending key, production setup, publication
+and release after checks, then actual inbox verification. They separately
+approved exact-resource SSM read permission for only the new email parameter.
+Key created through fresh authorized Chrome, securely transferred to standard
+SecureString; temporary local key file removed, clipboard cleared. Only a new
+exact-resource runtime read policy was added; existing policies/trust preserved.
+No key value was printed or committed. Running API/config is still unchanged.
+
+Authoritative publication worktree: `.worktrees/password-recovery-release`,
+branch `codex/password-recovery-release`, current-main93435f6 and sanitized local
+commit63fd376. Only19recoveryfiles; private/ForgeOS source history excluded.
+Parent owns browser/cloud/config/publication; disjoint agents own local tests,
+read-only review and ignored release helper. Frontend613/86files, browser2,
+packaged network-disabled fake-mail recovery/import/503 checks passed. Full
+backend on fresh owned restricted localPG, hosted CI, staged API-first rollout,
+frontend acceptance and actual delivery remain pending. Never run the standard
+migration-running API deploy workflow. No production migrations, worker/source/
+schedule/network/paid upgrades or root publication. Preserve retail work and
+CherryHillDRAFT. Exact operational receipts stay ignored in release worktree.
+
+## November21: Resend Domain Verified
+
+Owner-approved three additive DNS records applied through direct GoDaddy editor;
+zone8->11 with all eight original tuples/DMARC unchanged. Both authoritative NS
+match; Resend shows verified/Forge Ready. Exact operational receipt and screenshot
+remain private in the recovery worktree. DNS grant consumed. No app key/email
+send/production config/publication/release/paid change. Runtime b899689 remains
+local and actual recovery delivery unverified; read isolated newest handoff.
+
+## November21: DNS Approval Pointer
+
+Recovery worktree latest handoff/private receipt records approved Resend domain
+saved but unverified and sending-only OAuth login success. Full deletion-capable
+grant was blocked/cancelled. Current-session MCP tool usability unverified.
+Three exact additive DNS records await approval; existing root DMARC preserved.
+No DNS/app key/production config/release/paid change or email send. Runtime
+b899689 remains local. Do not repeat signup or publish operational receipts.
+
+## November20: Provider Signup Complete
+
+Owner-approved Google/terms signup reached the authenticated Resend dashboard;
+no paid upgrade, domain/DNS/API key or production configuration/release change.
+Do not repeat signup. Recoveryworktree latest handoff records remaining verified
+sender, scoped key, secure configuration and approved release/delivery gates.
+
+## November20: Recovery Acceptance Pointer
+
+Localcheckpointb899689 on codex/password-recovery-delivery is clean. PR-only
+publication approval requested after checks, pending; no push/merge/deploy.
+
+Recoveryworktree nowrecords3519backend/zero skips/91.65%/3existingwarnings,
+613frontend,21restrictedPG,2desktop-mobileAPIbrowser andpackagedimage passes.
+OwnedPG stopped/removed;62610/8157/8158 clear. Notpublished/deployed/delivered.
+OwnerResendsignup/domain/key andfreshscopedrelease remainexternaldependencies.
+Rootresearch andretailcapture/runtime remainseparate; readisolatedfinalhandoff.
+
+## November20: Urgent Recovery Repair Pointer
+
+Owner requested password-email diagnosis, then the necessary fixes and Resend
+setup help. Authoritative isolated branch is codex/password-recovery-delivery
+in the matching .worktrees directory, based on released93435f6 plus ForgeOS
+harness5a2372d. Read its newest handoff for exact pending/final test receipts.
+21actual restrictedPG recovery cases and613frontend tests passed; full backend
+and browser acceptance are ongoing. New Chrome Resend signup is handed to owner.
+No credential/DNS/production configuration/release change is authorized or made.
+Retail work/capture approval remain separate, unused for this task. Preserve
+root research, private collector, other worktrees and CherryHillDRAFT/UNSENT.
+
+## November20: ForgeOS And Retail Workflow Local Continuation
+
+User explicitly requested formal ForgeOS harness/profile adoption and continued
+real retail-signal-to-parcel delivery. Current isolated product writer is
+`.worktrees/forgeos-retail-workflow`, branch `codex/forgeos-retail-workflow`,
+based on released93435f6. Read that worktree's newest handoff/profile/loop for
+ownership, test receipts and current dependencies. Harness15offline tests and
+7reviewed source hashes passed; independent quality/ADR omissions corrected.
+Reviewed parcel-centroid search bridge is in local multi-agent implementation,
+not released. No retained real-row corpus located; bounded local capture approval
+requested. Browser restored but new normal window is signed out; owner login
+requested without credential extraction. No live visual acceptance claimed.
+Owned local PostGIS test runtime must be cleaned up by parent before stopping.
+No push/merge/release/production-task/source/schedule/access/migration/paid
+authority. Root dirty research/private collector/separate SF/Wake preserved;
+Cherry Hill remains DRAFT/UNSENT. Existing production grants remain consumed.
+
+## November20: Map Release Landed, Live Visual Gate Remains
+
+PR288/a3b114f merged93435f6; fetched main tree equals tested head. Hosted3469backend/
+zero skips/91.60%/623warnings,608frontend and all dedicated browser gates passed.
+Approved API image-only rollout SUCCEEDED with stable configuration unchanged
+except image. No migration/worker rollout. Health/deep/ready200 and bounded demo
+aggregate/auth checks passed directly and through the frontend proxy. Vercel
+production alias READY on93435f6; alias lookup confirms exact commit/deployment.
+
+Fresh signed-in normal-Chrome desktop/mobile visual acceptance and current main
+workspace coverage remain UNVERIFIED because browser control is unavailable.
+Do not call synthetic CI browsers or historical demo counts that acceptance.
+Demo measured2176Ohio permits/0mapped; this is NOT main workspace coverage and
+no demo/data refresh occurred. Reconnect browser tools, create a NEW normal window
+and NEW tab, then verify national default/state density/nav-history/refresh.
+
+Read .worktrees/permit-activity-heatmap newest handoff on LOCALONLY
+codex/permit-activity-release-receipts for exact receipts/setup failures. Private
+operational artifacts remain ignored/unpublished. No release/task replay or new
+source/schedule/access/paid authority. Root research/security/private collector,
+separate SF/Wake and Cherry Hill DRAFT/UNSENT remain preserved.
+
+## November19: Approved Map PR288 In Hosted Checks
+
+Scoped owner approval now covers isolated map publication, hosted checks, merge
+and API-first/frontend release. PR288 current head a3b114f is published; fresh
+checks are running, not merged/live. First head637eb2f passed image/frontend/
+secret/precommit/preview but failed the stale GeographicMap module-fault target.
+Only its target changed to explicit Filings; all recovery/session/no-write
+assertions retained. Corrected dedicated local browser1passed8.5s. No production
+change has occurred. Read the isolated permit-activity-heatmap handoff for exact
+receipts and the full-suite DDL-owner-fixture caveat. Standard API deploy runs
+migrations and must not be invoked; use image-only rollout after green checks.
+No workers/source/intake/schedule/credential/access/paid authority. Root dirty
+research/security and private collector remain untouched/unpublished; separate
+SF/Wake branches remain separate, Cherry Hill stays DRAFT/UNSENT.
+
+## November17: Map Consistency Locally Accepted, Not Published
+
+Runtime8c47870 lives only in `.worktrees/permit-activity-heatmap` on
+`codex/permit-activity-heatmap`. National permit choropleth includes unmapped
+states; complete bounded density is an explicit state drilldown. URL/history/
+focus/navigation and refresh-stable camera/page framing accepted. Final608frontend,
+142focusedbackend with actualnonownerPG, baseline19pass20gatedskips, dedicated
+map2 and builtstrictlocalCSP2 pass. Fullbackend3468pass+1existingDDL-owner fixture
+failure91.59%; separate unchangedowner-targetmigrationtest passes. Not one green
+fullsuite. Read isolated newesthandoff for exact receipts, warnings and cleanup.
+Fresh publish/merge-after-hosted-green-CI/stagedAPI-firstfrontend release approval
+requested,pending. No production/source/schedule/access/paid/collector changes.
+CherryHill DRAFT/UNSENT; rootresearch and separateSF/Wake work preserved.
 
 ## November16: Consistent Permit Map, Local Verification In Progress
 

@@ -33,3 +33,6 @@ redis==5.0.7
 openai==1.55.3
 # Pure-Python PDF text extraction for public planning agendas and minutes.
 pypdf>=6.19.0,<7
+# ElevenLabs voice/audio SDK. Server-side only — reads ELEVENLABS_API_KEY from
+# the environment; the key must never reach the browser bundle.
+elevenlabs==2.86.0
