@@ -30,7 +30,9 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Full-suite execution plus coverage reporting can exceed 25 minutes on
+    # standard runners. Keep a bounded budget with reporting headroom.
+    timeout-minutes: 35
     env:
       DATABASE_URL: "sqlite:///./ci.db"
       SECRET_KEY: "ci-test-secret-key-not-for-production"
