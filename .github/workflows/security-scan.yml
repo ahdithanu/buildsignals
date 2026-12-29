@@ -21,8 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # Full history so the scan catches a secret introduced in any commit,
-          # not just the diff.
+          # Full reachable history of the checked-out revision, including both
+          # PR/base parents. Unrelated remote branch refs are not this change.
           fetch-depth: 0
 
       - name: Install gitleaks
@@ -34,4 +34,4 @@ jobs:
           gitleaks version
 
       - name: Scan for secrets
-        run: gitleaks detect --source . --config .gitleaks.toml --redact --no-banner
+        run: gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --log-opts="--full-history HEAD"
