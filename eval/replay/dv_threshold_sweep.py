@@ -4,7 +4,7 @@ NOT a protocol change and NOT a threshold re-selection. The predeclared, hashed
 firing threshold (score >= 70) in fixtures/thresholds.devvelocity-v0.json and
 fixtures/dv_v0_evaluation_protocol.json is unchanged and stays the only threshold
 any validation claim may ever use. This script only characterises how the signal's
-false-positive rate and firing frequency would vary across candidate thresholds,
+false-discovery/reversion share and firing frequency would vary across candidate thresholds,
 to inform future work — it is reported as analysis, never retrofit into the
 predeclared protocol (doing so would be post-hoc tuning, which the protocol and
 the run_fingerprint/thresholds_id binding exist to forbid and make detectable).
@@ -45,6 +45,7 @@ from eval.replay.nyc_queens_nb_run import (  # noqa: E402
     THRESHOLDS,
     _band_cutoffs,
 )
+from eval.replay.outcome_contract import contract_version  # noqa: E402
 
 # The one threshold the protocol predeclared; marked in the table, never moved.
 PREDECLARED_THRESHOLD = 70
@@ -77,7 +78,7 @@ def main() -> int:
         fp_tol = protocol["false_positive_tolerance"]["value"]
         outcomes = compute_sustained_outcomes(
             db, run, baseline_params=BASELINE_PARAMS,
-            horizon_windows=horizon, data_end=corpus_end(db),
+            horizon_windows=horizon, data_end=corpus_end(db), contract_version=contract_version(protocol),
         )
 
         # (score, outcome-or-None) per scored cutoff. Outcome is threshold-independent.
@@ -90,8 +91,8 @@ def main() -> int:
         eligible = len(scored)
 
         print(f"eligible scored cutoffs = {eligible}; predeclared threshold = {PREDECLARED_THRESHOLD}; "
-              f"fp tolerance = {fp_tol}; min_fired = {min_fired}")
-        print(f"{'thr':>4} {'fired':>6} {'freq':>6} {'eval':>5} {'revert':>6} {'fp_rate':>8} "
+              f"legacy false-discovery tolerance = {fp_tol}; min_fired = {min_fired}")
+        print(f"{'thr':>4} {'fired':>6} {'freq':>6} {'eval':>5} {'revert':>6} {'fd_share':>8} "
               f"{'hit':>6} {'>=min':>6} {'<=tol':>6}")
         for thr in CANDIDATES:
             fired = [(s, o) for s, o in scored if s >= thr]

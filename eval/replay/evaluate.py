@@ -38,6 +38,7 @@ from sqlalchemy.orm import Session
 from eval.replay.driver import BaselineRun, CutoffSignal, ReplayRun
 from eval.replay.manifest import utc
 from eval.replay.metrics import lead_time_vs_trailing_baseline
+from eval.replay.outcome_contract import LEGACY_VERSION, contract_version
 
 # 95% two-sided normal quantile, pinned so the Wilson interval is reproducible.
 _Z_95 = 1.959963984540054
@@ -62,6 +63,7 @@ def load_protocol(source: str | Path | Mapping[str, Any]) -> dict:
     if isinstance(inner, Mapping):
         data.setdefault("min_fired_signals", inner.get("min_fired_signals"))
         data.setdefault("min_evaluable_periods", inner.get("min_evaluable_periods"))
+    contract_version(data)  # Validate any opt-in v2 definition; legacy shape is unchanged.
     return data
 
 
@@ -206,6 +208,8 @@ def _partition(
         if signal.status in _EXCLUDED_STATUSES:
             status_excluded += 1
             continue
+        if signal.mode not in ("known_then", "reconstructed"):
+            raise ValueError("Unsupported replay knowledge mode")
         if signal.mode == "reconstructed":
             reconstructed_excluded += 1
             continue
@@ -269,10 +273,10 @@ def false_positive_rate(
     run: ReplayRun | Sequence[CutoffSignal], *, outcomes: Mapping[Any, Any],
     protocol: Mapping[str, Any],
 ) -> dict:
-    """Fraction of fired signals whose realized outcome did NOT meet the outcome.
+    """Legacy alias for false discovery/reversion share, NOT conventional FPR.
 
-    Same decidable, fired, known-then denominator as ``hit_rate``; the two rates
-    sum to 1 over that denominator.
+    Arithmetic and false_positive_tolerance semantics are retained for historical
+    compatibility. Same fired denominator as hit_rate; do not use FP/(FP+TN).
     """
     part = _partition(_signals(run), _normalize_outcomes(outcomes), protocol)
     fired = [rec for rec in part["records"] if rec.fired and rec.met is not None]
@@ -284,7 +288,49 @@ def false_positive_rate(
         "false_positive_rate": (false_positives / n) if n else None,
         "interval": _wilson(false_positives, n),
         "tolerance": _value(protocol, "false_positive_tolerance"),
+        "metric_name": "false_discovery_rate",
+        "legacy_alias": "false_positive_rate",
+        "numerator_definition": "fired known_then cutoffs with decidable negative outcome (FP)",
+        "denominator_definition": "fired known_then cutoffs with decidable outcome (TP + FP)",
+        "numerator": false_positives,
+        "denominator": n,
     }
+
+
+def false_discovery_rate(run, *, outcomes, protocol) -> dict:
+    """Canonical name for the unchanged historical false-fire share."""
+    legacy = false_positive_rate(run, outcomes=outcomes, protocol=protocol)
+    return {**legacy, "false_discovery_rate": legacy["false_positive_rate"]}
+
+
+def conventional_false_positive_rate(run, *, outcomes, protocol) -> dict:
+    """FP/(FP+TN), requiring decidable negative outcomes among all eligible cutoffs.
+
+    This diagnostic never substitutes for the legacy false-discovery tolerance.
+    """
+    part = _partition(_signals(run), _normalize_outcomes(outcomes), protocol)
+    negative = [rec for rec in part["records"] if rec.met is False]
+    false_positives = sum(rec.fired for rec in negative)
+    n = len(negative)
+    return {
+        "metric_name": "conventional_false_positive_rate", "false_positives": false_positives,
+        "true_negatives": n - false_positives, "numerator": false_positives, "denominator": n,
+        "numerator_definition": "fired known_then cutoffs with decidable negative outcome (FP)",
+        "denominator_definition": "all known_then cutoffs with decidable negative outcome (FP + TN)",
+        "conventional_false_positive_rate": false_positives / n if n else None,
+        "interval": _wilson(false_positives, n), "acceptance_tolerance": None,
+    }
+
+
+METRIC_DEFINITIONS = {
+    "hit_rate": "TP / (TP + FP); decidable fired known_then outcomes only",
+    "false_discovery_rate": "FP / (TP + FP); legacy false_positive_rate alias/tolerance unchanged",
+    "conventional_false_positive_rate": "FP / (FP + TN); not the legacy acceptance target",
+    "subsequent_outcome": "descriptive mean/median of available outcome values by fired versus non-fired; n reported per group",
+    "by_confidence": "hit_rate TP/(TP+FP) within each reported confidence bucket; n reported per bucket",
+    "lead_time_summary": "signed first-comparator-crossing minus first-signal-firing days for matched known_then observations; no causal claim",
+    "missingness": "missing/undecidable/reconstructed/unavailable outcomes excluded, never treated as negatives",
+}
 
 
 def _summary(values: Sequence[float]) -> dict:
@@ -524,6 +570,8 @@ def verdict(
         "false_positive_tolerance": fp_tolerance,
         "hit_rate": hr,
         "false_positive_rate": fpr,
+        "false_discovery_rate": {**fpr, "false_discovery_rate": fpr["false_positive_rate"]},
+        "false_discovery_tolerance": fp_tolerance,
         "reconstructed_excluded": part["reconstructed_excluded"],
         "status_excluded": part["status_excluded"],
         "corpus_qualification": corpus_gate["echo"],
@@ -551,7 +599,7 @@ def verdict(
 
     if gated:
         return {**base, "verdict": "inconclusive",
-                "reason": "P0.8 evidence is bound, but method-specific outcome extraction, temporal holdout and manifest-bound comparator acceptance are not implemented"}
+                "reason": "P0.8 evidence is bound, but an outcome-bound evaluation receipt, temporal holdout and manifest-bound comparator acceptance remain unqualified"}
 
     rate = hr["hit_rate"]
     interval = hr["interval"]
@@ -600,6 +648,10 @@ def evaluate_outcomes(
         "method_id": run.manifest.method_id,
         "method_version": run.manifest.method_version,
         "thresholds_id": run.manifest.thresholds_id,
+        "outcome_contract_version": protocol.get("outcome_contract", {}).get("version", LEGACY_VERSION),
+        "metric_definitions": dict(METRIC_DEFINITIONS),
+        "false_discovery_rate": false_discovery_rate(run, outcomes=outcomes, protocol=protocol),
+        "conventional_false_positive_rate": conventional_false_positive_rate(run, outcomes=outcomes, protocol=protocol),
         "hit_rate": hit_rate(run, outcomes=outcomes, protocol=protocol),
         "false_positive_rate": false_positive_rate(
             run, outcomes=outcomes, protocol=protocol,

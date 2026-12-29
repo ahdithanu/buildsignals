@@ -1,0 +1,123 @@
+{
+  "protocol_id": "dv-v0-evaluation-protocol-v2-2026-12-29",
+  "method": "development-velocity-v0",
+  "method_version": "development-velocity-v0",
+  "score_method_version": "development-velocity-score-v0",
+  "status": "versioned_clarification_not_original_predeclaration",
+  "market": "City of Columbus, OH (issuing jurisdiction only)",
+  "note": "V2 explicitly resolves the old outcome-window contradiction after historical research was observed. This is not an original predeclaration and does not retroactively validate any historical result. All inherited numerical thresholds are unchanged. Old protocol bytes/results remain historical and are not rewritten.",
+  "preconditions": {
+    "qualified_historical_corpus_P0_8": {
+      "status": "NOT_AVAILABLE",
+      "value": false,
+      "rationale": "No rights-cleared, independently coverage-attested and temporally qualified Columbus corpus is available. V2 can be tested on synthetic fixtures but cannot support a validation claim from the retained retrospective archive."
+    },
+    "score_is_validated": {
+      "status": "predeclared",
+      "value": false,
+      "rationale": "The development-velocity-v0 0-100 score stays UNVALIDATED. It has no empirical calibration, no mapping to investment outcome, and is not comparable across markets. This protocol does not change that; passing it is a P2.2/P2.3 prerequisite, not an assertion."
+    }
+  },
+  "outcome_definition": {
+    "status": "versioned_clarification",
+    "value": {
+      "name": "sustained_elevated_activity",
+      "definition": "For an eligible known_then cutoff T at UTC midnight, observed activity is sustained iff each of H=3 consecutive post-cutoff 30-day windows [T+kP,T+(k+1)P), k=0..H-1, has a count at least the positive observed baseline mean read as-of T. Missing or ambiguous reader data is omitted, never encoded as a negative outcome. This measures observed count persistence, not investment outcomes.",
+      "horizon_windows_H": 3,
+      "window_days": 30,
+      "comparison_level": "per_pinned_source (counts are never summed across sources)",
+      "elevated_rule": "observed_records_in_window >= baseline_mean_at_T",
+      "outcome_window": "Defined exclusively by outcome_contract; no independent window rule.",
+      "evaluation_cutoff_T_eval": "Defined exclusively by outcome_contract.evaluation_as_of.",
+      "cutoff_safety": "The baseline is read as-of T. Outcome windows use the latest source interpretation eligible as-of T_eval, requiring first_observed_at, recorded_at and raw received_at <= T_eval. Corrections learned after T_eval are excluded. This does not assert every outcome record was first learned after T or authenticate historical publisher availability.",
+      "evaluable_requirement": "A fired signal is EVALUABLE only if all H post-T windows end at or before the end of the qualified corpus; signals whose outcome window is not fully observed are reported as not_yet_evaluable and excluded from rates."
+    },
+    "rationale": "Honest, measurable, cutoff-safe outcome: 'did the elevated activity persist, or did it immediately revert?' H is a fixed integer (3 months) chosen before any result. No forward-looking or price/deal outcome is claimed in v0; this measures persistence of the measured quantity only."
+  },
+  "horizon_days": {
+    "status": "predeclared",
+    "value": 90,
+    "rationale": "H = 3 monthly (30-day) windows = 90 days. Fixed integer set before tuning; un-tunable post-hoc."
+  },
+  "simple_baseline_comparator": {
+    "status": "predeclared",
+    "value": "activity_baseline trailing comparator",
+    "baseline_move": 2.0,
+    "rationale": "The lead-time/naive comparator is the existing descriptive trailing comparator app/services/activity_baseline.py (its baseline_periods trailing windows), run as-of the same cutoffs through the same cutoff-safe driver (driver.baseline_run). It 'crosses' when a source's current window >= baseline_move * baseline mean. baseline_move = 2.0 matches fixtures/thresholds.devvelocity-v0.json and must not drift."
+  },
+  "lead_time_comparator": {
+    "status": "predeclared",
+    "value": "activity_baseline trailing comparator",
+    "min_median_lead_days": 0,
+    "rationale": "Lead time is the signed days between the first known_then cutoff at which development-velocity-v0 fires and the first cutoff at which the trailing comparator crosses baseline_move. Predeclared acceptance floor: the signal must not LAG the naive comparator (median lead >= 0 days). This is a comparison only; it is not an assertion the lead is real or significant (needs outcomes + sample sizes)."
+  },
+  "false_positive_tolerance": {
+    "status": "predeclared_provisional",
+    "value": 0.33,
+    "false_positive_definition": "A known_then fired, evaluable signal whose sustained_elevated_activity outcome is NEGATIVE (activity reverted below the T baseline mean within H).",
+    "rationale": "Legacy key retained unchanged: maximum false-discovery/reversion share among evaluable fired signals is 0.33. This is not conventional FP/(FP+TN). The number is inherited, not retuned after outcomes; exceeding it or inconclusive evidence means HOLD."
+  },
+  "signal_frequency": {
+    "status": "predeclared",
+    "value": 0.5,
+    "interpretation": "sanity_ceiling",
+    "rationale": "Fraction of known-then eligible cutoffs where the signal fires. A signal that fires on more than half of eligible cutoffs is too trigger-happy to be informative. Sanity bound, not a validation target. Matches fixtures/thresholds.devvelocity-v0.json."
+  },
+  "min_sample_size": {
+    "status": "predeclared",
+    "value": {
+      "min_fired_signals": 5,
+      "min_evaluable_periods": 12,
+      "insufficient_result_status": "inconclusive_insufficient_sample"
+    },
+    "rationale": "Inherited floors remain 5 fired and 12 evaluable known_then cutoffs. Neither retained corpus qualification nor independent outcome validation is established. Overlapping monthly windows are autocorrelated, so nominal counts do not establish independent sample size. Passing these necessary floors is not sufficient for validation."
+  },
+  "holdout_periods": {
+    "status": "predeclared",
+    "value": {
+      "reserved_window": "final_6_monthly_windows",
+      "count": 6,
+      "contiguous": true,
+      "most_recent": true,
+      "reserved_for": "out_of_sample_reporting; excluded from any future threshold-setting or revision"
+    },
+    "rationale": "The inherited final-six-window reservation is retained for a future qualified corpus. No v2 temporal holdout result is qualified. This clarification was drafted after prior research and is not retroactively predeclared."
+  },
+  "holdout_markets": {
+    "status": "future_work",
+    "value": null,
+    "rationale": "No market is currently qualified by this contract. Geography holdouts require at least two independently qualified source/market cohorts. No cross-market generalization is claimed."
+  },
+  "firing_threshold": {
+    "status": "predeclared_provisional",
+    "value": 70,
+    "rationale": "development-velocity-v0 fires when the 0-100 score >= 70 (~2 baseline SD above the trailing mean, since score = 50 + 10*clamp(z, +/-5)). PROVISIONAL, UNVALIDATED research cutoff, declared before any replay result; mirrors and must match fixtures/thresholds.devvelocity-v0.json. Frozen for a run via the manifest thresholds_id and copied into series.params (part of run_fingerprint). MUST NOT be tuned after seeing results."
+  },
+  "decision_rule": {
+    "status": "predeclared",
+    "value": "HOLD_unless_all_pass",
+    "rationale": "All numerical acceptance thresholds retain their historical meanings. Missing source qualification, insufficient samples, false-discovery share over the inherited tolerance, unqualified temporal holdout/comparator acceptance or other inconclusive evidence means HOLD. This versioned clarification supplies no predictive validation."
+  },
+  "thresholds_predeclared_on": "2026-10-20",
+  "contract_versioned_on": "2026-12-29",
+  "supersedes_protocol_id": "dv-v0-evaluation-protocol-2026-10-20",
+  "original_protocol_sha256": "7a3621bc36706575761ec39da506548483c625776d6454f88017ee73d3860dcd",
+  "outcome_contract": {
+    "version": "sustained-activity-v2",
+    "period_days": 30,
+    "horizon_windows": 3,
+    "cutoff_anchor": "utc_midnight_required",
+    "first_window_offset": 0,
+    "window_closure": "left_closed_right_open",
+    "evaluation_as_of": "T + H*P + reporting_lag_days",
+    "source_scope": "exactly_one_pinned_source",
+    "legacy_result_compatible": false
+  },
+  "false_discovery_tolerance": 0.33,
+  "metric_semantics": {
+    "hit_rate": "TP / (TP + FP): fired, evaluable known_then cutoffs only",
+    "false_discovery_rate": "FP / (TP + FP): fired, evaluable known_then cutoffs only; legacy false_positive_rate field is an alias",
+    "conventional_false_positive_rate": "FP / (FP + TN): all evaluable known_then negative outcomes only; not the legacy tolerance target",
+    "legacy_threshold_semantics": "false_positive_tolerance continues to bound false discovery/reversion share; never reinterpreted as conventional FPR"
+  }
+}

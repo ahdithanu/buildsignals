@@ -36,7 +36,7 @@ APPROVED_DATA_SCOPES = ("local_fixture", "approved_local_snapshot")
 # the signal reproducibility fingerprint, but any code drift requires a new
 # freeze before the saved manifest may run again.
 _PINNED_MODULES = ("driver.py", "manifest.py", "metrics.py", "run.py", "evaluate.py",
-                   "dv_signal.py", "corpus_binding.py")
+                   "dv_signal.py", "corpus_binding.py", "dv_outcomes.py", "outcome_contract.py", "columbus_snapshot.py")
 _PINNED_SERVICES = ("corpus_qualification.py", "temporal_service.py",
                     "activity_baseline.py", "development_velocity.py")
 

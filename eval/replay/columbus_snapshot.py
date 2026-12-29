@@ -30,6 +30,7 @@ from eval.replay.corpus_binding import produce_corpus_binding, verify_corpus_bin
 from eval.replay.dv_signal import firing_threshold_value
 from eval.replay.evaluate import evaluate_outcomes, load_protocol
 from eval.replay.manifest import FIXTURES, load_thresholds
+from eval.replay.outcome_contract import V2_VERSION, contract_version
 from scripts.columbus_corpus_capture import _file_hash
 
 
@@ -60,6 +61,7 @@ def run_snapshot(database: Path, output: Path, *, protocol_path: Path | None = N
     if output.exists():
         raise FileExistsError("Choose a new diagnostic output directory")
     protocol = load_protocol(protocol_path or FIXTURES / "dv_v0_evaluation_protocol.json")
+    extraction_version = contract_version(protocol)
     thresholds, _ = load_thresholds(FIXTURES / "thresholds.devvelocity-v0.json")
     org_id, source_id = sidecar["organization_id"], sidecar["source_id"]
     method = sidecar["methodology_versions"][0]
@@ -114,7 +116,9 @@ def run_snapshot(database: Path, output: Path, *, protocol_path: Path | None = N
             metrics = evaluate_outcomes(run, outcomes={}, protocol=protocol,
                                         db=db, corpus_binding=binding)
             report = {
-                "method": "columbus-snapshot-diagnostic-v1", "decision": "HOLD",
+                "method": "columbus-snapshot-diagnostic-v2" if extraction_version == V2_VERSION else "columbus-snapshot-diagnostic-v1",
+                "decision": "HOLD", "outcome_contract_version": extraction_version,
+                "outcomes_extracted": False,
                 "score_is_validated": False, "source_coverage_verified": False,
                 "snapshot_id": manifest.snapshot_id, "run_fingerprint": run.run_fingerprint,
                 "qualification_verdict": binding["qualification"]["verdict"],
@@ -126,7 +130,9 @@ def run_snapshot(database: Path, output: Path, *, protocol_path: Path | None = N
                 "reproducible": True, "evaluation_verdict": metrics["verdict"]["verdict"],
                 "limitations": ["Retrospective archive; original capture times preserved.",
                                 "No independently accepted coverage attestation was supplied.",
-                                "No outcomes extracted; v0 outcome timing and holdout contract remain unresolved.",
+                                ("No outcomes extracted; explicit v2 timing does not qualify temporal holdout or comparator acceptance."
+                                 if extraction_version == V2_VERSION else
+                                 "No outcomes extracted; legacy outcome timing remains ambiguous and holdout acceptance is unqualified."),
                                 "This diagnostic can only HOLD; it does not certify validation."],
             }
             if _file_hash(database) != sidecar["database_sha256"]:
