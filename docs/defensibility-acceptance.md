@@ -10,9 +10,9 @@ No acceptance transfers between their source trees or images.
 | Source baseline | CHECKED | Isolated product/research branches; existing dirty root preserved |
 | Product implementation | LOCAL | Trust semantics and additive decision history implemented |
 | Research implementation | LOCAL TESTED | 102 tests per Python mode; old protocol/results retained |
-| Unit/integration/browser | PARTIAL; full backend running | 780 frontend; 14 Chromium cases; 131 targeted backend per Python mode (overlapping) |
-| Restricted PostgreSQL/migration | LOCAL PASS | Seven cases, zero skips; migration/drift; second empty DB downgrade/reupgrade |
-| New exact image | NOT QUALIFIED | Earlier image attestations do not transfer to changed source |
+| Unit/integration/browser | LOCAL PASS; skips explicit | 780 frontend; 14 Chromium cases; final focused backend 86 passed/10 PostgreSQL skips per Python mode (overlapping); full backend 3,688 passed/165 skipped, 91.82% coverage against unchanged 85% floor |
+| Restricted PostgreSQL/migration | LOCAL PASS | Eight cases, zero skips; migration/drift; second empty DB downgrade/reupgrade |
+| New local API image | BOUNDED LOCAL PASS | `54d1879c` built from `88c921f`; 350 COPY files match; synthetic decision smoke normal/optimized; advisory scan zero known findings against DB dated 2026-12-29. No registry, frontend image or full native-vendor attestation |
 | Hosted checks | NOT RUN | New changes are not published; older green checks apply only to older heads |
 | Source integrity | HOLD | 36 retained monthly capture receipts lack required DB hashes; row traversal not reached; no repair |
 | Predictive validity | UNPROVEN | No qualified multifamily acquisition-outcome claim |
@@ -26,3 +26,15 @@ No production calls, source capture, customer provisioning, external communicati
 publication, merge or deployment are authorized by a local PASS. Historical
 operational grants remain consumed and cannot be reused. All customer information
 and decision history remain tenant-private; no shared learning or aggregation.
+
+The first broad backend run failed seven historical migration fixture expectations
+(3,680 passed, 164 skipped); the explicit expectations were corrected without
+removing assertions. Independent review also found and fixed a non-public-schema
+history trigger bug; the final eight-case PostgreSQL run covers it. Superseded
+proofs are retained as historical, not silently reused. Packaged-image probe
+attempts initially hit existing password/email policy with a synthetic fixture;
+changing only that fixture made both modes pass.
+
+OpenAPI was regenerated from the application: independently generated parent has
+217 paths and candidate 222. Exactly five paths were added, none changed/removed;
+the large checked-file diff also reconciles the previously stale artifact.
