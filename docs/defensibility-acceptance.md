@@ -11,7 +11,7 @@ No acceptance transfers between their source trees or images.
 | Product implementation | LOCAL | Trust semantics and additive decision history implemented |
 | Research implementation | LOCAL TESTED | 102 tests per Python mode; old protocol/results retained |
 | Unit/integration/browser | LOCAL PASS; skips explicit | 780 frontend; 14 Chromium cases; final focused backend 86 passed/10 PostgreSQL skips per Python mode (overlapping); full backend 3,688 passed/165 skipped, 91.82% coverage against unchanged 85% floor |
-| Restricted PostgreSQL/migration | LOCAL PASS | Eight cases, zero skips; migration/drift; second empty DB downgrade/reupgrade |
+| Restricted PostgreSQL/migration | LOCAL PASS | Eight cases, zero skips; migration/drift; second empty DB downgrade/reupgrade. Separately, ten existing PostgreSQL schema/retirement variants passed with zero skips (60 non-PG cases deselected) |
 | New local API image | BOUNDED LOCAL PASS | `54d1879c` built from `88c921f`; 350 COPY files match; synthetic decision smoke normal/optimized; advisory scan zero known findings against DB dated 2026-12-29. No registry, frontend image or full native-vendor attestation |
 | Hosted checks | NOT RUN | New changes are not published; older green checks apply only to older heads |
 | Source integrity | HOLD | 36 retained monthly capture receipts lack required DB hashes; row traversal not reached; no repair |
