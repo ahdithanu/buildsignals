@@ -154,3 +154,19 @@ were **not run** because this is VERIFIER ONLY and adds no queue. The process
 comparison proves deterministic verification of this fixture, not reliability of
 a five-worker ingestion system. Existing worker deadlines, spending controls and
 production PostgreSQL contention remain separate work.
+
+## Standalone publication requalification
+
+The original receipts above remain dated local evidence, not a claim that all files
+are byte-identical after rebasing. The standalone candidate was applied to public
+`main` at `9141a0137f3262b1610a1967b5de2269a150ed98`. Upstream historical-intake
+helpers and behavior were preserved; that file differs from the original source
+closure. The same 434 targeted tests passed freshly in both Python modes (42.05 s
+and 41.82 s), zero skips. An overlapping 154-test coverage run measured 93% across
+the new schema, batch verifier and shard verifier. These are local macOS/Python3.12
+results; hosted Linux/Python3.11/PostgreSQL acceptance is separate.
+
+[Fresh publication qualification and source hashes](harness-results/public-records-verifier/publication/qualification.json)
+records the rebase and links lossless raw logs. Historical evidence files are
+retained unchanged. Only this exact feature branch has automatic Vercel deployment
+disabled; no deployment workflow was invoked.
