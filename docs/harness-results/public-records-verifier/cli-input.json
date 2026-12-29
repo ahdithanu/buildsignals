@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "manifest": {
+    "source_key": "synthetic_municipal_data",
+    "org_id": "synthetic-org",
+    "record_type": "permit",
+    "source_url": "https://example.gov/public-records",
+    "scope": "synthetic-batch:0",
+    "captured_at": "2026-01-01T12:00:00+00:00",
+    "source_count_before": 3,
+    "source_count_after": 3,
+    "pagination_complete": true
+  },
+  "field_mappings": {
+    "id": "source_record_id",
+    "address": "address"
+  },
+  "defaults": {},
+  "required_fields": [
+    "address"
+  ],
+  "source_records": [
+    {
+      "locator": "row:1",
+      "payload": {
+        "id": "SYNTHETIC-0-0",
+        "address": "0 Synthetic Example Street"
+      },
+      "content_sha256": "e66517bc6759de69a8ea5f0d7daa3a1b93510d065133e2f4855300247d119fee"
+    },
+    {
+      "locator": "row:2",
+      "payload": {
+        "id": "SYNTHETIC-0-1",
+        "address": "1 Synthetic Example Street"
+      },
+      "content_sha256": "bfd7352aa6403e9c7e74f3e24eee9d377481b95d66cba92a411668ed5e26b3e4"
+    },
+    {
+      "locator": "row:3",
+      "payload": {
+        "id": "SYNTHETIC-0-2",
+        "address": "2 Synthetic Example Street"
+      },
+      "content_sha256": "65a283b44d676a18672bffdbb554dbd709699835ba9e0d1f2928b2c470531f14"
+    }
+  ],
+  "output_records": [
+    {
+      "source_locator": "row:1",
+      "external_record_id": "SYNTHETIC-0-0",
+      "source_content_sha256": "e66517bc6759de69a8ea5f0d7daa3a1b93510d065133e2f4855300247d119fee",
+      "values": {
+        "source_record_id": "SYNTHETIC-0-0",
+        "address": "0 Synthetic Example Street"
+      }
+    },
+    {
+      "source_locator": "row:2",
+      "external_record_id": "SYNTHETIC-0-1",
+      "source_content_sha256": "bfd7352aa6403e9c7e74f3e24eee9d377481b95d66cba92a411668ed5e26b3e4",
+      "values": {
+        "source_record_id": "SYNTHETIC-0-1",
+        "address": "1 Synthetic Example Street"
+      }
+    },
+    {
+      "source_locator": "row:3",
+      "external_record_id": "SYNTHETIC-0-2",
+      "source_content_sha256": "65a283b44d676a18672bffdbb554dbd709699835ba9e0d1f2928b2c470531f14",
+      "values": {
+        "source_record_id": "SYNTHETIC-0-2",
+        "address": "2 Synthetic Example Street"
+      }
+    }
+  ]
+}

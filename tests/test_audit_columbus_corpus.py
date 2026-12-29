@@ -130,3 +130,45 @@ def test_forged_completed_receipt_not_ignored_beside_valid_attempt(tmp_path):
     (tmp_path / "forged.qualification.json").write_text(json.dumps(receipt))
     with pytest.raises(ValueError, match="Unverified receipt"):
         audit_corpus(report, tmp_path)
+
+
+def test_legacy_counts_do_not_invent_row_verification(tmp_path):
+    report = fixture(tmp_path)
+    result = audit_corpus(report, tmp_path)
+    assert result["audit_passed"] is True
+    assert result["verification"]["status"] == "HOLD"
+    assert all(month["verification"]["status"] == "HOLD" for month in result["months"])
+    assert result["verification"]["source_authenticity_verified"] is False
+    assert result["verification"]["source_completeness_verified"] is False
+
+
+def test_cli_refuses_legacy_aggregate_only_acceptance(tmp_path, monkeypatch, capsys):
+    from scripts.audit_columbus_corpus import main
+    report = fixture(tmp_path)
+    preflight = tmp_path / "preflight.json"
+    preflight.write_text(json.dumps(report))
+    monkeypatch.setattr("sys.argv", ["audit", "--preflight", str(preflight), "--directory", str(tmp_path)])
+    with pytest.raises(SystemExit) as exited:
+        main()
+    assert exited.value.code == 2
+    result = json.loads(capsys.readouterr().out)
+    assert result["audit_passed"] is True
+    assert result["acceptance_passed"] is False
+    assert result["verification"]["status"] == "HOLD"
+
+
+def test_audit_applies_bounds_before_legacy_row_reads(tmp_path, monkeypatch):
+    report = fixture(tmp_path)
+    monkeypatch.setattr("scripts.audit_columbus_corpus.MAX_SHARD_ROWS", 0)
+    with pytest.raises(ValueError, match="SHARD_ROW_LIMIT_EXCEEDED"):
+        audit_corpus(report, tmp_path)
+
+
+def test_audit_size_bound_precedes_receipt_verification(tmp_path, monkeypatch):
+    report = fixture(tmp_path)
+    monkeypatch.setattr("scripts.audit_columbus_corpus.MAX_DATABASE_BYTES", 1)
+    def forbidden(*args, **kwargs):
+        raise RuntimeError("receipt verifier must not execute")
+    monkeypatch.setattr("scripts.audit_columbus_corpus._verified", forbidden)
+    with pytest.raises(ValueError, match="SHARD_DATABASE_SIZE_LIMIT"):
+        audit_corpus(report, tmp_path)

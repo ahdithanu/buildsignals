@@ -7,8 +7,12 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.services.ingestion.shard_verification import MAX_DATABASE_BYTES, verify_shard
 from scripts.columbus_corpus_capture import _file_hash, _verified, validate_preflight
 from scripts.columbus_corpus_preflight import _digest
+
+MAX_SHARD_ROWS = 1000
+MAX_TEMPORAL_ROWS = 100000
 
 
 def _time(value):
@@ -18,6 +22,9 @@ def _time(value):
 
 def audit_corpus(preflight, directory):
     validate_preflight(preflight)
+    candidate = Path(directory).absolute()
+    if any(part.is_symlink() for part in (candidate, *candidate.parents)):
+        raise ValueError("Symlink shard directory refused")
     directory = Path(directory).resolve()
     planned = {m["start_inclusive"]: m for m in preflight["months"]}
     result = {"method": "columbus-local-shard-audit-v0", "plan_sha256": preflight["plan_sha256"],
@@ -29,6 +36,7 @@ def audit_corpus(preflight, directory):
     for path in sorted(directory.rglob("*.qualification.json")):
         if path.is_symlink():
             raise ValueError("Symlink receipt refused")
+        receipt_before_hash = _file_hash(path)
         contents = path.read_text()
         if not contents.strip():
             result["ignored_incomplete_receipts"].append(str(path.relative_to(directory)))
@@ -46,6 +54,9 @@ def audit_corpus(preflight, directory):
         if month is None:
             raise ValueError("Receipt outside pinned preflight")
         database = path.with_suffix("").with_suffix(".db")
+        if (database.is_file() and not database.is_symlink()
+                and database.stat().st_size > MAX_DATABASE_BYTES):
+            raise ValueError("SHARD_DATABASE_SIZE_LIMIT")
         if ("checkpoint" not in receipt or receipt["checkpoint"] is not None
                 or not _verified(receipt, database, month, preflight["source_key"])):
             raise ValueError("Unverified receipt or incomplete checkpoint")
@@ -58,6 +69,12 @@ def audit_corpus(preflight, directory):
         if began > finished:
             raise ValueError("Invalid receipt capture interval")
         with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as db:
+            for table, limit in (("permit_records", MAX_SHARD_ROWS),
+                                 ("raw_source_records", MAX_SHARD_ROWS),
+                                 ("temporal_observations", MAX_TEMPORAL_ROWS)):
+                count = db.execute(f'SELECT count(*) FROM "{table}"').fetchone()[0]
+                if count > limit:
+                    raise ValueError("SHARD_ROW_LIMIT_EXCEEDED")
             filed = [row[0] for row in db.execute("SELECT filed_at FROM permit_records")]
             raw = db.execute("SELECT external_record_id, received_at, source_updated_at FROM raw_source_records").fetchall()
             recorded = [row[0] for row in db.execute("SELECT recorded_at FROM temporal_observations")]
@@ -88,7 +105,10 @@ def audit_corpus(preflight, directory):
             "temporal_recorded_latest": max(recorded_times).isoformat() if recorded_times else None,
             "historical_known_then_observations": known_then,
             "database_sha256": _file_hash(database), "receipt_sha256": _file_hash(path),
+            "verification": verify_shard(database, receipt, month),
         }
+        if _file_hash(path) != receipt_before_hash or summary["receipt_sha256"] != receipt_before_hash:
+            raise ValueError("Receipt changed during audit")
         result["months"].append(summary)
         result["total_records"] += len(filed)
         result["historical_known_then_observations"] += known_then
@@ -100,6 +120,14 @@ def audit_corpus(preflight, directory):
         result["missing_months"] or result["duplicate_stable_ids"]
         or any(not m["raw_count_matches"] or m["filed_missing"] or m["filed_outside_month"]
                or m["future_source_updated"] or m["capture_time_violations"] for m in result["months"]))
+    result["verification"] = {
+        "status": "PASS" if result["audit_passed"] and all(
+            month["verification"]["status"] == "PASS" for month in result["months"]
+        ) else "HOLD",
+        "source_authenticity_verified": False,
+        "source_completeness_verified": False,
+    }
+    result["acceptance_passed"] = result["audit_passed"] and result["verification"]["status"] == "PASS"
     result["evidence_sha256"] = _digest(result)
     return result
 
@@ -116,7 +144,7 @@ def main():
         with args.output.open("x") as output:
             output.write(rendered)
     print(rendered, end="")
-    if not result["audit_passed"]:
+    if not result["acceptance_passed"]:
         raise SystemExit(2)
 
 

@@ -30,13 +30,20 @@ def _rows(db, table):
 
 
 def build_snapshot(preflight, directory, database):
+    candidate = Path(directory).absolute()
+    if any(part.is_symlink() for part in (candidate, *candidate.parents)):
+        raise ValueError("Symlink shard directory refused")
     directory, database = Path(directory).resolve(), Path(database).absolute()
+    if any(part.is_symlink() for part in database.parents):
+        raise ValueError("Symlink snapshot directory refused")
     sidecar = database.with_suffix(".snapshot.json")
     if any(p.exists() or p.is_symlink() for p in (database, sidecar)):
         raise FileExistsError("Snapshot database and sidecar must both be new")
     audit = audit_corpus(preflight, directory)
     if not audit["audit_passed"]:
         raise ValueError("All pinned months must pass local shard audit")
+    if not audit["acceptance_passed"]:
+        raise ValueError("Every shard requires PASS row-level verification before snapshot creation")
     org_id = str(uuid5(NAMESPACE_URL, "buildsignals:local:columbus-corpus-snapshot-v0"))
     source_id = str(uuid5(NAMESPACE_URL, "buildsignals:local:" + preflight["source_key"]))
     combined = {table: [] for table in TABLES}

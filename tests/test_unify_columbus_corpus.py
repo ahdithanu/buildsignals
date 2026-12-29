@@ -92,3 +92,117 @@ def test_duplicate_completed_month_refused(shards, tmp_path):
     with pytest.raises(ValueError, match="Duplicate"):
         build_snapshot(preflight, directory, tmp_path / "bad.db")
     assert not (tmp_path / "bad.db").exists()
+
+
+def _mutate_shard(directory, statement, parameters=()):
+    database = directory / "2024-01.db"
+    with sqlite3.connect(database) as connection:
+        connection.execute(statement, parameters)
+    receipt_path = database.with_suffix(".qualification.json")
+    receipt = json.loads(receipt_path.read_text())
+    # Rehashing a declaration cannot manufacture row-level evidence.
+    from scripts.columbus_corpus_capture import _file_hash
+    receipt["database_sha256"] = _file_hash(database)
+    receipt_path.write_text(json.dumps(receipt))
+
+
+def test_full_ingestion_rows_are_verified(shards):
+    from scripts.audit_columbus_corpus import audit_corpus
+    preflight, directory = shards
+    result = audit_corpus(preflight, directory)
+    assert result["verification"]["status"] == "PASS"
+    assert all(month["verification"]["verified_rows"] == 1 for month in result["months"])
+    assert "PRIVATE TEST ADDRESS" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("statement,parameters", [
+    ("UPDATE permit_records SET address=?", ("SYNTHETIC ALTERED",)),
+    ("UPDATE raw_source_records SET content_hash=?", ("0" * 64,)),
+    ("UPDATE raw_source_records SET source_id=?", ("foreign-source",)),
+    ("UPDATE permit_records SET latest_raw_record_id=?", ("missing-raw",)),
+    ("UPDATE source_field_mappings SET canonical_field='description' WHERE canonical_field='address'", ()),
+    ("UPDATE ingestion_runs SET checkpoint=?", ('{"offset":1}',)),
+    ("UPDATE permit_records SET is_active=0", ()),
+    ("UPDATE permit_records SET first_seen_at=?", ("2000-01-01T00:00:00",)),
+])
+def test_row_lineage_and_values_hold_without_output(shards, tmp_path, statement, parameters):
+    from scripts.audit_columbus_corpus import audit_corpus
+    preflight, directory = shards
+    _mutate_shard(directory, statement, parameters)
+    result = audit_corpus(preflight, directory)
+    assert result["verification"]["status"] == "HOLD"
+    output = tmp_path / "refused.db"
+    with pytest.raises(ValueError, match="row-level verification"):
+        build_snapshot(preflight, directory, output)
+    assert not output.exists()
+    assert not output.with_suffix(".snapshot.json").exists()
+
+
+def test_full_schema_legacy_hashless_receipt_is_not_row_qualified(shards, tmp_path):
+    from scripts.audit_columbus_corpus import audit_corpus
+    preflight, directory = shards
+    path = directory / "2024-01.qualification.json"
+    receipt = json.loads(path.read_text())
+    receipt.pop("database_sha256")
+    path.write_text(json.dumps(receipt))
+    result = audit_corpus(preflight, directory)
+    assert result["audit_passed"] is True
+    assert result["verification"]["status"] == "HOLD"
+    assert "DATABASE_HASH_UNPINNED_OR_MISMATCH" in result["months"][0]["verification"]["reason_codes"]
+    with pytest.raises(ValueError, match="row-level verification"):
+        build_snapshot(preflight, directory, tmp_path / "unpinned.db")
+    assert not (tmp_path / "unpinned.db").exists()
+
+
+def test_adapter_refuses_regex_before_normalizer(shards, monkeypatch):
+    from app.services.ingestion.shard_verification import verify_shard
+    from scripts.columbus_corpus_capture import _file_hash
+    preflight, directory = shards
+    database = directory / "2024-01.db"
+    receipt = json.loads(database.with_suffix(".qualification.json").read_text())
+    rule = next(rule for rule in receipt["scope"]["field_mappings"] if rule["canonical_field"] == "address")
+    rule["transform"] = "regex_extract"
+    rule["transform_options"] = {"pattern": "(a+)+$"}
+    with sqlite3.connect(database) as connection:
+        connection.execute("UPDATE source_field_mappings SET transform=?,transform_options=? WHERE canonical_field='address'",
+                           (rule["transform"], json.dumps(rule["transform_options"])))
+    receipt["database_sha256"] = _file_hash(database)
+    month = {**preflight["months"][0], "scope": receipt["scope"]}
+    def forbidden(*args, **kwargs):
+        raise RuntimeError("normalizer must not execute")
+    monkeypatch.setattr("app.services.ingestion.shard_verification.prepare_mapped_record", forbidden)
+    result = verify_shard(database, receipt, month)
+    assert result["status"] == "HOLD"
+    assert "UNSUPPORTED_TRANSFORM" in result["reason_codes"]
+    assert result["verified_rows"] == 0
+
+
+def test_sqlite_decimal_format_replays_without_accepting_rounding(tmp_path, monkeypatch):
+    from app.schemas.ingestion import FieldMappingCreate
+    from app.services.ingestion.historical_intake import historical_entry, run_local_intake
+    from app.services.ingestion.shard_verification import verify_shard
+    from scripts.columbus_corpus_capture import _file_hash
+    entry = historical_entry(KEY, date(2024, 1, 1), date(2024, 2, 1))
+    entry.field_mappings.append(FieldMappingCreate(source_field="OBJECTID", canonical_field="valuation"))
+    monkeypatch.setattr("app.services.ingestion.historical_intake.provider_count", lambda *_: 1)
+    def fetch(*_args, **_kwargs):
+        return FetchEnvelope(source="arcgis_featureserver", records=({
+            "OBJECTID": "1000.00", "B1_ALT_ID": "SYNTHETIC-DECIMAL", "SITE_ADDRESS": "SYNTHETIC",
+            "B1_FILE_DD": 1704067200000, "B1_PER_TYPE": "Site Compliance Plan",
+            "B1_APPL_STATUS": "Submitted",
+        },), has_more=False, checkpoint=None)
+    monkeypatch.setattr("app.services.ingestion.connectors.arcgis.ArcGISFeatureServerConnector.fetch", fetch)
+    database = tmp_path / "decimal.db"
+    receipt = run_local_intake(database, entry)
+    month = {"scope": receipt["scope"]}
+    result = verify_shard(database, receipt, month)
+    assert result["status"] == "PASS"
+    assert result["verified_rows"] == 1
+    assert verify_shard(database, receipt, month) == result
+    with sqlite3.connect(database) as connection:
+        assert connection.execute("SELECT valuation FROM permit_records").fetchone()[0] == 1000
+        connection.execute("UPDATE permit_records SET valuation=1000.01")
+    receipt["database_sha256"] = _file_hash(database)
+    rounded = verify_shard(database, receipt, month)
+    assert rounded["status"] == "HOLD"
+    assert "CANONICAL_VALUES_MISMATCH" in rounded["reason_codes"]

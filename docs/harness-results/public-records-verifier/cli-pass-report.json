@@ -1,0 +1,98 @@
+{
+  "accepted_records": [
+    {
+      "external_record_id": "SYNTHETIC-0-0",
+      "source_content_sha256": "e66517bc6759de69a8ea5f0d7daa3a1b93510d065133e2f4855300247d119fee",
+      "source_locator": "row:1",
+      "values": {
+        "address": "0 Synthetic Example Street",
+        "source_record_id": "SYNTHETIC-0-0"
+      }
+    },
+    {
+      "external_record_id": "SYNTHETIC-0-1",
+      "source_content_sha256": "bfd7352aa6403e9c7e74f3e24eee9d377481b95d66cba92a411668ed5e26b3e4",
+      "source_locator": "row:2",
+      "values": {
+        "address": "1 Synthetic Example Street",
+        "source_record_id": "SYNTHETIC-0-1"
+      }
+    },
+    {
+      "external_record_id": "SYNTHETIC-0-2",
+      "source_content_sha256": "65a283b44d676a18672bffdbb554dbd709699835ba9e0d1f2928b2c470531f14",
+      "source_locator": "row:3",
+      "values": {
+        "address": "2 Synthetic Example Street",
+        "source_record_id": "SYNTHETIC-0-2"
+      }
+    }
+  ],
+  "counts": {
+    "accepted": 3,
+    "candidate": 0,
+    "duplicate": 0,
+    "filtered": 0,
+    "observed": 3,
+    "rejected": 0
+  },
+  "input_file_sha256": "38f05b7046ea44bf915d0f46ea0b42a3272aeb8cb9135f2a7f73330fd3c9bb85",
+  "manifest_sha256": "08dadd83f111dfcbc297f2d57323c665ae094ab4d6965562fdfd18e28b09279b",
+  "normalization_config_sha256": "27e1c364b586e0748197996a7949024cf4f9681a737753a03f47371ec00fd3a0",
+  "output_rows": [
+    {
+      "index": 0,
+      "reason_codes": [],
+      "source_locator": "row:1"
+    },
+    {
+      "index": 1,
+      "reason_codes": [],
+      "source_locator": "row:2"
+    },
+    {
+      "index": 2,
+      "reason_codes": [],
+      "source_locator": "row:3"
+    }
+  ],
+  "passed": true,
+  "reasons": [],
+  "rows": [
+    {
+      "canonical_locator": null,
+      "content_sha256": "e66517bc6759de69a8ea5f0d7daa3a1b93510d065133e2f4855300247d119fee",
+      "external_record_id": "SYNTHETIC-0-0",
+      "fate": "accepted",
+      "index": 0,
+      "locator": "row:1",
+      "reason_codes": [],
+      "source_url": "https://example.gov/public-records"
+    },
+    {
+      "canonical_locator": null,
+      "content_sha256": "bfd7352aa6403e9c7e74f3e24eee9d377481b95d66cba92a411668ed5e26b3e4",
+      "external_record_id": "SYNTHETIC-0-1",
+      "fate": "accepted",
+      "index": 1,
+      "locator": "row:2",
+      "reason_codes": [],
+      "source_url": "https://example.gov/public-records"
+    },
+    {
+      "canonical_locator": null,
+      "content_sha256": "65a283b44d676a18672bffdbb554dbd709699835ba9e0d1f2928b2c470531f14",
+      "external_record_id": "SYNTHETIC-0-2",
+      "fate": "accepted",
+      "index": 2,
+      "locator": "row:3",
+      "reason_codes": [],
+      "source_url": "https://example.gov/public-records"
+    }
+  ],
+  "schema_version": 1,
+  "source_authenticity_verified": false,
+  "source_completeness_verified": false,
+  "status": "PASS",
+  "verifier_version": "public-records-batch-v1"
+}
