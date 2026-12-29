@@ -1,0 +1,47 @@
+{
+  "documentation_sha256": {
+    "README.md": "7c787d053c39078ccb3533b69a74877103733625d6b74bf721ad5386828951ed",
+    "docs/harness-results.md": "40f1980f8768dac353890975131dfdfba64a0974cd0108da767731a69c6fd1c2"
+  },
+  "files_sha256": {
+    "docs/harness-results/public-records-verifier/benchmark.json": "2cdaee332abd5f90e094da58296e6eb37edf9d02a5da673f867a8718da45d2fd",
+    "docs/harness-results/public-records-verifier/benchmark.log.gz": "d00c5d9327a98b62bb092d42900e206ad8b20c1d867bdf66c2cc6605b0c50dd1",
+    "docs/harness-results/public-records-verifier/cli-hold-report.json": "8dcad2dec396fdcee87a8264ff59028fef7d347743321391c67884790086dc40",
+    "docs/harness-results/public-records-verifier/cli-hold.log.gz": "c4bc223fd97a0c3c367c6c6f2b979efe159b8a30acd1499b90bf7b8481bde1c3",
+    "docs/harness-results/public-records-verifier/cli-input.json": "38f05b7046ea44bf915d0f46ea0b42a3272aeb8cb9135f2a7f73330fd3c9bb85",
+    "docs/harness-results/public-records-verifier/cli-pass-report.json": "846fd59a0226e23796758ea7ad5cf7b4523112766b729239d29debd0b5e2466a",
+    "docs/harness-results/public-records-verifier/cli-pass.log.gz": "a54ba1536400cd45b18ae8a68275d3c677f214e75dff3460d9a48b9c36246c14",
+    "docs/harness-results/public-records-verifier/cli-unreconciled-input.json": "058b7d7bf3408e81fcc81557de82dbb08a92821b5756b5e5cf63086b801a9c3f",
+    "docs/harness-results/public-records-verifier/environment-initial-pytest.log.gz": "00047edc9f7b4e2e580f4d5890d82ecb989855ed4a5988d55d47bc4567e86e7d",
+    "docs/harness-results/public-records-verifier/environment-isolated-pytest.log.gz": "00047edc9f7b4e2e580f4d5890d82ecb989855ed4a5988d55d47bc4567e86e7d",
+    "docs/harness-results/public-records-verifier/initial-benchmark.json": "01dfada81e9fc6740567d51e153349478c720f5d7143fdbd7309bf1bb100b5d7",
+    "docs/harness-results/public-records-verifier/initial-benchmark.log.gz": "f64e8f5d30f7952a60ad1d10daeafcf5ffd4ba275c725ce629abe528c8d8041f",
+    "docs/harness-results/public-records-verifier/lint.log.gz": "f3af4d142827f5aad2eb0c72d556d325488a57fb6219aac10afeb51085667d53",
+    "docs/harness-results/public-records-verifier/pre-final-benchmark.json": "5d59b15519d57ceeadee7919f8b5ee2dada4d66997e7719c4ff3fd5289b0fa86",
+    "docs/harness-results/public-records-verifier/pre-final-benchmark.log.gz": "7d5d4975fe729a06b843720fc28eb47c79a644e9d27b175dbc826a4e66cb1f9a",
+    "docs/harness-results/public-records-verifier/pre-final-tests-normal.log.gz": "056b13859590ec00360b7c320248f6e5318c9da6c7d65cc14501f9f83234f9dd",
+    "docs/harness-results/public-records-verifier/pre-final-tests-optimized.log.gz": "7676cc57a6bfe4b474be735bf84b1ed6ba795bb44c7fc044002f3a7cf9b026ce",
+    "docs/harness-results/public-records-verifier/qualification-summary.json": "f9fcfa3364171d67d64b66efcb67fcbc93218b95843e7530b721114c0ab0b607",
+    "docs/harness-results/public-records-verifier/raw-log-manifest.json": "df6d7d690d672bbbb33a7d4765fe7a3e5f6dd268d15d15b6430c2388608ade07",
+    "docs/harness-results/public-records-verifier/tests-initial-normal.log.gz": "68d7f071fcac1333baea79b1e285777bb390bea137c8a940957da58fa3055c6e",
+    "docs/harness-results/public-records-verifier/tests-normal.log.gz": "779c21a789bfc22ae1a6668072c945151ae08a6bed134e5bdc0c0184d7ddac2f",
+    "docs/harness-results/public-records-verifier/tests-optimized.log.gz": "2ed823841be4e2c85ee08fa559445ebd9a1df93c535a0549490397e7f59b84c9"
+  },
+  "schema_version": 1,
+  "source_files_sha256": {
+    "app/schemas/ingestion_verification.py": "08ccbe04af574aa09985ca477524c735071168e3e0d510efcb93da27d9d9000c",
+    "app/services/ingestion/batch_verification.py": "f96e1313668d570b7ff88c7f268ada4f4c2bda407ecd4e547c948a10baeecc1f",
+    "app/services/ingestion/historical_intake.py": "0bd1dc84928e01c0d7bc2de7b65af9702111a6360b9124cc433e321b3ccab4c8",
+    "app/services/ingestion/normalization.py": "e2aa717e95cc30a1391900e3ca16878389fb7f849bb0eb212a45b19bce4d7055",
+    "app/services/ingestion/shard_verification.py": "022d75bc2663db79b274da4cc2494114e5ab2dec2857fe61527cecab77790bbc",
+    "scripts/audit_columbus_corpus.py": "8f4e5b0753df8036a489550c7134b4dbadcfeed4ba517cc7c40d138a03964b35",
+    "scripts/benchmark_public_records_verifier.py": "a6cfc92a492e82ce982099a5b6434a40c991b50d7e8be84a8e25efb4a0ca159f",
+    "scripts/unify_columbus_corpus.py": "8df2d66a8141c1a6674fa6f9a272dcfdf5190061940b1c6a874fca551dd021cb",
+    "scripts/verify_public_records_batch.py": "1a06ba145ba6014382fe608e35b945fba1a13e33f016ade53238842be1ca225a",
+    "tests/test_audit_columbus_corpus.py": "b1f4466745dfe67651a79c11844e39cee4259d40905d8247a23b702ffb3238b2",
+    "tests/test_public_records_batch_verification.py": "c4f073b776b5215ae9e2b7275d21d25b595c47f8c25a90422b510b36ec0acc28",
+    "tests/test_public_records_verifier_cli.py": "dad1d70ca391cd2df0d5d99de8145d20cdfdfe678700bc873584ef7cd53b78d8",
+    "tests/test_public_records_verifier_independent.py": "d52027199f1e8e7ff6d62e10ea03e75143b4b1a759f913b330681606352e5584",
+    "tests/test_unify_columbus_corpus.py": "386898d2dc54d595160943b8f3d05fce5c502eeb2f00474337b7474943f61601"
+  }
+}

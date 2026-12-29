@@ -1,0 +1,72 @@
+{
+  "accepted_records": [],
+  "counts": {
+    "accepted": 0,
+    "candidate": 3,
+    "duplicate": 0,
+    "filtered": 0,
+    "observed": 3,
+    "rejected": 0
+  },
+  "input_file_sha256": "058b7d7bf3408e81fcc81557de82dbb08a92821b5756b5e5cf63086b801a9c3f",
+  "manifest_sha256": "6e610080fd19c7a7350bb73346dcee80ac2f0185fa6f4be33fea5aa020dec82f",
+  "normalization_config_sha256": "27e1c364b586e0748197996a7949024cf4f9681a737753a03f47371ec00fd3a0",
+  "output_rows": [
+    {
+      "index": 0,
+      "reason_codes": [],
+      "source_locator": "row:1"
+    },
+    {
+      "index": 1,
+      "reason_codes": [],
+      "source_locator": "row:2"
+    },
+    {
+      "index": 2,
+      "reason_codes": [],
+      "source_locator": "row:3"
+    }
+  ],
+  "passed": false,
+  "reasons": [
+    "SOURCE_COUNT_CHANGED"
+  ],
+  "rows": [
+    {
+      "canonical_locator": null,
+      "content_sha256": "e66517bc6759de69a8ea5f0d7daa3a1b93510d065133e2f4855300247d119fee",
+      "external_record_id": "SYNTHETIC-0-0",
+      "fate": "candidate",
+      "index": 0,
+      "locator": "row:1",
+      "reason_codes": [],
+      "source_url": "https://example.gov/public-records"
+    },
+    {
+      "canonical_locator": null,
+      "content_sha256": "bfd7352aa6403e9c7e74f3e24eee9d377481b95d66cba92a411668ed5e26b3e4",
+      "external_record_id": "SYNTHETIC-0-1",
+      "fate": "candidate",
+      "index": 1,
+      "locator": "row:2",
+      "reason_codes": [],
+      "source_url": "https://example.gov/public-records"
+    },
+    {
+      "canonical_locator": null,
+      "content_sha256": "65a283b44d676a18672bffdbb554dbd709699835ba9e0d1f2928b2c470531f14",
+      "external_record_id": "SYNTHETIC-0-2",
+      "fate": "candidate",
+      "index": 2,
+      "locator": "row:3",
+      "reason_codes": [],
+      "source_url": "https://example.gov/public-records"
+    }
+  ],
+  "schema_version": 1,
+  "source_authenticity_verified": false,
+  "source_completeness_verified": false,
+  "status": "HOLD",
+  "verifier_version": "public-records-batch-v1"
+}

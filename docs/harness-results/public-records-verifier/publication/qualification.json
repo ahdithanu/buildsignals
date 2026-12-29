@@ -1,0 +1,65 @@
+{
+  "base_main": "9141a0137f3262b1610a1967b5de2269a150ed98",
+  "branch": "feat/public-records-verifier",
+  "changed_since_historical_qualification": [
+    "app/services/ingestion/historical_intake.py"
+  ],
+  "deployment": false,
+  "exact_feature_branch_automatic_deployment_enabled": false,
+  "focused_coverage_percent": 93,
+  "focused_coverage_tests": 154,
+  "focused_tests_overlap_targeted_suite": true,
+  "historical_qualification_retained": true,
+  "historical_receipts_directly_bind_current_source": false,
+  "input_feature_commit": "01b7874db8a2de029cdfbeed2b3ee11784de2b3d",
+  "linux_python311_hosted_tests": "PENDING",
+  "logs": {
+    "coverage.log.gz": {
+      "raw_sha256": "f5b184b975e492909a8dc8bee296f5c4187dfedf60327cf07e3868a4169cc8ac",
+      "sha256": "9525588a3646c32d0c1ee23a1a0d3a4acb7a8dd63607a1be18a5f62bd5bef472"
+    },
+    "ruff.log.gz": {
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "sha256": "f3af4d142827f5aad2eb0c72d556d325488a57fb6219aac10afeb51085667d53"
+    },
+    "tests-normal.log.gz": {
+      "raw_sha256": "0d0c1c524683c108d72f978128a9eff35e234e7668f8e7d22d522b1d9a320c44",
+      "sha256": "7ab43abe5504618da7a3dce0280cd77d487e3a7cb88cc999e61d53a80d7ae788"
+    },
+    "tests-optimized.log.gz": {
+      "raw_sha256": "f8f0c28df1192f97b1eedd0158fb2621cec26785aae25845e1caaefcf3fb5121",
+      "sha256": "ea42d35db75ea5b048b429089c91dd1253084da4cfbd3bc7ededf4df17240c42"
+    }
+  },
+  "merge": false,
+  "normal_tests": 434,
+  "observed_at": "2026-12-29T19:26:57.390074+00:00",
+  "optimized_tests": 434,
+  "production_calls": 0,
+  "production_readiness_qualified": false,
+  "schema_version": 1,
+  "scope": "STANDALONE_PUBLICATION_LOCAL_REQUALIFICATION",
+  "skips": 0,
+  "source_authenticity_verified": false,
+  "source_capture": false,
+  "source_completeness_verified": false,
+  "source_files_sha256": {
+    "app/schemas/ingestion_verification.py": "08ccbe04af574aa09985ca477524c735071168e3e0d510efcb93da27d9d9000c",
+    "app/services/ingestion/batch_verification.py": "f96e1313668d570b7ff88c7f268ada4f4c2bda407ecd4e547c948a10baeecc1f",
+    "app/services/ingestion/historical_intake.py": "bf1331c3db95fab80b10a011668af3d59555f47d273b7ebe8db9e6d3cc530962",
+    "app/services/ingestion/normalization.py": "e2aa717e95cc30a1391900e3ca16878389fb7f849bb0eb212a45b19bce4d7055",
+    "app/services/ingestion/shard_verification.py": "022d75bc2663db79b274da4cc2494114e5ab2dec2857fe61527cecab77790bbc",
+    "scripts/audit_columbus_corpus.py": "8f4e5b0753df8036a489550c7134b4dbadcfeed4ba517cc7c40d138a03964b35",
+    "scripts/benchmark_public_records_verifier.py": "a6cfc92a492e82ce982099a5b6434a40c991b50d7e8be84a8e25efb4a0ca159f",
+    "scripts/unify_columbus_corpus.py": "8df2d66a8141c1a6674fa6f9a272dcfdf5190061940b1c6a874fca551dd021cb",
+    "scripts/verify_public_records_batch.py": "1a06ba145ba6014382fe608e35b945fba1a13e33f016ade53238842be1ca225a",
+    "tests/test_audit_columbus_corpus.py": "b1f4466745dfe67651a79c11844e39cee4259d40905d8247a23b702ffb3238b2",
+    "tests/test_public_records_batch_verification.py": "c4f073b776b5215ae9e2b7275d21d25b595c47f8c25a90422b510b36ec0acc28",
+    "tests/test_public_records_verifier_cli.py": "dad1d70ca391cd2df0d5d99de8145d20cdfdfe678700bc873584ef7cd53b78d8",
+    "tests/test_public_records_verifier_independent.py": "d52027199f1e8e7ff6d62e10ea03e75143b4b1a759f913b330681606352e5584",
+    "tests/test_unify_columbus_corpus.py": "386898d2dc54d595160943b8f3d05fce5c502eeb2f00474337b7474943f61601"
+  },
+  "synthetic_only": true,
+  "upstream_intake_behavior_preserved": true,
+  "vercel_configuration_sha256": "9807c99ab166a027165d41a4f0252e1a6bf8b10a23f41afd1ec68672eeca264a"
+}

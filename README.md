@@ -279,3 +279,17 @@ verification and explicit paid-execution gates.
 ## License
 
 See [LICENSE](LICENSE).
+
+## Local public records verifier results
+
+A synthetic local run passed 434 targeted tests in normal Python and the same 434
+in optimized Python, with zero skips. On the same 2,000-record fixture, one and
+five verifier processes produced identical reports: 1,398 accepted records, two
+rejected source rows, two duplicate occurrences and 598 held candidates. No
+production or live municipal data was accessed; monetary cost was not measured.
+See [measured results, raw logs and limits](docs/harness-results.md).
+
+The standalone candidate was rechecked against public `main`: the same 434 tests
+passed in both Python modes, and an overlapping 154-test run measured 93% coverage
+across the three new verifier modules. See the results document's publication
+requalification for fresh source hashes and preserved historical receipts.

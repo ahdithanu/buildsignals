@@ -309,10 +309,15 @@ def run_local_intake(database: Path, entry, *, max_pages: int = 4):
             after = None
             count_error = type(exc).__name__
         scope = entry.model_dump(mode="json")
+        # Bind the completed local artifact for later offline row verification.
+        # No extra source request or source-data mutation is involved.
+        with database.open("rb") as stream:
+            database_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
         return {
             **result, "started_at": started,
             "finished_at": datetime.now(timezone.utc).isoformat(),
-            "database": str(database), "provider_count_before": before,
+            "database": str(database), "database_sha256": database_sha256,
+            "provider_count_before": before,
             "provider_count_after": after,
             "provider_count_error": count_error,
             "count_reconciled": (

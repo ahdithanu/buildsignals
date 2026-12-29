@@ -362,8 +362,13 @@ def normalize_planning_record(
 def prepare_mapped_record(
     record: Mapping[str, Any],
     mappings: Iterable[Any],
+    *,
+    as_of: datetime | None = None,
 ) -> tuple[dict[str, Any], dict[str, str]]:
     """Apply declarative source transforms without adding vendor logic."""
+    reference_time = as_of if as_of is not None else utcnow()
+    if reference_time.tzinfo is None or reference_time.utcoffset() is None:
+        raise ValueError("Mapping reference time must be timezone-aware")
     prepared = dict(record)
     field_mapping: dict[str, str] = {}
     for index, mapping in enumerate(mappings):
@@ -527,7 +532,7 @@ def prepare_mapped_record(
                     if max_future_hours is not None:
                         if isinstance(max_future_hours, bool) or float(max_future_hours) < 0:
                             raise ValueError("unix_milliseconds max_future_hours must be non-negative")
-                        if parsed > utcnow() + timedelta(hours=float(max_future_hours)):
+                        if parsed > reference_time + timedelta(hours=float(max_future_hours)):
                             parsed = None
                     value = parsed
         elif transform in {"date", "datetime"}:
@@ -537,7 +542,7 @@ def prepare_mapped_record(
                 if max_future_hours is not None:
                     if isinstance(max_future_hours, bool) or float(max_future_hours) < 0:
                         raise ValueError("date max_future_hours must be non-negative")
-                    if parsed > utcnow() + timedelta(hours=float(max_future_hours)):
+                    if parsed > reference_time + timedelta(hours=float(max_future_hours)):
                         parsed = None
                 value = parsed
             else:

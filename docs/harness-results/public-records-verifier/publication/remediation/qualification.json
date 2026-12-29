@@ -1,0 +1,82 @@
+{
+  "advisory_ignores_added": false,
+  "alpine_python311_wheel_resolution_exact": 51,
+  "changes": {
+    "SQLAlchemy-runtime": [
+      "2.1.2",
+      "2.1.10"
+    ],
+    "es-toolkit": [
+      "1.45.1",
+      "1.54.0"
+    ],
+    "pypdf": [
+      "6.21.4",
+      "7.2.0"
+    ],
+    "secret_scan": "FULL_REACHABLE_HEAD_INCLUDING_ALL_PARENTS"
+  },
+  "checked_at": "2026-12-29T19:35:40.742702+00:00",
+  "deployment": false,
+  "frontend_build": "PASS",
+  "frontend_lint_errors": 0,
+  "frontend_lint_existing_warnings": 20,
+  "frontend_test_files": 88,
+  "frontend_tests": 666,
+  "frontend_typecheck": "PASS",
+  "host_package_resolution_exact": 52,
+  "hosted_recheck": "PENDING",
+  "initial_failure_classes": [
+    "NPM_PRODUCTION_ADVISORY",
+    "PYTHON_DIRECT_RUNTIME_PIN_CONFLICT",
+    "PYTHON_PDF_ADVISORY_DISCOVERED_DURING_REMEDIATION",
+    "SECRET_SCAN_ALL_REF_SCOPE"
+  ],
+  "initial_published_head": "b0d449895d32f943f9e545bc892093165c8a342d",
+  "known_npm_production_vulnerabilities": 0,
+  "known_python_vulnerabilities": 0,
+  "logs": {
+    "frontend-build.log.gz": {
+      "raw_sha256": "c60309561f7240d54baa562e3b13b47245d56b01717b69e5ebee20835f88166f",
+      "sha256": "8b8bdce9305b81128b436a86d058c8278a8a9197a3bea4907d0a02065d843be4"
+    },
+    "frontend-lint.log.gz": {
+      "raw_sha256": "b111c73b41fa90f8b976c4f3bb3c01c85128ac8c5688bf0471b2ec877c3087b3",
+      "sha256": "633950205d37a4fcfd00f63126dc0f3af1aaddc646021ab7ade19fd9beddec1e"
+    },
+    "frontend-tests.log.gz": {
+      "raw_sha256": "c328bb0b65aef9ee098c94ba7472b49f57e296c45ca3f729da00e869cc6efc5a",
+      "sha256": "d86ef011c2608a22a419c205c1868ec912822b875d5097ab3d878f70bbcaa5f4"
+    },
+    "frontend-typecheck.log.gz": {
+      "raw_sha256": "18613ddbee6bb1383ee22d4a41b90885223169ef27a680cb63aac1cdd738279f",
+      "sha256": "0e4747328641d87fef26ed80f40fdd33625b32ed50b5bb3069e9e37a5ebd5074"
+    },
+    "python-tests-normal.log.gz": {
+      "raw_sha256": "8fcb77ef954d5b6d66c7c965b6604095a7f97e75aa146f74268b81a72f24de87",
+      "sha256": "5e6957acc8c44d1b968dcf10d4d9cb19388147ad14950a7dd338b82e6393616c"
+    },
+    "python-tests-optimized.log.gz": {
+      "raw_sha256": "02695357e4ff9e5d6bd4baa8be954e273a6e273595a9938631e485b7c479d495",
+      "sha256": "b96180cdb71b1e608ffe2147b3858a1f273197232d598010e82a4f6057b9eb36"
+    }
+  },
+  "merge": false,
+  "production_calls": 0,
+  "psycopg2_source_build_unchanged": true,
+  "python_audited_packages": 52,
+  "python_targeted_tests_per_mode": 146,
+  "python_tests_use_actual_updated_pypdf_and_sqlalchemy": true,
+  "release_qualified": false,
+  "schema_version": 1,
+  "scope": "HOSTED_FAILURE_REMEDIATION_LOCAL_TESTS",
+  "secret_allowlists_changed": false,
+  "secret_controls": 6,
+  "source_capture": false,
+  "source_sha256": {
+    ".github/workflows/security-scan.yml": "a200969a360a2942dbb628e3b1a03c1772068a5ad0e6449ee77055bbfd27648b",
+    "package-lock.json": "299033b67427b0ee527dcb319a64082ee640bb81dacbb17b625dd6c9bde49eca",
+    "requirements-runtime-constraints.txt": "e194716552360fba65f7f402d0e6157cee54edc830b98bdcfc9df5dc7d472e33",
+    "requirements.txt": "886ff7afbdae7cc2068f150c9decbc0c460fcc2d9226a544635a1bdbe7b40417"
+  }
+}

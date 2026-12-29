@@ -67,5 +67,10 @@
       "source": "/(.*)",
       "destination": "/"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feat/public-records-verifier": false
+    }
+  }
 }
