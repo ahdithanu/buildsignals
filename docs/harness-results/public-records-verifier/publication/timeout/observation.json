@@ -1,0 +1,23 @@
+{
+  "compressed_log_sha256": "148dbc7cbfad174ccf1d3668694e3e71d1196527bada88fc00ad3eed3f6d6aa1",
+  "conclusion": "CANCELLED",
+  "coverage_acceptance_present": false,
+  "coverage_floor_changed": false,
+  "deployment": false,
+  "head": "0b4c9c77f9c84c97097d427b9739cb2a68c92cb2",
+  "job_id": 162756187580,
+  "last_observed_progress_percent": 99,
+  "merge": false,
+  "other_job_budgets_changed": false,
+  "prior_test_job_timeout_minutes": 25,
+  "production_access": false,
+  "proposed_test_job_timeout_minutes": 35,
+  "qualified": false,
+  "raw_log_sha256": "e5c173e621b589a4296d1c3ebfdf9f13dd0dc65cc57e6bdec6c2644c0aae7081",
+  "run_id": 52597981641,
+  "schema_version": 1,
+  "source_capture": false,
+  "terminal_test_summary_present": false,
+  "test_commands_and_assertions_changed": false,
+  "timeout_annotation": "The job has exceeded the maximum execution time of 25m0s"
+}

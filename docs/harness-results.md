@@ -197,3 +197,14 @@ this does not classify them as harmless or establish credential validity.
 records exact source hashes and limits. [Draft PR #313](https://github.com/ahdithanu/buildsignals/pull/313)
 provides subsequent hosted Linux/PostgreSQL/full-suite acceptance; the local evidence
 does not imply those checks have passed. No production or source capture occurred.
+
+## Backend hosted job budget
+
+The remediation-head backend job was cancelled by GitHub at its25-minute limit
+after the test progress reached99%. It did not produce a terminal test count or
+coverage result, and is **not accepted as a pass**. The other five checks, including
+the AMD64 image, passed on that head. The backend job budget alone is raised to35
+minutes to allow the complete suite and coverage report to finish. Test commands,
+assertions, the85% coverage floor, PostgreSQL guards and all other job budgets
+are unchanged. [Cancelled-run evidence](harness-results/public-records-verifier/publication/timeout/observation.json)
+records the incomplete result; the next hosted run must independently pass.
