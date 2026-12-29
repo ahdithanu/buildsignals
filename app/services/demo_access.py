@@ -39,6 +39,6 @@ def demo_path_allowed(method: str, path: str) -> bool:
         # Audited tenant-scoped, side-effect-free inventory aggregates only.
         "/acquisition-map/coverage", "/acquisition-map/permit-density",
     } or bool(re.fullmatch(
-        r"/(?:ingestion/permits/[a-f0-9-]{36}|graph/entities/[a-f0-9-]{36}(?:/related)?|graph/relationships/[a-f0-9-]{36})",
+        r"/(?:ingestion/permits/[a-f0-9-]{36}(?:/investigation-brief)?|graph/entities/[a-f0-9-]{36}(?:/related)?|graph/relationships/[a-f0-9-]{36})",
         path,
     ))

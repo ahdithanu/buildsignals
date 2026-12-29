@@ -38,13 +38,15 @@ jobs:
           node-version: "22"
           cache: "npm"
 
+      - name: Install PostgreSQL build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpq-dev build-essential
+
       - name: Install Python deps
         run: |
-          # psycopg2 links to the maintained system libpq/OpenSSL.
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libpq-dev
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip==26.3.1 setuptools==84.2.1 wheel==0.48.0
+          pip install -r requirements-runtime-constraints.txt -r requirements.txt
 
       - name: Install Node deps
         run: npm ci --no-audit --no-fund
@@ -208,6 +210,16 @@ jobs:
           e2e/tests/property-buy-box.spec.ts e2e/tests/property-evidence.spec.ts
           e2e/tests/property-review.spec.ts e2e/tests/property-brief.spec.ts
           --retries=0 --trace=on --output=pilot-workflow-test-results
+      - name: Run offline investigation brief E2E
+        # This suite owns fresh synthetic data and loopback servers only.
+        # Separate output preserves evidence from the preceding browser suites.
+        env:
+          OPENROUTER_API_KEY: ""
+          OPENAI_API_KEY: ""
+          ANTHROPIC_API_KEY: ""
+          RESEND_API_KEY: ""
+          REDIS_URL: ""
+        run: npx playwright test -c e2e/investigation.config.ts --output=investigation-brief-results
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
@@ -218,4 +230,5 @@ jobs:
             playwright-report/
             test-results/
             pilot-workflow-test-results/
+            investigation-brief-results/
           retention-days: 14

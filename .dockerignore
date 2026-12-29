@@ -12,8 +12,10 @@ tests/
 run_tests.py
 .claude/
 
-# Keep recursive caches and private local work out of any build context.
+# Keep recursive caches, operational receipts and agent state out of builds.
 **/__pycache__/**
 **/*.pyc
 .worktrees/
 data/qualification/
+.release/
+.codex/
