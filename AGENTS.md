@@ -1,13 +1,900 @@
-December27 PR303 CORRECTED TIME RUN TERMINAL/CONSUMED:
-UUID34b8756f-10f3-4cdf-8c44-4402a4783f63 STOPPED CONFIG_COLLECTION after2attempt/
-2wire/token1/registryGET1/storage0. ActualtokenHTTP200/COMPLETE/validatedTRUE and
-serverDatepolicyBOUND/TOKEN_TIME_VALIDATED/all5TRUE. RegistryresponseHTTPstatus/
-failedcheck UNKNOWN; configprojectionNULL/noidentity/platformattest. GrantCONSUMED/
-NEVERinvokecontroller/consumeragain/noretry/resume/unusedbudgetreuse. Exit1/
-1.506482958s/notimeout/ownedgroupterminated+reaped. Result21e23ca9/watch689b0d7d/
-claimfc044ef1/eventsc34c0985. Offlinepostpacket+nextresponse-diagnosticprep inprogress
-NEWq/config-response-investigation only; no furthercloud/credentials/DB/merge/deploy.
-Alloldexecutedsource/receiptsunchanged. Privateharness/receiptsNEVERpublish.
+STANDING ROADMAP EXECUTION RULE — December28 user direction:
+Continue the highest-priority authorized roadmap work after every checkpoint;
+a completed test, diagnostic, commit or PR is not itself a reason to stop.
+Own local implementation, failure fixes, independent multi-agent review, tests,
+release preparation and harness/roadmap updates through completion. Do not ask
+for another user turn merely to start the next permitted local step. Keep the
+paid-pilot roadmap governing scope; defer disconnected features.
+Consolidate remaining operational evidence into one concrete, bounded approval
+packet per coherent investigation/release decision, rather than per PR, parser
+predicate or tiny diagnostic. Anticipate required safe fields and derived pins
+so privacy-safe evidence can answer the whole decision. Report actual progress,
+remaining blockers and limits; never trade truthful gates for apparent completion.
+All explicit restrictions remain unchanged: no new production/ECR/DB-task calls,
+merge, deployment, publication, source capture, intake, repair, paid service or
+outreach without applicable authority. The18consumed grants remain consumed.
+This autonomy direction does NOT authorize new production scope or reuse grants.
+Stop only on actual task completion, a user pause, execution/usage limits, or a
+specific external action/decision with no credible authorized local continuation.
+Batch necessary approvals after completing all unaffected local work; explain
+which explicit restriction requires the decision. Never invent a permission
+requirement for reversible local work already authorized.
+
+December29 PR303 OBSERVER CUSTODIAN + TYPED BINDINGS — LOCAL FINAL:
+New private producer-db-observer-bindings closes the LOCAL undefined-custodian and
+manual-binding mechanisms. Predecessor fd348576/305 roles is immutable. Forge OS
+custodian/compiler/root integration/independent review complete. Packet
+adfd581ec0ec2ae9ff2a25c1c7b26665ebe8e5f3ac97699edd861891b5f12d36;
+manifest9acb6789/380roles (45local+333external+2bootstrap); summary91008a1d.
+230normal+230optimized groups PASS/zero skips: pure142+SDK/host27+ownedprocess16+
+independent40+ownednativewire5 per mode.194unsafeviews/mode REFUSED. Lane reruns
+overlap, not additive. Full guarded synthetic publication/task -> isolated child
+custodian end-to-end passes, including publication clock+1s/idle>5s/four-call close.
+Controller NEVER reads password pipe: inode-based FD alias checks precede capability
+read; opaque supervisor/held-leader transfer; only child reads password-only JSON
+(8192input/4096decoded), once after durable claim/observation permit. Fixed direct
+role/TLSCA/startup/SQL policy, bounded IPC/close/reap before COMPLETE; parent read-spy0.
+Typed18-role catalog/11proof-reference links/CA+runtime+channel subject/source pins;
+review expiry includes EVERY implicit900s window. Initial AND preDB reserve>=360s.
+Actual activation requires reviewed-existing origins plus exact compiled records;
+caller labels/hashes still NOT empirical proof. Canonical evidence/bindings remainNULL.
+Pin existing separatePython3.12/psycopg2-binary2.9.10/libpq23files; no new packages.
+New cache policy blocks preexisting pyc with fresh nonexistent prefix before imports;
+poisoned timestamp-cache positive control passes. No SDK/driver/credential imports
+or claims in canonical SOURCE default normal/O; all controls compile pinned bytes.
+OWNED127.0.0.1 ephemeral TLS PROTOCOL FIXTURE (notPostgres/realDB) qualifies installed
+native freshautocommit +4fixedSELECT paths/wrongCA. Found nonISODateStyle can emit1
+native fixed SET/connection; FORCE ISO/UTF8 and postcheck. NEW FUTURE14-capability
+scope explicitly adds password materialization AND native session configuration:
+<=4appSELECT attempts PLUS<=4knownnativeDateStyleSETs. Not a general native/network
+frame bound; native/vendor qualification OPEN. Old scopes/grants DO NOT transfer.
+Registry<=83controlledwires/72writes, taskcontrol<=15APIs/one task unchanged. Observer
+WIRE is private dispatch/attempt, NOT proof native SELECT executed. SDK cold-import
+local IPv6 probe still BLOCKED before socket creation, reported separately (1/SDKsuite).
+Unexpected external attempts0. Owned loopback tests ran via narrowly approved local
+sandbox escalation after bind refusal; NO production/ECR/DBtask/realcreds/Docker.
+All18 grants CONSUMED;54receipts+66local+123terminal+44bundle+305oldrunner unchanged.
+No old controller invoked (even dry). Actual publisher/endpoint/directrole/fullACL/
+default-role/search-path/TLSCA/password-custody/network/log/observer access and fresh
+head/image/advisory evidence remainUNQUALIFIED. Canonical auth/binding/review/evidence/
+identity/claims/results/password channel ABSENT; all approvalsFALSE/newgrantNULL/
+launchNULL/executableFALSE/releaseFALSE. Need one NEW coherent operational approval,
+not per-helper grants. No push/publication/CIrestart/merge/deploy/capture/intake/repair/
+paid/outreach. App/underwriting/schema/deps/images unchanged. Servingruntime/rollback/
+recovery/native/customer/source-rights/commercial gates OPEN. Read isolated private
+ docs/pr303-observer-custodian-bindings-review.md +NEWqualification-summary.json.
+Root/private source/harness/packets/receipts NEVER publish. Continue authorized local
+roadmap work; distinguish local mechanism closure from actual production acceptance.
+END PR303 OBSERVER CUSTODIAN + TYPED BINDINGS LOCAL FINAL
+
+December29 PR303 GUARDED PRODUCER PUBLICATION + DB PREFLIGHT RUNNER — LOCAL FINAL:
+The new private producer-publication-db-runner closes the prior missing-runner LOCAL
+source/mechanism gate only. Forge OS publication/SDK, DB phase, root guard/host and
+independent review loop complete. Packet fd348576658fb55ec4248c62df1d7ef8f800d826204e14960807212e88319aa5;
+manifest ce1eb2d0/305 roles; qualification82fe0f20. 141 normal +141 optimized groups
+PASS, zero skips: pure81 + SDK/whole-host27 + owned-process8 + independent25/mode.
+171 unsafe activation/packet views refused/mode; lane runs overlap, not additive.
+Source-only canonical default normal/-O independently audited:0SDK/credential/network/
+claim attempts. SDK tests use actual pinned SDK + fake HTTP; each cold import has ONE
+pinned urllib3 local IPv6 probe BLOCKED BEFORE socket creation, separately recorded;
+unexpected attempts0. No actual socket/probe/DB connection was allowed. sqlite3 IMPORT
+is SDK-dependency-only; sqlite3.connect remains denied. Do not claim zero ALL attempts.
+Exact21blob/config4a38/transportc01f graph unchanged. Publication<=83 controlled wires
+(72 writes+11reads); DBcontrol<=15 API calls/one task; independent observer<=4 SELECT
+attempts. Managed pull/secret/KMS/log/provider usage is separate, not exact wire-bound.
+Exclusive fsynced single-use claim before lazy SDK/credentials; source/body pins before
+compile and every wire, exact transient one-use permits, private fixed ledger/results.
+Grant-derived UUID nonce couples idempotency/logs/DB appname. Receipt-derived image
+fields ONLY may change sealed DB bindings. Reserve>=360s before DB registration.
+Owned task/image/definition/log checks, one owned stop, terminal-before-session-zero,
+strict result parsing and exact durable current-grant receipt reconciliation qualified.
+Private bounded capability payload+EOF, held-alive group leader/private exit pipe,
+kill-before-reap/flood/timeout tested on owned fake processes. Local kill NEVER proves
+remote task/DB cleanup; uncertainty remains HOLD and expiry is never extended.
+Actual publisher/fullACL/default-role/search-path/TLSCA/secret/network/execution/log/
+DB endpoint and independent observer custodian access remain UNQUALIFIED. Fixed observer
+mechanism tested fake-only; no canonical custodian or DB credential provider exists.
+Fresh exact-head/image/advisory evidence and NEW coherent write/read approval required
+before operational use. Canonical auth/binding/review/identity/claims/results ABSENT;
+all approvals FALSE/newgrant NULL/launch NULL/executable FALSE/release FALSE.
+All18 consumed grants,54 receipts,66 local acceptance roles,123 terminal roles and
+prior44-role bundle unchanged. NEVER invoke a consumed controller, even dry. No prod/
+ECR/DBtask/Docker/realcreds/push/publication/CIrestart/merge/deploy/capture/intake/repair/
+paid/outreach. App/underwriting/schema/deps unchanged. No fresh runtime/registry/server
+interop/rollback/customer/native/vendor/source-rights/commercial release acceptance.
+Read isolated docs/pr303-producer-publication-db-runner-review.md + NEW runner
+qualification-summary.json. Root/private harness, sources, packets and receipts NEVER
+publish. Continue authorized local roadmap work; no per-helper approval. Prior packet's
+unimplemented-runner statement is historical; its lack of operational authority stays.
+END PR303 GUARDED PRODUCER PUBLICATION + DB PREFLIGHT RUNNER LOCAL FINAL
+
+December29 PR303 PRODUCER PUBLICATION + DB PREFLIGHT BUNDLE — LOCAL FINAL:
+One private NONEXEC decision packet is prepared at
+.worktrees/pr303-production-preflight-local/data/qualification/pr303-preflight/
+producer-publication-db-preflight/contract/approval-packet.json.
+Packet eb7b2672a6e7c5986ce8fa87a48f0ad73cfd9001b11f6cc41378d34623d53ed5;
+source manifest2204d022/44roles; qualification summary58d4a858. Forge OS disjoint
+publication/DB/root composition plus independent review complete. 83root+16independent
+normal and optimized PASS per mode (99/mode, zero skips; lane runs overlap).
+121unsafe packet variants/mode refused. Source pins checked BEFORE bundle code loads.
+Exact prepared gzip transport c01f1d48/config4a38:21blobs/20unchanged diffIDs/
+50,902,277blob bytes; deterministic same-toolchain regeneration verified. Publication
+proposal83controlled wires ceiling=72writes+11reads, no tags/workflow/deletes/retry.
+Server push age + fresh lifecycle retention and exact source linkage gate DB handoff.
+Small final/config-part service acceptance remains unqualified; no fallback/padding.
+Dedicated registration/one-task launch/owned stop/log reads/managed secret-KMS-log
+activity are separate WRITE capabilities from catalog read-only SQL. Managed provider
+wires/costs are not the controller cap; future reviewed budget acknowledgement needed.
+Current HOLD: no guarded executor; actual publisher/DB target/direct-role/fullACL/TLSCA/
+secret-version/network/execution-policy/log sink/independent session observer unknown.
+Frozen producer checks20261225_0004/eight-table contracts, NOT neutral schema inventory;
+drift may yield fixed refusal, never infer current revision or migrate. Task exit is
+not session reconciliation. Fully populated synthetic inputs remain proposal-only,
+operational HOLD; canonical selectors/new grant/launch NULL, approvals/executable/
+release FALSE. All18grants consumed;54receipts+66local+123terminal roles unchanged.
+No production/ECR/DBtask/Docker/credential/push/publication/CIrestart/merge/deploy/
+capture/intake/repair/paid/outreach. App/underwriting/schema/dependencies unchanged.
+No fresh remote head/advisory scan/runtime/production DB evidence this turn. Native/
+recovery/customer/source-rights/commercial/release gates remain OPEN. Read isolated
+private docs/pr303-producer-publication-db-preflight-review.md and new qualification
+summary. Root/private harness, packet, source and receipts NEVER publish. One future
+concrete approval covers the coherent write/read graph only after local prerequisites;
+no per-helper approval or reuse of historical authority. Continue authorized local
+roadmap work, preserving explicit restrictions and unknown operational bindings.
+END PR303 PRODUCER PUBLICATION + DB PREFLIGHT BUNDLE LOCAL FINAL
+
+December29 PR303 LOCAL PRODUCER/RECOVERY ACCEPTANCE FINAL:
+AuthorizedLOCALcontinuation closedmaterialremainingpreparationgates after18thgrant
+CONSUMED/14readv3; nofurtherproduction/ECR/cloudDBtasks/merge/deploy/push/CIrestart.
+LOCALDockerDesktopstartedforofflinebuild; exactretainedb15base/no pulls/networknone/
+COPYonly/noinstalls. DedicatedAMD64appuser imageCONFIG4a380000/LOCALOCIc8409717/archive
+7e157604(156814848B) qualified; NOTregistryreference/publisher/runningprodproof. Default
+-I-B --check-package0DB/0creds/ROcapdropNNP; missingenv/worker/unknownfixedrefusalsPASS.
+Source27owner+15independentgroups/mode; archive27owner+6independent/modePASS. ActualOCI
+all42blobshashed(20unusedexportsneverused),20diffs/base18EXACT+2rootqualification-only
+layers/no links/whiteouts/basechanges;1249Gitcontext/344app+6payload/53METADATA/28native/
+2132Pythonmatch. Frozen4collector/core/schema bytehashesunchanged; noadvisoryrescan/
+nativevendorclearanceclaim. LOCALpackagedCLI(nooverlay)6restrictedPGcasesPASS:success,
+column+revisionrefusal/restoration,superrolerefusal;59SELECT4SET8tables/RRRO/noXID/
+0businessreads-writes. Sessions0aftereach,8containers/internalnet/secretdirremoved.
+Exactimagewatchdog6normal+6O mechanismgroupsPASS killreap/flood/privacy/duplicate/
+budgetaliases; fixedCLI120s timeoutNOTforced/nohardSLA/prodconnectionreconcileclaim.
+Pure rollbackplanner30owner+11rootindependent/modePASS;56migrationAST/59sourcehashes;
+API90db/worker367b/candidateb15separate/priorrollbacktargetsNULL/defaultHOLD/allpermsfalse.
+SyntheticLOGICALpg_dump/restore754773B SHA60039fb9 completedbetween distinctnonceDBs,
+2org+2dealcount/contenthashpreserved.5casesPASS:restoredrestricted,sameDBrefusal,
+superrefusal,RLSdriftrefusal/restoration.62tenanttableMETADATA/behaviorONLYdeals;
+probeINSERTs+ROLLBACK onrestoredfixtureONLY, notreadonlymetadata/actualprodrestore.
+ReviewedCLIstdinharness e43c(notpackagedCLIfile); actualpackagedsvc dcea6everified.
+Source22staticgroups/mode+17independentsafetyboundaries; runtime24hostileviewsREFUSED/
+mode;7containers/net/secretdirremoved/1249sourcehashesunchanged. NOphysicalbasebackup/
+PITR/providerbackup/RPO-RTO/priorimagecompatibility/actualrollbackreadyclaims.
+Safetyfindingsfixedbeforeexecution: staticmanifest/taskoracle+symlinks; exclusive
+0600envs/0700nonce-dir/allcleanup/exactimagepin/need-not-assert; signal/partialstorage/
+reportexclusive fixes; UTF8archive. Failure/blockedlogsretained/assertionskept.
+LOCALreconciliationpacket3f4ba0dc/66evidenceroles; independentnormal/Oall66rehash+47unsafe
+viewsREFUSED/mode andbothharnesschecksPASS. AllfutureapprovalsFALSE/registryref+
+realDBtarget-role-networkTLS/newgrant/launchNULL/executableFALSE/releaseFALSE.
+All18consumed/54canonicalreceipts+prodterminal6f07/123rolesUNCHANGED. No app/underwriting/
+schema/dependency/publishedsourcechange. MaterialCURRENTlocalprepcomplete; external
+producerpublication/registry+task/image/claim/roleDBTLS+remoteconnectionreconcile,
+realbackup/priorrollbackimages/nativevendor/Render/customer-source/commercial/release
+remainOPEN. Neverinvokeconsumedcontrollers; no genericparser/collectorpolishneeded.
+Readisolateddocs/pr303-db-recovery-local-acceptance-review.md +Q/local-db-recovery-
+acceptance/acceptance-packet.json. Root/privateharness/source/receiptsNEVERpublish.
+END PR303 LOCAL PRODUCER/RECOVERY ACCEPTANCE FINAL
+
+December29 PR303 APPROVED V3 BUNDLE OBSERVATION CURRENT:
+ROOTsolegrant40e48509-587a-4df6-9747-e6cf5bc2fc51 CONSUMED/terminal COMPLETEexit0.
+14attempts/14wires A2/B7/C5,29ledger events,13.453159417s/no timeout/ownedgroupterminated+
+childreaped. All3unusedslotsCLOSED(twochildmanifests+DescribeTasks), no retry/resume/
+authoritytransfer. All18grantsCONSUMED/54canonicalreceipts; NEVERinvokeanyconsumed
+controller evendry. AllfutureapprovalsFALSE/newgrantNULL/launchNULL/executableFALSE/
+releaseFALSE. NO furtherproduction/ECR/DBtasks/merge/deploy. Exec7d1c7373/binding0e3098e2/
+BASEb1d72ab6/prepared4b5e6795; result4920f991/watch51ae287c. Terminal6f07ce5f/123roles.
+NARROWclosures: fourfieldfamily-onlyListTasksaccepted/decodedEMPTYnonpagedpage,
+requestrejectionblockerclosedTHISscope. SchedulerENABLED/exacttargetlinkMATCH. API90db/
+worker367bdirectmanifests+configsfd7e/EA5digest+structureBOUND, declarelinux/amd64ONLY.
+Initial/finalconfiguredpinsEQUAL, NOTcontinuousstability/sourceequivalence/runtimebytes.
+EmptyinstantNOTglobalworkerabsence/brokenscheduler/ingestionfailure; tasksNULL and
+activeworker/runtimehealthUNKNOWN. Operationpage10SORTED(type,status)/TRUNCATED,
+1ROLLBACK_SUCCEEDED+9SUCCEEDED/no unfinishedstatus; dates/IDsdiscarded, LATESTand
+chronologyUNKNOWN. NOrollback/restore readinessclaim. Localcandidateb15separate.
+Precall341main+18independent+69isolated=428normal+428optimizedPASS/0skip; sourceonly
+rootdrynormal/O0network0creds0claimsBEFOREconsume; independent100unsafeactivation+
+59manifestviewsREFUSED/mode. Prepared78cacb9c58roles unchanged/rootliteralonlydelta.
+Offline18unsafereceipt+56terminalvariantsREFUSED/mode; all123rehash/70protectedinputs+
+old51receipts/historyUNCHANGED. Root3terminalgroups/32mutationsPASSnormal/O. Initial
+terminalglue singularfunctionnamefixedbeforefinalseal; assertionskept/nocontrollerreplay.
+Freshlocal01:28:59Z/GH01:29:14Z Dec29dated900sbindings, NOTfutureauthority. Actualarchive/
+source1249/344/53/28/2132+541roles532paths+SDKbytesverified; retainedzeroadvisoriescurrent
+REVALIDATEDnotrescanned/no freshDocker/runtimeattestation. Publica954/base565/sixSUCCESS/
+CursorNEUTRAL/automergeOFF/deployments[]. Product/underwriting/schema/depsUNCHANGED.
+NoOTHERprod/ECR/DB/merge/deploy/push/capture/intake/repair/paid/CIrestart. OPENnative/
+vendor/static/Render/fullimage-runtime/DBproducer+target/rollback/customer/source-rights/
+commercial/release. LOCALcontinuation nowdedicatedDBproducerpackaging+pure role-specific
+rollbackcompatibility plan; sourceprepONLY/notproductiontask/read/restore/rollbackapproval.
+Readisolateddocs/pr303-consolidated-v3-observation-review.md andNEWQ/consolidated-release-
+execution-v3/final-summary.json +post-observation/approval-packet.json. Root/private
+harness/receiptsNEVERpublish. Allpriorprepared/executedgrantnotesHISTORICAL/notauthority.
+END PR303 APPROVED V3 BUNDLE OBSERVATION CURRENT
+
+December29 PR303 CONSOLIDATED RELEASE V3 LOCAL FINAL a95495b:
+NEWprivate Q/consolidated-release-runner-v3 COMPLETE/INACTIVE; future17-read ceiling
+A2/B9/C6 unchanged. ActualconsumedredactedsketchsupportsLOCALpairfilterhypothesis:
+omitONLYListTaskslaunchType; exactcluster/family/RUNNING/intmax10 retained. No
+serveracceptance/rootcause/runtimeclaim. CanonicalphaseCJSONequalityrefusesaliases.
+Frozenruntimecodec/rawtransport/modelsunchanged; all-taskFARGATE/exactrevision/
+containerchecksstrict; mixed/foreign/ambiguous/empty/pagination/over3HOLD/noselection.
+SAMEfuturev3scopeincludesboundedfinite-vocabularyerror_detail/REQUEST4/newkindspins:
+16KiBinput/1200Bsketch/2KiBredactor/4KiBadapter; rawproseIDsURLsFALSE; knownwordvalues
+MAYsurvive/noncausal/NOTgeneralanonymization. FatalrejectionSTOP/noextracall/retry.
+Packet78cacb9c/BASE7d717961/58roles. 359main+69isolatederror testsnormal/O PASS0skip(sum428/mode, notuniquescenarios);
+qualificationexactcounts/logs innewq/
+qualification-summary.json; independent25privacygroupsnormal/O PASS; independent
+20unsafepacket+61manifestviewsREFUSED/mode,12alteredrequestsREFUSED+5listHOLDcases.
+RootnewcontrollerSOURCEdefaultnormal/Odry0network0SDK0creds0claimsPASS. All17oldgrants/
+51canonicalreceipts+terminal6adc88rolesand47inputsUNCHANGED. Noauth/target/binding/
+identity/executionmanifest/claims/results. AllfutureapprovalsFALSE/newgrantNULL/
+launchNULL/productionobsNULL/executableFALSE/releaseFALSE. FutureWHOLE17-readbundle
+requiresNEWexplicitapproval+fresh900sbindings+newdurableidentity; noone-readgrantreuse.
+InitialfixtureORDER/stalecodes-onlynegative-testfailuresretained, assertionskept.
+Noadditionalproduction/ECR/DBtask/merge/deploy/push/capture/intake/repair/paid/CIrestart.
+App/underwriting/schema/depsunchanged. ExistingzeroauditsREVALIDATEDnotrescanned;
+no freshDocker/runtimeclaim. Native/vendor/registry-runtime/DB/rollback/Render/
+customer-source/commercial/releaseOPEN. Readisolateddocs/pr303-consolidated-v3-review.md
++newq/contract/approval-packet.json. Root/privateharness/receiptsNEVERpublish.
+END PR303 CONSOLIDATED RELEASE V3 LOCAL FINAL
+
+December29 PR303 APPROVED REDACTED LISTTASKS OBSERVATION CURRENT:
+ROOTsingleconsume e8ab9e26-0d44-414b-a2be-28419293b34d CONSUMED/terminal COMPLETE.
+Exactly1attempt/1wire/ECS1/ECR0/DB0;3events;1.880877959s/exit0/no timeout/groupterminated+
+childreaped. HTTP400/providerInvalidParameterException confirmed; STRING_MESSAGE,
+nontruncatedlossy sketch `cannot specify filters launchType and family at the same
+[REDACTED]`. Collection+redactionTRUE, diagnosis+attributionFALSE; rejectedparameter/
+rootcause/correctedrequestNULL. DoNOTreconstructmaskedword/backfillpriorresponses.
+UsefulpaircontextjustifiesLOCALfamily-onlycandidate, NOTserveracceptance/universal
+AWSrule/runtimeproof. Noautomaticfix. All17grantsCONSUMED; NEVERinvokeanyconsumed
+controller evendry/retry/resume. AllfutureapprovalsFALSE/newgrantNULL/launchNULL/
+executableFALSE/releaseFALSE; no furtherproduction/ECR/DBcalls. Exec09052fec/binding
+e5a0e7d9/baseae683f79/preparedb579a74d; result ef5a34c2. Terminal6adc16e5 binds88roles.
+Precall150normal+150optimizedPASS/0skip; independent85unsafeactivationviewsREFUSED/
+mode. RootSOURCEdrynormal/O0network0creds0claimsBEFOREconsume. Offlineindependent
+14unsafereceipt+33unsafeterminalviewsREFUSED/mode; root3terminalgroups/31scope+hash+
+projectionmutationsPASSnormal/O. Counts overlap.47protectedinputs+old48receiptfiles+
+preparedaa4d35roles+6270/81,27ac/96,0fbf/88rolesUNCHANGED. Firstreceipt-testwrongcwd
+IMPORTfailure retained; correctedcwdPASS/assertionskept. Local01:05:47Z/GH01:06:00Z
+Dec29datedbindings/900sNOTfutureauthority. ActualOCI/source1249/344/53/28/2132+old541/
+532+installedSDKbytesverified; existingzeroauditsREVALIDATEDnotrescanned/no fresh
+Docker/runtimeclaim. Product/underwriting/schema/depsUNCHANGED. NoOTHERproduction/
+ECR/DBtasks/merge/deploy/push/sourcecapture/intake/repair/paid/CIrestart. NextLOCAL
+consolidated-release-runner-v3 candidate omitsONLYListTaskslaunchType, retainsfamily/
+cluster/RUNNING/max10 andpostDescribeTasksFARGATE/exactrevision/containerguards;
+notnewliveauthority. Native/vendor/static/Render/runtime/DB/rollback/customer/
+commercial/releasegatesOPEN. Readisolateddocs/pr303-redacted-listtasks-observation-
+review.md +Q/list-tasks-redacted-execution/final-summary.json +post-observation/
+approval-packet.json. Root/privateharness/receiptsNEVERpublish. Priorredactedcandidate
+andparameterobservation notesHISTORICAL, notremainingauthority.
+END PR303 APPROVED REDACTED LISTTASKS OBSERVATION CURRENT
+
+December28 PR303 REDACTED LISTTASKS DETAIL LOCAL FINAL a95495b:
+NEW private list-tasks-redacted-detail complete inactive one-read candidate. ForgeOS
+boundedpacket/disjointredactor+adapter+rootguard/independentreview loop complete.
+150normal+150optimizedPASS/0skip(24redactor/16adapter/21guard/48host/29independent/
+12contract; counts overlap). IndependentcanonicalSOURCE-only normal/-OPASS0SDK/
+network/credentialattempts;35roles+23unsafeviewsREFUSED/mode. Packetaa4d4160/base
+489cc9e4. Finitevocabulary sketch only; unknown spans collapsed; exactrequestvalues+
+structuredsensitive spans masked; knownwordprivatevalues MAYsurvive. Lossy/noncausal,
+NOTgeneral anonymization orfieldattribution. Input16KiB/sketch1200B/redactor2KiB/
+adapter4KiB/result8KiB. Missing/ambiguous/nonstring/empty/invalidJSON/providerfacts
+separate. Collection/redaction completion !=diagnosis; diagnosis+attributionFALSE.
+Historicalrejectedparameter/rootcauseNULL; no response reconstruction/fixguess.
+16consumedgrants/48canonicalreceipts+6270/81,27ac/96,0fbf/88rolesUNCHANGED. No canonical
+auth/target/binding/identity/executionmanifest/claims/results; allfutureapprovalsFALSE/
+newgrantNULL/launchNULL/executableFALSE/releaseFALSE. NEVERinvokeoldconsumedcontroller.
+Futureseparateone-readapproval+fresh900sbindings/newdurableidentity/claim/supervisor
+required; unchangedListTasks5fields/1attempt1wire/0retry/noECR/taskfollowup. Freshpublic
+GHa954/base565/sixSUCCESS/CursorNEUTRAL/automergeOFF/deployments[]. ActualOCI/source
+reconstructed1249/344/53/28/2132;541roles532pathsunchanged. Existingzeroauditswithin24h
+revalidated, NOTrescanned; nofreshDocker/runtimeclaim. No prod/ECR/DBtask/realcreds/
+merge/deploy/push/sourcecapture/intake/repair/paid/CIrestart. Application/underwriting
+unchanged. Native/vendor/Render/registry-runtime/DB/rollback/customer/releaseOPEN.
+Readisolated docs/pr303-list-tasks-redacted-detail-review.md +newq/qualification-summary.json.
+NEWcontrollerdefaultSOURCEdrynormal/-OPASS0claims/0network/0creds; bothharnesschecksPASS.
+Root/privateharness/receiptsNEVERpublish. Priorparameterobservation notes historical;
+thisnewcandidate doesNOTsupplyproductionevidenceortransferoldauthority.
+
+December28 PR303 ONE-READ PARAMETER OBSERVATION CURRENT:
+Rootsolelivegrant5d85dd44-707d-401f-b4d3-5d3c5bc0edf7 CONSUMED/terminal COLLECTED_HOLD.
+Exactly1attempt/1wire/ECS1/ECR0/DB0;3events attempt-wire-result;1.905654292s/exit0/
+no timeout/groupterminated+childreaped. HTTP400/providercontextInvalidParameter
+confirmed butparameter_attributedFALSE/HOLD MESSAGE_UNRECOGNIZED, mentions[]/
+constraints[]/parameterNULL/relatedNULL/rootcauseNULL. CollectionCOMPLETE andwatchdog
+completeareNOTdiagnosiscomplete. EmptycluesDONOTproveparameterwordsorexplanation
+absent; representation/case/grammar/maskingambiguitycannotberesolvedfromretainedfacts.
+No rawmessage/values/IDs/headers/URLs/hashes/offsets/lengths/representationretained;
+no historicalresponse reconstruction/backfill/no speculativeparameterfix.
+All16grantsnowCONSUMED;budgetexhausted/no retry/resume/transfer. NEVERinvokeconsumed
+parametercontrolleragain evendry. AllfutureapprovalsFALSE/newgrantNULL/launchNULL/
+executableFALSE/releaseeligibleFALSE. No newrunner/claim/expandedcaptureimplemented.
+Precall158normal+158optimizedPASS/0skip;33roles/controllerrootliteralonlydelta;
+head/source/actualarchive/SDK/advisoriesfresh+independent34unsafeviews/modeREFUSED.
+Precalllocal21:24:44Z/GH21:24:53Z. Execb0bca18a/binding2001a800/baseccc2e166/
+prepared06aecf97.64protectedinputs+45oldercanonicalreceipts+27ac96/0fbf88preserved.
+Terminalpacket6270ee7a binds81roles; offline3groups+23unsafeviews/modePASS;
+independent81rehash+33unsafeviews/modeREFUSED. Runtime/registry/releaseNOTqualified.
+Thepreparedparserdidnotresolveerror. DoNOTrepeatunchangedparser; furtherdiagnosis
+requiresprivacy-reviewedusefulerrordetailoruser-providedredactedmessage, notanother
+guessedfilterchange. HOLDanalysisdesignnoteONLY/no newliveauthority. Native/vendor/
+DBproducer+target/rollback/Render/customer/source-rights/commercialgatesOPEN.
+No furtherproduction/ECRcalls/DBtasks/merge/deploy/push/CIrestart/sourcecapture/
+intake/repair/paidcalls. App+underwritingunchanged. Root/privateharness/receiptsNEVER
+publish. Readisolateddocs/pr303-list-tasks-parameter-observation-review.md andNEW
+Q/list-tasks-parameter-execution/post-observation/approval-packet.json.
+END PR303 ONE-READ PARAMETER OBSERVATION CURRENT
+
+December28 PR303 LISTTASKS PARAMETER DIAGNOSTIC LOCAL FINAL a95495b:
+NEWprivate Q/list-tasks-parameter-diagnostic qualified:158normal+158optimizedPASS/
+0skip, inclactualSDKfakeHTTP+one-readguard+ownedprivate-pipe/replay/concurrency/
+timeout/cleanup. Purecodec02a9ede3/adapterf9d231b2. Explicitwholemessage single/pair
+rejection separatefromNONCAUSALfixedmentions+5constraintsignals; unknown/multiclause/
+ambiguous/unsubmitted/value-only remainsHOLD. SyntheticgrammarNOTassertedAWSformat.
+No messages/values/IDs/ARNs/URLs/rawheaders/hashes/offsets/lengths retained. Historical
+rejectedparameter/rootcauseNULL; no discardedresponse reconstruction or guessedfix.
+Futurepreparedscope ONE unchanged ECSListTasks only, max1attempt/1wire, noECR/
+pagination/DescribeTasks/ListClusters/alternatefilters/correction/retry/resume.
+Durableexclusiveclaim beforestaticcreds/SDK, source+input+freshness beforeclaimandwire;
+heldleader/privatecapabilitypipe/nominal60skill-reap (nohardrealtimeclaim). Wire256KiB,
+errorbody16KiB/codec2KiB/wrapper2304B/result8KiB/ledger16KiB. HTTP200dropsalltaskdata.
+CollectionCOMPLETE canstillhaveattributionHOLD; runtime/releaseflagsremainFALSE.
+NEWkind/scope+15oldUUIDsdenied. No canonicalauthorization/target/binding/grantidentity/
+claims/results. Packet554e0271/33-rolemanifest2c180c08(29source+4bindings), allfuture
+approvalsFALSE/newgrantNULL/launchNULL/executableFALSE/productionobsNULL/releaseFALSE.
+Independent31groups/modePASS+20unsafepacket/manifestviewsREFUSED/mode; source-only
+canonicalnormal/O deniesSDK/network/.aws with0attempts/0creds/0claims.45oldcanonical
+receipts+27ac96roles+0fbf88rolesunchanged. Currentlocal21:15:57Z/GH21:16:08Z Dec28;
+refresh900sbindingsbeforelaterapproval/use. Actualarchive/source/SDKclosurePASS,
+retainedzero known-packageadvisoriescurrentNOTrescanned/no freshDocker-runtimeclaim.
+No app/underwriting/schema/dependencychange/prod/ECR/DBtasks/merge/deploy/push/CIrestart/
+sourcecapture/intake/repair/paidcalls. Root/privateharness/receiptsNEVERpublish.
+Readisolateddocs/pr303-list-tasks-parameter-diagnostic-review.md +NEWrootREADME,
+output-contract.json +contract/approval-packet.json. Nextliveevidence requires NEW
+explicitone-read+fixedmessage-derivedenum/flag approval; no per-helper local approval.
+END PR303 LISTTASKS PARAMETER DIAGNOSTIC CURRENT
+
+December28 PR303 APPROVED V2 BUNDLE VERIFICATION CURRENT:
+Rootsoleapprovedv2run grant30341639-1cb9-4769-99e2-4609ebf4b6d8 CONSUMED/terminal
+STOPPED:11attempts/11wires A2/B7/C2,23ledger events,9.957525541s/exit1/notimeout/
+ownedgroupterminated+childreaped. Last ecs/list-tasks HTTP400 RESPONSE, source-bound
+fixedprovider InvalidParameterException/classification_completeTRUE. Exactrejected
+parameter/rootcauseUNKNOWN; rawmessage/IDs/headers/URLs/bodyhashNOTretained. DoNOT
+inferIAM/target/filtercause orbackfill0058(whichretainednocode). No speculativefix.
+Aggregate/per-phaseartifactprojectionNULL; no newregistry/config/platform/schedule/
+runningtask/stablefinalpin/runtime/releasequalification. GuardreachedphaseConly.
+Unused6slotsCLOSED/no retry/resume/transfer. All15productiongrantsnowCONSUMED.
+NEVERinvokeconsumedv2controlleragain, evendry. No furtherproduction/ECRcalls.
+Precall302normal+302optimizedPASS/0skip;46roles exactexceptcontrollerrootliteral,
+freshlocal20:47:21Z/GH20:47:46Z exacta954/sixSUCCESS/automergeOFF/deployments[].
+Actualarchiveb15/OCI47e0/d8b7/source1249/344/53/28/2132+SDK16source18modelhashesPASS;
+retainedadvisoriescurrentNOTrescanned. Independentactivation85unsafeviews/mode
+REFUSED;58explicitinputbaselinehashesunchanged.42old14receiptfiles+prior0fbf88roles
+unchanged. Newexec92e8a4dd/binding6e3c4d2a/basef9fb93f6/prepared71153d22.
+Terminalpacket27ac8c69 binds96evidenceroles; independent96rehash+157unsafeviews/mode
+REFUSED,42oldreceipts+0fbf88rolesunchanged. AllfutureapprovalsFALSE/newgrantNULL/
+launchNULL/executableFALSE/releaseeligibleFALSE. Offline receipt3groups+22unsafeviews/
+modePASS; independentterminalreviewsPASS. LocalSDK10requestchecks+officialAWSAPI
+reference findnoconcretecontradiction inreviewedrequest; modelvaliditydoesNOTprove
+serveracceptance. Missingserverdetailisactualexternalblocker; no justifiedlocal
+parametercorrection/no broaderdiscovery. No newunapprovedrunnerorclaimprepared.
+NoDBtask/merge/deploy/sourcecapture/intake/repair/paid/push/CIrestart. Productand
+underwritingunchanged. Native/vendor/runtime/DBproducer+target/rollback/Render/
+customer/source-rights/commercial/releasegatesOPEN. Root/privateharness/receipts
+NEVERpublish. Readisolateddocs/pr303-consolidated-v2-observation-review.md and NEW
+Q/consolidated-release-execution-v2/post-observation/approval-packet.json.
+END PR303 APPROVED V2 BUNDLE VERIFICATION CURRENT
+
+December28 PR303 APPROVED BUNDLE VERIFICATION CURRENT:
+Newgrant0058e353-893b-4b9d-9a00-a1510765f9df CONSUMED/terminal STOPPED.
+RootSOLElive run11attempts/11wires(A2/B7/C2),23ledger events,10.199362625s/exit1/
+no timeout/owned groupterminated+childreaped. Last ecs/list-tasks HTTP400 RESPONSE;
+providererrorcode/rootcauseUNKNOWN(notretained); noIAM/cluster/selectorinference.
+GuardreachedphaseC butaggregate/per-phaseprojectionsNULL; no newartifactdigests,
+configdeclarations/schedule-state/runningtask/stablefinalpin/runtime/releaseclaims.
+Unused6slots CLOSED/no retry/resume/transfer. All14productiongrantsnowCONSUMED;
+NEVERinvokeexecutedcontrolleragain, even dry. Old39receiptfiles unchanged.
+Exactexecution8c00fb82/binding688abd89/base9fac787b/sourcefe4685cd; freshprecall
+head/source/actualOCI/SDK/advisories+256normal/256O PASS andindependent81unsafe
+variantsREFUSED/mode. Terminalpacket0fbf76a2 binds88evidenceroles; independent
+all88rehash+132unsafevariantsREFUSED/mode;53explicitactivationbaselinehashes
+unchanged (not57). Receiptchecks3groups+19unsafeviews/mode PASS; cleanupverified.
+AllfutureapprovalsFALSE/newgrantNULL/launchNULL/executableFALSE/releaseeligibleFALSE.
+No furtherproduction/ECRcalls/DBtasks/merge/deploy/sourcecapture/intake/repair/
+paid/push/CIrestart. Root/privateharness/receiptsNEVERpublish.
+Localcontinuation COMPLETE: bounded ListTasksfixed-error-code diagnostic +NEWprivate
+NONEXEC consolidated-release-runner-v2 qualified302normal+302O PASS/0skip incl7actual
+SDKfakeHTTPerror-graphcases;12standaloneindependentpuretests+6packetgroups/modePASS
+(countsoverlap). Canonicalsource-onlynormal/O0network/SDKimports/creds/claimsPASS;
+independent81unsafeviews/modeREFUSED. V2packetfcadd5e7/46rolemanifest9c1a5937; allfuture
+approvalsFALSE/newgrantNULL/launchNULL/executableFALSE/releaseeligibleFALSE. All14old
+UUIDsdenied;v1kind/scopeNOTauthority. Same17readselectors,onlyListTasks4xx5xx body16KiB
+transient/fixed6errorcodes+booleans;no messages/IDs/rawheaders/URLs/bodyhash retained.
+Malformed-header/length/cap errorskeepobservedstatus+fixedreason; stillfatal/no retry.
+Pure-validatorcontradictionsfixedwithnegativecases; executedcode/authority/receipts
+untouched. Currentv2local20:33:55Z/GH20:35:06Z;refreshbeforelaterreview/use.
+Actual400causecannotberecovered; no historicalresponse reconstruction. Native/
+registry-runtime/DBproducer+target/rollback/Render/customer/source-rights/commercial/
+releasegates remainOPEN. No automatic retry or use of the original approval.
+Read isolated docs/pr303-consolidated-release-observation-review.md; currentterminal
+Q/consolidated-release-execution/post-observation/approval-packet.json.
+END PR303 APPROVED BUNDLE VERIFICATION CURRENT
+
+December28 PR303 CONSOLIDATED RELEASE BUNDLE LOCAL FINAL a95495b:
+Forge OS disjoint artifact/runtime/transport/root integration and independent review complete.
+Private Q/consolidated-release-runner implements one future 17-read envelope A2/B9/C6;
+shared typed target graph, durable exclusive claim before SDK/models/static credentials,
+source/approval/target checks before each wire, no retry/resume or old-grant transfer.
+Registry parent/unique linux-amd64 child/config derivation, shared token, byte-preserved
+signed redirects, scheduler/1-page <=3-task branch/API operations/final pins composed.
+Ambiguity holds dependent branches; fatal hash/schema/parity/identity or pin drift stops.
+Final 256 normal +256 optimized tests PASS, actual SDK/fake HTTP maximum17 path,
+every-slot failures, hostile/replay/concurrent-consumer/private-pipe/timeout/kill-reap.
+Independent 6 packet groups/mode include43 unsafe packet+16 manifest variants refused;
+source-only canonical normal/O dry checks deny network/AWS reads; no authority/claims.
+Packet629f3544 /41-role manifest a96e1bd3; all future approvalsFALSE/newgrantNULL/
+launchNULL/executableFALSE/prodobsNULL/releaseeligibleFALSE. All13 old grants CONSUMED.
+Fresh local20:10:15Z/GitHub20:10Z Dec28: a954/sixSUCCESS/automergeOFF/deployments[].
+Actual local b15/OCI47e0/archive d8b7 revalidated1249context344packaged53METADATA/
+28native2132Python; retained zero known-package advisories current, NOT rescanned.
+Binding max age840s with900s execution TTL; refresh before any later operational use.
+Fixed preclaim external-source closure, exact role lineage/shared child caches, clock/
+GET-kind integration, prewire redirect checks,180s supervisor/capability forwarding,
+operation-specific manifest cap and mandatory schedule/list output dependency.
+No app/underwriting/source publication/production/ECR/DBtask/real AWS credentials/
+push/CIrestart/merge/deploy/sourcecapture/intake/repair/paid activity. Root and private
+harness/receipts NEVER publish. Old receipts and claim/ledger files remain unchanged.
+Native/vendor/runtime/DB producer+target/rollback/Render/customer/source-rights/
+commercial/release gates OPEN; do not promote metadata/config declarations to runtime.
+Read isolated docs/pr303-consolidated-release-review.md and new runner README,
+contract/approval-packet.json +release-gates.json. Continue authorized local roadmap work;
+next operational investigation is one bundled decision, not approval per helper/PR.
+END PR303 CONSOLIDATED RELEASE BUNDLE CURRENT
+
+December28 ROADMAP CONTINUATION / LOCAL BUYER INSTRUMENTS:
+Standinguserinstruction: ownauthorizedlocalroadmapsequenceaftercheckpoints;
+no routineper-PR/helper/test approvalprompts. All13consumedgrants+explicitproduction/
+ECR/DB/merge/deploy/publication/spend/sourcecapture/outreachrestrictions preserved.
+Governingpaid-pilot-roadmap checkpointcorrected to API90db/worker367bconfiguredrefs+
+historicalEA5configproof; runtimes/sourcecodedriftnotinferred. Loanintegration clarified
+P1conditionalonbuyerbottleneck/no extraUI/radars. NEWprivate release-acceptance-bundle
+consolidatesDRAFT17-readceiling(A2+B9+C6), NOTexecutor/approvalready/currentauthority.
+Repo-derivedschedulerselectorsproposedonly; typedconfig/childfollowupsonefutureenvelope;
+pinchange/fatalSTOP. Wholelocalcomposition/testing/review precedesnextoperationalask.
+ConcreteLOCALgapsclosed: docs/pilot-demo-script.md replacedstaleOctliveclaims with
+7.5min currentPR303 syntheticlocalrehearsal/preflight/passfail/emptyworkspace+Editor/
+CSVdedup/fitunknown/evidence/review/snapshotexport/mobile; historicalscript archived
+privately. Duplicate-only0eligibleimportbuttondisabled/noextrawriteinstruction fixed.
+NEWdocs/pilot-measurement-kit.md +3header-onlyCSV templates27/21/20cols/0rows verified.
+5matchedpairs/10distinctproperties/ordercounterbalance/originalfrozensnapshotsets,
+correctedfollowupsseparate/error+missingfactdenominators/cappedtrials/weeklydedupe;
+thresholdsblank/$1500hypothesisonly/no buyerdata/results. Independentassets/scopePASS.
+Thesearepreparedinstruments, NOTfreshrehearsal/customer/cohort/commercialproof.
+No production/ECR/DB/merge/deploy/push/outreach/capture/paidservices. No product/
+underwritingcodechanges/appchecksrerun. Nextlocalgate isconsolidatedreleasecomposition/
+producer+recoveryacceptance, no userturnneededmerelytobegin. Root/privateharness/
+receiptsNEVERpublish. Seeprivateq/release-acceptance-bundle/local-continuation-summary.json.
+
+December28 PR303 APPROVED API/WORKER TWO-READ COMPLETE/CONSUMED:
+ROOTUUIDb97332d7-44bb-4144-8934-dd7c0d350158 COMPLETE/exit0/2attempt2wire/AppRunner1/
+ECS1/ECR0/DB0/2.308308292s/notimeout/groupterminated+childreaped. BothCONFIGURED
+immutableimage refsBOUND/selectorsmatched; digestsDIFFER/addresscomparisononly:
+APIsha256:90db47d7251630dc70dfeb731257439254bc6632a915628c19c426a8bb653e0f;
+reviewedworkerdefinitionrev3/worker sha256:367b6a34fef405fbc277784837ec4d2786eaaa100f2dc76c4f190279bf07408a.
+Workeraddressmatcheshistorical367b; priorEA5configproofremainshistorical. This does
+NOTprovecurrentworker schedule/taskselection/runningAPIbytes/registryfreshness/
+sourcecodedrift/platform/publisher/release. AllattestationflagsFALSE. No rawresponse/
+URI/tag/ARN/env/command/config/errorretained. Result7971e2f/watch491eacdf/claim366ad2e2/
+eventsf6878f59/fullhashesinprivatequalification-summary. All13grantsCONSUMED; NEVER
+invokecontroller/worker/consumer/retry/resume/transferauthority. Initialapproval
+HISTORICAL/notcontinuingauth. Manifest9f08855d/binding9da73bad/29sealedrolesUNCHANGED.
+Preflight174normal+174optimizedsource-onlyPASSbeforeauth; independent71unsafe
+activationvariantsREFUSED/mode. InitialEMPTYclaim/resultsdirsinvariantcorrectly
+REFUSED;removed/full174rerunPASS/assertionskept. Initialroot/tmpdryheldoldRIDpins,
+REFUSEDpreclaim; uniquehelpercomputedCURRENTpins+normal/Odry0network0creds0claims
+PASS BEFORErootconsume. AllpreparerchecksSTOPPEDbeforeinvocation/no postconsumerace.
+Actualrootreceipt normal/O+independent16groups/modePASSoffline; receiptterminal38
+synthetic/modePASS. Terminal56720011/56roles+transitivehistory/local/source/authority/
+physicalSDKclosure; rootnormal/OverifyPASS; independent96unsafevariantsREFUSED/mode
+0SDK/network/credentials/ECR. Counts overlap. No inferredconfig/runtime/sourceproof.
+Local19:10:36Z/GH19:11:24Z/advisory19:02:10Zdatedbindings/notfutureauthority. Exacta954/
+base565/sixCIgreen/autoOFF/deployments[]; b15/OCI47e0/archived8b7/1249context344source53
+metadata28native2132Python+541roles532pathsverified. AdvisoryreportsREVALIDATEDnot
+rescannedforthisrun; Trivy40OS+53Py/pip53+3/npmfullprod0/noignores; DBNextDec29
+13:15:19Z. No freshDocker/runtime/EA5-or-API-imagepackageattestation.
+AllfutureapprovalsFALSE/prodobservationauthorityNULL/newgrantNULL/launchNULL/
+executableFALSE/releaseFALSE. RemainingAPIregistrymanifest-config-fullimage/publisher/
+runningAPI-deploymentcompletion/activeworker scheduler-tasktarget-runningdigest/
+DBschema-role-networkTLS/rollback-restore/nativevendor-static-Render/customer-source/
+merge-deployment-releaseOPEN. No OTHERproduction/ECR/DBtasks/merge/deploy/push/
+CIrestart/capture/intake/repair/paid. Product/underwriting/schema/depsUNCHANGED.
+Readisolateddocs/pr303-api-worker-image-observation-review.md +q/api-worker-image-
+execution/post-observation/approval-packet.json. Root/privateharness/receiptsNEVER
+publish; no consumedgrantreuse or implicitcontinuation.
+
+December28 PR303 GUARDED API/WORKER TWO-READ RUNNER LOCAL FINAL:
+NEWprivateq/api-worker-image-runner INACTIVEpacket e2905750/base ddc3a5e5/29roles.
+174normal+174optimized PASSisolated(31codec37SDK28guard48host18contract12indep);
+17fullownedcomposed/mode actualcontract/core/SDK/codec TEMPfakeHTTP PASS. Independent
+9packetgroups/modePASS/40unsafe packet+12manifestviewsREFUSED. Rootcanonicalnormal/O
+source-onlydry0network0creds0claims/noauthority. Counts overlap. Timeoutactualdurable
+wireevents1/kill+reap/replay/privacyPASS; concurrentconsumersonlyoneclaimPASS.
+Exact2metadataops AppRunnerDescribeService historicalAPIARN+ECSDescribeTaskDefinition
+reviewedrevision3+explicitworker. No ECR/runningtask/scheduler/discovery/tagresolution/
+DBreads. Configuredimmutableimage refsONLY; tags/missing/foreign/ambiguousHOLD and
+pairequalityonlybothBOUND; addresscomparisonNOTcode/runtime/platform/registry/source/
+publisherproof. ValidHOLDobserves2ndrole; fatalSTOP/no retry/resume. Allruntime/active
+worker/platform/registry/releaseattestFALSE. No rawURI/tag/ARN/env/command/config/error
+bodyoutput. Caps2wires/1peroperation/256KiBresponse/8KiBprojection/16KiBresult/64KiBledger.
+Mandatorysource-pinnedfreshcheck exactTrue+immutableauth/binding/target snapshot+
+revalidateimmediatepreclaim; fsynceddurableclaim BEFOREadapterimport/model-loader/
+session/staticcallback/wire, durableledgerwirebeforeactualsend. Parent+childfresh900s
+head/image/target/source/advisory/installedSDKfilehashes. RawSDKfilehashinspection
+preclaimOK/no modelconstruction. ExactCellarSDKvenvlauncherboundtopinnedresolvedbinary
+andcriticalSDKsources/fullmodels; mutableoptaliasFIXED. Heldleader/privateoneusepipe/
+owned60snominalsupervisor/killreap/terminalreconcile/replayfailclosed. Nohardrealtimeclaim.
+FreshadvisoryscansNOWTrivy40OS+53Py0/pip53+3zero/full+prodnpm0/noignores-exceptions;
+DBNext2026-12-29T13:15:19Z. Localb15only/native5libgcc/vendorstatic/RenderOPEN.
+InitialnpmrequestsAUTO-REVIEWREJECTED/unexecuted; samecommandsretryapprovedAFTER
+PUBLICrepo+exactpublishedlockGitblob6c3d6fb5 proof/no private-local sources; refresh
+completed/publicpayloadproofretained/no bypass/no outstandingapprovalblock.
+All12oldgrantsCONSUMED; b39d/cbd820roleprepared+16959a73/67rolelatestterminal+allolder
+source/claims/evidenceUNCHANGED. Canonicalauth/target/binding/identity/executionmanifest/
+claims/resultsABSENT. AllfutureapprovalsFALSE/prodobservationsNULL/newgrantNULL/
+launchNULL/executableFALSE/releaseFALSE. ReadyforNEWexplicitexact2readapproval+
+freshbindings/newdurableidentity; NO implicitcontinuation/oldgrantreuse.
+Local19:05:39Z/GH19:06:28Z/advisory19:02:10Zdatedevidence/notfutureauthority; exacta954/
+base565/sixCIgreen/autoOFF/deployments[]; b15/OCI47e0/archived8b7/1249context344source53
+metadata28native2132Python+541roles532pathsverified. FreshpackagescansNOTfreshDocker/
+runtime/EA5packageattestation. Product/underwriting/schema/depsUNCHANGED. No production/
+ECR/realcreds/DBtask/merge/deploy/push/CIrestart/capture/intake/repair/paid. Native/full
+image/registry/runtime/DB/rollback/Render/customer/releaseOPEN. Readisolateddocs/
+pr303-api-worker-image-runner-review.md +q/api-worker-image-runner/contract/approval-
+packet.json. Root/privateharness/receiptsNEVERpublish.
+
+December28 PR303 API/WORKER CONFIGURED IMAGE DIAGNOSTIC LOCAL FINAL:
+NEWprivateq/api-worker-image-identity PREPONLYpacketb39dcc07/manifestcbd843a8/20roles.
+107normal+107optimized PASSisolated(31codec+37actualSDKfakeHTTP+17contract+22indep
+boundary); independent6packetgroups/modePASS/44unsafe packet+9manifestviewsREFUSED.
+Rootcanonicalnormal/Odry0network0creds/noauthority. ProposedEXACT2reads AppRunner
+DescribeService historicalAPIARN+ECSDescribeTaskDefinition historicalrevision3 and
+NEWexplicitworkercontainer'worker'. PriorenumerationselectedNONE/NOauthoritytransfer.
+No ECR/ListTasks/DescribeTasks/scheduler/tagresolution/default/firstcontainer/discovery.
+OutputCONFIGUREDimmutableprivateECRdigest/fixedfactsONLY; tag/missing/foreign/
+ambiguityHOLD/digestNULL. BothdigestsBOUNDrequiredforpairequality/addresscomparison
+NOTcode/fullimage/runtime/source/publisher/platformequivalence. Selectormissing/
+ambiguousFALSE. Historical367b/EA5/linuxamd64 notfreshconfiguration/localb15proof.
+Allregistry/runtime/activeworker/platform/releaseflagsFALSE. Runningtarget/schedule
+UNKNOWN; migrationclusterisNOTregionalworkerpin. No rawURI/tag/ARN/env/command/
+config/errorbodyoutput. Wire256KiB/depth32/nodes8192/string65536/identity128-2048/
+containers16/role4KiB/pair8KiB. StrictWIREbeforeSDK+normalizedcriticalparityPASS.
+Models+criticalSDKsourcespinned/builtinonly; profileNoneenvironmentfallbackFIXED
+withconfigstoreoverride/devnull/no provider; retries500/429/transport0/307nofollow/
+methodendpointactionbodytamperprewirePASS. IgnoredtimestampONLY5explicitpathsallow
+safeDatetimesubclasses->NULL; criticaldates/unknownobjectsREFUSED. Source/tamper/
+privacy/caps/validHOLDcontinue2/fatalSTOP/singleusecasesPASS. Rootfindingsfixed:
+selectorflag/bundlevalidator; boundedJSONcap separatedstreamedartifacthash; symlink
+fixturecanonicalized/runtimeguardsunchanged/failedreceiptsRETAINED. Noassertionremoved.
+LIBRARYONLY/noCLI/cloudexecutor/credentialprovider/claimconsumer/guardedrunner.
+Futureguardedrunner+fresh900sbindings+NEWexplicit2readapproval/newdurableclaim+
+staticcredsafterclaim/supervisor/terminalreconcile remainREQUIRED. Currentallfuture
+FALSE/prodobservationsNULL/runningtaskNULL/newgrantNULL/launchNULL/executableFALSE/
+releaseFALSE. All12oldgrantsCONSUMED/latest626deCOMPLETE16959a73/67roles preserved.
+Local06:55:52Z/GH06:56:08Z datedbindings/notfutureauthority; exacta954/base565/sixCI
+SUCCESS/autoOFF/deployments[]; b15/OCI47e0/archived8b7/1249context344source53metadata28
+native2132Python+541roles532pathsverified. AdvisoriesREVALIDATEDnotrescanned/no fresh
+Docker/runtime/EA5packageclaim. No production/ECR/realcreds/DBtask/merge/deploy/push/
+CIrestart/sourcecapture/intake/repair/paid. Product/underwriting/depsunchanged. Native/
+registry/fullimage/runtime/DB/rollback/Render/customer/releaseOPEN. Readisolateddocs/
+pr303-api-worker-image-identity-review.md +q/contract/approval-packet.json. Root/private
+harness/receiptsNEVERpublish. Allhistoricalgrants/approvalsnottransferable.
+
+December28 PR303 APPROVED RID BUNDLE COMPLETE/GRANTCONSUMED:
+ROOTUUID626de6d9-d813-4187-96cd-2b41db673295 COMPLETE/exit0:3attempt/3wire/token1/
+RegistryGET1/storageGET1/1.955686750s/no timeout/groupterminated+childreaped. Token200/
+timeBOUNDpassed; RIDcandidateREDIRECT_POLICY_ACCEPTED; exactoriginalsignedURLbytes/
+order/escapes forwarded/no actualrewrite/resign. No ridvalue/URL/rawconfigretained.
+ObservedEA5configDIGEST+REQUIREDSTRUCTURE VERIFIED/CONFIG_BOUND; declareslinux/amd64/
+variantNULL(notestablished),rootfscountmatchesmanifestTRUE/historyconsistencyNULL.
+ClosesNARROWrid/configretrievalblockerforTHISobservation. NOTfullimage/publisher/
+registry/runningAPI-worker/localb15/platform/runtime/releaseattestation: flagsFALSE.
+ObservedEA5configisNOTlocalb15candidateidentity. Ridpurpose/valueformatUNKNOWN.
+Result886e1d96/watch0bc52a51/claimdb1071f9/eventse8ad467e/fullcomputedhashesinprivate
+qualification-summary. All12grantsCONSUMED; NEVERinvokecontroller/worker/consumer/
+retry/resume/unusedauthoritytransfer. InitialapprovalHISTORICAL/notcontinuingauth.
+Manifestd8d7cd11/bindinge69162b9/40sealedrolesUNCHANGED; rid8a0b/reference180f immutable.
+403normal+403optimizedsource-onlytestsPASSbeforeauth; independent55unsafeactivation
+variantsREFUSED/mode; rootnormal/O--validatedry0network0creds0claims BEFOREconsume.
+Extra prepareroptimizeddry AFTERrootcompletion correctlyREFUSEDconsumedoutputguard;
+emptyreportNOTPASS/refusalretained/no retry/providers. Actualrootreceipt normal/O+
+independent16groups/modePASSoffline. Receipt/terminal89normal/OsyntheticPASS; terminal
+16959a73/67roles+transitivehistory/local/source/authorityclosure. Rootnormal/Overify
+PASS; independent95unsafevariantsREFUSED/mode0SDK/network/creds. Counts overlap.
+Freshbindingslocal06:30:05Z/GH06:30:49Z historical900sTTL/notfutureauthority; exact
+publisheda954/base565/sixCIgreen/autoOFF/deployments[]; localb15/OCI47e0/archived8b7/
+1249context344source53metadata28native2132Python+541roles532pathsverified. Existing
+local-imageadvisoriesREVALIDATEDnotrescanned/no freshDocker/runtime/EA5packageclaim.
+AllfutureapprovalsFALSE/newgrantNULL/launchNULL/executableFALSE/releaseFALSE.
+Remainingfullimage/registry/publisher/runtimeworkeridentity/DBtarget-schema-role-
+networkTLS/rollback-restore-recovery/nativevendor-static-Render/customer-source/
+merge-deployment-releasegatesOPEN. No OTHERproduction/ECR/DBtask/merge/deploy/push/
+CIrestart/sourcecapture/intake/repair/paid. Product/underwriting/schema/depsUNCHANGED.
+Readisolateddocs/pr303-rid-compatibility-observation-review.md +q/rid-compatibility-
+execution/post-observation/approval-packet.json. Root/privateharness/receiptsNEVER
+publish; no consumedgrantreuse or implicitcontinuation.
+
+December28 PR303 BOUNDED RID COMPATIBILITY LOCAL FINAL:
+NEWprivateq/rid-compatibility INACTIVEpacket212a74c5/base2069601f/40roles.403normal+
+403optimized PASS SUMisolatedsuites(382runner/pure+21contract);34fullcomposed/mode
+actualcontract/core/SDK/FixedHTTPS FAKEHTTP ownedtempcontextsPASS originalURLbytes/
+order/escapes/authstrip/reject/wirecap/cleanup/replay. NoEA5preimage/fakebytesdigest
+REFUSED/syntheticsuccessseparate. Independent19pure+14integration+9packetgroups/
+modePASS;50unsafepacket+11manifestvariantsREFUSED/mode. Rootcanonicalnormal/Odry
+0network0creds0claims/noauthority. Counts overlap. ActualSDKfakewiretestcaughtstale
+SDKFactoryoldpolicyinitializer; BOTHloadingpathsFIXED/finaltestsPASS/assertionskept.
+Candidatepure8a0b16c2 addsONLYoneoptionalexactliteralrawlowercase `rid`; opaque
+nonemptyraw+decoded<=1024printableASCII33..126 underexistingparser/URIguards.
+Case/encodedkeyaliases/duplicates/malformedescapes/controls/whitespace/nonASCII/
+otherunknowns/overcapREFUSED. Query10/URL16KiB capsUNCHANGED. Resourceadmissionbound
+NOTobservedvendorformat; actualvalue/format/length/purpose/complianceUNKNOWN.
+OriginalsignedURLobject/bytes/order/escapesreturn+sendEXACTunchanged/noresign.
+ONLYephemeralvalidationbridge dropsrid+alreadyrecognizedmetadata; unchangedlegacy
+host/path/method/scope/signatureshape/time/expiry guardauthoritative. Localadmission
+NOTsemanticvalue/signature/server/runtimeattestation. No ridvalue/hash/rawURL/
+credential/arbitraryerroroutputorpersistence. Newparseruncached; inheriteddiagnostics
+maycachefullURLtransientlyinownedprocess/oraclecachesrid-freebridge/nozeroRAMclaim.
+Existingquerypolicy180fBYTEUNCHANGED; localcandidateonly/newkind+scope+rid-source
+hashbinding required. All11oldgrantsCONSUMED; latestd6e/name rid/2wire/noS3configproof
+preserved/e4e65roles+alloldsource/receiptclosureUNCHANGED. No canonicalauth/identity/
+target/binding/executionmanifest/claims/results; allfutureapprovalsFALSE/prodobservations
+NULL/newgrantNULL/launchNULL/executableFALSE/releaseFALSE. Futuremax3token/time->
+exactconfig->conditionalstorage requiresNEWexplicitridcompatapproval+fresh900sparent/
+childbindings/newdurableidentity; names-onlygrantDOESNOTtransfer. No furtherlocal
+preparationstepneeded. Local06:25:33Z/GH06:25:47Z bindingshistorical/notfuturefreshness;
+exacta954/base565/sixCIgreen/autoOFF/deployments[]; localb15/OCI47e0/archived8b7/
+1249context344source53metadata28native2132Python+541roles532pathsverified. Existing
+advisoriesREVALIDATEDnotrescanned/no freshDocker/runtime/EA5packageclaim. Product/
+underwriting/schema/depsUNCHANGED. No production/ECR/realcredentials/DBtask/merge/
+deploy/push/CIrestart/sourcecapture/intake/repair/paid. Native/vendor/static/Render/
+config/runtime/DB/rollback/customer/releaseOPEN. Readisolateddocs/pr303-rid-compatibility-
+review.md +q/rid-compatibility/contract/approval-packet.json. Root/privateharness/receipts
+NEVERpublish; no consumedgrantreuse.
+
+December28 PR303 APPROVED UNKNOWN-NAME READ TERMINAL/CONSUMED:
+ROOTUUIDd6e28430-5bc0-4826-a8ba-ec80f97a4a9d:2attempt/2wire/token1/RegistryGET1/
+storage0/1.514076084s/exit1/notimeout/groupterminated+childreaped. Token200/timeBOUND
+passed; Registry307/nameCLASSIFIED:8query/7known/1uncatalogued exactname `rid`.
+No value/URL/unboundednamesretained; `rid`purpose/valueformatUNKNOWN/notinferred.
+Catalog7exactsigningIDs/recognizedduplicates0; unchangedqueryUNSUPPORTED_EXTRA.
+No storage/config/platform/runtimeproof. NamepresenceNOTallowance/signature/server
+attestation. Resultfc28d83f/watch e4468530/claimbedf10ea/eventsf3de7734/fullhashesin
+privatequalification-summary. All11grantsCONSUMED; NEVERinvokecontroller/worker/
+consumer/retry/resume/unusedslotreuse. InitialapprovalHISTORICAL/notcontinuingauth.
+Manifest90c7cfb4/binding8d8579af/38sealedrolesUNCHANGED; query180f/namea4a4byteidentical.
+Preflight346normal+346optimized isolatedsource-onlyPASSbeforeauthmaterialization;
+independent51unsafeactivationvariantsREFUSED/mode. Rootnormal/O--validatedry0network/
+creds/claims. Actualrootreceipt normal/O+independent13groups/modePASSoffline.
+Receipt/terminal81normal/OsyntheticPASS; terminale4e92204/65roles+transitivehistory/
+local/source/authclosure. Rootnormal/OverifyPASS; independent87unsafevariantsREFUSED/
+mode0SDK/network/credentials. Boundednamesonly/unboundednamesFALSE/valuesFALSEscope
+explicit; nofalseclaimthatapprovedboundednameswereomitted. Counts overlap.
+Freshbindingslocal05:01:58Z/GH05:02:41Z historical900sTTL/notfutureauthority. Exact
+publisheda954/base565/sixCIgreen/autoOFF/deployments[]; localb15/OCI47e0/archived8b7/
+1249context344source53metadata28native2132Python+541roles532pathsverified. Existing
+advisoriesREVALIDATEDnotrescanned/no freshDocker/runtime/EA5packageclaim.
+AllfutureapprovalsFALSE/newgrantNULL/launchNULL/executableFALSE/releaseFALSE.
+BoundedpublicsourcecheckdidNOTestablishECR-specificridmeaning/valuecontract. No
+request/repositoryIDinference orqueryallowancewidening. Nextcompatibilitydecision:
+separatelyreviewexactridhandling/no values/originalsignedbytes+host/time/digest;
+thisreadapprovalauthorizesNEITHERnewpolicyNORanothercall. No OTHERproduction/ECR/
+DBtask/merge/deploy/push/CIrestart/sourcecapture/intake/repair/paid. Product/underwriting
+UNCHANGED. Native/vendor/static/Render/config/runtime/DB/rollback/customer/releaseOPEN.
+Readisolateddocs/pr303-unknown-query-key-name-observation-review.md +q/unknown-query-
+key-name-execution/post-observation/approval-packet.json. Root/privateharness/receipts
+NEVERpublish; allpriorapprovals/grants remainhistorical/nottransferable.
+
+December28 PR303 UNKNOWN QUERY-KEY NAME DIAGNOSTIC LOCAL FINAL:
+NEWprivateq/unknown-query-key-name NONEXEC packetfad61a3e/basea3ae2601/38roles.
+346normal+346optimized PASS SUMisolatedsuites(327runner/pure+19contract);24composed
+normal/O actualcontract/core/SDK/FixedHTTPS FAKEHTTP ownedtempcontextsPASScleanup+
+replayrefusal/privacy; noEA5preimage/fakeconfigdigestREFUSED/syntheticsuccessseparate.
+Independent19pure+13integration+7packetgroups/modePASS;35unsafepacket+10manifest
+variantsREFUSED/mode. Rootcanonicalnormal/Odry0network0creds0claims/noauthority.
+NamesONLY<=2unknown exactASCII[A-Za-z][A-Za-z0-9_.-]{0,63}/64B; URL16KiB/query10/
+facts1KiB. Known44catalog fixed; encoded/unicode/invalid/duplicateinclcasefold/
+malformed/overcap=>globalHOLD/no partialnames. ValuesNOTdecoded/emitted/logged/
+persisted. RootURLcachefindingFIXEDnewparseruncached+cacheprivacytestPASS; existing
+transportstill transientmemory/no wholeprocesszeroRAMclaim. Namescancontainprivate
+text/privateboundedreviewonly/notsemanticredaction. Currentquerypolicy180fBYTE
+UNCHANGED/noallowancewidening; originalURL/host/time/expiry/digest/authstripping/
+staticcredsafterdurableclaim/privatepipe/watchdog/freshparentchildbindingsretained.
+FirstcomposedfailureRETAINED:namethree9fields=>immutablelegacy8capCOUNT notKEYSET;
+ONLY2expectationmappingscorrected+independentproof/reseal/full24rerunPASS. Noassertion
+removed/runtimebytesunchanged. Old128f/311bpacketSUPERSEDEDforlocalproposalonly.
+All10oldgrantsCONSUMED; latest5aea/fact8fields7known1unknown/noS3/configproof persists;
+unknownidentityNOTinferred. No canonicalauth/identity/target/binding/claims/results;
+allfutureapprovalsFALSE/newgrantNULL/prodobservationsNULL/launchNULL/executableFALSE/
+releaseFALSE. Futureoneusemax3token/time->exactconfig->conditionalstorage requires
+NEWexplicitnames-onlyapproval+fresh900sbindings/newdurableidentity; noauthoritytransfer.
+Local04:56:17Z/GH04:56:36Zbindings retained/notfuturefreshness. Exacta954/b15/OCI47e0/
+archived8b7/1249context344source53metadata28native2132Python+541roles532paths verified;
+existingadvisoriesREVALIDATEDnotrescanned/no freshDocker/runtime/EA5claim. Product/
+underwriting/depsunchanged. No production/ECR/realcredentials/DBtask/merge/deploy/
+push/CIrestart/sourcecapture/intake/repair/paid. Native/vendor/static/Render/config/
+runtime/DB/rollback/customer/releaseOPEN. Readisolateddocs/pr303-unknown-query-key-
+name-review.md +q/contract/approval-packet.json. Root/privateharness/receiptsNEVERpublish.
+
+December28 PR303 APPROVED CATALOG READ TERMINAL/GRANTCONSUMED:
+ROOTUUID5aea0a37-a4b0-4bbc-abeb-948dbc2c2ba3:2attempt/2wire/token1/RegistryGET1/
+storage0/1.512150708s/exit1/no timeout/groupterminated+reaped. TokenHTTP200/timeBOUND
+passed; Registry307/CATALOGUED8queryfields,7KNOWN_ALLOWED_EXACT(core6+securitytoken),
+unknown1/recognizedduplicates0. Unknownidentity/spelling/valuesNOTretained/CANNOT
+infer. QueryUNSUPPORTED_EXTRA; no storage/config/platform/runtime proof. Factonly
+namecategoryNOTvalue/signature/servervalidation. Resultfa62d1bc/watch140581d6/
+claim65861eac/events60f133aa; fullcomputedhashesauthoritative. All10grantsCONSUMED.
+NEVERinvokecontroller/worker/consumer/retry/resume/unusedslotreuse. Initialapproval
+recordHISTORICAL/notremainingauthority. Manifestdca8b901/binding1e281910/36sealedroles
+UNCHANGED; currentquerypolicy180fbyteidentical/noallowancewidening.
+Actualexecutionpreflight305normal+305optimized SUMisolatedsuites; independent47
+unsafeactivationvariantsREFUSED/mode; rootnormal/Odry0network0creds0claims. Initial
+source-onlytestcorrectlyREFUSEDmaterializedauthority; failureRETAINED; source-only
+305/modePASSthenEXACThashrestore+rootdryPASS/assertionskept. Independentactualreceipt
+12groups/modePASS0SDK/network/creds; rootactualreceipt normal/O0network0credsPASS.
+Receipt+terminal72normal/O PASS; terminal916b2421/63roles+transitivepreservedclosure,
+rootnormal/OofflinePASS; independent82unsafevariantsREFUSED/mode0SDK/network/creds.
+RootreviewshallowpostclosurefindingFIXED/finalpostbindsactualsource+authority.
+q/query-key-catalog-execution/post-observation/approval-packet.json + qualification-
+summary.json record fullhashes/counts; alloverlappingcountsNOTunique scenarios.
+Freshbindingslocal04:10:16Z/GH04:11:07Z historical900sTTL/notfutureauthority. Exact
+publisheda954/localb15/OCI47e0/archived8b7/1249context344source53metadata28native2132
+Python+541roles532pathsverified. ExistingadvisoriesREVALIDATEDnotrescanned; nofresh
+Docker/runtimeclaim. AllfutureapprovalsFALSE/newgrantNULL/launchNULL/executableFALSE/
+releaseFALSE. Unknownkeyidentityrequiresseparatebroaderobservationscope; no more
+productioncallsauthorized/no guessingpolicy. No OTHERprod/ECR/DBtasks/merge/deploy/
+push/CIrestart/sourcecapture/intake/repair/paid. Product/underwritingUNCHANGED.
+Native/vendor/static/Render/config/runtime/DB/rollback/customer/releasegatesOPEN.
+Readisolateddocs/pr303-query-key-catalog-observation-review.md. Root/privateharness/
+receiptsNEVERpublish. Allpriorprepared/approvedgrantsremainhistorical/no reuse.
+
+December28 PR303 QUERY POLICY OBSERVED + CATALOG LOCAL FINAL:
+ROOTgrant22e9dfa8 CONSUMED/terminal:2attempt/2wire/token1/RegistryGET1/storage0,
+1.529516875s/exit1/no timeout/groupterminated+reaped. Token200/timeBOUNDpassed;
+Registry307/UNSUPPORTED_EXTRA/requiredkeysTRUE. Extraidentities+valuesUNKNOWN;
+no rawURL retained/reconstructed, config/platform/runtimeproofFALSE. Result9fe94f60;
+terminalpackete1c31bee/65roles. NEVERinvokecontroller/retry/resume/unusedslotreuse.
+Preflight272normal/O+43unsafeactivationvariants/mode; receipt57normal/O; terminal4
+normal/O+independent34packet+10manifestviewsREFUSED/mode. Counts overlap.
+NEWprivatequery-key-catalog LOCALNONEXECpacket6736f750/base6c2e4b2c/36roles;
+305tests/mode SUMisolatedsuites(288runner+17contract), composed21/mode actualcore/
+SDK/FixedHTTPS FAKEHTTP PASS; noEA5preimage/fakeconfigdigestREFUSED, synthetic
+successseparate. Independent14catalog+12integration+6packetgroups/mode,33unsafe
+packet+9manifestviewsREFUSED/mode. Canonicaldrynormal/O0network0creds0authority.
+44fixedpublicIDs/spellingclasses/countsONLY; unknownOTHERcount/no arbitrarynames/
+values/hashes/URL. NamecategoryNOTvaluevalidation/allowance. Querypolicy180fBYTE
+UNCHANGED; no widening. Initialcombinedsuiteaudit-hookSDKlocalIPv6constructor
+failureRETAINED; processisolationPASS/assertionskept/noDNSorconnect/provider.
+GH/localbindingtimestampsretained900sTTL/revalidatebeforefutureuse; sourcea954/
+localb15/OCI47e0/archive d8b7/1249context344source53metadata28native2132Python,
+541roles532pathsverified; auditsREVALIDATEDnotrescanned/noDocker/runtimeclaim.
+All9oldgrantsCONSUMED/newgrantNULL/allfutureapprovalsFALSE/prodobsNULL/launchNULL/
+executableFALSE/releaseFALSE. FuturecatalogreadrequiresNEWexplicitapproval+
+freshbindings/newdurableidentity; no additionalproduction/ECR/credential/DBtask/
+merge/deploy/push/CIrestart/sourcecapture/intake/repair/paid. Product/underwriting
+UNCHANGED. Native/vendor/static/Render/config/runtime/DB/rollback/customer/release
+OPEN. Read isolated docs/pr303-query-policy-observation-review.md +
+docs/pr303-query-key-catalog-review.md. Root/privateharness/receiptsNEVERpublish.
+
+December28 PR303 QUERY KEYSET OBSERVED + COMPATIBILITY CANDIDATE LOCAL FINAL:
+ActualROOTUUID245e5fc6-a783-4756-a9f2-3c56d4089e0e CONSUMED/STOPPEDCONFIG_COLLECTION:
+2attempt/2wire/token1/RegistryGET1/storage0; tokenHTTP200/timeBOUNDpassed. Registry
+307/QUERY_KEYSET_REJECTED EXACT. Missingrequiredvsunsupportedextra/actualkeysvalues
+UNKNOWN; noURLreconstruction. Independent7groups/mode+sourceproof derives supported
+host/path+uniqueASCIIquery<=8passed; notrawvalues orlaterSig/timeproof. Priorhosts/
+causesremainunknown. No config/platformattest. Exit1/1.427316250s/no timeout/group
+terminated+reaped. Result05d9e6e6; computedfullhashesauthoritative. NEVERinvoke/
+retry/resume/reuseevenunusedslot. All8grants216a/d686/47b/ec3/2f09/34b/2b/245consumed.
+Actualpreflight233normal/O+twoindependent42unsafevariants/modePASS. Receipt45groups/
+mode; terminal4groups/mode+independent10/mode/82packet+10manifestviewsREFUSED;
+post57cf8b9b/62roles/allfuturefalse. Sourceoldimmutable.
+SAFELOCALNEWq/redirect-query-policy COMPLETE/INACTIVE:272normal+272optimizedPASS
+(218inherited/11integration/27pure/16contract); independent25+25/20unsafepacket+
+5manifestvariantsREFUSED/mode(countsoverlap);19fullownedprocess/modePASS; canonical
+source-onlynormal/O0network0creds0claims. CandidateNOTactualkeyset/provenremediation.
+Only2documentedmetadatafamilies exactpayloadhashaliases=UNSIGNED-PAYLOAD/checksum
+lowercase=ENABLED, semanticdupsreject; core6mandatory; max10=6+2oldoptional+2new.
+Unknown/missing/bad/operationchangingkeysHOLD. OriginalURLbyte-for-byteactualGET,
+no rewriting/resigning. Memory-onlybridge deletesONLYrecognizedrawsegments;
+retainedorder/escapes/no-metadataidentity preserved. Oldnonkeyhost/method/region/
+signature/time/lifetime3600+allcaps/authstripping unchanged. Newqueryfactsoriginal;
+explicitVALIDATION_ONLY_BRIDGE/ORIGINAL_REJECTED_INPUT labelslegacysemantics.
+PolicyrequiresNEWexplicitapproval beforelive; no currentgranttransfer orcrypto/
+serverattest. Packetce48ff93/basecb429c0a/33roles; query180f27b8/coree7d3661e.
+Allfuturefalse/observationsNULL/newgrantNULL/launchNULL/executableFALSE/releaseFALSE;
+no canonicalauthority/target/binding/identity/claims/results. SAMEmax3/0retry/resume.
+No ADDITIONALproduction/ECR/realAWScreds/DBtask/merge/deploy/push/CIrestart/capture/
+intake/repair/paid afteractual2wires. OCI1249/344/53/28/2132+541roles532paths+old30/
+84/54/56/58/60/62roles preserved; auditsrevalidatedNOTrescanned/localb15only. No fresh
+Docker/runtime/EA5packageclaim. App/underwritingUNCHANGED; release/customer/native/
+vendorstatic/Render/runtime/DB/rollback/config/platform gatesOPEN. Readisolateddocs/
+pr303-redirect-predicate-observation-review.md +pr303-redirect-query-policy-review.md
++newq/contract/approval-packet.json +research.md. Root/privateharness/receiptsNEVER
+publish. Remainingliveproofblockedonnewboundedpolicyapproval+fresh900sbindings;
+routineofflinecoding/testing completedwithoutanotherpreparationapproval.
+
+December28 PR303 RESPONSE RUN CONSUMED + REDIRECT PREDICATE LOCAL FINAL:
+ActualROOTUUID2b012455-0bf1-4d7e-b3e8-c0811e3f631e CONSUMED/STOPPEDCONFIG_COLLECTION:
+2attempt/2wire/token1/RegistryGET1/storage0; tokenHTTP200/COMPLETE/timeBOUNDall5TRUE.
+RegistryHTTP307+REDIRECT_SYNTAX_REJECTED; exactpredicate/URL/matchedhostUNKNOWN.
+GenericcatchmayURLparsebeforehostcheck; priorhost-matchcommentaryCORRECTED.
+ConfigprojectionNULL/noidentity/platformproof. Exit1/1.566735792s/notimeout/group
+terminated+reaped. NEVERinvokecontroller/worker/consumeragain; noretry/resume/
+unusedslotreuse. All7grants216a/d686/47b/ec3/2f09/34b/2b consumed. Resultbc607d9a;
+watch/claim/eventFULLhashesincomputedreceipt-review-actual-summary authoritative.
+Actualpreflight195normal/O+2independent41unsafeapprovalvariants/modePASS; receipt34
+synthetic/mode; terminal4groups/mode+independent10/mode/74packet+10manifesthashviews
+REFUSED(countsoverlap). Post7e95fda5/60frozenroles/allfuturefalse/newgrantlaunchNULL.
+SAFELOCALcontinuation NEWq/redirect-syntax-investigation COMPLETE/NONEXEC:
+233normal+233optimizedPASS(181inherited+13redirectintegration+24pure+15contract),
+independent29+29PASS/42unsafepacket+8manifestvariantsREFUSED/mode;13fullownedprocess/
+modePASS. Canonicalsource-onlynormal/O0network0creds0claims. Separateexact8finefacts
+firstfailedORIGINALredirectpredicate; no URLs/query/headernames/values/signatures/
+keyIDs/tokens/timestamps/config/errorstrings. Alloldoracle/host/TTL/timepolicy/caps/
+max3/one307/authstripping/replay/cleanup retained. LocaloracleacceptanceNOTcrypto/
+server/runtimeattest. Historicalexactpredicate/hostremainUNKNOWN.
+Packet5dd66e17/based06891e5/30roles; pure89d48ec4/coree4295fbd. Onefuturemax3
+correctedtoken→exactGET→optionalstrictstoragebundleincludesfinepredicates, noextra
+preparation-onlyturnneeded. Allfuturefalse/observationsNULL/newgrantNULL/launchNULL/
+executableFALSE/releaseFALSE; no canonicalauthority/target/binding/identity/claims/
+results. No ADDITIONALproduction/ECR/realAWScreds/DBtask/merge/deploy/push/CIrestart/
+sourcecapture/intake/repair/paidcalls afteractual2wires. Old28+84+54+56+58+60roles
+immutable; actualOCI1249/344/53/28/2132+541roles532pathsPASS; advisoriesrevalidatedNOT
+rescanned/localb15only. No freshDocker/runtime/EA5packageclaim. App/underwriting
+UNCHANGED. Config/platform/runtime/native/vendor/static/Render/DB/rollback/customer/
+releaseOPEN. Readisolateddocs/pr303-config-response-observation-review.md +docs/
+pr303-redirect-predicate-investigation-review.md +newq/contract/approval-packet.json.
+Root/privateharness/receiptsNEVERpublish. Futurelivecallneedsnewboundedapproval+
+fresh900sbindings; routinecoding/testing/preparationdidnotneedextraapproval.
+
+December27 PR303 CORRECTED RUN CONSUMED + RESPONSE DIAGNOSTICS LOCAL FINAL:
+ActualROOTUUID34b8756f-10f3-4cdf-8c44-4402a4783f63 CONSUMED/STOPPED CONFIG_COLLECTION:
+2attempt/2wire/token1/RegistryGET1/storage0. TOKENHTTP200/COMPLETE/validatedTRUE +
+timeBOUND/TOKEN_TIME_VALIDATED/all5TRUE areactualfacts. RegistryHTTP/failedcheck
+UNKNOWN; configprojectionNULL/noidentity/platformattest. Exit1/1.506482958s/
+notimeout/ownedgroupterminated+reaped. Result21e23ca9/watch689b0d7d/claimfc044ef1/
+eventsc34c0985. NEVERinvokecontroller/worker/consumeragain/noretry/resume/unusedslot
+reuse. All6grants216a/d686/47b/ec3/2f09/34b consumed. Actualpreflight148normal/O+
+2independentactivation40unsafevariants/modePASS. Actualreceipt23synthetic/mode;
+terminal4groups/mode+independent12/mode/78unsafepacket+10manifesthashviewsREFUSED;
+terminalc64dd188/58roles. Token/timequalifiednarrowly; historicalcausesunknown.
+ContinuedSAFELOCALsliceNEWq/config-response-investigation COMPLETE/NONEXEC:
+195normal+195optimizedPASS(23time/21diag/50guard/20wire/45host/22response/14contract);
+independent20+20PASS/38unsafepacket+8manifestvariantsREFUSED/mode(countsoverlap);
+8fullownedprocess/modePASS. Canonicalsource-onlynormal/O0network0creds0claims.
+Newexact8responsefacts fixedorigin/stage/reason/status/header-digest-structureflags;
+no rawURLs/headernames/values/config/bodyhash/errors/credentials. Firstfailure
+preserved; non200nobodyread; 307cleanupknownstatus retained; oraclefallbackno
+fabricatedsyntax. Alloriginalvalidators/caps/hosts/timepolicy/max3 unchanged.
+Newpacket1a68e33c/base1e676727/28roles; pure2650cc3e/core14dc1442/wire75304e1d/
+controller0fad9be4. Onefuturemax3correctedtoken→exactGET→optionalstrictstorage
+approval includesresponseobservability; no newpreparation-onlyturnneeded.
+ALLfutureapprovalsFALSE/observationsNULL/newgrantNULL/launchNULL/executableFALSE/
+releaseFALSE; no canonicalauthority/target/binding/identity/claims/results.
+No ADDITIONALproduction/ECR/DBtask/realAWScreds/merge/deploy/push/CIrestart/capture/
+intake/repair/paidcalls afteractual2wires. Old26+84+54+56+58rolesimmutable; actualOCI
+1249/344/53/28/2132+541roles532pathsPASS; auditsrevalidatedNOTrescanned/localb15only.
+No freshDocker/runtime/EA5packageclaim. App/underwritingUNCHANGED. Config/platform/
+runtime/native/vendor/static/Render/DB/rollback/customer/releaseOPEN. Readisolated
+ docs/pr303-corrected-time-observation-review.md +docs/pr303-config-response-
+investigation-review.md +newq/contract/approval-packet.json. Root/privateharness/
+receipts NEVERpublish. Futurelivecallneedsnewboundedapproval+fresh900sbindings.
 
 December27 PR303 BOUNDED TOKEN TIME-POLICY LOCAL FINAL a95495b:
 ForgeOSdisjointpure+runner+independentreview COMPLETE. NEWprivateq/token-time-policy

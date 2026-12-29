@@ -19,6 +19,69 @@ remain open until supported by current acceptance evidence.
 
 ## Current acceptance checkpoint
 
+December29 observer-custodian and typed-binding LOCAL mechanisms now close the
+remaining undefined-code/manual-binding gates. New private qualification passes230
+normal +230 optimized groups, zero skips, plus194 refused unsafe views per mode.
+Full guarded synthetic workflow, isolated password-FD custody, typed evidence expiry,
+physical runtime/CA binding and installed-driver owned fake-TLS cases pass. Native
+DateStyle setup is explicitly separate from application SELECTs in the new future
+scope; no previous authority transfers. Actual production bindings, access and
+TLS/ACL evidence remain HOLD, with no operational action performed. Read the private
+[custodian/binding review](../.worktrees/pr303-production-preflight-local/docs/pr303-observer-custodian-bindings-review.md).
+Customer/commercial/release acceptance stays open; this adds no disconnected feature.
+
+December29 guarded-runner implementation now closes the local missing-executor gate
+for the coherent producer-publication/DB-preflight investigation. The private sealed
+runner passes141 normal +141 optimized test groups, zero skips, plus171 refused unsafe
+views per mode. Full guarded composition is synthetic; SDK uses fake HTTP and process
+checks use owned fake children. Prior receipts remain unchanged. Canonical execution
+and release remain HOLD for fresh actual publisher/DB-role/fullACL/TLS/secret/network/
+log/observer-custodian evidence and a new coherent approval. No operational action ran.
+Read the private [runner qualification](../.worktrees/pr303-production-preflight-local/docs/pr303-producer-publication-db-runner-review.md).
+This supersedes the older missing-runner local note, not customer, commercial or
+production acceptance. No new product feature is implied.
+
+December29 publication/DB-preflight preparation now has one independently reviewed,
+source-bound NONEXEC decision packet. Offline exact upload bytes, retention/source
+handoff, dedicated one-task scope and DB/TLS/observer dependencies are tested in
+99 normal + 99 optimized groups, zero skips. No publication or task ran. The guarded
+executor and actual publisher/DB-role/TLS/secret/network/log/session-observer bindings
+remain HOLD; synthetic consistency is not production acceptance. Use the private
+[combined review](../.worktrees/pr303-production-preflight-local/docs/pr303-producer-publication-db-preflight-review.md).
+Keep one coherent future approval; no per-helper grants. Customer and commercial
+proof remain open and no additional product feature is implied by this checkpoint.
+
+December29 local continuation is qualified: the dedicated DB producer image/archive,
+actual packaged restricted-Postgres collection/refusal/reconciliation, role-specific
+rollback preparation and a synthetic logical backup/restore + tenant-isolation
+rehearsal all pass. The producer has no published registry reference or production
+task/target/role/TLS authority. The restore used synthetic rows; it proves no
+provider backup, PITR, RPO/RTO or actual production rollback readiness. Local
+preparation is complete for this slice; fresh production acceptance and customer
+proof remain open. Private review and nonexecuting evidence packet:
+`.worktrees/pr303-production-preflight-local/docs/pr303-db-recovery-local-acceptance-review.md`.
+
+December29 approved v3 observation:14of17reads completed (A2/B7/C5), grant
+consumed and all3unused slots closed. The family-only ListTasks request was
+accepted, the scheduler was enabled with the reviewed target link, and the task
+page was empty at that instant. Both referenced image manifests/config digests
+matched; initial/final configured references were equal. This closes narrow
+request compatibility and manifest/config retrieval gaps. It does not prove
+active-worker health, running bytes/source equivalence, continuous pin stability,
+DB/rollback/customer readiness or release acceptance. The operation projection
+is sorted/truncated and establishes no latest operation or chronology. All18
+grants are consumed; no further production/ECR/DB/merge/deployment authority.
+Private receipt: `.worktrees/pr303-production-preflight-local/docs/pr303-consolidated-v3-observation-review.md`.
+
+December29 release investigation: the approved one-read diagnostic retained a
+lossy server error sketch identifying the simultaneous `launchType`/`family`
+filter context. The grant is consumed (17 total); no further production calls
+are authorized. A corrected consolidated release bundle is locally qualified with a family-only
+request, bounded redacted rejection capture and strict later worker identity checks.
+Alternative server acceptance and runtime/release qualification remain open.
+This closes the useful-error-detail gap, not release acceptance. Private receipt:
+`.worktrees/pr303-production-preflight-local/docs/pr303-redacted-listtasks-observation-review.md`.
+
 The six core workflow slices—workspace/onboarding, CSV intake, saved buy box,
 unified evidence, review queue and property brief—are implemented and hosted-CI
 qualified in open PR #303 at a95495b. They are not merged or deployed. The
@@ -32,15 +95,67 @@ integrations follows the first buyer's demonstrated bottleneck. The five-brand
 radar and institutional/predictive roadmap remain deferred; no more interface
 features are prerequisites for this pilot.
 
-One approved bounded ECS metadata diagnostic identified a configured immutable
-reference, and one separately approved ECR request retrieved a manifest whose
-exact bytes matched that digest. Both grants are consumed. This verifies that
-one manifest identity only: config/layer bytes, platform, live API/worker identity,
-local candidate deployment, schema, rollback, recovery and native/vendor provenance
-remain separate gates. The returned config descriptor differs from the retained
-local candidate's config ID; that is not a running-image drift claim. This
-roadmap grants no further production call, merge or deployment authority. Fresh
-target-specific operational approvals remain separate from preparation.
+As of the retained December28 evidence, the observed worker manifest367b and
+its EA5config passed digest/required-structure checks; the config declares
+Linux/AMD64. A later two-read diagnostic bound the API's configured immutable
+reference90db and the explicitly reviewed worker-definition reference367b. Those
+configured addresses differ. This does not establish source-code drift, which
+worker revision is scheduled, or which bytes are running. The local release
+candidate b15/OCI47e0 remains a separate identity. API90db registry/config/full-image
+qualification, running API/worker identity, DB/schema/role/network/TLS,
+rollback/recovery, native/vendor/static prerequisites and customer acceptance
+remain open. Current local-candidate package advisory scans are clear, with no
+ignores; native provenance remains a separate gate. See the retained
+[configured image observation](../.worktrees/pr303-production-preflight-local/docs/pr303-api-worker-image-observation-review.md).
+
+The approved v2 run also stopped after **11 of 17 maximum reads** at ListTasks
+HTTP 400 and retained the fixed provider code `InvalidParameterException`. The
+rejected parameter and exact root cause remain unknown; no aggregate projection
+was retained. Local SDK and public API contract checks found no concrete
+request contradiction, so no speculative filter or target change was made.
+All unused slots are closed. See the [v2 observation review](../.worktrees/pr303-production-preflight-local/docs/pr303-consolidated-v2-observation-review.md).
+
+The previous approved v1 consolidated verification stopped after **11 of 17 maximum
+reads** at `ecs/list-tasks` HTTP 400. No final aggregate projection was retained;
+the provider error code and root cause remain unknown. Ordered stage completion
+does not newly qualify registry/config/runtime evidence. The guard terminated and
+reaped its process group, consumed the grant and closed all unused slots. A
+separate inactive v2 diagnostic adds bounded allowlisted error-code capture with
+the same selectors and read limit; local qualification does not authorize another
+production run. See the [terminal observation review](../.worktrees/pr303-production-preflight-local/docs/pr303-consolidated-release-observation-review.md).
+
+A locally qualified, inactive diagnostic now narrows any separately approved
+follow-up to one unchanged ListTasks request, with fixed parameter/relation clues
+and explicit unknowns rather than repeating ECR verification or guessing a filter
+change. Its 158 tests pass in both Python modes; no new server evidence or
+historical parameter attribution is claimed. See the [local diagnostic review](../.worktrees/pr303-production-preflight-local/docs/pr303-list-tasks-parameter-diagnostic-review.md).
+
+The subsequently approved one-read parameter diagnostic collected HTTP400 but
+returned HOLD/MESSAGE_UNRECOGNIZED with no attributable parameter or usable clues.
+Collection completion is not diagnosis completion. The retained representation
+cannot explain the failed recognition or establish that useful error words were
+absent. The read is consumed; repeating the unchanged parser is not a useful
+next step. Further diagnosis needs privacy-reviewed error detail or a supplied
+redacted message. No filter change, additional call or new live grant was made.
+See the [one-read observation review](../.worktrees/pr303-production-preflight-local/docs/pr303-list-tasks-parameter-observation-review.md).
+
+All16bounded production-read grants are consumed. This roadmap grants no new
+production/ECR/DB-task, merge or deployment authority. The consolidated read-only investigation is now implemented locally as one
+bounded candidate: at most 17 attempts across configured references, verified
+registry/config derivation, scheduler/task metadata and final pin checks. Its
+local qualification includes actual-SDK/fake-HTTP and owned-process refusal,
+replay and timeout tests in normal and optimized Python. All production
+observations remain historical; the candidate is nonexecuting without a new
+bundled operational approval and fresh bindings. DB tasks and later release
+remain separate decisions. See the [local consolidated release review](../.worktrees/pr303-production-preflight-local/docs/pr303-consolidated-release-review.md).
+This replaces another approval for each PR or parser-format correction.
+
+Standing execution direction: continue authorized local implementation, review,
+fixes, testing and release preparation after every checkpoint. A completed PR or
+diagnostic is not a stopping point. Keep this roadmap and the harness current;
+complete unaffected local work before escalating a genuine external blocker.
+Do not expand production, spending, publication, outreach or customer-data scope
+from this autonomy instruction.
 
 In parallel, the commercial dependency is one Ohio multifamily acquisitions
 buyer, their criteria and a permitted 25-property list. Measure baseline versus
@@ -49,6 +164,26 @@ accepted shortlist items and buyer-selected next actions. Four weekly reviews,
 a renewal decision and the proposed $1,500/30-day price remain hypotheses, not
 claimed outcomes. No buyer outreach or customer/source capture is performed by
 this document update.
+
+## Local buyer-readiness preparation
+
+- [x] Current [pilot rehearsal script](pilot-demo-script.md) prepared for the
+  unmerged PR303 workflow, with synthetic local data, explicit pass/fail checks
+  and separate read-only demo versus writable-workspace behavior. The historical
+  live-data script was archived privately. This is not a fresh rehearsal receipt.
+- [x] [Pilot measurement kit](pilot-measurement-kit.md) and three header-only CSV
+  templates prepared and independently reviewed. They define five matched
+  baseline/assisted pairs, capped/incomplete trial reporting, quality denominators,
+  snapshot separation and four buyer reviews. There are zero observation rows.
+- [ ] Intended customer, permitted cohort, agreed thresholds, production journey,
+  measured research benefit and paid renewal remain unqualified external outcomes.
+
+Release continuation is consolidated in the private
+[release investigation design](../.worktrees/pr303-production-preflight-local/data/qualification/pr303-preflight/release-acceptance-bundle/README.md).
+Its17-read ceiling is a draft design, not a tested executor or current approval.
+Complete its local composition, testing and independent review before presenting
+one operational decision. DB-job, merge/deployment and customer-data capabilities
+remain separately explicit; no consumed authority transfers.
 
 ## Feature gaps
 
@@ -63,7 +198,7 @@ subsystem. Confirm branch/main compatibility when implementation begins.
 | P0 | Separate CSV research-property intake implemented and accepted locally: template, preview, new-only import, deduplication, row errors and source export | Qualify the intended customer's 25-row list and the separately approved production path; identity and source verification remain open | Keep off-market leads separate from underwriting. Preview writes nothing; repeated import creates no duplicates; conflicts stay explicit and existing records remain unchanged. Local synthetic acceptance is recorded below. |
 | P0 | Separate saved property buy box implemented locally: state, county and inclusive unit bounds, version-safe saves and per-property explanations | Qualify the customer's criteria and approved production path; asset type and other unavailable facts remain outside this first criterion set | Distinguish matches, known exclusions, missing required facts and no configuration. Keep unreviewed evidence explicit; do not create an investment score or change underwriting. |
 | P0 | Unified property evidence implemented locally for imported identity/ownership/unit facts and manual claims: sources, apparent conflicts, missing facts, withdrawal history and fingerprint-bound export | Real-property qualification and scoped permit/loan integrations remain open; those coverage sections explicitly show not connected | Keep check dates separate from fact-as-of dates, preserve competing values, and expose missing sources/matches. Recorded evidence never silently promotes into imported facts, buy-box fit or underwriting. Owner of record does not establish beneficial ownership. |
-| P0 | Loan maturity watchlist implemented in standalone PR #302; not released | Integrate the qualified watchlist into the pilot path after its separate release gates | Multiple loans per property, optional deal links, manual/CSV entry, source-bearing export and reload work end to end. Missing dates stay missing; unsupported dates cannot be documented; extensions preserve history and verified releases leave the active list. Underwriting outputs remain unchanged. |
+| P1 — conditional | Loan maturity watchlist implemented in standalone PR #302; not released | Integrate only if the first buyer demonstrates maturity screening blocks the pilot; then qualify its separate release gates | Multiple loans per property, optional deal links, manual/CSV entry, source-bearing export and reload work end to end. Missing dates stay missing; unsupported dates cannot be documented; extensions preserve history and verified releases leave the active list. Underwriting outputs remain unchanged. |
 | P0 | Dedicated imported-property review queue implemented and accepted locally: unreviewed, saved, dismissed and follow-up dispositions, notes and optional follow-up date | Qualify the buyer’s weekly review and approved production path; owner assignment and automated reminders remain outside this slice | Disposition, rationale and next research date survive reload, editor/viewer and tenant boundaries hold, and concurrent saves cannot silently overwrite. Saving creates no deal and following up records no contact. |
 | P0 | Property brief implemented and accepted locally from the pilot’s existing fit, evidence and review records; separate investigation brief remains in unreleased PR #298 | Qualify customer use and the approved production path; loan/project integrations remain not connected | One read-only brief includes recorded fit, sources, apparent conflicts, missing facts, review disposition and manual research next steps. Markdown/JSON exports match the displayed fingerprint or fail closed; no automatic fact promotion or underwriting change. |
 | P0 | Operational tests and local image qualification exist | A production-qualified version of this exact combined customer journey | Registration/invite → import → review → save → brief/export passes on desktop/mobile with the intended role and persistence, plus cross-tenant denial and unchanged underwriting regressions. Local and hosted results are reported separately from production evidence. |

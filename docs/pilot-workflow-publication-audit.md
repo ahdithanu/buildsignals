@@ -7,6 +7,37 @@ two remediation commits changing 12 files. All six hosted CI checks passed on th
 new head. The PR is open, ready, mergeable and clean; auto-merge is off. No merge
 or deployment was performed.
 
+December29 custodian/binding follow-up is locally qualified:230 groups pass per mode,
+zero skips;194 unsafe views refused per mode. Private credential custody and typed
+binding compilation are implemented; all previous evidence remains immutable. The
+installed-driver proof uses an owned fake TLS protocol endpoint, not a real DB task.
+Actual production access/TLS/ACL, fresh operational pins and release remain HOLD.
+No publication, production/ECR call, hosted check, merge or deployment ran. See the
+private [custodian/binding review](../.worktrees/pr303-production-preflight-local/docs/pr303-observer-custodian-bindings-review.md).
+
+December29 guarded-runner follow-up is locally qualified:141 groups pass per mode,
+zero skips,171 unsafe views refused per mode; all historical receipts remain intact.
+The local executor/source gate is closed; actual DB/TLS/observer access and publication
+interoperability remain unqualified. No production call, task, publication, hosted
+check, merge or deployment ran. See the private [runner review](../.worktrees/pr303-production-preflight-local/docs/pr303-producer-publication-db-runner-review.md).
+
+December29 local follow-up: one private NONEXEC producer-publication/DB-preflight
+packet now binds the prepared 21-blob upload graph and separate one-task/write/read
+scopes. 99 normal + 99 optimized groups pass with zero skips; independent review
+refuses 121 unsafe packet variants per mode and preserves all 54 historical receipts.
+No hosted check, operational call or publication ran. Actual DB/TLS/session-observer
+bindings and the guarded executor remain HOLD. See the private
+[combined review](../.worktrees/pr303-production-preflight-local/docs/pr303-producer-publication-db-preflight-review.md).
+
+December29 private operational follow-up completed14of17approved reads and consumed
+the18thgrant. The family-only request was accepted, both referenced manifest/config
+digests matched, scheduler target matched, task page was empty and initial/final
+configured pins were equal. No running-byte/worker-health or rollback readiness
+claim follows. A dedicated local producer and synthetic logical recovery rehearsal
+are now qualified; production DB/registry/task/recovery/customer gates remain open.
+See the private [local acceptance review](../.worktrees/pr303-production-preflight-local/docs/pr303-db-recovery-local-acceptance-review.md).
+No hosted checks were rerun and nothing was merged or deployed for these helpers.
+
 The new hosted backend passed 3,726 tests with zero skips, 92.02% coverage and six
 separate guarded PostgreSQL cases. Frontend 755/99 files and all browser steps
 passed; dedicated pilot 17 passed without retries, while default 32 passed/25
@@ -74,14 +105,14 @@ assertion removal, force push or manual CI rerun was used.
 | Real data and rights | Confirm customer/source-use permissions, property/source matching and stated geography/freshness; synthetic tests prove no market coverage |
 | Permit/loan evidence | These remain not connected; no inferred activity, ownership certainty or maturity data. PR #302 is separate, unmerged and not a dependency or released integration |
 | Weekly pilot workflow | Owner assignment and real customer weekly-review acceptance remain open; no automated reminder or outreach is sent |
-| Exact release/production | Local b15/OCI47e0 candidate source and physical archive verified; known-package audits were zero within their recorded freshness window. Native attribution/vendor/static coverage, registry/runtime/schema/role/network/rollback and the approved production journey remain open. The observed historical-task digest now has narrow registry-manifest identity evidence; candidate b15 registry/deployment and current runtime remain unqualified |
+| Exact release/production | Candidate b15/OCI47e0 remains separate from observed API90db/worker367b; their referenced manifest/config digests are narrowly verified. Dedicated producer local config4a38/OCIc840/archive7e15 and packaged collection + synthetic logical recovery pass. Producer registry/task/DB role-network-TLS/remote reconciliation, actual backup/rollback, native/vendor/static/Render and customer journey remain open. No running-byte or release eligibility claim |
 | Buyer outcomes | Measure baseline versus assisted research on five properties, deliver four weekly reviews and collect renewal feedback |
 
-No source capture, paid service, production intake/repair or production diagnostic
-was performed. Existing images and consumed grants do not transfer. Local and
+No source capture, paid service or production intake/repair was performed by the
+source publication above; separately approved bounded diagnostics are recorded here. Existing images and consumed grants do not transfer. Local and
 hosted acceptance are separate from production readiness and commercial proof.
 
-## Local operational follow-up (not release authority)
+## Historical early operational follow-up (not release authority)
 
 The four approved management-metadata reads completed and their grant is consumed;
 image references were retained only as hashes, so that first pass did not establish a repository/digest.
@@ -93,7 +124,7 @@ candidate-deployment proof follows. Container selection remains an explicit
 review decision. No further production read is authorized.
 
 The exact local API archive was reconstructed against source and installed files;
-it is not proof of deployed bytes. Current Docker daemon inspection was unavailable.
+it is not proof of deployed bytes. Docker daemon inspection was unavailable during that earlier follow-up.
 The latest local runner reviews and private receipts are retained outside the
 publication tree. Further strict-schema hardening and native provenance follow-up
 are local work, not a new hosted check, production observation or release claim.
