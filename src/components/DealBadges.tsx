@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 import { getScoreBg } from "@/lib/formatters";
 
-export function DealScoreBadge({ score, size = 'default' }: { score: number; size?: 'default' | 'lg' }) {
+export function DealScoreBadge({ score, size = 'default' }: { score: number | null; size?: 'default' | 'lg' }) {
   return (
-    <span className={cn(
+    <span title="Legacy recorded-input rubric; investment risk and economic attractiveness are not assessed." className={cn(
       "inline-flex items-center justify-center rounded-md font-semibold tabular-nums",
-      getScoreBg(score),
+      score === null ? 'bg-muted text-muted-foreground' : getScoreBg(score),
       size === 'lg' ? 'px-3 py-1.5 text-lg' : 'px-2 py-0.5 text-xs',
     )}>
-      {score}
+      {score === null ? 'Not scored' : score}
     </span>
   );
 }

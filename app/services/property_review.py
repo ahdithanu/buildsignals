@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from fastapi import HTTPException
 from sqlalchemy import and_, or_
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 
 from app.models.property_intake import PropertyIntakeRecord
 from app.models.property_review import PropertyReview
@@ -64,19 +64,40 @@ def list_reviews(db, organization_id, status, limit, offset):
 
 
 def save_review(db, principal, property_id, payload):
-    subject = (
-        db.query(PropertyIntakeRecord)
-        .filter_by(organization_id=principal["org_id"], id=property_id)
-        .first()
+    from app.services.property_decision_history import (
+        STALE_BASIS,
+        basis_fingerprint,
+        existing_request,
+        locked_basis,
+        replay_review,
+        request_identity,
+        store_event,
     )
-    if subject is None:
-        raise HTTPException(404, "Property not found")
-    values = payload.model_dump(exclude={"expected_version"})
-    now = datetime.now(timezone.utc)
+
+    org = principal["org_id"]
+    capture = payload.decision_capture
+    request_hash = request_identity(payload, principal["user_id"])
     try:
+        if capture:
+            prior = existing_request(db, org, property_id, capture.idempotency_key, request_hash)
+            if prior is not None:
+                saved = replay_review(prior)
+                db.rollback()
+                return saved
+        basis = locked_basis(db, org, property_id)
+        if capture:
+            prior = existing_request(db, org, property_id, capture.idempotency_key, request_hash)
+            if prior is not None:
+                saved = replay_review(prior)
+                db.rollback()
+                return saved
+            if basis_fingerprint(basis, org, property_id) != capture.expected_basis_fingerprint:
+                raise HTTPException(409, STALE_BASIS)
+        values = payload.model_dump(exclude={"expected_version", "decision_capture"})
+        now = datetime.now(timezone.utc)
         if payload.expected_version == 0:
             record = PropertyReview(
-                organization_id=principal["org_id"],
+                organization_id=org,
                 property_id=property_id,
                 **values,
                 version=1,
@@ -90,9 +111,7 @@ def save_review(db, principal, property_id, payload):
             changed = (
                 db.query(PropertyReview)
                 .filter_by(
-                    organization_id=principal["org_id"],
-                    property_id=property_id,
-                    version=payload.expected_version,
+                    organization_id=org, property_id=property_id, version=payload.expected_version
                 )
                 .update(
                     {
@@ -105,13 +124,22 @@ def save_review(db, principal, property_id, payload):
                 )
             )
             if changed != 1:
-                db.rollback()
                 raise HTTPException(409, CONFLICT)
             saved = PropertyReviewResponse(
                 **values, version=payload.expected_version + 1, updated_at=now
             )
+        store_event(db, principal, property_id, payload, saved, basis, request_hash)
         db.commit()
+        return saved
     except IntegrityError:
         db.rollback()
         raise HTTPException(409, CONFLICT) from None
-    return saved
+    except OperationalError as error:
+        db.rollback()
+        code = getattr(error.orig, "pgcode", None)
+        if code in {"40001", "40P01", "55P03"} or "locked" in str(error.orig).lower():
+            raise HTTPException(409, CONFLICT) from None
+        raise
+    except Exception:
+        db.rollback()
+        raise

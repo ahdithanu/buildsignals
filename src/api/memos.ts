@@ -48,7 +48,7 @@ export function mapMemo(raw: any): Memo {
     financialSummary: sections['financial summary'] || sections['financials'] || sections['financial analysis'] || '',
     risksAndMitigants: sections['risks and mitigants'] || sections['risks'] || sections['risk analysis'] || '',
     valueCreationPlan: sections['value creation plan'] || sections['value creation'] || sections['value-add strategy'] || '',
-    recommendedAction: sections['recommended action'] || sections['recommendation'] || sections['next steps'] || '',
+    recommendedAction: sections['diligence questions'] || sections['recommended action'] || sections['recommendation'] || sections['next steps'] || '',
   };
 }
 

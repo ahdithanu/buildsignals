@@ -4,8 +4,9 @@ Real-estate acquisition intelligence — a multi-tenant platform for sourcing,
 underwriting, and tracking commercial real-estate deals. FastAPI backend,
 React/Vite frontend, Postgres.
 
-> **Status:** pilot. Security, auth, and CI are production-grade; track
-> readiness in [docs/enterprise_readiness.md](docs/enterprise_readiness.md).
+> **Status:** pilot. Local and hosted engineering checks do not establish
+> production, source accuracy or customer acceptance. Track the separate gates in
+> [the current acceptance matrix](docs/defensibility-acceptance.md).
 > Automated frontend gates (lint, typecheck, test, build, E2E) are green;
 > manual QA in [VALIDATION.md](VALIDATION.md) §2 remains before user-facing release.
 

@@ -106,7 +106,7 @@ export default function Dashboard() {
         <motion.div {...fadeIn} transition={{ delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
           <KpiCard label="Pipeline Deals" value={String(kpis?.pipelineDeals ?? 0)} icon={<BarChart3 className="h-4 w-4" />} />
           <KpiCard label="Total Deals" value={String(kpis?.totalDeals ?? 0)} icon={<Target className="h-4 w-4" />} />
-          <KpiCard label="Avg Deal Score" value={kpis?.avgDealScore == null ? "Not scored" : String(kpis.avgDealScore)} icon={<Star className="h-4 w-4" />} />
+          <KpiCard label="Avg legacy rubric" value={kpis?.avgDealScore == null ? "Not scored" : String(kpis.avgDealScore)} icon={<Star className="h-4 w-4" />} />
           <KpiCard label="Pipeline Value" value={formatCurrency(kpis?.pipelineValue ?? 0)} icon={<DollarSign className="h-4 w-4" />} />
         </motion.div>
 
@@ -127,10 +127,10 @@ export default function Dashboard() {
                       <th className="px-4 md:px-5 py-3 text-left font-medium">Property</th>
                       <th className="px-3 py-3 text-left font-medium hidden sm:table-cell">Market</th>
                       <th className="px-3 py-3 text-left font-medium hidden md:table-cell">Type</th>
-                      <th className="px-3 py-3 text-center font-medium">Score</th>
+                      <th className="px-3 py-3 text-center font-medium">Legacy rubric</th>
                       <th className="px-3 py-3 text-right font-medium hidden sm:table-cell">IRR</th>
                       <th className="px-3 py-3 text-left font-medium hidden lg:table-cell">Status</th>
-                      <th className="px-3 py-3 text-left font-medium hidden xl:table-cell">Risk</th>
+                      <th className="px-3 py-3 text-left font-medium hidden xl:table-cell">Legacy band</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -155,7 +155,7 @@ export default function Dashboard() {
                         <td className="px-3 py-3 text-center">{deal.dealScore == null ? 'Not scored' : <DealScoreBadge score={deal.dealScore} />}</td>
                         <td className="px-3 py-3 text-right font-medium text-foreground hidden sm:table-cell">{deal.projectedIrr == null ? 'Not calculated' : `${deal.projectedIrr}%`}</td>
                         <td className="px-3 py-3 hidden lg:table-cell"><StatusBadge status={deal.status} label={stageLabels[deal.status]} /></td>
-                        <td className="px-3 py-3 hidden xl:table-cell">{deal.riskLevel == null ? 'Not assessed' : <StatusBadge status={deal.riskLevel} label={deal.riskLevel} />}</td>
+                        <td className="px-3 py-3 hidden xl:table-cell">{deal.riskLevel == null ? 'Not assessed' : <StatusBadge status={deal.riskLevel} label={`Legacy band: ${deal.riskLevel}`} />}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -1,67 +1,42 @@
-# Pilot demo script (realtors / investor)
+# Private acquisitions pilot demonstration
 
-Purpose: a tight, honest walkthrough you can record this week. It leans on what
-is real and live, and frames everything unproven as exactly that. Nothing here
-claims for-sale inventory, verified parcels, or nationwide coverage.
+Use a disposable local environment with synthetic records and no source/provider
+requests. Do not provision or use a real customer/production workspace without
+separate authorization. The candidate is based on PR303, with new local decision
+history; it is not evidence that these changes are deployed. See the current
+[acceptance matrix](defensibility-acceptance.md).
 
-Last verified live: 2026-10-17 against `https://www.buildsignals.ai`.
+1. Register a synthetic reviewer. Show the empty private workspace. In a separate
+   synthetic admin session, add that registered user as Editor to a shared synthetic
+   workspace. Log in, switch explicitly and reload to show the correct workspace.
+2. Import a four-row synthetic CSV through preview: 24 units, unknown units,
+   120 units and a missing-state invalid row. Show no preview writes, three imports,
+   the invalid row/reason and a duplicate repreview with zero eligible new rows.
+3. Save an Ohio/Franklin County 20–100-unit buy box. Show fit, unknown and exclusion.
+   These are stated criteria, not a return/risk model.
+4. Add a clearly synthetic competing 30-unit assertion for the 24-unit property,
+   with document reference, check date and fact-as-of date. Show both values and
+   missing facts. Do not choose a winner or silently overwrite imported facts.
+5. Open review. Enable explicit acquisition-decision capture, load the evidence
+   basis, select monitor and record rationale/thesis/reason codes. Save the property;
+   explain that saved workflow status and explicit acquisition intent are separate.
+6. Load decision history. Show actor/time, method, capture mode and fingerprint.
+   Export the original JSON/Markdown. A second synthetic session changes evidence;
+   attempt saving against the old basis and show the 409 with draft preserved.
+7. Refresh the basis and record a correction/reject decision referencing the earlier
+   event. Export the original again: its bytes and hash remain unchanged. New
+   evidence does not rewrite what was captured for the original decision.
+8. Show a current source-bearing property brief and its missing/contradictory evidence.
+   Demonstrate viewer write denial/outsider isolation separately, with no auth forms,
+   passwords, tokens or trace data in shared screenshots. Existing underwriting
+   inputs/results remain unchanged; legacy scores are not investment verdicts.
 
-## What is real right now (say these plainly)
+Rehearse desktop and mobile. Verify export downloads, stale-write refusal and
+correct workspace before presenting. A failed assertion is a failed rehearsal.
+Automated synthetic timings are not customer research-time savings.
 
-- **The product is live.** API on AWS App Runner; public read-only demo enabled
-  at `https://www.buildsignals.ai` (`/v1/auth/demo` → `{"enabled":true}`).
-- **We ingest real public data daily.** 16 bounded daily schedules run in AWS
-  (14 regional FL/TX/AZ/GA permit & planning feeds + Columbus production + a
-  separate demo refresh). These are real planning/permit **events**, not parcels
-  or listings.
-- **The demo shows a real historical cohort:** ~2,104 Columbus filing records,
-  5,045 graph entities, 8,403 relationships, 1,088 reported parcel references.
-- **Filings now map.** 938 demo filings carry derived coordinates
-  (Census address-range estimate); the demo map renders them (100 per layer).
-
-## What is deliberately not claimed (say these too — it builds trust)
-
-- Nearby parcels are **investigation leads**, not for-sale inventory. A parcel is
-  only "verified available" with a broker/listing/owner source — otherwise it is
-  a place to look, not a listing.
-- Reported parcel references are not qualified parcel matches; qualified parcel
-  geometry and county data-use rights are still pending (so `parcel_records` = 0).
-- Collection recency ≠ filing recency; we show when a record was collected vs its
-  source/filing date separately and never pass one off as the other.
-
-## Recording sequence (≈5 minutes)
-
-1. **Open the demo** at `https://www.buildsignals.ai` → "Enter demo mode" (no
-   credentials; read-only banner visible). Frame: "public records, one workflow:
-   signal → evidence → map → opportunity."
-2. **Signals.** Open the Signals list; pick a Columbus development filing. Show
-   the source link and that every datum is evidence-backed, not inferred.
-3. **Evidence graph.** Open the opportunity graph: companies, locations, parcels,
-   and relationships, each with source rationale. This is the "why we believe it."
-4. **Map.** Switch to the map — ~100 geocoded filings plotted across Columbus.
-   Say: "these are real filing locations; the dots are where development activity
-   is being proposed, before it's obvious."
-5. **Acquisition workflow.** Walk the strip: Alert → Evidence → Review → Owner →
-   Outreach → Follow-up → Saved. Emphasize parcels here are leads to investigate.
-6. **Screening + export.** Show a buy-box screen (pass/fail/unknown with reasons)
-   and the downloadable, evidence-attributed snapshot. Honesty: unknowns stay
-   unknown; an analyst note is not a verified fact.
-7. **The pitch close.** "Live daily ingestion of public development signals across
-   several states, turned into an investigable, source-cited workflow. Parcel
-   availability and diligence verification are the paid next step."
-
-## Talking points for the investor
-
-- Moat: evidence-first provenance (every signal cites its source) + a normalized
-  cross-jurisdiction graph, not a scraped list.
-- Honest coverage: cite the live schedule count and measured demo counts above;
-  do not quote nationwide or unique-project numbers.
-- Roadmap you can defend: qualified parcel sources + use rights, verified
-  availability feeds, and independent diligence verification are the funded path.
-
-## Known demo limitations to pre-empt
-
-- Map is Columbus-only in the demo cohort (regional live data sits in the
-  authenticated workspace, kept separate from the public demo).
-- Parcels are not plotted (no qualified parcel geometry yet) — expected.
-- Map shows 100 points per layer (display cap), not all 938 geocoded filings.
+For customer qualification, freeze initial/final buyer decisions and rationales,
+research time, source/evidence quality, material new information and buyer-reported
+changed/strengthened decisions using the existing [measurement kit](pilot-measurement-kit.md).
+Keep buyer willingness to pay separate from an agreement/payment and renewal. The
+proposed $1,500/30-day price remains a commercial hypothesis.

@@ -7,7 +7,6 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.models.deal import Deal
 from app.models.memo import Memo
-from app.services.llm_client import get_default_llm_client, is_openrouter_configured
 from app.utils.org_scope import active_query
 
 
@@ -30,15 +29,8 @@ def _fmt_float(value: float | None, decimals: int = 2) -> str:
 
 
 def _recommendation(score: float | None) -> str:
-    if score is None:
-        return "Not available (deal has not been scored)"
-    if score >= 70:
-        return "Strong Buy"
-    if score >= 50:
-        return "Conditional Buy"
-    if score >= 30:
-        return "Watch"
-    return "Pass"
+    # Kept as a compatibility helper; no score threshold creates a buy/sell verdict.
+    return "Investment decision not assessed. Review recorded evidence, missing facts and professional diligence."
 
 
 def generate_memo_content(deal: Deal) -> str:
@@ -65,7 +57,7 @@ def generate_memo_content(deal: Deal) -> str:
     lines.append(f"- **Property Type:** {deal.property_type or 'N/A'}")
     lines.append(f"- **Asking Price:** {_fmt_currency(deal.asking_price)}")
     lines.append(f"- **Status:** {deal.status.value if deal.status else 'N/A'}")
-    lines.append(f"- **Score:** {_fmt_float(deal.score, 1) if deal.score is not None else 'N/A'}")
+    lines.append(f"- **Legacy screening rubric:** {_fmt_float(deal.score, 1) if deal.score is not None else 'N/A'}")
 
     # --- 2. Property Overview ---
     lines.append("")
@@ -81,7 +73,7 @@ def generate_memo_content(deal: Deal) -> str:
     lines.append("## 3. Financial Summary")
     lines.append("")
     if outputs:
-        lines.append(f"- **Purchase Price:** {_fmt_currency(outputs.total_project_cost)}")
+        lines.append(f"- **Total project cost:** {_fmt_currency(outputs.total_project_cost)}")
         lines.append(f"- **NOI:** {_fmt_currency(outputs.noi)}")
         lines.append(f"- **Cap Rate:** {_fmt_pct(outputs.cap_rate)}")
         lines.append(f"- **DSCR:** {_fmt_float(outputs.dscr)}x")
@@ -98,8 +90,8 @@ def generate_memo_content(deal: Deal) -> str:
     lines.append("")
     lines.append("## 4. Risk Assessment")
     lines.append("")
-    lines.append(f"- **Risk Level:** {deal.risk_level.value.title() if deal.risk_level else 'N/A'}")
-    lines.append(f"- **Score:** {_fmt_float(deal.score, 1) if deal.score is not None else 'N/A'}")
+    lines.append(f"- **Legacy rubric band (not investment risk):** {deal.risk_level.value.title() if deal.risk_level else 'N/A'}")
+    lines.append(f"- **Legacy screening rubric:** {_fmt_float(deal.score, 1) if deal.score is not None else 'N/A'}")
     if signals:
         lines.append(f"- **Signals ({len(signals)}):**")
         for sig in signals:
@@ -134,14 +126,15 @@ def generate_memo_content(deal: Deal) -> str:
 
     # --- 7. Recommendation ---
     lines.append("")
-    lines.append("## 7. Recommendation")
+    lines.append("## 7. Diligence questions")
     lines.append("")
     rec = _recommendation(deal.score)
     lines.append(f"**{rec}**")
     if deal.score is not None:
-        lines.append(f"  (Based on deal score of {deal.score:.1f}/100)")
+        lines.append(f"  (Legacy recorded-input rubric: {deal.score:.1f}/100; not predictive or an investment recommendation.)")
     lines.append("")
 
+    lines.append("\nMissing fields are unknown, not evidence of adverse economics. Recorded inputs and sources are not independently verified by this memo.")
     return "\n".join(lines)
 
 
@@ -191,31 +184,12 @@ def _deal_context(deal: Deal) -> str:
 
 
 def generate_memo_content_with_llm(deal: Deal) -> str:
-    """Generate memo markdown through OpenRouter while preserving response shape."""
-    if not is_openrouter_configured():
-        return generate_memo_content(deal)
+    """Compatibility entrypoint; customer memos use only deterministic recorded facts.
 
-    result = get_default_llm_client().chat_completion(
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "You are BuildSignals' real-estate investment memo analyst. "
-                    "Return only markdown. Use the same sections as the existing memo: "
-                    "Executive Summary, Property Overview, Financial Summary, Risk "
-                    "Assessment, Contact Summary, Activity Log Summary, Recommendation. "
-                    "Do not invent unavailable facts; write N/A or unknown when evidence is missing."
-                ),
-            },
-            {
-                "role": "user",
-                "content": f"Generate an investment memo from this deal context:\n{_deal_context(deal)}",
-            },
-        ],
-        temperature=0.2,
-        max_tokens=1_800,
-    )
-    return result.content.strip() or generate_memo_content(deal)
+    Arbitrary model prose cannot establish supported recommendations. Keep the
+    callable and response shape, but do not call a provider for this workflow.
+    """
+    return generate_memo_content(deal)
 
 
 def generate_memo(db: Session, deal_id: str) -> Memo:

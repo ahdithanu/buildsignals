@@ -80,3 +80,5 @@ from app.models.property_buy_box import PropertyBuyBox  # noqa: F401
 from app.models.property_evidence import PropertyEvidenceClaim  # noqa: F401
 
 from app.models.property_review import PropertyReview  # noqa: F401
+
+from app.models.property_decision import PropertyDecisionEvent  # noqa: F401

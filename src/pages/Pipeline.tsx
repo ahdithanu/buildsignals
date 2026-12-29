@@ -161,7 +161,7 @@ export default function Pipeline() {
                                 <p className="text-[10px] md:text-xs text-muted-foreground mb-2">{deal.market}</p>
                                 <div className="flex items-center justify-between text-[10px] md:text-xs">
                                   <span className="text-muted-foreground">{deal.projectedIrr == null ? 'IRR not calculated' : `${deal.projectedIrr}% IRR`}</span>
-                                  <StatusBadge status={deal.riskLevel} label={deal.riskLevel} />
+                                  {deal.riskLevel === null ? <span>Not assessed</span> : <StatusBadge status={deal.riskLevel} label={`Legacy band: ${deal.riskLevel}`} />}
                                 </div>
                                 <div className="flex items-center justify-between mt-2 pt-2 border-t text-[10px] md:text-xs text-muted-foreground">
                                   <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{deal.dueDate || '—'}</span>
@@ -222,8 +222,8 @@ export default function Pipeline() {
               <div className="space-y-4">
                 {[
                   { label: 'Total Active Deals', value: String(dealData.filter(d => d.status !== 'dead').length) },
-                  { label: 'Pipeline Value', value: formatCurrency(dealData.filter(d => d.status !== 'dead').reduce((a, d) => a + (d.askingPrice ?? 0), 0)) },
-                  { label: 'Avg Deal Score', value: dealData.length > 0 ? String(Math.round(dealData.reduce((a, d) => a + (d.dealScore ?? 0), 0) / dealData.length)) : '—' },
+                  { label: 'Recorded asking value (may be incomplete)', value: formatCurrency(dealData.filter(d => d.status !== 'dead').reduce((a, d) => a + (d.askingPrice ?? 0), 0)) },
+                  { label: 'Avg legacy rubric (scored only)', value: dealData.some(d => d.dealScore !== null) ? String(Math.round(dealData.reduce((a, d) => a + (d.dealScore ?? 0), 0) / dealData.filter(d => d.dealScore !== null).length)) : 'Not scored' },
                   { label: 'High Priority (≥80)', value: String(dealData.filter(d => (d.dealScore ?? 0) >= 80).length) },
                   { label: 'Dead / Archived', value: String(dealData.filter(d => d.status === 'dead').length) },
                 ].map((m, i) => (

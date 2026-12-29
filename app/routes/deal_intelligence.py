@@ -16,7 +16,7 @@ from app.services.enrichment_service import enrich_deal
 from app.services.eval_workflows import EvalExecutionError, execute_live
 from app.services.llm_client import is_openrouter_service_error
 from app.services.rate_limiter import AI_LIMIT, AI_WINDOW, limiter, rate_limit_headers
-from app.services.scoring_service import score_deal, score_deal_deterministic
+from app.services.scoring_service import score_deal, score_deal_deterministic, score_interpretation
 from app.utils.auth_deps import require_role, require_role_strict
 from app.utils.org_scope import active_query, get_org_id
 
@@ -86,6 +86,7 @@ class ScoreResponse(BaseModel):
     breakdown: dict
     scoring_method: str
     fallback_reason: str | None = None
+    interpretation: dict | None = None
 
 
 def _get_deal(deal_id: str, db: Session) -> Deal:
@@ -157,3 +158,15 @@ def score(deal_id: str, response: Response, db: Session = Depends(get_db)):
         result = score_deal_deterministic(db, deal)
         result.update(scoring_method="deterministic_fallback", fallback_reason=reason)
     return result
+
+
+@router.get("/deals/{deal_id}/score-explanation")
+def explain_score(
+    deal_id: str, response: Response,
+    principal: dict = Depends(require_role_strict(MemberRole.admin, MemberRole.editor, MemberRole.viewer)),
+    db: Session = Depends(get_db),
+):
+    """Explain recorded inputs without scoring, model calls or persistence."""
+    response.headers["Cache-Control"] = "no-store"
+    deal = _get_deal(deal_id, db)
+    return {"deal_id": deal.id, "legacy_score": deal.score, **score_interpretation(deal)}

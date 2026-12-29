@@ -192,5 +192,5 @@ class PropertyEvidenceView(BaseModel):
     as_of_date: date
     recheck_after_days: Literal[90] = 90
     method: Literal["property-evidence-v1"] = "property-evidence-v1"
-    read_contract: Literal["postgresql_repeatable_read_read_only", "sqlite_snapshot_read"]
+    read_contract: Literal["postgresql_repeatable_read_read_only", "sqlite_snapshot_read", "transaction_locked_decision_capture"]
     snapshot_fingerprint: str

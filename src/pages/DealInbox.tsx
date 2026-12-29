@@ -103,8 +103,8 @@ export default function DealInbox() {
 
   const filtered = deals.filter((deal) => {
     if (activeTab === 'new' && deal.status !== 'new') return false;
-    if (activeTab === 'review' && deal.dealScore < 70) return false;
-    if (activeTab === 'priority' && deal.dealScore < 80) return false;
+    if (activeTab === 'review' && (deal.dealScore === null || deal.dealScore < 70)) return false;
+    if (activeTab === 'priority' && (deal.dealScore === null || deal.dealScore < 80)) return false;
     if (activeTab === 'dead' && deal.status !== 'dead') return false;
     if (activeTab === 'all' && deal.status === 'dead') return false;
     if (filterAsset !== 'All' && deal.assetClass !== filterAsset) return false;
@@ -247,7 +247,7 @@ export default function DealInbox() {
                       <th className="px-3 py-3 text-left font-medium hidden lg:table-cell">Type</th>
                       <th className="px-3 py-3 text-right font-medium hidden sm:table-cell">Asking Price</th>
                       <th className="px-3 py-3 text-right font-medium hidden xl:table-cell">Est. NOI</th>
-                      <th className="px-3 py-3 text-center font-medium">Score</th>
+                      <th className="px-3 py-3 text-center font-medium">Legacy rubric</th>
                       <th className="px-3 py-3 text-left font-medium hidden md:table-cell">Status</th>
                       <th className="px-3 py-3 text-left font-medium hidden xl:table-cell">Updated</th>
                     </tr>
@@ -306,7 +306,7 @@ export default function DealInbox() {
                 </div>
                 <div className="p-4 md:p-5 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground">Deal Score</span>
+                    <span className="text-xs text-muted-foreground">Legacy rubric</span>
                     <DealScoreBadge score={selectedDeal.dealScore} size="lg" />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -321,7 +321,7 @@ export default function DealInbox() {
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <StatusBadge status={selectedDeal.status} label={stageLabels[selectedDeal.status]} />
-                    <StatusBadge status={selectedDeal.riskLevel} label={`${selectedDeal.riskLevel} risk`} />
+                    {selectedDeal.riskLevel === null ? <span>Investment risk not assessed</span> : <StatusBadge status={selectedDeal.riskLevel} label={`Legacy rubric band: ${selectedDeal.riskLevel}`} />}
                   </div>
                   <button
                     onClick={() => navigate(`/deal/${selectedDeal.id}`)}
