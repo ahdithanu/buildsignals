@@ -170,3 +170,30 @@ results; hosted Linux/Python3.11/PostgreSQL acceptance is separate.
 records the rebase and links lossless raw logs. Historical evidence files are
 retained unchanged. Only this exact feature branch has automatic Vercel deployment
 disabled; no deployment workflow was invoked.
+
+## Hosted failure remediation for draft PR #313
+
+The first hosted run stopped on an es-toolkit production advisory, inconsistent
+SQLAlchemy direct/runtime pins and the secret scanner's broader all-ref history.
+A strict Python audit during remediation also found an advisory in pypdf6.21.4.
+The npm lock now selects es-toolkit1.54.0; SQLAlchemy runtime2.1.10 matches the
+direct pin; pypdf direct/runtime pins are7.2.0. No advisory ignore, secret allowlist,
+test assertion, audit threshold or coverage floor was relaxed.
+
+Measured locally after the dependency updates:666 frontend tests passed; lint had
+zero errors and20 existing warnings; typecheck/build passed. With the actual updated
+pypdf/SQLAlchemy pair,146 targeted PDF/planning/verifier tests passed in each Python
+mode, zero skips. Strict audits found zero known findings across52 resolved Python
+packages and the production npm graph. Host and Alpine/Python3.11 resolution matched
+the locked versions. These results supplement, not replace, earlier434-test runs.
+
+Secret scanning now explicitly traverses all commits reachable from HEAD, including
+all parents, while preserving full checkout, scanner8.21.2, config and redaction.
+Six actual-scanner controls passed, including current, deleted-ancestor and second-
+parent secrets. The initial hosted100 findings were not individually attributed;
+this does not classify them as harmless or establish credential validity.
+
+[Remediation qualification and raw logs](harness-results/public-records-verifier/publication/remediation/qualification.json)
+records exact source hashes and limits. [Draft PR #313](https://github.com/ahdithanu/buildsignals/pull/313)
+provides subsequent hosted Linux/PostgreSQL/full-suite acceptance; the local evidence
+does not imply those checks have passed. No production or source capture occurred.
