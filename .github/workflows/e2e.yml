@@ -43,6 +43,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -c requirements-runtime-constraints.txt
 
+      - name: Use declared npm version
+        run: npm install --global --ignore-scripts npm@11.19.0
+
       - name: Install Node deps
         run: npm ci --no-audit --no-fund
 
