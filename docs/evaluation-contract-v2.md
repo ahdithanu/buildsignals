@@ -119,4 +119,29 @@ v2 exposure/call sites while retaining all new versioned evidence and old result
 it must not retroactively rewrite either protocol or historical metrics. A future
 validation requires a newly frozen, source-qualified corpus, outcome-bound
 receipts, chronological holdout and baseline/comparator acceptance. No production
-calls, new source capture, source repair, publication, merge or deployment occurred.
+calls, new source capture, source repair, merge or deployment are included. Draft
+publication and hosted engineering checks are a separate acceptance layer.
+
+## Draft publication dependency
+
+This feature is reviewed against public PR304 branch
+`eval/dv-v0-known-then-backtests` (`d0484fc`). Only the ten reviewed feature files
+were transferred from the implementation branch; private PR312 ancestry and
+private harness/operational receipts are excluded. All original protocol and
+research-result bytes in the public dependency remain unchanged.
+
+Fresh focused tests against the public dependency's fixtures passed 102 cases in
+each Python mode. Hosted CI explicitly runs these tests and lints the changed
+evaluation modules, while preserving the full suite and 85% coverage floor. A
+bounded 35-minute backend job budget retains reporting headroom; secret scanning
+retains every reachable HEAD ancestor and parent, existing scanner/config and
+redaction. Exact research branch preview deployment is disabled before push.
+
+Fresh prepublication audits identified inherited pypdf and es-toolkit advisories.
+Only pypdf was pinned to 7.2.0 and the transitive es-toolkit lock updated to 1.54.0;
+other direct dependency pins were retained. Fresh strict Python and production
+npm audits then reported zero known findings; affected tests passed 160 backend
+and 84 frontend cases (overlap with focused suites). Retained host test
+environments are not an exact locked-dependency or image proof. Hosted results
+must be checked against the published head; local results do not qualify the
+production runtime or historical corpus.
