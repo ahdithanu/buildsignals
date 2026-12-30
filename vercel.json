@@ -70,7 +70,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "codex/pilot-workflow-pr": false
+      "codex/pilot-workflow-pr": false,
+      "codex/acquisition-decision-integrity": false
     }
   }
 }

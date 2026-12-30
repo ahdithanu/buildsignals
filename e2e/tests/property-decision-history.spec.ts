@@ -1,12 +1,14 @@
 import { test, expect, type Download } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { registerAndLogin, uniqueEmail, PASSWORD } from './helpers';
+test.use({ trace: 'off', video: 'off', screenshot: 'off' });
 const apiPort = process.env.E2E_API_PORT || '8000';
 const webPort = process.env.E2E_WEB_PORT || '8080';
 const apiURL = `http://localhost:${apiPort}`;
 async function text(download: Download) { const path = await download.path(); if (!path) throw new Error('Download unavailable'); return readFile(path, 'utf8'); }
 for (const width of [1440, 390]) {
   test.describe(`Acquisition decision history ${width}px`, () => {
+    test.describe.configure({ retries: 0 });
     test.use({ viewport: { width, height: 900 } });
     test('freezes explicit decisions and exports while later facts and review state change', async ({ page, browser }) => {
       test.setTimeout(120000);
