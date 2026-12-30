@@ -72,3 +72,11 @@ from app.models.api_key import OrganizationApiKey  # noqa: F401
 from app.models.api_usage import OrganizationApiKeyUsageDailyRollup, OrganizationApiKeyUsageEvent  # noqa: F401
 from app.models.ai_usage import AiWorkflowUsageDailyRollup  # noqa: F401
 from app.models.webhook import WebhookDelivery, WebhookSubscription  # noqa: F401
+
+from app.models.property_intake import PropertyIntakeRecord  # noqa: F401
+
+from app.models.property_buy_box import PropertyBuyBox  # noqa: F401
+
+from app.models.property_evidence import PropertyEvidenceClaim  # noqa: F401
+
+from app.models.property_review import PropertyReview  # noqa: F401

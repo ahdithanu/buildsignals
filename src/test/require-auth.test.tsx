@@ -167,3 +167,25 @@ describe("<RedirectIfAuthenticated>", () => {
     expect(screen.queryByText("LOGIN_FORM")).not.toBeInTheDocument();
   });
 });
+
+
+describe("logout navigation barrier", () => {
+  it.each([false, true])("holds protected navigation without rendering a stale identity (%s)", isAuthenticated => {
+    mockAuth({ isAuthenticated, isLoading: false, isSigningOut: true });
+    renderAt("/secret", <RequireAuth><div>SECRET_CONTENT</div></RequireAuth>);
+    expect(screen.getByRole("status")).toHaveTextContent("Signing out");
+    expect(screen.queryByText("LOGIN_PAGE")).not.toBeInTheDocument();
+    expect(screen.queryByText("SECRET_CONTENT")).not.toBeInTheDocument();
+  });
+
+  it.each([false, true])("holds public authentication forms until cookie clearing completes (%s)", isAuthenticated => {
+    mockAuth({ isAuthenticated, isLoading: false, isSigningOut: true });
+    render(<MemoryRouter initialEntries={["/login"]}><Routes>
+      <Route path="/login" element={<RedirectIfAuthenticated><div>LOGIN_FORM</div></RedirectIfAuthenticated>} />
+      <Route path="/" element={<div>HOME</div>} />
+    </Routes></MemoryRouter>);
+    expect(screen.getByRole("status")).toHaveTextContent("Signing out");
+    expect(screen.queryByText("LOGIN_FORM")).not.toBeInTheDocument();
+    expect(screen.queryByText("HOME")).not.toBeInTheDocument();
+  });
+});

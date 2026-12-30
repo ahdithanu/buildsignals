@@ -290,6 +290,12 @@ def main():
         })
         if (sf_map_enabled or research_enabled or permit_activity_enabled or password_recovery_enabled
                 or research_coverage_enabled
+                or os.environ.get("RUN_PILOT_WORKSPACE_E2E") == "1"
+                or os.environ.get("RUN_PROPERTY_INTAKE_E2E") == "1"
+                or os.environ.get("RUN_PROPERTY_BUY_BOX_E2E") == "1"
+                or os.environ.get("RUN_PROPERTY_EVIDENCE_E2E") == "1"
+                or os.environ.get("RUN_PROPERTY_REVIEW_E2E") == "1"
+                or os.environ.get("RUN_PROPERTY_BRIEF_E2E") == "1"
                 or os.environ.get("RUN_CRITERIA_E2E") == "1"
                 or os.environ.get("RUN_PARCEL_USE_E2E") == "1"
                 or os.environ.get("RUN_COVERAGE_MAP_E2E") == "1"):

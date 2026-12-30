@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 import { GraphCoverageCard } from "@/components/GraphCoverageCard";
 import { NationalParcelGapPanel } from "@/components/NationalParcelGapPanel";
 import { useNationalParcelCoverage } from "@/hooks/useIngestionHealth";
-import { TrendingUp, Target, Star, DollarSign, BarChart3, Lightbulb, ArrowRight } from "lucide-react";
+import { Target, Star, DollarSign, BarChart3, Lightbulb, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
@@ -36,7 +36,7 @@ function insightWindowLabel(value: Record<string, unknown> | null | undefined, g
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { isInternalOperator } = useAuth();
+  const { isInternalOperator, isDemo, role } = useAuth();
   const { data: kpis, isLoading: kpisLoading, error: kpisError, refetch: refetchKpis } = useDashboardKpis();
   const { data: topDeals } = useTopOpportunities();
   const { data: pipelineSnapshot } = usePipelineSnapshot();
@@ -75,6 +75,12 @@ export default function Dashboard() {
               <Link to="/inbox">Go to Deal Inbox <ArrowRight className="h-3.5 w-3.5" /></Link>
             </Button>
           </div>
+          {!isDemo && <section aria-label="Get started in your workspace" className="my-5 rounded-xl border p-4 space-y-2">
+            <h3 className="font-semibold">Get started in your private workspace</h3>
+            <p className="text-sm text-muted-foreground">New workspaces start empty. The public demo is read-only and its records are not copied here.</p>
+            <p className="text-sm">{role === 'viewer' ? 'You have read-only access. Ask your administrator for editor access to save candidates.' : 'You can add your own property from Deal Inbox and return to it after signing in again.'}</p>
+            <Link to="/settings" className="inline-block text-sm underline">Select a shared workspace or manage team access</Link>
+          </section>}
           <DetectedActivity />
         </div>
       </Layout>
@@ -97,12 +103,11 @@ export default function Dashboard() {
         </motion.div>}
 
         {/* KPIs */}
-        <motion.div {...fadeIn} transition={{ delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
-          <KpiCard label="Pipeline Deals" value={String(kpis?.pipelineDeals ?? 0)} change="+2 this week" changeType="positive" icon={<BarChart3 className="h-4 w-4" />} />
-          <KpiCard label="Scored This Week" value={String(kpis?.scoredThisWeek ?? 0)} change="All enriched" changeType="neutral" icon={<Target className="h-4 w-4" />} />
-          <KpiCard label="Avg Deal Score" value={String(kpis?.avgDealScore ?? 0)} change="+3 vs last week" changeType="positive" icon={<Star className="h-4 w-4" />} />
-          <KpiCard label="High Priority" value={String(kpis?.highPriorityCount ?? 0)} change="Deals ≥ 80 score" changeType="neutral" icon={<TrendingUp className="h-4 w-4" />} />
-          <KpiCard label="Pipeline Value" value={formatCurrency(kpis?.pipelineValue ?? 0)} change={kpis?.weeklyChange ?? ''} changeType="positive" icon={<DollarSign className="h-4 w-4" />} />
+        <motion.div {...fadeIn} transition={{ delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+          <KpiCard label="Pipeline Deals" value={String(kpis?.pipelineDeals ?? 0)} icon={<BarChart3 className="h-4 w-4" />} />
+          <KpiCard label="Total Deals" value={String(kpis?.totalDeals ?? 0)} icon={<Target className="h-4 w-4" />} />
+          <KpiCard label="Avg Deal Score" value={kpis?.avgDealScore == null ? "Not scored" : String(kpis.avgDealScore)} icon={<Star className="h-4 w-4" />} />
+          <KpiCard label="Pipeline Value" value={formatCurrency(kpis?.pipelineValue ?? 0)} icon={<DollarSign className="h-4 w-4" />} />
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-6">
@@ -145,12 +150,12 @@ export default function Dashboard() {
                         className="border-t cursor-pointer hover:bg-secondary/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                       >
                         <td className="px-4 md:px-5 py-3 font-medium text-foreground">{deal.name}</td>
-                        <td className="px-3 py-3 text-muted-foreground hidden sm:table-cell">{(deal.market || '').split(',')[0]}</td>
-                        <td className="px-3 py-3 text-muted-foreground hidden md:table-cell">{deal.assetClass}</td>
-                        <td className="px-3 py-3 text-center"><DealScoreBadge score={deal.dealScore} /></td>
+                        <td className="px-3 py-3 text-muted-foreground hidden sm:table-cell">{deal.market || 'Not provided'}</td>
+                        <td className="px-3 py-3 text-muted-foreground hidden md:table-cell">{deal.assetClass || 'Not provided'}</td>
+                        <td className="px-3 py-3 text-center">{deal.dealScore == null ? 'Not scored' : <DealScoreBadge score={deal.dealScore} />}</td>
                         <td className="px-3 py-3 text-right font-medium text-foreground hidden sm:table-cell">{deal.projectedIrr == null ? 'Not calculated' : `${deal.projectedIrr}%`}</td>
                         <td className="px-3 py-3 hidden lg:table-cell"><StatusBadge status={deal.status} label={stageLabels[deal.status]} /></td>
-                        <td className="px-3 py-3 hidden xl:table-cell"><StatusBadge status={deal.riskLevel} label={deal.riskLevel} /></td>
+                        <td className="px-3 py-3 hidden xl:table-cell">{deal.riskLevel == null ? 'Not assessed' : <StatusBadge status={deal.riskLevel} label={deal.riskLevel} />}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -4,16 +4,13 @@ import type { Signal } from '@/types/activity';
 import { mapSignal } from './signals';
 import { stageLabels } from '@/lib/formatters';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 
 function mapKpis(raw: any): DashboardKpis {
   return {
     pipelineDeals: raw.active_deals || 0,
-    scoredThisWeek: raw.total_deals || 0,
-    avgDealScore: Math.round(raw.avg_score || 0),
-    highPriorityCount: 0,
+    totalDeals: raw.total_deals ?? 0,
+    avgDealScore: raw.avg_score == null ? null : Math.round(raw.avg_score),
     pipelineValue: raw.total_pipeline_value || 0,
-    weeklyChange: '+N/A',
   };
 }
 
@@ -22,12 +19,12 @@ function mapTopOpportunity(raw: any): TopOpportunity {
   return {
     id: raw.deal_id || raw.id || '',
     name: raw.name || '',
-    market: '',
+    market: null,
     assetClass: raw.property_type || '',
-    dealScore: raw.score || 0,
-    projectedIrr: 0,
+    dealScore: raw.score ?? null,
+    projectedIrr: null,
     status,
-    riskLevel: 'medium',
+    riskLevel: null,
   };
 }
 
@@ -60,7 +57,6 @@ function mapAiInsight(raw: any): AiInsight {
   };
 }
 
-/* eslint-enable @typescript-eslint/no-explicit-any */
 
 export const dashboardApi = {
   getKpis: async (): Promise<DashboardKpis> => {

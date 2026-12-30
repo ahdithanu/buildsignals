@@ -20,6 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import CORS_ALLOWED_ORIGINS
 from app.logging_config import configure_logging
 from app.middleware.auth_context import AuthContextMiddleware
+from app.middleware.property_intake_body import PropertyIntakeBodyLimitMiddleware
 from app.middleware.rate_limit import GlobalRateLimitMiddleware
 from app.middleware.request_context import RequestContextMiddleware
 from app.middleware.security_headers import SecurityHeadersMiddleware
@@ -57,6 +58,11 @@ from app.routes.password_reset import router as password_reset_router
 from app.routes.pipeline import router as pipeline_router
 from app.routes.planning import router as planning_router
 from app.routes.prompt_registry import router as prompt_registry_router
+from app.routes.property_brief import router as property_brief_router
+from app.routes.property_buy_box import router as property_buy_box_router
+from app.routes.property_evidence import router as property_evidence_router
+from app.routes.property_intake import router as property_intake_router
+from app.routes.property_review import router as property_review_router
 from app.routes.public_api import router as public_api_router
 from app.routes.signals import router as signals_router
 from app.routes.temporal import router as temporal_router
@@ -83,7 +89,13 @@ app.add_middleware(
     allow_origins=CORS_ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "X-API-Key", "X-Request-ID", "X-Organization-ID"],
+    allow_headers=[
+        "Authorization",
+        "Content-Type",
+        "X-API-Key",
+        "X-Request-ID",
+        "X-Organization-ID",
+    ],
     expose_headers=[
         "Content-Disposition",
         "X-Exported-Count",
@@ -108,6 +120,7 @@ app.add_middleware(RequestContextMiddleware)
 # response (including 404s/500s produced before any route runs). Uses
 # `setdefault` so route handlers can still override individual headers.
 app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(PropertyIntakeBodyLimitMiddleware)
 
 # ── Register routers ────────────────────────────────────────────────────────
 
@@ -119,6 +132,11 @@ app.include_router(health_router)
 # versioning middleware transparently rewrites unversioned callers
 # so existing clients keep working during the deprecation window.
 app.include_router(deals_router, prefix=CURRENT_API_PREFIX)
+app.include_router(property_intake_router, prefix=CURRENT_API_PREFIX)
+app.include_router(property_brief_router, prefix=CURRENT_API_PREFIX)
+app.include_router(property_evidence_router, prefix=CURRENT_API_PREFIX)
+app.include_router(property_review_router, prefix=CURRENT_API_PREFIX)
+app.include_router(property_buy_box_router, prefix=CURRENT_API_PREFIX)
 app.include_router(intelligence_router, prefix=CURRENT_API_PREFIX)
 app.include_router(investment_areas_router, prefix=CURRENT_API_PREFIX)
 app.include_router(assumptions_router, prefix=CURRENT_API_PREFIX)

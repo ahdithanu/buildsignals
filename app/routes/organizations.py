@@ -86,7 +86,11 @@ def list_my_organizations(
 ):
     memberships = (
         db.query(OrganizationMembership)
-        .filter(OrganizationMembership.user_id == principal["user_id"])
+        .join(Organization, Organization.id == OrganizationMembership.organization_id)
+        .filter(
+            OrganizationMembership.user_id == principal["user_id"],
+            Organization.is_active.is_(True),
+        )
         .order_by(OrganizationMembership.is_default.desc(), OrganizationMembership.joined_at.asc())
         .all()
     )
@@ -709,6 +713,9 @@ def switch_org(
     db: Session = Depends(get_db),
 ):
     """Issue a new JWT scoped to a different org the user belongs to."""
+    organization = db.get(Organization, payload.organization_id)
+    if not organization or not organization.is_active:
+        raise HTTPException(status_code=403, detail="Not a member of an active organization")
     membership = (
         db.query(OrganizationMembership)
         .filter(
@@ -726,6 +733,7 @@ def switch_org(
     token = create_access_token(
         user_id=principal["user_id"],
         org_id=payload.organization_id,
+        token_version=principal["user"].token_version,
     )
     # Rotate the refresh cookie so a silent refresh can't throw the user
     # back to the previous org.
@@ -733,6 +741,7 @@ def switch_org(
         response,
         user_id=principal["user_id"],
         org_id=payload.organization_id,
+        token_version=principal["user"].token_version,
     )
     return TokenResponse(
         access_token=token,
