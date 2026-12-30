@@ -19,8 +19,9 @@ flowchart LR
 ```
 
 In the current product, the graph context already shows up on the opportunity
-detail page, permit detail now exposes source evidence and lifecycle events,
-and the source-health view opens into individual filings for troubleshooting.
+detail page, permit detail now exposes source evidence, lifecycle events, and
+an optional read-only investigation brief with a Markdown download, and the
+source-health view opens into individual filings for troubleshooting.
 The current flow is still mostly record-centric: each source lands as a permit
 or signal first, then downstream jobs enrich it.
 

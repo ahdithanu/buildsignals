@@ -188,9 +188,13 @@ brand candidates before issuance.
 
 Operators can now move from the Source Health page into a permit detail page
 for any returned filing, where the raw permit history, brand matches, and graph
-relationships are shown together. That keeps troubleshooting focused on a
-single filing instead of forcing a switch between run history, review queues,
-and graph screens.
+relationships are shown together. Signed-in users can also build a read-only
+investigation brief on that page and download a Markdown copy; the brief keeps
+stored facts, source-version differences, company review state, counterevidence,
+unassessed hypotheses, unknowns, and verification steps separate, and a change
+that only updates the source timestamp is not treated as project progress. That
+keeps troubleshooting focused on a single filing instead of forcing a switch
+between run history, review queues, and graph screens.
 
 Brand candidates expose a signal-quality label in the review API/UI. Applicant
 or establishment-name hits, such as NYC restaurant permit-applicant DBAs, are
