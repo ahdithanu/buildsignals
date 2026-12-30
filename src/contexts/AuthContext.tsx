@@ -24,6 +24,8 @@ interface AuthState {
   isDemo: boolean;
   isInternalOperator: boolean;
   isLoading: boolean;
+  /** Hold auth-route navigation until the current logout cookie response settles. */
+  isSigningOut: boolean;
   /** Login + persist token. Returns the resolved user. */
   login: (data: LoginRequest) => Promise<User>;
   /** Demo login + persist token. Returns the resolved demo user. */
@@ -49,6 +51,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Start loading — we need to attempt a silent refresh before we know
   // whether the user is authenticated.
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const logoutOperation = useRef<number | null>(null);
   const authOperation = useRef(0);
   const authenticatedIdentity = useRef<Pick<TokenResponse, 'user_id' | 'organization_id' | 'role'> | null>(null);
   // Older /auth/me responses cannot restore a grant revoked by token rotation.
@@ -56,6 +60,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshedOperator = useRef(false);
 
   const reset = useCallback(() => {
+    logoutOperation.current = null;
+    setIsSigningOut(false);
     authOperation.current += 1;
     authorizationRevision.current += 1;
     refreshedOperator.current = false;
@@ -70,6 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const hydrate = useCallback(async () => {
+    if (logoutOperation.current !== null) return;
     const operation = ++authOperation.current;
     const revision = authorizationRevision.current;
     try {
@@ -93,6 +100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setSessionRefreshHandler(response => {
+      if (logoutOperation.current !== null) return false;
       const identity = authenticatedIdentity.current;
       // Refresh cookies are shared across tabs; never rotate into another scope.
       if (identity && (response.user_id !== identity.user_id
@@ -117,6 +125,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Wire client-level terminal 401 → reset auth state.
   useEffect(() => {
     setUnauthorizedHandler(() => {
+      // Local grants are already retired; keep navigation blocked until logout settles.
+      if (logoutOperation.current !== null) return;
       reset();
     });
     return () => setUnauthorizedHandler(null);
@@ -206,6 +216,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user, isDemo, reset]);
 
   const logout = useCallback(async () => {
+    let operation: number | undefined;
     try {
       // Dispatch with the current credential, then immediately retire it locally.
       let pending: Promise<void>;
@@ -213,10 +224,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         pending = authApi.logout();
       } finally {
         reset();
+        operation = authOperation.current;
+        logoutOperation.current = operation;
+        setIsSigningOut(true);
       }
       await pending;
     } catch {
       // Network error on logout is fine — we still clear local state.
+    } finally {
+      // An older response cannot release a newer logout routing barrier.
+      if (operation === authOperation.current && logoutOperation.current === operation) {
+        logoutOperation.current = null;
+        setIsSigningOut(false);
+      }
     }
   }, [reset]);
 
@@ -229,6 +249,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isDemo,
       isInternalOperator,
       isLoading,
+      isSigningOut,
       login,
       demoLogin,
       register,
@@ -236,7 +257,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refresh,
       switchOrganization,
     }),
-    [user, organizationId, role, isDemo, isInternalOperator, demoLogin, isLoading, login, register, logout, refresh, switchOrganization],
+    [user, organizationId, role, isDemo, isInternalOperator, demoLogin, isLoading, isSigningOut, login, register, logout, refresh, switchOrganization],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
