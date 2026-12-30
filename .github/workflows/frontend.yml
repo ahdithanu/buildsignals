@@ -42,6 +42,9 @@ jobs:
       - name: Dependency vulnerability gate
         run: npm audit --omit=dev --audit-level=moderate
 
+      - name: Full dependency vulnerability gate
+        run: npm audit --audit-level=low
+
       # Ordered cheapest → most expensive so a fast failure surfaces first.
       - name: Lint
         run: npm run lint
