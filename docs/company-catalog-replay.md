@@ -39,9 +39,9 @@ batch fails; rerunning from the start does not duplicate matches.
 
 ## Matching and Review Semantics
 
-Existing company detection, confidence, cohort, source semantics, activity dates,
-location requirements and opening safeguards are unchanged. Matches are research
-candidates, not verified new openings. Human confirmed/dismissed statuses remain;
+Replay uses the current company detector, including confidence, cohort, source
+semantics, activity dates, location requirements and opening safeguards. Matches
+are research candidates, not verified new openings. Human confirmed/dismissed statuses remain;
 automatic retraction/revival follows the existing detector. Replay locks current
 records/matches against concurrent ingestion and review, without overriding those
 decisions. Planning enrichment only updates derived classifications/priority.

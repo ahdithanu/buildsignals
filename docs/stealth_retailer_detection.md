@@ -4,7 +4,7 @@
 
 Direct brand aliases remain the strongest permit signal, but early filings often name only a shell owner or the professionals building the site. The stealth detector uses repeated project-party history from human-confirmed brand permits to identify those unnamed filings without presenting a shared contractor as proof.
 
-Direct alias detection also evaluates the canonical applicant name using the source mapping's declared value semantics. Explicit DBA fields receive 97% base confidence and authoritative legal-entity fields receive 92%. Person and unknown fields cannot create an applicant-only brand match, though they remain available as supporting evidence and for human-confirmed historical-party patterns. This retains the same retail-context and lifecycle gates as project-name detection.
+Direct alias detection also evaluates the canonical applicant name using the source mapping's declared value semantics. Explicit DBA fields receive 97% base confidence and authoritative legal-entity fields receive 92%. Person and unknown fields cannot create an applicant-only brand match, though they remain available as supporting evidence and for human-confirmed historical-party patterns. Applicant-only detection still requires ordinary retail context and the same lifecycle gates. A named dealership project-name exception does not apply to applicant, owner, contractor, or description-only text.
 Applicant detections retain the general `exact_alias` rule, add `exact_applicant_alias`, and record an `applicant_<semantic>_source` rule so evidence consumers can distinguish the source field's meaning without a new workflow.
 
 ## Data Flow

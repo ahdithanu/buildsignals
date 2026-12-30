@@ -952,17 +952,26 @@ A candidate requires all of the following:
   occupancy. Owner, applicant, and contractor names do not establish retailer
   identity by themselves.
 - Independent retail context such as tenant improvement, store, restaurant,
-  grocery, pharmacy, mercantile use, or commercial build-out.
+  grocery, pharmacy, mercantile use, or commercial build-out. A pre-approval
+  vehicle-dealership filing can instead qualify when the structured project
+  name contains the company's full name of at least three words and ordinary
+  retail context is absent. That named-project path uses the project name only;
+  owner, applicant, contractor, or description text cannot supply it.
 - A street address or parcel plus city and state.
 - No nearby-language qualifier such as `adjacent to`, `near`, or `formerly`.
+  Named dealership project names that refer to a former or neighboring site,
+  including intervening wording, are also rejected.
 - Any extra context and multi-field match requirements configured for an
   ambiguous alias.
 
 Each match stores its first and latest immutable raw record, detector version,
 rules fired, matched fields, excerpt, confidence, and review status. Candidate
 and confirmed matches project a prospective-retailer relationship into the
-graph with the same source evidence. A corrected filing can retract the
-candidate and expire the current graph relationship without deleting history.
+graph with the same source evidence. A corrected filing can retract an
+unreviewed candidate and expire the current graph relationship without deleting
+history. Confirmed or dismissed review decisions, first evidence, and history
+stay in place. See [named dealership project candidates](./named-dealership-signals.md)
+for the dealership decision and remaining release gates.
 
 `candidate` is deliberately a human-review boundary. It means an official
 filing contains evidence consistent with a prospective retailer; it does not

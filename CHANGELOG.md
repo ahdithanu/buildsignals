@@ -16,6 +16,7 @@ All notable changes to DealSignal are documented here. Format follows
 
 ### Fixed
 - Investment areas no longer limits the metro picker to Ocala and Tampa or opens on Ocala by default, so users can look up any packaged research metro instead of being stuck with those two choices. ([#299](https://github.com/ahdithanu/buildsignals/pull/299))
+- Named dealership projects can now appear for review when the filing's project name includes the full dealership name and the existing stage, location, and source-evidence checks pass, even without ordinary retail-use wording. Former or neighboring-site references stay out of the review queue, and confirmed or dismissed decisions remain unchanged. ([#296](https://github.com/ahdithanu/buildsignals/pull/296))
 
 ## [1.2.0] — 2026-07-31
 
