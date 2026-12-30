@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { Layout } from "@/components/Layout";
+import { ScoreExplanationPanel } from "@/components/ScoreExplanationPanel";
 import { DealScoreBadge, RiskChip, StatusBadge } from "@/components/DealBadges";
 import { formatCurrency, stageLabels, getScoreColor } from "@/lib/formatters";
 import { useDealDetail } from "@/hooks/useDealDetail";
@@ -63,7 +64,7 @@ export default function DealDetail() {
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <StatusBadge status={deal.status} label={stageLabels[deal.status] ?? deal.status} />
-            <StatusBadge status={deal.riskLevel} label={`${deal.riskLevel} risk`} />
+            {deal.riskLevel === null ? <span>Investment risk not assessed</span> : <StatusBadge status={deal.riskLevel} label={`Legacy rubric band: ${deal.riskLevel}`} />}
           </div>
         </motion.div>
 
@@ -78,7 +79,7 @@ export default function DealDetail() {
                   { icon: <MapPin className="h-3.5 w-3.5" />, label: 'Market', value: deal.market },
                   { icon: <Building2 className="h-3.5 w-3.5" />, label: 'Asset Type', value: deal.assetClass },
                   { icon: <Calendar className="h-3.5 w-3.5" />, label: 'Year Built', value: String(deal.yearBuilt ?? '—') },
-                  { icon: <Ruler className="h-3.5 w-3.5" />, label: (deal.units ?? 0) > 0 ? 'Units' : 'Square Feet', value: (deal.units ?? 0) > 0 ? `${deal.units} units` : `${(deal.squareFeet ?? 0).toLocaleString()} SF` },
+                  { icon: <Ruler className="h-3.5 w-3.5" />, label: deal.units !== null ? 'Units' : 'Square Feet', value: deal.units !== null ? `${deal.units} units` : deal.squareFeet !== null ? `${deal.squareFeet.toLocaleString()} SF` : 'Unknown' },
                   { icon: <User className="h-3.5 w-3.5" />, label: 'Broker', value: deal.broker ?? '—' },
                   { icon: <FileText className="h-3.5 w-3.5" />, label: 'Source', value: deal.source ?? '—' },
                 ].map((item, i) => (
@@ -103,11 +104,12 @@ export default function DealDetail() {
               <DiligenceExcerpts dealId={id} />
             </motion.div>
 
-            {/* Deal Score */}
+            <ScoreExplanationPanel dealId={id!} />
+            {/* Legacy subscore display, when explicitly supplied */}
             {deal.subscores && (
               <motion.div {...fadeIn} transition={{ delay: 0.15 }} className="rounded-xl border bg-card p-4 md:p-5 card-shadow">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm font-semibold text-foreground">Deal Score</h3>
+                  <h3 className="text-sm font-semibold text-foreground">Legacy screening rubric</h3>
                   <DealScoreBadge score={deal.dealScore} size="lg" />
                 </div>
                 <div className="space-y-3">

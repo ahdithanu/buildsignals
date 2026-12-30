@@ -55,18 +55,18 @@ export function mapDeal(raw: any): Deal {
     address: raw.address || '',
     market: [raw.city, raw.state].filter(Boolean).join(', '),
     assetClass: raw.property_type || '',
-    askingPrice: raw.asking_price || 0,
+    askingPrice: financialOutput(raw.asking_price),
     noi: financialOutput(outputs.noi),
-    dealScore: raw.score || 0,
+    dealScore: financialOutput(raw.score),
     projectedIrr: financialOutput(outputs.irr, 100),
     equityMultiple: financialOutput(outputs.equity_multiple),
-    riskLevel: (raw.risk_level as RiskLevel) || 'medium',
+    riskLevel: (raw.risk_level as RiskLevel) || null,
     status,
     source: raw.source || '',
     broker: '',
-    yearBuilt: raw.year_built || 0,
-    units: raw.units || 0,
-    squareFeet: raw.sq_ft || 0,
+    yearBuilt: financialOutput(raw.year_built),
+    units: financialOutput(raw.units),
+    squareFeet: financialOutput(raw.sq_ft),
     summary: raw.notes || '',
     thesis: '',
     risks: [],
@@ -112,7 +112,18 @@ function buildMoveStageBody(data: MoveStageRequest): Record<string, string> {
   };
 }
 
+export interface ScoreExplanation {
+  methodology_version: string;
+  meaning: string;
+  legacy_score: number | null;
+  investment_risk_status: 'not_assessed';
+  economic_attractiveness_status: 'not_assessed';
+  recorded_completeness: { present_fields: string[]; missing_fields: string[]; observed_zero_fields: string[]; evidence_status: string };
+  factors: Record<string, { max: number; description: string }>;
+}
+
 export const dealsApi = {
+  scoreExplanation: (dealId: string): Promise<ScoreExplanation> => apiClient.get(`/deals/${dealId}/score-explanation`),
   list: async (params?: DealListParams): Promise<Deal[]> => {
     const backendParams: Record<string, string | number | boolean | undefined> = {};
     if (params?.status) backendParams.status = unmapStatus(params.status);

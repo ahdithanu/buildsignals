@@ -10,6 +10,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Connection
 from sqlalchemy.orm import Session
 
+from app.models.organization import Organization
 from app.models.property_buy_box import PropertyBuyBox
 from app.models.property_evidence import PropertyEvidenceClaim
 from app.models.property_intake import PropertyIntakeRecord
@@ -148,7 +149,26 @@ def evidence_read_session(db: Session, organization_id: str):
             connection.rollback()
 
 
+def lock_research_workspace(db, organization_id, *, exclusive=False):
+    """One lock order for criteria, claims, decisions and confirmed tenant erase."""
+    if db.get_bind().dialect.name == "sqlite":
+        # SQLite ignores row locks. Reserve its write transaction before reading
+        # mutable decision inputs; do not change any organization values.
+        db.execute(text("UPDATE organizations SET id=id WHERE id=:org"), {"org": organization_id})
+    organization = (
+        db.query(Organization)
+        .filter_by(id=organization_id)
+        .with_for_update(read=not exclusive)
+        .first()
+    )
+    if organization is None:
+        raise HTTPException(404, "Workspace not found")
+    return organization
+
+
 def property_or_404(db, organization_id, property_id, *, lock=False):
+    if lock:
+        lock_research_workspace(db, organization_id)
     query = db.query(PropertyIntakeRecord).filter_by(
         organization_id=organization_id, id=property_id
     )

@@ -19,7 +19,7 @@ const sections = [
   { key: 'financialSummary', label: 'Financial Summary' },
   { key: 'risksAndMitigants', label: 'Risks & Mitigants' },
   { key: 'valueCreationPlan', label: 'Value Creation Plan' },
-  { key: 'recommendedAction', label: 'Recommended Action' },
+  { key: 'recommendedAction', label: 'Diligence questions' },
 ] as const;
 
 type SectionKey = typeof sections[number]['key'];
@@ -233,7 +233,7 @@ export default function MemoGenerator() {
                         { label: 'IRR', value: deal.projectedIrr == null ? 'Not calculated' : `${deal.projectedIrr}%` },
                         { label: 'Equity Multiple', value: deal.equityMultiple == null ? 'Not calculated' : `${deal.equityMultiple}x` },
                         { label: 'Cash on Cash', value: deal.cashOnCash == null ? 'Not calculated' : `${deal.cashOnCash}%` },
-                        { label: 'Deal Score', value: `${deal.dealScore ?? 0}/100` },
+                        { label: 'Legacy screening rubric', value: deal.dealScore === null ? 'Not scored' : `${deal.dealScore}/100` },
                       ].map((m, i) => (
                         <div key={i} className="rounded-lg bg-secondary/50 p-3 text-center">
                           <p className="text-xs text-muted-foreground">{m.label}</p>

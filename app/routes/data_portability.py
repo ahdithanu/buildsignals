@@ -18,6 +18,7 @@ Posture
   the recipient can distinguish live vs tombstoned data.
 - Strips `password_hash` everywhere. Never include it. Tests assert this.
 """
+
 from __future__ import annotations
 
 import logging
@@ -47,6 +48,7 @@ from app.models.organization_membership import MemberRole, OrganizationMembershi
 from app.models.outreach_activity import OutreachActivity
 from app.models.pipeline_event import PipelineEvent
 from app.models.property_buy_box import PropertyBuyBox
+from app.models.property_decision import PropertyDecisionEvent
 from app.models.property_evidence import PropertyEvidenceClaim
 from app.models.property_intake import PropertyIntakeRecord
 from app.models.property_review import PropertyReview
@@ -75,6 +77,7 @@ _ORG_SCOPED_MODELS: list[tuple[str, type]] = [
     ("property_intake_records", PropertyIntakeRecord),
     ("property_evidence_claims", PropertyEvidenceClaim),
     ("property_reviews", PropertyReview),
+    ("property_decision_events", PropertyDecisionEvent),
     ("deals", Deal),
     ("deal_assumptions", DealAssumptions),
     ("deal_outputs", DealOutputs),
@@ -92,8 +95,16 @@ _ORG_SCOPED_MODELS: list[tuple[str, type]] = [
 ]
 
 # Allowlist public profile fields so future credential columns cannot leak.
-_USER_EXPORT_FIELDS = {"id", "email", "full_name", "is_active", "totp_enabled",
-                       "last_login_at", "created_at", "updated_at"}
+_USER_EXPORT_FIELDS = {
+    "id",
+    "email",
+    "full_name",
+    "is_active",
+    "totp_enabled",
+    "last_login_at",
+    "created_at",
+    "updated_at",
+}
 
 
 def _serialize(obj: Any, *, drop: Iterable[str] = ()) -> dict:
@@ -120,16 +131,16 @@ def _serialize(obj: Any, *, drop: Iterable[str] = ()) -> dict:
 
 def _serialize_user(user: User) -> dict:
     """Same as `_serialize` but always strips secret credential fields."""
-    return _serialize(user, drop=(col.key for col in sa_inspect(User).columns
-                                  if col.key not in _USER_EXPORT_FIELDS))
+    return _serialize(
+        user,
+        drop=(col.key for col in sa_inspect(User).columns if col.key not in _USER_EXPORT_FIELDS),
+    )
 
 
 @router.get("/{org_id}/export")
 def export_organization_data(
     org_id: str,
-    principal: dict = Depends(
-        require_role_of(MemberRole.admin, must_match_active_org=True)
-    ),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     """Return every tenant-scoped row for `org_id` as a downloadable JSON blob.
@@ -174,11 +185,7 @@ def export_organization_data(
     # genuinely complete — the recipient can filter on `deleted_at` if they
     # only want live data.
     for field_name, model in _ORG_SCOPED_MODELS:
-        rows = (
-            db.query(model)
-            .filter(model.organization_id == org_id)
-            .all()
-        )
+        rows = db.query(model).filter(model.organization_id == org_id).all()
         export[field_name] = [_serialize(r) for r in rows]
 
     # Audit the export itself. Compliance officers care that exports happened
@@ -210,9 +217,7 @@ def export_organization_data(
 def delete_organization_data(
     org_id: str,
     payload: OrgDeletionRequest,
-    principal: dict = Depends(
-        require_role_of(MemberRole.admin, must_match_active_org=True)
-    ),
+    principal: dict = Depends(require_role_of(MemberRole.admin, must_match_active_org=True)),
     db: Session = Depends(get_db),
 ):
     """GDPR right-to-erasure: permanently delete all data for an organization.
@@ -242,6 +247,11 @@ def delete_organization_data(
             detail="Confirmation text does not match the organization name",
         )
 
+    # Match the criteria/claim/decision lock order before child-first erasure.
+    from app.services.property_evidence import lock_research_workspace
+
+    lock_research_workspace(db, org_id, exclusive=True)
+
     # Identify users to erase: members of this org with no membership elsewhere.
     member_ids = [
         m.user_id
@@ -267,6 +277,12 @@ def delete_organization_data(
     # Tenant tables, deleted in REVERSE of the export order so child rows
     # (e.g. deal_outputs) go before their parent (deals) and no FK is violated.
     for field_name, model in reversed(_ORG_SCOPED_MODELS):
+        if model in {PropertyDecisionEvent, PropertyIntakeRecord}:
+            # Immutable history cannot be directly deleted while its org exists.
+            # Defer these two tables to the final parent-org cascade. The DB
+            # delete guard permits only that already-authorized whole-org erase.
+            deleted[field_name] = db.query(model).filter(model.organization_id == org_id).count()
+            continue
         n = (
             db.query(model)
             .filter(model.organization_id == org_id)
@@ -282,14 +298,23 @@ def delete_organization_data(
 
     if orphan_user_ids:
         deleted["users"] = (
-            db.query(User)
-            .filter(User.id.in_(orphan_user_ids))
-            .delete(synchronize_session=False)
+            db.query(User).filter(User.id.in_(orphan_user_ids)).delete(synchronize_session=False)
         )
     else:
         deleted["users"] = 0
 
     db.delete(org)
+    db.flush()
+    # The parent is now absent, so the immutable delete guard permits this
+    # already-confirmed tenant erasure. FK-enabled databases have cascaded these
+    # rows already; explicit cleanup also preserves portability for SQLite test
+    # connection overrides which do not enable FK enforcement.
+    db.query(PropertyDecisionEvent).filter_by(organization_id=org_id).delete(
+        synchronize_session=False
+    )
+    db.query(PropertyIntakeRecord).filter_by(organization_id=org_id).delete(
+        synchronize_session=False
+    )
     db.commit()
 
     receipt = {

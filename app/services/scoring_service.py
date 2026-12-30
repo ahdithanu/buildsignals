@@ -1,4 +1,4 @@
-"""Score a deal 0-100 based on weighted factors and set its risk level."""
+"""Legacy screening rubric; recorded completeness is not investment quality or risk."""
 
 import logging
 from typing import Any, Literal
@@ -186,21 +186,45 @@ def validate_score_payload(payload: dict[str, Any]) -> None:
         )
 
 
-def _deterministic_score(deal: Deal) -> tuple[float, RiskLevel, dict[str, dict]]:
+def _score_inputs(deal: Deal) -> dict:
     outputs = deal.outputs
-    return _score_values(
-        {
-            "asking_price": deal.asking_price,
-            "units": deal.units,
-            "sq_ft": deal.sq_ft,
-            "contacts": deal.contacts,
-            "assumptions": deal.assumptions,
-            "noi": outputs.noi if outputs else None,
-            "dscr": outputs.dscr if outputs else None,
-            "cap_rate": outputs.cap_rate if outputs else None,
-            "year_built": deal.year_built,
-        }
-    )
+    return {
+        "asking_price": deal.asking_price,
+        "units": deal.units,
+        "sq_ft": deal.sq_ft,
+        "contacts_count": len(deal.contacts) if deal.contacts else 0,
+        "has_assumptions": deal.assumptions is not None,
+        "noi": outputs.noi if outputs else None,
+        "dscr": outputs.dscr if outputs else None,
+        "cap_rate": outputs.cap_rate if outputs else None,
+        "year_built": deal.year_built,
+    }
+
+
+def score_interpretation(deal: Deal) -> dict:
+    inputs = _score_inputs(deal)
+    numeric = {k: v for k, v in inputs.items() if k not in {"contacts_count", "has_assumptions"}}
+    return {
+        "methodology_version": "legacy-deal-rubric-v1",
+        "meaning": "Recorded-input screening rubric; not economic attractiveness, investment risk or predictive probability.",
+        "inputs": inputs,
+        "recorded_completeness": {
+            "present_fields": sorted(k for k, v in numeric.items() if v is not None),
+            "missing_fields": sorted(k for k, v in numeric.items() if v is None),
+            "observed_zero_fields": sorted(k for k, v in numeric.items() if v is not None and v == 0),
+            "assumptions_present": inputs["has_assumptions"],
+            "contacts_recorded": inputs["contacts_count"],
+            "evidence_status": "recorded_not_independently_verified",
+        },
+        "investment_risk_status": "not_assessed",
+        "economic_attractiveness_status": "not_assessed",
+        "legacy_risk_level_meaning": "Backward-compatible rubric band only; not an investment-risk assessment.",
+        "factors": SCORE_FACTORS,
+    }
+
+
+def _deterministic_score(deal: Deal) -> tuple[float, RiskLevel, dict[str, dict]]:
+    return _score_values(_score_inputs(deal))
 
 
 def evaluate_deal_score(deal: Deal) -> dict:
@@ -295,6 +319,7 @@ def score_deal(db: Session, deal: Deal) -> dict:
         "risk_level": risk.value,
         "breakdown": breakdown,
         "scoring_method": scoring_method,
+        "interpretation": score_interpretation(deal),
     }
     if fallback_reason:
         payload["fallback_reason"] = fallback_reason
@@ -317,4 +342,5 @@ def score_deal_deterministic(db: Session, deal: Deal) -> dict:
         "risk_level": risk.value,
         "breakdown": breakdown,
         "scoring_method": "deterministic",
+        "interpretation": score_interpretation(deal),
     }

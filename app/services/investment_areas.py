@@ -106,6 +106,19 @@ def investment_area(db, cbsa, *, snapshot=None):
         "input_mode": "release_reference",
         "cohort_size": len(rows), "market": market,
         "local_evidence": local_evidence(db, cbsa),
+        "construction_activity": {
+            "status": "observed" if market["supply_surge"] is not None else "missing",
+            "residential_authorization_surge": market["supply_surge"],
+            "scope": "Total residential units authorized; not multifamily-only deliveries or absorption.",
+        },
+        "competitive_supply_risk": {
+            "status": "not_assessed",
+            "missing": ["comparable_multifamily_pipeline", "deliveries", "cancellations", "absorption"],
+        },
+        "score_interpretation": {
+            "kind": "descriptive_research_rank", "weights": {"price_momentum": 0.7, "residential_authorizations": 0.3},
+            "investment_attractiveness": "not_assessed", "predictive_validation": "not_established",
+        },
         "investment_quality": {"status": "insufficient_data", "missing": [
             "rent_yield", "vacancy", "lease_quality", "capex", "liquidity", "parcel_economics",
             "jobs_and_wages", "verified_anchor_and_entitlement_events"]},
@@ -118,6 +131,7 @@ def investment_area(db, cbsa, *, snapshot=None):
             "Annual 2025 release reference; newer government releases are not checked by this request. Not real-time or historical known-then data.",
             "Fixed 70% price-momentum / 30% residential-unit-surge research weights; no performance claim for this implementation.",
             "Population and migration are separate observed context, not validated score boosts.",
+            "Increased construction may indicate activity and potential competing supply; neither effect establishes investment attractiveness.",
             "Local source evidence is incomplete, separately dated and does not change the metro score.",
             "Metro home-price research does not establish parcel, multifamily or retail investment returns.",
         ],

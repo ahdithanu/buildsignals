@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from app.schemas.property_decision import DecisionCapture
 from app.schemas.property_intake import IntakePropertyResponse
 
 ReviewStatus = Literal["unreviewed", "saved", "dismissed", "follow_up"]
@@ -18,6 +19,7 @@ class PropertyReviewSave(BaseModel):
     expected_version: int = Field(strict=True, ge=0, le=2_147_483_646)
     note: str | None = Field(None, max_length=1000)
     follow_up_date: date | None = None
+    decision_capture: DecisionCapture | None = None
 
     @field_validator("note", mode="before")
     @classmethod

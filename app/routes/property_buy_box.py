@@ -19,6 +19,7 @@ from app.schemas.property_buy_box import (
 )
 from app.schemas.property_intake import IntakePropertyResponse
 from app.services.property_buy_box import evaluate, export_csv
+from app.services.property_evidence import lock_research_workspace
 from app.utils.auth_deps import get_current_user
 
 router = APIRouter(prefix="/property-buy-box", tags=["property-buy-box"])
@@ -64,6 +65,8 @@ def save_box(
         raise HTTPException(
             403, "Editor or administrator access is required to save a property buy box"
         )
+    # Serialize criteria changes against decision basis capture, including first save.
+    lock_research_workspace(db, principal["org_id"], exclusive=True)
     existing = current_box(db, principal["org_id"])
     values = payload.model_dump(exclude={"expected_version"})
     now = datetime.now(timezone.utc)

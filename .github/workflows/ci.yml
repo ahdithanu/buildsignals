@@ -189,13 +189,14 @@ jobs:
             tests/test_property_buy_box_postgres.py \
             tests/test_property_evidence_postgres.py \
             tests/test_property_review_postgres.py \
-            tests/test_property_brief_postgres.py
+            tests/test_property_brief_postgres.py \
+            tests/test_property_decision_postgres.py
           python - <<'PY'
           from xml.etree import ElementTree
           cases = list(ElementTree.parse("pilot-workflow-postgres.xml").iter("testcase"))
           rejected = any(case.find(tag) is not None for case in cases for tag in ("skipped", "failure", "error"))
-          if len(cases) < 6 or rejected:
-              raise SystemExit("Pilot PostgreSQL acceptance requires at least six passing cases and zero skips")
+          if len(cases) < 8 or rejected:
+              raise SystemExit("Pilot PostgreSQL acceptance requires at least eight passing cases and zero skips")
           print(f"Verified {len(cases)} pilot PostgreSQL cases with zero skips")
           PY
 

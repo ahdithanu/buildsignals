@@ -118,12 +118,17 @@ function MetroDetail({ cbsa, scope, revision }: { cbsa: string; scope: string; r
               <ResearchRank score={data.market.score} cohortSize={data.cohort_size} />
               <dl className="grid grid-cols-2 gap-4 md:grid-cols-3">
                 <Metric label="Momentum percentile" value={data.market.momentum_percentile} percent />
-                <Metric label="Supply percentile" value={data.market.supply_percentile} percent />
+                <Metric label="Residential authorization percentile" value={data.market.supply_percentile} percent />
                 <Metric label="Price momentum (2 yr)" value={data.market.price_momentum_2yr} percent />
-                <Metric label="Supply surge" value={data.market.supply_surge} />
+                <Metric label="Residential authorization surge" value={data.market.supply_surge} />
                 <Metric label="Population growth (1 yr)" value={data.market.population_growth_1yr} percent />
                 <Metric label="Net migration per 1,000" value={data.market.net_migration_per_1000} />
               </dl>
+              <div role="region" aria-label="Construction activity and competitive supply" className="border-y py-3">
+                <h3 className="text-sm font-medium">Construction activity is not competitive-supply risk</h3>
+                <p className="mt-1 text-xs text-muted-foreground">Residential authorizations describe recorded activity across residential unit types. They do not establish multifamily deliveries, cancellations or absorption. More construction may indicate growth and potential competing supply.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Competitive-supply risk: Not assessed. Legacy research rank retains its descriptive 70% price-momentum / 30% authorization-surge weights; it is not investment attractiveness.</p>
+              </div>
               <div className="border-y py-3">
                 <h3 className="text-sm font-medium">Investment quality unavailable</h3>
                 <p className="mt-1 text-xs text-muted-foreground">Insufficient data. Missing: {data.investment_quality.missing.map(item => item.replace(/_/g, ' ')).join(', ') || 'Not specified'}.</p>
