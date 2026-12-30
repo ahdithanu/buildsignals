@@ -3,11 +3,9 @@ import type { Signal } from './activity';
 
 export interface DashboardKpis {
   pipelineDeals: number;
-  scoredThisWeek: number;
-  avgDealScore: number;
-  highPriorityCount: number;
+  totalDeals: number;
+  avgDealScore: number | null;
   pipelineValue: number;
-  weeklyChange: string;
 }
 
 export interface PipelineSnapshot {
@@ -20,12 +18,12 @@ export interface PipelineSnapshot {
 export interface TopOpportunity {
   id: string;
   name: string;
-  market: string;
+  market: string | null;
   assetClass: string;
-  dealScore: number;
-  projectedIrr: number;
+  dealScore: number | null;
+  projectedIrr: number | null;
   status: string;
-  riskLevel: string;
+  riskLevel: string | null;
   graphConnectedEntities?: number;
   nearbyParcelSearches?: number;
 }

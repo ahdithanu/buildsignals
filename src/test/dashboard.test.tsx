@@ -199,4 +199,21 @@ describe("<Dashboard>", () => {
     expect(screen.getByText("NationalParcelGapPanel")).toBeInTheDocument();
     expect(screen.getByText("Test Deal")).toBeInTheDocument();
   });
+  it('shows measured totals and explicit unknowns instead of invented trends or risk', () => {
+    vi.mocked(useDashboardKpis).mockReturnValue({ data: {
+      pipelineDeals: 1, totalDeals: 1, avgDealScore: null, pipelineValue: 0,
+    }, isLoading: false } as ReturnType<typeof useDashboardKpis>);
+    vi.mocked(useTopOpportunities).mockReturnValue({ data: [{
+      id: 'unscored', name: 'Unscored opportunity', market: null, assetClass: '',
+      dealScore: null, projectedIrr: null, status: 'new', riskLevel: null,
+    }] } as ReturnType<typeof useTopOpportunities>);
+    render(<MemoryRouter><Dashboard /></MemoryRouter>);
+    expect(screen.getByText('Total Deals')).toBeInTheDocument();
+    expect(screen.getAllByText('Not scored')).toHaveLength(2);
+    expect(screen.getByText('Not calculated')).toBeInTheDocument();
+    expect(screen.getByText('Not assessed')).toBeInTheDocument();
+    expect(screen.getAllByText('Not provided')).toHaveLength(2);
+    expect(screen.queryByText(/Scored This Week|All enriched|High Priority|\+2 this week|\+3 vs last week|\+N\/A/)).not.toBeInTheDocument();
+  });
+
 });

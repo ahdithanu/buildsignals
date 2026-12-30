@@ -23,7 +23,7 @@ const tabs = [
 ];
 
 const assetTypes = ['All', 'Multifamily', 'Retail', 'Industrial', 'Mixed Use'];
-const markets = ['All', 'Phoenix, AZ', 'Tampa, FL', 'Austin, TX', 'Nashville, TN', 'Charlotte, NC', 'Dallas, TX', 'Denver, CO', 'Atlanta, GA', 'Orlando, FL'];
+const markets = ['All', 'Columbus, OH', 'Phoenix, AZ', 'Tampa, FL', 'Austin, TX', 'Nashville, TN', 'Charlotte, NC', 'Dallas, TX', 'Denver, CO', 'Atlanta, GA', 'Orlando, FL'];
 
 export default function DealInbox() {
   const navigate = useNavigate();
@@ -161,7 +161,7 @@ export default function DealInbox() {
             <p className="text-sm text-muted-foreground mt-0.5">Saved opportunities</p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
-            <button className="hidden sm:flex items-center gap-2 rounded-lg bg-secondary px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary/80 transition-colors">
+            <button onClick={() => navigate('/property-intake')} className="flex items-center gap-2 rounded-lg bg-secondary px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary/80 transition-colors">
               <Upload className="h-3.5 w-3.5" /> Import CSV
             </button>
             <button

@@ -208,3 +208,34 @@ def test_joining_an_existing_team_requires_an_explicit_admin_grant(client, db):
     visible = client.get(f"/v1/deals/{deal.id}", headers=_auth(switched.json()))
     assert visible.status_code == 200, visible.text
     assert visible.json()["id"] == deal.id
+
+
+def test_duplicate_signup_race_returns_conflict_without_partial_workspace(client, db, monkeypatch):
+    """A uniqueness precheck can miss the row committed by another signup."""
+    from sqlalchemy.orm import Query
+
+    from app.models.user import User
+
+    identity = _register(client, "concurrent@example.com")
+    original_first = Query.first
+    missed_precheck = False
+
+    def miss_user_once(query):
+        nonlocal missed_precheck
+        if not missed_precheck and query.column_descriptions[0].get("entity") is User:
+            missed_precheck = True
+            return None
+        return original_first(query)
+
+    monkeypatch.setattr(Query, "first", miss_user_once)
+    response = client.post("/v1/auth/register", json={
+        "email": "concurrent@example.com", "password": STRONG_PW,
+        "full_name": "Concurrent signup", "organization_name": "Must not persist",
+    })
+    assert missed_precheck
+    assert response.status_code == 409, response.text
+    assert response.json()["detail"] == "Email already registered"
+    assert db.query(User).count() == 1
+    assert db.query(Organization).count() == 1
+    assert db.query(OrganizationMembership).count() == 1
+    assert db.query(User).one().id == identity["user_id"]

@@ -67,5 +67,10 @@
       "source": "/(.*)",
       "destination": "/"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "codex/pilot-workflow-pr": false
+    }
+  }
 }

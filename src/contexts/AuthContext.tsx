@@ -34,6 +34,8 @@ interface AuthState {
   logout: () => Promise<void>;
   /** Refetch /auth/me using the current token. */
   refresh: () => Promise<void>;
+  /** Explicitly rotate into another workspace; never retain old workspace UI. */
+  switchOrganization: (organizationId: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -167,6 +169,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const demoLogin = useCallback(() => authenticate(() => authApi.demo()), [authenticate]);
 
+  const switchOrganization = useCallback(async (target: string) => {
+    if (!user || isDemo || !target) throw new Error('Sign in to a private workspace first.');
+    const expectedUser = user.id;
+    const operation = ++authOperation.current;
+    setIsLoading(true);
+    try {
+      // Dispatch with the existing credential. Resetting first would retire the
+      // request session and discard even a successful membership-checked switch.
+      const response = await authApi.switchOrg(target);
+      if (operation !== authOperation.current) throw new Error('Workspace switch was superseded.');
+      if (response.user_id !== expectedUser || response.organization_id !== target || response.is_demo === true) {
+        throw new Error('Workspace switch returned an unexpected identity.');
+      }
+      authorizationRevision.current += 1;
+      authenticatedIdentity.current = null;
+      setAccessToken(response.access_token);
+      const me = await authApi.me();
+      if (operation !== authOperation.current) throw new Error('Workspace switch was superseded.');
+      if (me.user.id !== expectedUser || me.organization_id !== target || me.role !== response.role || me.is_demo === true) {
+        throw new Error('Workspace membership could not be confirmed.');
+      }
+      authenticatedIdentity.current = { user_id: expectedUser, organization_id: target, role: me.role };
+      setUser(me.user);
+      setOrganizationId(target);
+      setRole(me.role);
+      setIsDemo(false);
+      refreshedOperator.current = me.is_internal_operator === true;
+      setIsInternalOperator(refreshedOperator.current);
+    } catch (error) {
+      if (operation === authOperation.current) reset();
+      throw error;
+    } finally {
+      if (operation === authOperation.current) setIsLoading(false);
+    }
+  }, [user, isDemo, reset]);
+
   const logout = useCallback(async () => {
     try {
       // Dispatch with the current credential, then immediately retire it locally.
@@ -196,8 +234,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       register,
       logout,
       refresh,
+      switchOrganization,
     }),
-    [user, organizationId, role, isDemo, isInternalOperator, demoLogin, isLoading, login, register, logout, refresh],
+    [user, organizationId, role, isDemo, isInternalOperator, demoLogin, isLoading, login, register, logout, refresh, switchOrganization],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
