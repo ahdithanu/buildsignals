@@ -67,7 +67,9 @@ jobs:
           docker run "${common[@]}" --entrypoint python "$RESEARCH_IMAGE" /app/scripts/verify_research_image.py
           docker run "${common[@]}" --entrypoint python "$RESEARCH_IMAGE" -O /app/scripts/verify_research_image.py
           output=$(mktemp -d)
-          trap 'rm -rf "$output"' EXIT
+          # Container UID 10001 owns replay subdirectories on Linux runners.
+          # Cleanup is restricted to this step's freshly created temporary root.
+          trap 'sudo rm -rf -- "$output"' EXIT
           mkdir "$output/normal" "$output/optimized"
           chmod 777 "$output/normal" "$output/optimized"
           docker run "${common[@]}" --mount "type=bind,src=$output/normal,dst=/output" "$RESEARCH_IMAGE" \
