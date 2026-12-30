@@ -1,0 +1,82 @@
+# Offline research image; the default API Dockerfile remains independent.
+FROM python:3.11-alpine3.24@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1 AS base
+
+# Preserve application support scripts and use distribution-managed libpq.
+RUN apk upgrade --no-cache && apk add --no-cache bash libpq
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+FROM base AS dependencies
+WORKDIR /build
+RUN apk add --no-cache build-base postgresql-dev
+COPY requirements-research.txt requirements-research-constraints.txt ./
+# Build only psycopg2 from its checksummed source so libpq/OpenSSL stay under
+# apk security maintenance. Download and verify source before metadata/build hooks
+# can run. All other application dependencies require binary wheels.
+RUN python -m pip install --only-binary=:all: --upgrade \
+       pip==26.3.1 setuptools==84.2.1 wheel==0.48.0 \
+    && python -c "from pathlib import Path; from urllib.request import urlretrieve; Path('/sources').mkdir(); urlretrieve('https://files.pythonhosted.org/packages/91/81/6ea19b8b28feb9405c8c87a307776614d6e404bdb98467d1ce10a39d2c1d/psycopg2-2.9.13.tar.gz', '/sources/psycopg2-2.9.13.tar.gz')" \
+    && echo 'd36784fc2dae69523ba4b79c7d1d1b4d6e83e87836874f111262f4db940b16a6  /sources/psycopg2-2.9.13.tar.gz' | sha256sum -c - \
+    && python -m pip wheel --no-deps --no-build-isolation \
+       --wheel-dir=/wheels /sources/psycopg2-2.9.13.tar.gz \
+    && python -m pip install --only-binary=:all: --no-compile --find-links=/wheels \
+       --ignore-installed --prefix=/install -r requirements-research-constraints.txt -r requirements-research.txt \
+    && PYTHONPATH=/install/lib/python3.11/site-packages python -m pip check
+
+FROM base AS runtime
+# Remove the actual installation tools and bundled bootstrap wheels, not their
+# metadata alone. Replace the inherited packaging helper with its locked copy.
+# Runtime code, apk inventory and dependency metadata remain.
+RUN python -m pip uninstall -y pip setuptools wheel packaging \
+    && rm -rf /usr/local/lib/python3.11/ensurepip
+COPY --from=dependencies /install /usr/local
+WORKDIR /app
+COPY requirements-research.txt requirements-research-constraints.txt ./
+
+# App code + migrations (the old image omitted alembic/, so it couldn't migrate).
+COPY app/ app/
+COPY agent_runtime/ agent_runtime/
+COPY alembic/ alembic/
+COPY alembic.ini .
+COPY seed.py .
+COPY scripts/daily-ingestion.sh scripts/daily-ingestion.sh
+COPY docker-entrypoint.sh .
+RUN chmod +x docker-entrypoint.sh scripts/daily-ingestion.sh
+
+# Package only research modules, synthetic fixtures and versioned protocols.
+# The two helper modules satisfy imports; their capture/preflight mains never run.
+COPY eval/replay/__init__.py \
+     eval/replay/columbus_snapshot.py \
+     eval/replay/corpus_binding.py \
+     eval/replay/driver.py \
+     eval/replay/dv_outcomes.py \
+     eval/replay/dv_signal.py \
+     eval/replay/dv_threshold_sweep.py \
+     eval/replay/evaluate.py \
+     eval/replay/manifest.py \
+     eval/replay/mecknc_run.py \
+     eval/replay/metrics.py \
+     eval/replay/nyc_queens_nb_run.py \
+     eval/replay/outcome_contract.py \
+     eval/replay/run.py \
+     eval/replay/
+COPY eval/replay/fixtures/devvelocity_v0_known_then.jsonl eval/replay/fixtures/
+COPY eval/replay/fixtures/devvelocity_v0_with_correction.jsonl eval/replay/fixtures/
+COPY eval/replay/fixtures/thresholds.devvelocity-v0.json eval/replay/fixtures/
+COPY eval/replay/fixtures/dv_v0_evaluation_protocol.json eval/replay/fixtures/
+COPY eval/replay/fixtures/dv_v0_evaluation_protocol_v2.json eval/replay/fixtures/
+COPY scripts/columbus_corpus_capture.py scripts/columbus_corpus_capture.py
+COPY scripts/columbus_corpus_preflight.py scripts/columbus_corpus_preflight.py
+COPY scripts/verify_research_image.py scripts/verify_research_image.py
+
+# Run as non-root.
+RUN addgroup -S -g 10001 appuser \
+    && adduser -S -D -H -u 10001 -G appuser appuser \
+    && chown -R appuser:appuser /app
+USER appuser
+
+# Offline CLI: no API liveness probe, database launch or capture entrypoint.
+HEALTHCHECK NONE
+ENTRYPOINT ["python", "-m", "eval.replay.run"]
+CMD ["--help"]

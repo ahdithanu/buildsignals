@@ -47,6 +47,7 @@ from eval.replay.dv_outcomes import (  # noqa: E402
 from eval.replay.evaluate import evaluate_outcomes, load_protocol  # noqa: E402
 from eval.replay.manifest import freeze, load_fixture, load_thresholds  # noqa: E402
 from eval.replay.metrics import evaluate  # noqa: E402
+from eval.replay.outcome_contract import contract_version  # noqa: E402
 
 FIXTURE = ROOT / "eval/replay/fixtures/nyc_dob_queens_nb/devvelocity_v0_known_then.nyc_queens_nb.jsonl"
 THRESHOLDS = ROOT / "eval/replay/fixtures/thresholds.devvelocity-v0.json"
@@ -130,7 +131,7 @@ def main() -> int:
         data_end = corpus_end(db)
         outcomes = compute_sustained_outcomes(
             db, run, baseline_params=BASELINE_PARAMS,
-            horizon_windows=horizon, data_end=data_end,
+            horizon_windows=horizon, data_end=data_end, contract_version=contract_version(protocol),
         )
         # Runtime projection so evaluate.py's scalar helpers can tally the boolean
         # outcome we already computed (the predeclared file is never edited). Drop
@@ -150,10 +151,11 @@ def main() -> int:
         fired_evaluable = sum(1 for s in fired if s.as_of.replace(microsecond=0).isoformat() in outcomes)
         fpr = outcome_eval["false_positive_rate"]
         hr = outcome_eval["hit_rate"]
-        print("\n── predeclared outcome: sustained_elevated_activity (H=%d x 30d) ──" % horizon)
+        print("\n── legacy implementation reproduction: sustained_elevated_activity (H=%d x 30d) ──" % horizon)
+        print("Protocol window contradiction remains historical; not a v2 evaluation or validation.")
         print(f"evaluable outcomes    = {len(outcomes)} (fired evaluable = {fired_evaluable})")
         print(f"fired & sustained     = {fired_positive} / {fired_evaluable}")
-        print(f"false_positive_rate   = {fpr['false_positive_rate']} "
+        print(f"false_discovery_share = {fpr['false_positive_rate']} "
               f"(fp={fpr['false_positives']}/n={fpr['n']}, tolerance={fpr['tolerance']})")
         print(f"hit_rate              = {hr['hit_rate']} (hits={hr['hits']}/n={hr['n']})")
         print(f"VERDICT               = {outcome_eval['verdict']['verdict']}")
@@ -161,7 +163,7 @@ def main() -> int:
 
         OUT.mkdir(parents=True, exist_ok=True)
         out_dir = OUT / manifest.run_id
-        out_dir.mkdir(parents=True, exist_ok=True)
+        out_dir.mkdir(parents=True, exist_ok=False)  # Never overwrite historical research artifacts.
         (out_dir / "manifest.json").write_text(json.dumps(manifest.to_json(), sort_keys=True, indent=2))
         (out_dir / "metrics.json").write_text(json.dumps(metrics, sort_keys=True, indent=2))
         (out_dir / "outcome_evaluation.json").write_text(json.dumps(outcome_eval, sort_keys=True, indent=2, default=str))

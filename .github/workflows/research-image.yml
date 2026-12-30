@@ -1,0 +1,99 @@
+name: Research image
+
+on:
+  pull_request:
+    paths:
+      - Dockerfile.research
+      - requirements-research*.txt
+      - app/**
+      - agent_runtime/**
+      - alembic/**
+      - alembic.ini
+      - seed.py
+      - docker-entrypoint.sh
+      - scripts/daily-ingestion.sh
+      - eval/replay/**
+      - scripts/verify_research_image.py
+      - scripts/columbus_corpus_capture.py
+      - scripts/columbus_corpus_preflight.py
+      - .github/workflows/research-image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Audit the frozen research dependency closure
+        run: |
+          python -m pip install --only-binary=:all: pip-audit==2.10.1
+          pip-audit --strict --no-deps --disable-pip --requirement requirements-research-constraints.txt
+      - name: Build AMD64 research image
+        run: docker build --platform linux/amd64 -f Dockerfile.research -t buildsignals-research-ci:${{ github.sha }} .
+      - name: Scan the actual image archive
+        shell: bash
+        env:
+          RESEARCH_IMAGE: buildsignals-research-ci:${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tools=$(mktemp -d)
+          trap 'rm -rf "$tools"' EXIT
+          curl --fail --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
+            https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            --output "$tools/trivy.tar.gz"
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $tools/trivy.tar.gz" | sha256sum --check -
+          tar -xzf "$tools/trivy.tar.gz" -C "$tools" trivy
+          docker save "$RESEARCH_IMAGE" --output "$tools/research.tar"
+          "$tools/trivy" image --input "$tools/research.tar" --scanners vuln --exit-code 1 --ignorefile /dev/null
+      - name: Verify packaged runtime and real offline CLI
+        shell: bash
+        env:
+          RESEARCH_IMAGE: buildsignals-research-ci:${{ github.sha }}
+        run: |
+          set -euo pipefail
+          common=(--rm --platform linux/amd64 --network none --read-only --cap-drop ALL
+            --security-opt no-new-privileges --memory 512m --pids-limit 96 --cpus 1
+            --tmpfs /tmp:rw,noexec,nosuid,size=64m
+            -e ENVIRONMENT=test -e TESTING=1 -e DATABASE_URL=sqlite:///:memory:
+            -e SECRET_KEY=synthetic-research-image-ci-only -e OPENROUTER_API_KEY= -e REDIS_URL=)
+          docker run "${common[@]}" "$RESEARCH_IMAGE" --help
+          docker run "${common[@]}" --entrypoint python "$RESEARCH_IMAGE" /app/scripts/verify_research_image.py
+          docker run "${common[@]}" --entrypoint python "$RESEARCH_IMAGE" -O /app/scripts/verify_research_image.py
+          output=$(mktemp -d)
+          # Container UID 10001 owns replay subdirectories on Linux runners.
+          # Cleanup is restricted to this step's freshly created temporary root.
+          trap 'sudo rm -rf -- "$output"' EXIT
+          mkdir "$output/normal" "$output/optimized"
+          chmod 777 "$output/normal" "$output/optimized"
+          docker run "${common[@]}" --mount "type=bind,src=$output/normal,dst=/output" "$RESEARCH_IMAGE" \
+            --fixture /app/eval/replay/fixtures/devvelocity_v0_known_then.jsonl --out /output
+          docker run "${common[@]}" --mount "type=bind,src=$output/optimized,dst=/output" --entrypoint python "$RESEARCH_IMAGE" \
+            -O -m eval.replay.run --fixture /app/eval/replay/fixtures/devvelocity_v0_known_then.jsonl --out /output
+          python - "$output" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          root = Path(sys.argv[1])
+          outputs = []
+          expected = {"manifest.json", "signals.jsonl", "metrics.json", "reproducibility.json"}
+          for mode in ("normal", "optimized"):
+              files = {p.relative_to(root / mode): p.read_bytes() for p in (root / mode).rglob("*") if p.is_file()}
+              if len(files) != 4 or {p.name for p in files} != expected or len({p.parent for p in files}) != 1:
+                  raise SystemExit(f"Unexpected {mode} output set")
+              for path, data in files.items():
+                  if path.suffix == ".json":
+                      json.loads(data)
+                  elif not data or not all(json.loads(line) for line in data.splitlines()):
+                      raise SystemExit("Missing or invalid synthetic signals")
+              outputs.append(files)
+          if outputs[0] != outputs[1]:
+              raise SystemExit("Normal and optimized replay outputs differ")
+          print("Four real replay exports are byte-identical across normal and optimized containers")
+          PY

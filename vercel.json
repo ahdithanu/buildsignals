@@ -67,5 +67,11 @@
       "source": "/(.*)",
       "destination": "/"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "codex/evaluation-contract-v2": false,
+      "codex/pilot-workflow-pr": false
+    }
+  }
 }

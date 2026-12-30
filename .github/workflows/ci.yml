@@ -23,9 +23,26 @@ jobs:
           buildsignals-api-ci:${{ github.sha }}
           -c 'import app.main; print("Packaged API import passed")'
 
+      - name: Scan the actual API image archive
+        shell: bash
+        env:
+          API_IMAGE: buildsignals-api-ci:${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tools=$(mktemp -d)
+          trap 'rm -rf "$tools"' EXIT
+          curl --fail --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
+            https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            --output "$tools/trivy.tar.gz"
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $tools/trivy.tar.gz" | sha256sum --check -
+          tar -xzf "$tools/trivy.tar.gz" -C "$tools" trivy
+          docker save "$API_IMAGE" --output "$tools/api.tar"
+          "$tools/trivy" image --input "$tools/api.tar" --scanners vuln --exit-code 1 --ignorefile /dev/null
+
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Retain bounded reporting headroom demonstrated by the full backend runs.
+    timeout-minutes: 35
     env:
       DATABASE_URL: "sqlite:///./ci.db"
       SECRET_KEY: "ci-test-secret-key-not-for-production"
@@ -63,6 +80,9 @@ jobs:
           node-version: "22"
           cache: npm
 
+      - name: Use declared npm version
+        run: npm install --global --ignore-scripts npm@11.19.0
+
       - name: Install Node dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
 
@@ -75,14 +95,26 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pytest httpx pip-audit pytest-cov ruff
+          pip install -r requirements.txt -c requirements-runtime-constraints.txt
+          pip install -c requirements-runtime-constraints.txt pytest httpx pip-audit pytest-cov ruff
 
       # Lint: a focused ruleset (pyflakes + import order) — see ruff.toml.
       # Catches real bugs (undefined names, unused imports); this is how the
       # config.py use-before-definition bug was found.
       - name: Lint (ruff)
         run: ruff check app/ scripts/ tests/
+
+      - name: Lint versioned evaluation contract
+        run: >-
+          ruff check eval/replay/columbus_snapshot.py eval/replay/dv_outcomes.py
+          eval/replay/dv_threshold_sweep.py eval/replay/evaluate.py
+          eval/replay/manifest.py eval/replay/nyc_queens_nb_run.py
+          eval/replay/outcome_contract.py
+
+      - name: Test versioned evaluation contract (normal and optimized)
+        run: |
+          python -m pytest -q tests/test_outcome_contract_v2.py tests/test_dv_outcomes.py tests/test_replay_evaluate.py tests/test_replay_corpus_binding.py tests/test_replay_manifest.py tests/test_activity_baseline.py tests/test_unify_columbus_corpus.py
+          python -O -m pytest -q tests/test_outcome_contract_v2.py tests/test_dv_outcomes.py tests/test_replay_evaluate.py tests/test_replay_corpus_binding.py tests/test_replay_manifest.py tests/test_activity_baseline.py tests/test_unify_columbus_corpus.py
 
       - name: Verify nationwide rollout manifest
         run: python -m app.services.ingestion.cli catalog rollout-manifest --check

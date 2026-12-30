@@ -3,6 +3,7 @@ import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { authApi } from "@/api/auth";
 import { getAccessToken, setAccessToken, setUnauthorizedHandler } from "@/api/client";
+import * as clientModule from "@/api/client";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import type { MeResponse, TokenResponse } from "@/types/auth";
 
@@ -274,4 +275,84 @@ describe("AuthProvider session races", () => {
     await assertion;
     expect(getAccessToken()).toBe("another.provider.token");
   });
+  it.each(["resolve", "reject"] as const)("keeps navigation blocked until the current logout %ss", async outcome => {
+    const { result } = await mountAuthenticated();
+    const response = deferred<void>();
+    vi.mocked(authApi.logout).mockReturnValueOnce(response.promise);
+    let pending!: Promise<void>;
+    act(() => { pending = result.current.logout(); });
+    expect(result.current.isAuthenticated).toBe(false);
+    expect(result.current.user).toBeNull();
+    expect(getAccessToken()).toBeNull();
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.isSigningOut).toBe(true);
+    await act(async () => {
+      if (outcome === "resolve") response.resolve();
+      else response.reject(new Error("Logout network failure"));
+      await pending;
+    });
+    expect(result.current.isSigningOut).toBe(false);
+    expect(result.current.isAuthenticated).toBe(false);
+  });
+
+  it.each(["resolve", "reject"] as const)("does not release a newer logout barrier when an older logout %ss", async outcome => {
+    const { result } = await mountAuthenticated();
+    const older = deferred<void>();
+    const newer = deferred<void>();
+    vi.mocked(authApi.logout).mockReturnValueOnce(older.promise).mockReturnValueOnce(newer.promise);
+    let first!: Promise<void>;
+    let second!: Promise<void>;
+    act(() => { first = result.current.logout(); });
+    vi.mocked(authApi.login).mockResolvedValueOnce(token("new"));
+    vi.mocked(authApi.me).mockResolvedValueOnce(me("new"));
+    await act(async () => { await result.current.login(credentials); });
+    expect(result.current.user?.id).toBe("new");
+    expect(result.current.isSigningOut).toBe(false);
+    act(() => { second = result.current.logout(); });
+    await act(async () => {
+      if (outcome === "resolve") older.resolve();
+      else older.reject(new Error("Old logout failure"));
+      await first;
+    });
+    expect(result.current.isSigningOut).toBe(true);
+    expect(result.current.user).toBeNull();
+    expect(getAccessToken()).toBeNull();
+    await act(async () => { newer.resolve(); await second; });
+    expect(result.current.isSigningOut).toBe(false);
+  });
+
+  it("does not rehydrate while cookie clearing is pending", async () => {
+    const { result } = await mountAuthenticated();
+    const response = deferred<void>();
+    vi.mocked(authApi.logout).mockReturnValueOnce(response.promise);
+    let pending!: Promise<void>;
+    act(() => { pending = result.current.logout(); });
+    await act(async () => { await result.current.refresh(); });
+    expect(authApi.me).toHaveBeenCalledTimes(1);
+    expect(result.current.isSigningOut).toBe(true);
+    expect(result.current.user).toBeNull();
+    await act(async () => { response.resolve(); await pending; });
+  });
+
+  it("does not release the logout barrier for a redundant unauthorized callback", async () => {
+    const spy = vi.spyOn(clientModule, "setUnauthorizedHandler");
+    try {
+      const { result } = await mountAuthenticated();
+      const handler = spy.mock.calls.map(([callback]) => callback).filter(Boolean).slice(-1)[0];
+      expect(handler).toBeTypeOf("function");
+      const response = deferred<void>();
+      vi.mocked(authApi.logout).mockReturnValueOnce(response.promise);
+      let pending!: Promise<void>;
+      act(() => { pending = result.current.logout(); });
+      act(() => { handler?.(); });
+      expect(result.current.isSigningOut).toBe(true);
+      expect(result.current.isAuthenticated).toBe(false);
+      expect(getAccessToken()).toBeNull();
+      await act(async () => { response.resolve(); await pending; });
+      expect(result.current.isSigningOut).toBe(false);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
 });

@@ -1,38 +1,14 @@
-"""Cutoff-safe extractor for the predeclared ``sustained_elevated_activity`` outcome.
+"""Observed activity outcomes with explicit, separately versioned semantics.
 
-``eval/replay/evaluate.py`` scores hit-rate / false-positive-rate from an
-``outcomes`` map (cutoff -> realized outcome) that the CALLER computes from
-post-cutoff data; it deliberately treats the protocol's structured outcome rule
-as undecidable until an extractor exists. This is that extractor for
-Development Velocity v0.
-
-The predeclared rule (fixtures/dv_v0_evaluation_protocol.json):
-
-    For a signal at cutoff T, the outcome is POSITIVE iff the observed per-window
-    permit count for the same pinned source/attribute is >= the trailing baseline
-    mean computed as-of T, in EACH of the next H consecutive 30-day windows that
-    fall strictly after T's current window. Read ONLY through activity_baseline()
-    at as_of = T_eval = T + H*30 + reporting_lag_days (so only information that
-    became available strictly after T is used, and a later correction dated after
-    T_eval cannot leak in). A signal is EVALUABLE only if all H post-T windows end
-    at or before the end of the qualified corpus.
-
-Implementation notes (all reads go through the hardened, cutoff-safe
-``activity_baseline``; no wall clock, no writes):
-
-- baseline_mean_at_T = ``activity_baseline(as_of=T).sources[0].baseline_mean_observed_records``.
-- The H post-T windows are the LAST H windows of ``activity_baseline`` called at
-  ``as_of = T + H*30d + lag``: that call's windows end at day(T)+H*30, so its
-  final H windows are exactly [T,T+30), [T+30,T+60), ... [T+(H-1)*30, T+H*30) —
-  the H consecutive windows strictly after T's current window, each read with the
-  latest interpretation known as-of T_eval.
-- The outcome is encoded as 1.0 (POSITIVE / sustained) or 0.0 (NEGATIVE /
-  reverted) so evaluate.py's scalar helpers can tally it with
-  ``outcome_threshold=1, outcome_direction='gte'`` (a runtime projection — the
-  predeclared file is never edited).
+The original protocol is internally contradictory (k=1..H versus its T_eval).
+The default LEGACY_VERSION preserves the historical implementation solely for
+reproduction; it is not proof that old runs complied with that protocol. V2 is
+opt-in, requires UTC-midnight cutoffs, and implements the new explicit contract.
+Neither extractor authenticates source coverage or validates investment outcomes.
 """
 from __future__ import annotations
 
+import math
 from datetime import datetime, timedelta
 from typing import Any, Mapping
 
@@ -43,6 +19,7 @@ from app.models.temporal import TemporalObservation
 from app.schemas.activity_baseline import ActivityBaselineRequest
 from app.services.activity_baseline import activity_baseline
 from app.services.temporal_service import utc
+from eval.replay.outcome_contract import LEGACY_VERSION, V2_VERSION, v2_window_bounds
 
 # Encoding of the boolean predeclared outcome for evaluate.py's scalar helpers.
 OUTCOME_POSITIVE = 1.0
@@ -62,7 +39,7 @@ def corpus_end(db: Session, *, org_id: str = "default-org") -> datetime:
     return utc(value)
 
 
-def compute_sustained_outcomes(
+def _legacy_outcomes(
     db,
     run,
     *,
@@ -110,3 +87,75 @@ def compute_sustained_outcomes(
         outcomes[utc(signal.as_of).isoformat()] = OUTCOME_POSITIVE if sustained else OUTCOME_NEGATIVE
 
     return outcomes
+
+
+def compute_sustained_outcomes(
+    db, run, *, baseline_params: Mapping[str, Any], horizon_windows: int,
+    data_end: datetime, contract_version: str = LEGACY_VERSION,
+) -> dict[str, float]:
+    """Dispatch explicitly; the default retains historical legacy arithmetic.
+
+    New evaluations must pass the version obtained from outcome_contract's
+    validated v2 protocol. Missing/ambiguous v2 reader evidence stays omitted.
+    The returned map alone is not a corpus qualification or validation receipt.
+    """
+    if contract_version == LEGACY_VERSION:
+        return _legacy_outcomes(db, run, baseline_params=baseline_params,
+                                horizon_windows=horizon_windows, data_end=data_end)
+    if contract_version != V2_VERSION:
+        raise ValueError("Unsupported outcome contract version")
+    return _v2_outcomes(db, run, baseline_params=baseline_params,
+                        horizon_windows=horizon_windows, data_end=data_end)
+
+
+def _v2_outcomes(db, run, *, baseline_params, horizon_windows, data_end):
+    if not isinstance(data_end, datetime) or data_end.tzinfo is None:
+        raise ValueError("Outcome data end must be timezone-aware")
+    base = dict(baseline_params)
+    if type(base.get("sources")) is not list or len(base["sources"]) != 1:
+        raise ValueError("V2 requires exactly one pinned source")
+    source_id = base["sources"][0]["source_id"]
+    method = base["sources"][0]["methodology_version"]
+    outcomes = {}
+    for signal in run.signals:
+        if signal.status not in _DECIDABLE or signal.mode != "known_then":
+            continue
+        windows, evaluation_as_of = v2_window_bounds(
+            signal.as_of, period_days=base["period_days"], horizon_windows=horizon_windows,
+            reporting_lag_days=base["reporting_lag_days"],
+        )
+        if windows[-1][1] > utc(data_end):
+            continue
+        at_cutoff = activity_baseline(db, ActivityBaselineRequest(as_of=signal.as_of, **base))
+        source = _single_source(at_cutoff, source_id, method)
+        if source is None or source["status"] != "needs_coverage_review":
+            continue
+        mean = source["baseline_mean_observed_records"]
+        if type(mean) not in (int, float) or not math.isfinite(mean) or mean <= 0:
+            continue
+        post = activity_baseline(db, ActivityBaselineRequest(as_of=evaluation_as_of, **base))
+        future = _single_source(post, source_id, method)
+        if future is None or future["status"] == "ambiguous_latest_observation":
+            continue
+        observed = future["windows"][-horizon_windows:]
+        if len(observed) != len(windows):
+            continue
+        for row, (start, end) in zip(observed, windows):
+            if utc(row["start"]) != start or utc(row["end"]) != end:
+                raise ValueError("Reader window boundaries differ from v2 contract")
+            if type(row["observed_records"]) is not int or row["observed_records"] < 0:
+                raise ValueError("Invalid observed activity count")
+        outcomes[utc(signal.as_of).isoformat()] = (
+            OUTCOME_POSITIVE if all(row["observed_records"] >= mean for row in observed)
+            else OUTCOME_NEGATIVE
+        )
+    return outcomes
+
+
+def _single_source(report, source_id, method):
+    if report["status"] == "bounded_query_exceeded" or len(report["sources"]) != 1:
+        return None
+    source = report["sources"][0]
+    if source["source_id"] != source_id or source["methodology_version"] != method:
+        raise ValueError("Reader source differs from pinned v2 cohort")
+    return source
