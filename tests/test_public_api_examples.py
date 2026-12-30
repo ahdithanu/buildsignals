@@ -32,10 +32,12 @@ def test_typescript_public_api_example_typechecks(tmp_path: Path) -> None:
             }
         )
     )
+    compiler = ROOT / "node_modules" / "typescript" / "bin" / "tsc"
+    assert compiler.is_file(), "Install locked frontend dependencies with npm ci before typechecking examples"
     result = subprocess.run(
         [
-            "npx",
-            "tsc",
+            "node",
+            str(compiler),
             "-p",
             str(tsconfig),
         ],

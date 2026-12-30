@@ -126,3 +126,10 @@ it('renders a mapped demo layer for geocoded filings and parcels', async () => {
   expect(screen.getByText(/010-123 \/ 125 High St \/ centroid only/)).toBeInTheDocument();
   expect(screen.getAllByText(/Census address-range estimate/).length).toBeGreaterThan(0);
 });
+
+it('marks estimated-only filing locations as review-needed context', async () => {
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><DemoWorkspace /></MemoryRouter></QueryClientProvider>);
+  const locations = await screen.findByRole('button', { name: /Mapped locations/ });
+  expect(locations).toHaveTextContent('Review needed');
+  expect(locations).toHaveTextContent(/street-range estimates/i);
+});

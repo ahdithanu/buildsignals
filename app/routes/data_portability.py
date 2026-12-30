@@ -46,6 +46,10 @@ from app.models.organization import Organization
 from app.models.organization_membership import MemberRole, OrganizationMembership
 from app.models.outreach_activity import OutreachActivity
 from app.models.pipeline_event import PipelineEvent
+from app.models.property_buy_box import PropertyBuyBox
+from app.models.property_evidence import PropertyEvidenceClaim
+from app.models.property_intake import PropertyIntakeRecord
+from app.models.property_review import PropertyReview
 from app.models.signal import Signal
 from app.models.user import User
 from app.services.audit_service import log_change
@@ -67,6 +71,10 @@ class OrgDeletionRequest(BaseModel):
 # Each model has an `organization_id` column we filter on. We do NOT use
 # `active_query` here — GDPR exports must include soft-deleted rows.
 _ORG_SCOPED_MODELS: list[tuple[str, type]] = [
+    ("property_buy_boxes", PropertyBuyBox),
+    ("property_intake_records", PropertyIntakeRecord),
+    ("property_evidence_claims", PropertyEvidenceClaim),
+    ("property_reviews", PropertyReview),
     ("deals", Deal),
     ("deal_assumptions", DealAssumptions),
     ("deal_outputs", DealOutputs),
