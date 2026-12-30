@@ -1,0 +1,3 @@
+# The full issuance set is a generated artifact — reproduce with build_known_then.py.
+# Keep the builder, quality receipt, and 200-row sample tracked; not the megafile.
+devvelocity_v0_known_then.nyc_queens_nb.jsonl
