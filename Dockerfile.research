@@ -12,11 +12,11 @@ WORKDIR /build
 RUN apk add --no-cache build-base postgresql-dev
 COPY requirements-research.txt requirements-research-constraints.txt ./
 # Build only psycopg2 from its checksummed source so libpq/OpenSSL stay under
-# apk security maintenance. All other application dependencies require wheels.
+# apk security maintenance. Download and verify source before metadata/build hooks
+# can run. All other application dependencies require binary wheels.
 RUN python -m pip install --only-binary=:all: --upgrade \
        pip==26.3.1 setuptools==84.2.1 wheel==0.48.0 \
-    && python -m pip download --no-deps --no-build-isolation --no-binary=:all: \
-       --dest=/sources psycopg2==2.9.13 \
+    && python -c "from pathlib import Path; from urllib.request import urlretrieve; Path('/sources').mkdir(); urlretrieve('https://files.pythonhosted.org/packages/91/81/6ea19b8b28feb9405c8c87a307776614d6e404bdb98467d1ce10a39d2c1d/psycopg2-2.9.13.tar.gz', '/sources/psycopg2-2.9.13.tar.gz')" \
     && echo 'd36784fc2dae69523ba4b79c7d1d1b4d6e83e87836874f111262f4db940b16a6  /sources/psycopg2-2.9.13.tar.gz' | sha256sum -c - \
     && python -m pip wheel --no-deps --no-build-isolation \
        --wheel-dir=/wheels /sources/psycopg2-2.9.13.tar.gz \
