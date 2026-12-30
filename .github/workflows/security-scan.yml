@@ -34,4 +34,4 @@ jobs:
           gitleaks version
 
       - name: Scan for secrets
-        run: gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --log-opts="--full-history HEAD"
+        run: gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --log-opts="-m --full-history HEAD"

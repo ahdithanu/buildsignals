@@ -48,6 +48,9 @@ jobs:
           python -m pip install --upgrade pip==26.3.1 setuptools==84.2.1 wheel==0.48.0
           pip install -r requirements-runtime-constraints.txt -r requirements.txt
 
+      - name: Use declared npm version
+        run: npm install --global --ignore-scripts npm@11.19.0
+
       - name: Install Node deps
         run: npm ci --no-audit --no-fund
 

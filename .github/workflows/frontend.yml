@@ -36,11 +36,17 @@ jobs:
           node-version: "22"
           cache: "npm"
 
+      - name: Use declared npm version
+        run: npm install --global --ignore-scripts npm@11.19.0
+
       - name: Install deps
         run: npm ci --no-audit --no-fund
 
       - name: Dependency vulnerability gate
         run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Full dependency vulnerability gate
+        run: npm audit --audit-level=low
 
       # Ordered cheapest → most expensive so a fast failure surfaces first.
       - name: Lint
