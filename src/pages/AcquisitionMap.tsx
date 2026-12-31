@@ -487,7 +487,7 @@ function AcquisitionMapWorkspace() {
                           selectedZip3 === item.zip3 && 'border-foreground bg-foreground text-background',
                         )}
                       >
-                        <span className="block text-xs font-semibold">ZIP3 {item.zip3}</span>
+                        <span className="block text-xs font-semibold">ZIP3 {item.zip3}</span>{' '}
                         <span className="mt-1 block">{item.pre_approval_signals} pre-approval · {item.parcel_candidate_count} candidates</span>
                       </button>
                     ))}

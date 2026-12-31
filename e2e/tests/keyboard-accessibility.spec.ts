@@ -79,9 +79,25 @@ async function menuReceipt(page: Page, dialog: Locator, info: TestInfo, name: st
   expect(placement.cornersUnclipped).toBe(true);
 }
 
-async function watchlist(page: Page, mobile: boolean) {
-  const navigation = page.getByRole('navigation', { name: mobile ? 'Mobile navigation' : 'Primary navigation', exact: true });
-  await activate(page, navigation.getByRole('link', { name: mobile ? 'Watch' : 'Watchlist', exact: true }));
+async function moreTool(page: Page, label: string) {
+  await activate(page, page.getByRole('button', { name: 'More tools', exact: true }));
+  const target = page.getByRole('menuitem', { name: label, exact: true });
+  await expect(target).toBeVisible();
+  const items = page.getByRole('menu').getByRole('menuitem');
+  await page.keyboard.press('Home');
+  await expect(items.first()).toBeFocused();
+  const count = await items.count();
+  for (let step = 0; step < count; step++) {
+    if (await target.evaluate(element => element === document.activeElement)) break;
+    await page.keyboard.press('ArrowDown');
+    await expect(items.nth((step + 1) % count)).toBeFocused();
+  }
+  await expect(target).toBeFocused();
+  await page.keyboard.press('Enter');
+}
+
+async function watchlist(page: Page, _mobile: boolean) {
+  await moreTool(page, 'Deal Inbox');
   await expect(page).toHaveURL(`${webOrigin}/inbox`);
 }
 
@@ -95,10 +111,9 @@ async function coverage(page: Page, mobile: boolean) {
     await expect(page.getByRole('menuitem', { name: 'Coverage', exact: true })).toBeFocused();
     await page.keyboard.press('Enter');
   } else {
-    await activate(page, page.getByRole('navigation', { name: 'Primary navigation', exact: true })
-      .getByRole('link', { name: 'Coverage', exact: true }));
+    await moreTool(page, 'Coverage');
   }
-  await expect(page).toHaveURL(`${webOrigin}/`);
+  await expect(page).toHaveURL(`${webOrigin}/coverage`);
 }
 
 async function syntheticDeal(page: Page, name: string) {
@@ -198,6 +213,10 @@ test.describe('CR-1 keyboard and H-5/H-7 current control names, synthetic local 
           await activate(page, trigger);
           await expect(page.getByRole('listbox')).toBeVisible();
           await page.keyboard.press('Home');
+          if (option === 'Phoenix, AZ') {
+            await expect(page.getByRole('option', { name: 'Columbus, OH', exact: true })).toBeFocused();
+            await page.keyboard.press('ArrowDown');
+          }
           await expect(page.getByRole('option', { name: option, exact: true })).toBeFocused();
           await page.keyboard.press('Enter');
           await expect(trigger).toContainText(option);
@@ -259,6 +278,8 @@ test.describe('CR-1 keyboard and H-5/H-7 current control names, synthetic local 
         await page.keyboard.press('Enter');
         await expect(page.getByRole('listbox')).toBeVisible();
         await page.keyboard.press('Home');
+        await expect(page.getByRole('option', { name: 'Columbus, OH', exact: true })).toBeFocused();
+        await page.keyboard.press('ArrowDown');
         await expect(page.getByRole('option', { name: 'Phoenix, AZ', exact: true })).toBeFocused();
         await menuReceipt(page, dialog, info, 'market-menu');
         await page.keyboard.press('ArrowDown');
@@ -285,6 +306,7 @@ test.describe('CR-1 keyboard and H-5/H-7 current control names, synthetic local 
         const scored = await page.request.post(`${apiOrigin}/v1/deals/${deal.id}/score`, { headers, maxRedirects: 0 });
         expect(scored.status()).toBe(200);
         expect((await scored.json()).scoring_method).toBe('deterministic');
+        await coverage(page, mobile);
         await page.reload();
 
         for (const key of ['Enter', 'Space']) {
@@ -297,7 +319,11 @@ test.describe('CR-1 keyboard and H-5/H-7 current control names, synthetic local 
           await coverage(page, mobile);
         }
         if (!mobile) {
-          await expect(page.getByRole('link', { name: 'Search graph entities', exact: true })).toBeVisible();
+          await activate(page, page.getByRole('button', { name: 'More tools', exact: true }));
+          const graph = page.getByRole('menuitem', { name: 'Knowledge graph', exact: true });
+          await expect(graph).toBeVisible();
+          await expect(graph).toHaveAttribute('href', '/graph');
+          await page.keyboard.press('Escape');
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       });

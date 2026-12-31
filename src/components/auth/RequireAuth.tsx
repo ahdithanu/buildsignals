@@ -16,17 +16,17 @@ import { useAuth } from "@/contexts/AuthContext";
  *     success (`navigate(from, { replace: true })`).
  */
 export function RequireAuth({ children }: { children: ReactNode }) {
-  const { isAuthenticated, isLoading, isDemo } = useAuth();
+  const { isAuthenticated, isLoading, isDemo, isSigningOut } = useAuth();
   const location = useLocation();
 
-  if (isLoading) {
+  if (isLoading || isSigningOut) {
     return (
       <div
         role="status"
         aria-live="polite"
         className="flex min-h-screen items-center justify-center text-sm text-muted-foreground"
       >
-        Loading…
+        {isSigningOut ? "Signing out…" : "Loading…"}
       </div>
     );
   }
@@ -57,8 +57,12 @@ export function RequireInternalOperator({ children }: { children: ReactNode }) {
  * /register so a signed-in user reloading those URLs lands on the app.
  */
 export function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isSigningOut } = useAuth();
   const location = useLocation();
+
+  if (isSigningOut) {
+    return <div role="status" aria-live="polite" className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Signing out…</div>;
+  }
 
   if (isAuthenticated) {
     const from =

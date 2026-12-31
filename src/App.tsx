@@ -9,8 +9,15 @@ import {
   RequireAuth,
   RequireInternalOperator,
 } from "@/components/auth/RequireAuth";
+import PilotHome from "./pages/PilotHome";
+import PilotOnboarding from "./pages/PilotOnboarding";
 import Dashboard from "./pages/Dashboard";
 import DealInbox from "./pages/DealInbox";
+import PropertyIntake from "./pages/PropertyIntake";
+import PropertyBuyBox from "./pages/PropertyBuyBox";
+import PropertyEvidence from "./pages/PropertyEvidence";
+import PropertyReview, { ReviewProperties, SavedShortlist } from "./pages/PropertyReview";
+import PropertyBrief from "./pages/PropertyBrief";
 import DealDetail from "./pages/DealDetail";
 import Underwriting from "./pages/Underwriting";
 import MemoGenerator from "./pages/MemoGenerator";
@@ -97,7 +104,7 @@ const App = () => (
               path="/"
               element={
                 <RequireAuth>
-                  <Dashboard />
+                  <PilotHome />
                 </RequireAuth>
               }
             />
@@ -109,6 +116,18 @@ const App = () => (
                 </RequireAuth>
               }
             />
+            <Route
+              path="/property-intake"
+              element={<RequireAuth><PropertyIntake /></RequireAuth>}
+            />
+            <Route path="/onboarding" element={<RequireAuth><PilotOnboarding /></RequireAuth>} />
+            <Route path="/review-properties" element={<RequireAuth><ReviewProperties /></RequireAuth>} />
+            <Route path="/shortlist" element={<RequireAuth><SavedShortlist /></RequireAuth>} />
+            <Route path="/coverage" element={<RequireAuth><Dashboard /></RequireAuth>} />
+            <Route path="/property-review" element={<RequireAuth><PropertyReview /></RequireAuth>} />
+            <Route path="/property-brief/:propertyId" element={<RequireAuth><PropertyBrief /></RequireAuth>} />
+            <Route path="/property-buy-box" element={<RequireAuth><PropertyBuyBox /></RequireAuth>} />
+            <Route path="/property-evidence/:propertyId" element={<RequireAuth><PropertyEvidence /></RequireAuth>} />
             <Route
               path="/deal/:id"
               element={

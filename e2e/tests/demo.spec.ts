@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+const apiURL = `http://localhost:${process.env.E2E_API_PORT || 8000}`;
+
 test('demo entry is available from the login screen', async ({ page }) => {
   await page.goto('/login');
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
@@ -70,12 +72,12 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await expect(page.getByRole('link', { name: /Open the external Franklin County parcel viewer/ })).toHaveAttribute('href', 'https://gis.franklincountyohio.gov/parcelviewer/');
     await expect(page.getByLabel('Geographic signal map')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /save|add deal|export/i })).toHaveCount(0);
-    const summary = await page.request.get('http://localhost:8000/v1/demo/summary', { headers: { Authorization: `Bearer ${session.access_token}` } });
+    const summary = await page.request.get(`${apiURL}/v1/demo/summary`, { headers: { Authorization: `Bearer ${session.access_token}` } });
     const counts = await summary.json();
     expect(counts.permit_records).toBe(process.env.DEMO_TEST_SNAPSHOT_DIR ? 2049 : 1);
     expect(counts.relationships).toBeGreaterThan(0);
     for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
-      const attempt = await page.request.fetch('http://localhost:8000/v1/deals', { method, headers: { Authorization: `Bearer ${session.access_token}` }, data: { name: 'Forbidden' } });
+      const attempt = await page.request.fetch(`${apiURL}/v1/deals`, { method, headers: { Authorization: `Bearer ${session.access_token}` }, data: { name: 'Forbidden' } });
       expect(attempt.status()).toBe(403);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

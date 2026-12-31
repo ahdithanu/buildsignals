@@ -16,7 +16,7 @@ test('admin seeds examples, inspects replay evidence, and compares persisted run
 
   await test.step('register an isolated organization and use desktop admin navigation', async () => {
     await registerAndLogin(page, uniqueEmail());
-    await page.getByRole('button', { name: 'Admin', exact: true }).click();
+    await page.getByRole('button', { name: 'More tools', exact: true }).click();
     await page.getByRole('menuitem', { name: 'AI Evaluations', exact: true }).click();
     await expect(page).toHaveURL(/\/admin\/evals$/);
     await expect(page.getByRole('heading', { name: 'Evaluations', exact: true })).toBeVisible();

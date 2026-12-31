@@ -134,7 +134,7 @@ describe('<PlanningSignals>', () => {
     expect(screen.getByText('No imported records available')).toBeInTheDocument();
     expect(screen.getByText(/No stored planning records were measured for this organization/)).toBeInTheDocument();
     expect(useImportedRecordAvailabilityMock).toHaveBeenCalledWith(['planning']);
-    expect(screen.getByRole('link', { name: 'View dashboard' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'View dashboard' })).toHaveAttribute('href', '/coverage');
     expect(screen.queryByText(/Adjust the active filters|none match the active filters/)).not.toBeInTheDocument();
   });
 

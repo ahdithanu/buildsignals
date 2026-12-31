@@ -1,0 +1,11 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { Layout } from '@/components/Layout';
+const auth = vi.hoisted(() => ({ user: { full_name: 'Pilot user' }, role: 'editor', isDemo: false, isInternalOperator: false, logout: vi.fn() }));
+vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => auth }));
+afterEach(cleanup); beforeEach(() => { auth.isDemo = false; auth.isInternalOperator = false; });
+function mount() { render(<MemoryRouter initialEntries={['/review-properties']}><Layout>Property content</Layout></MemoryRouter>); }
+it('offers exactly two main destinations on desktop and mobile', () => { mount(); for (const label of ['Primary navigation', 'Mobile navigation']) { const nav = within(screen.getByRole('navigation', { name: label })); expect(nav.getAllByRole('link')).toHaveLength(2); expect(nav.getByRole('link', { name: 'Review Properties' })).toHaveAttribute('href', '/review-properties'); expect(nav.getByRole('link', { name: 'Saved Shortlist' })).toHaveAttribute('href', '/shortlist'); } });
+it('keeps other tools accessible on demand and preserves operator restrictions', () => { mount(); expect(screen.queryByRole('menuitem', { name: 'Underwriting' })).not.toBeInTheDocument(); fireEvent.keyDown(screen.getByRole('button', { name: 'More tools' }), { key: 'ArrowDown' }); expect(screen.getByRole('menuitem', { name: 'Underwriting' })).toHaveAttribute('href', '/underwriting'); expect(screen.getByRole('menuitem', { name: 'Coverage' })).toHaveAttribute('href', '/coverage'); expect(screen.getByRole('menuitem', { name: 'Setup guide' })).toHaveAttribute('href', '/onboarding'); expect(screen.queryByRole('menuitem', { name: /Operations/ })).not.toBeInTheDocument(); });
+it('does not expose writable pilot navigation in the read-only demo', () => { auth.isDemo = true; mount(); expect(screen.getByRole('status')).toHaveTextContent('read-only demo'); expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).not.toBeInTheDocument(); expect(screen.queryByRole('button', { name: 'More tools' })).not.toBeInTheDocument(); });

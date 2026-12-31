@@ -16,11 +16,15 @@ import { uniqueEmail, registerAndLogin } from "./helpers";
 
 test("create a deal and see it in the inbox list", async ({ page }) => {
   await registerAndLogin(page, uniqueEmail());
+  await expect(page.getByRole('heading', { name: 'Set up your workspace', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'More tools', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Coverage', exact: true }).click();
   await expect(page.getByRole("region", { name: "Detected activity", exact: true })).toBeVisible();
 
   // Use client-side navigation so the intentionally memory-only access token
   // survives the route change.
-  await page.getByRole("link", { name: /deal inbox/i }).click();
+  await page.getByRole('button', { name: 'More tools', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Deal Inbox', exact: true }).click();
   await expect(page).toHaveURL(/\/inbox$/);
   await expect(page.getByText("No saved deals yet.", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "Detected activity", exact: true })).toBeVisible();
@@ -53,4 +57,17 @@ test("create a deal and see it in the inbox list", async ({ page }) => {
   // The new deal should appear in the list.
   await expect(page.getByRole("cell", { name: dealName })).toBeVisible();
   await expect(page.getByRole("region", { name: "Detected activity", exact: true })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('cell', { name: dealName, exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'More tools', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Coverage', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
+  await expect(page.getByText('Total Deals', { exact: true })).toBeVisible();
+  await expect(page.getByText('Not scored', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Scored This Week|All enriched|High Priority|\+2 this week|\+3 vs last week|\+N\/A/)).toHaveCount(0);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.screenshot({ path: test.info().outputPath(`registered-dashboard-${width}.png`), fullPage: true });
+  }
 });

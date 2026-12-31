@@ -64,7 +64,7 @@ export function MapReadiness() {
           ? { label: 'Open permit review', href: '/permit-review' }
           : { label: 'Open acquisition radar', href: '/acquisition-radar' };
   const action = isInternalOperator !== true && primaryAction.href.startsWith('/source-health')
-    ? { label: 'View dashboard coverage', href: '/' } : primaryAction;
+    ? { label: 'View dashboard coverage', href: '/coverage' } : primaryAction;
   const readiness = [
     ['Geocoded filings', data.has_geocoded_signals ?? data.geocoded_permits > 0],
     ['Mapped parcels', data.has_geocoded_parcels ?? data.geocoded_parcels > 0],

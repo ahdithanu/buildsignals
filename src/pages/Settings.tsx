@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { WorkspaceAccess } from '@/components/WorkspaceAccess';
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Layout } from "@/components/Layout";
 import { motion } from "framer-motion";
@@ -7,7 +8,7 @@ import { WEBHOOK_EVENT_TYPES, organizationsApi, type ApiKeyCreateResponse, type 
 import { ErrorState, LoadingState } from "@/components/DataStates";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { BarChart3, Bell, CheckCircle2, Copy, Database, FileText, KeyRound, Plug, RefreshCw, Scale, Send, Settings as SettingsIcon, Trash2, TriangleAlert, Users } from "lucide-react";
+import { BarChart3, Bell, CheckCircle2, Copy, Database, FileText, KeyRound, Plug, RefreshCw, Scale, Send, Settings as SettingsIcon, Trash2, TriangleAlert } from "lucide-react";
 
 const fadeIn = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 } };
 const API_KEY_SCOPES: ApiKeyScope[] = ["read", "write", "admin"];
@@ -92,12 +93,6 @@ const settingsSections = [
     title: 'Data Sources',
     description: 'Connect and manage external data feeds for market intelligence.',
     items: ['CoStar integration', 'Public records', 'Census data', 'Permit feeds'],
-  },
-  {
-    icon: <Users className="h-4 w-4" />,
-    title: 'Team Members',
-    description: 'Manage team access, roles, and permissions.',
-    items: ['Sarah Chen — Managing Director', 'Marcus Reid — VP Acquisitions', 'Elena Voss — Senior Analyst', 'James Park — Analyst'],
   },
   {
     icon: <Plug className="h-4 w-4" />,
@@ -439,6 +434,7 @@ export default function Settings() {
           <p className="text-sm text-muted-foreground mt-0.5">Configure your BuildSignals workspace</p>
         </motion.div>
 
+        <WorkspaceAccess key={orgId} />
         {isAdmin && (
           <motion.div {...fadeIn} className="mb-6 rounded-xl border bg-card p-5 card-shadow">
             <div className="mb-6 rounded-xl border bg-secondary/30 p-4">

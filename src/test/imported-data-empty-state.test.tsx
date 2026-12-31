@@ -36,7 +36,7 @@ describe('ImportedDataEmptyState', () => {
     await screen.findByText('No imported records available');
     expect(ingestionApi.coverageSummary).toHaveBeenCalledTimes(2);
     expect(ingestionApi.measuredCoverage).not.toHaveBeenCalled();
-    expect(screen.getByRole('link', { name: 'View dashboard' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'View dashboard' })).toHaveAttribute('href', '/coverage');
     expect(screen.queryByRole('link', { name: 'Open Source Health' })).not.toBeInTheDocument();
     expect(screen.getByText(/Missing inventory does not establish an absence/)).toBeInTheDocument();
   });

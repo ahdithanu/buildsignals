@@ -117,12 +117,13 @@ test('ordinary customer admin keeps coverage and map access but cannot use opera
     await page.setViewportSize(viewport);
     await page.goto('/source-health');
     await expect(page).toHaveURL(`${webOrigin}/`);
-    await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Set up your workspace', exact: true })).toBeVisible();
     await expect(page.getByRole('region', { name: 'National parcel coverage gap', exact: true })).toHaveCount(0);
     await expect(page.locator('a[href^="/source-health"]')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Operations', exact: true })).toHaveCount(0);
     await captureLayout(page, testInfo, 'customer-coverage', viewport.width);
-    await page.getByRole('link', { name: 'Map', exact: true }).click();
+    await page.getByRole('button', { name: 'More tools', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Map', exact: true }).click();
     await expect(page).toHaveURL(`${webOrigin}/map`);
     const activity = page.getByRole('region', { name: 'Permit activity', exact: true });
     await expect(activity).toBeVisible();
@@ -135,11 +136,12 @@ test('ordinary customer admin keeps coverage and map access but cannot use opera
     await expect(readiness.getByText('No active permit or planning records in this workspace.', { exact: true })).toBeVisible();
     await expect(readiness.locator('dd > span.font-semibold')).toHaveText(Array(11).fill('0'));
     await expect(readiness.getByText('0 source-provided; 0 street-range estimates', { exact: true })).toBeVisible();
-    await expect(readiness.getByRole('link', { name: 'View dashboard coverage' })).toHaveAttribute('href', '/');
+    await expect(readiness.getByRole('link', { name: 'View dashboard coverage' })).toHaveAttribute('href', '/coverage');
     await expect(page.locator('a[href^="/source-health"]')).toHaveCount(0);
     await captureLayout(page, testInfo, 'customer-map', viewport.width);
     await readiness.getByRole('link', { name: 'View dashboard coverage' }).click();
-    await expect(page).toHaveURL(`${webOrigin}/`);
+    await expect(page).toHaveURL(`${webOrigin}/coverage`);
+    await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
   }
   expect(pageErrors, 'Uncaught customer page errors').toEqual([]);
 });
@@ -172,10 +174,11 @@ test('synthetic allowlisted operator admin can open the operations console', asy
 
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/coverage');
     await expect(page.getByRole('region', { name: 'National parcel coverage gap', exact: true })).toBeVisible();
-    const operationsLink = page.getByRole('link', { name: 'Operations', exact: true });
     if (viewport.width >= 1024) {
+      await page.getByRole('button', { name: 'More tools', exact: true }).click();
+      const operationsLink = page.getByRole('menuitem', { name: 'Operations · Source health', exact: true });
       await expect(operationsLink).toBeVisible();
       await operationsLink.click();
     } else {

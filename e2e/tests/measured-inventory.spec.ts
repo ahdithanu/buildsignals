@@ -60,7 +60,7 @@ test('a new organization reads customer-safe empty counts and cannot open the op
   expect(forbidden.status()).toBe(403);
   await page.goto('/source-health?record_type=planning');
   await expect(page).toHaveURL(`${webOrigin}/`);
-  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Set up your workspace', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'National parcel coverage gap', exact: true })).toHaveCount(0);
   const panel = page.getByRole('region', { name: 'Measured ingestion inventory' });
   await expect(panel).toHaveCount(0);
@@ -86,7 +86,8 @@ test('the synthetic operator can change measured record types and filters withou
   expect(session.is_internal_operator).toBe(true);
   await expect(page).toHaveURL(`${webOrigin}/`);
   const initialReport = measuredResponse(page, { record_type: 'permit' });
-  await page.getByRole('link', { name: 'Operations', exact: true }).click();
+  await page.getByRole('button', { name: 'More tools', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Operations · Source health', exact: true }).click();
   const initial = await initialReport;
   expect(initial.status()).toBe(200);
   expect(initial.headers()['cache-control']).toBe('no-store');

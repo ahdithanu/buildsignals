@@ -28,9 +28,27 @@ jobs:
           docker run --rm --network none --entrypoint bash
           buildsignals-api-ci:${{ github.sha }} -n scripts/daily-ingestion.sh
 
+      - name: Scan the actual API image archive
+        shell: bash
+        env:
+          API_IMAGE: buildsignals-api-ci:${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tools=$(mktemp -d)
+          trap 'rm -rf "$tools"' EXIT
+          curl --fail --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
+            https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
+            --output "$tools/trivy.tar.gz"
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $tools/trivy.tar.gz" | sha256sum --check -
+          tar -xzf "$tools/trivy.tar.gz" -C "$tools" trivy
+          docker save "$API_IMAGE" --output "$tools/api.tar"
+          "$tools/trivy" image --input "$tools/api.tar" --scanners vuln --exit-code 1 --ignorefile /dev/null
+
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Full-suite execution plus coverage reporting can exceed 25 minutes on
+    # standard runners. Keep a bounded budget with reporting headroom.
+    timeout-minutes: 35
     env:
       DATABASE_URL: "sqlite:///./ci.db"
       SECRET_KEY: "ci-test-secret-key-not-for-production"
@@ -67,6 +85,9 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+
+      - name: Use declared npm version
+        run: npm install --global --ignore-scripts npm@11.19.0
 
       - name: Install Node dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -168,6 +189,34 @@ jobs:
           DATABASE_URL="$research_url" alembic upgrade head
           echo "SNAPSHOT_TEST_POSTGRES_URL=$research_url" >> "$GITHUB_ENV"
           echo "SNAPSHOT_TEST_RUN_ID=$run_id" >> "$GITHUB_ENV"
+
+      - name: PostgreSQL pilot schema drift check
+        run: |
+          test -n "$SNAPSHOT_TEST_POSTGRES_URL"
+          test -n "$SNAPSHOT_TEST_RUN_ID"
+          DATABASE_URL="$SNAPSHOT_TEST_POSTGRES_URL" python -m alembic check
+
+      - name: Run guarded PostgreSQL pilot workflow acceptance
+        # Every connection verifies the nonce-marked disposable database and
+        # restricted role. Keep this explicit gate as well as the full suite.
+        run: |
+          test -n "$SNAPSHOT_TEST_POSTGRES_URL"
+          test -n "$SNAPSHOT_TEST_RUN_ID"
+          pytest -q --junitxml=pilot-workflow-postgres.xml \
+            tests/test_pilot_workspace_postgres.py \
+            tests/test_property_intake_postgres.py \
+            tests/test_property_buy_box_postgres.py \
+            tests/test_property_evidence_postgres.py \
+            tests/test_property_review_postgres.py \
+            tests/test_property_brief_postgres.py
+          python - <<'PY'
+          from xml.etree import ElementTree
+          cases = list(ElementTree.parse("pilot-workflow-postgres.xml").iter("testcase"))
+          rejected = any(case.find(tag) is not None for case in cases for tag in ("skipped", "failure", "error"))
+          if len(cases) < 6 or rejected:
+              raise SystemExit("Pilot PostgreSQL acceptance requires at least six passing cases and zero skips")
+          print(f"Verified {len(cases)} pilot PostgreSQL cases with zero skips")
+          PY
 
       # Coverage gate: floor is set below current (~88%) so it passes with
       # headroom but fails if a meaningful chunk of new code lands untested.

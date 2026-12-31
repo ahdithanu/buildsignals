@@ -12,8 +12,10 @@ tests/
 run_tests.py
 .claude/
 
-# Local operational receipts, agent state and nested worktrees never enter builds.
+# Keep recursive caches, operational receipts and agent state out of builds.
+**/__pycache__/**
+**/*.pyc
+.worktrees/
 data/qualification/
 .release/
-.worktrees/
 .codex/

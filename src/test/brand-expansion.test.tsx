@@ -119,7 +119,7 @@ describe('<BrandExpansion>', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Major builders' }));
     fireEvent.click(screen.getByRole('button', { name: '90d' }));
     expect(screen.getByText(/No stored permit or planning records were measured for this organization/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'View dashboard' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'View dashboard' })).toHaveAttribute('href', '/coverage');
     expect(screen.queryByText(/activity was observed|No major builder activity|No retail expansion signals/)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Open permit review' })).not.toBeInTheDocument();
   });
