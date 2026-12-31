@@ -51,7 +51,10 @@ intermediate viewport cases. Tests must use fresh owned local servers, never a
 production API. The source E2E fixture also includes a previously retained public
 records demo fixture; no new source capture is performed.
 
-This branch is local and unpublished. PR316's hosted checks and exact-image
-qualification do not automatically qualify this changed frontend. Publication,
-production/customer acceptance and real-property/commercial evidence remain
-separate gates.
+## Release acceptance
+
+Local checks do not establish hosted or production acceptance. Refer to the
+current pull request's exact-head checks for hosted results. PR316's older hosted
+checks and exact-image qualification do not automatically qualify this changed
+frontend. Production/customer acceptance and real-property/commercial evidence
+remain separate gates; CI success does not authorize merging or deployment.
