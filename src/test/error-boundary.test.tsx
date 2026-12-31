@@ -41,7 +41,7 @@ describe("<ErrorBoundary>", () => {
       screen.getByText(/An unexpected error occurred\. Engineering has been notified\./),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /back to dashboard/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /back to workspace/i })).toBeInTheDocument();
   });
 
   it("resets and re-renders children when 'Try again' is clicked and the issue is gone", () => {
@@ -85,7 +85,7 @@ describe("<ErrorBoundary>", () => {
         </ErrorBoundary>
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole("link", { name: /back to dashboard/i }));
+    fireEvent.click(screen.getByRole("link", { name: /back to workspace/i }));
     expect(screen.getByRole("heading", { name: "Recovered dashboard" })).toBeInTheDocument();
     expect(screen.queryByText("Something went wrong")).not.toBeInTheDocument();
   });
@@ -94,7 +94,7 @@ describe("<ErrorBoundary>", () => {
     "does not retry the current failed route for a modified click: %j", modifiers => {
       render(<MemoryRouter initialEntries={["/broken"]}><ErrorBoundary><Boom /></ErrorBoundary></MemoryRouter>);
       const reports = errSpy.mock.calls.length;
-      fireEvent.click(screen.getByRole("link", { name: /back to dashboard/i }), modifiers);
+      fireEvent.click(screen.getByRole("link", { name: /back to workspace/i }), modifiers);
       expect(errSpy).toHaveBeenCalledTimes(reports);
       expect(screen.getByText("Something went wrong")).toBeInTheDocument();
     },

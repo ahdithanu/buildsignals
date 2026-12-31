@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export function BuildSignalsLogo({ compact = false, className }: { compact?: boolean; className?: string }) {
   return (
-    <Link to="/signals" className={cn("inline-flex min-w-0 items-center gap-2", className)} aria-label="BuildSignals signals workspace">
+    <Link to="/" className={cn("inline-flex min-w-0 items-center gap-2", className)} aria-label="BuildSignals home">
       <img
         src="/assets/buildsignals-mark.png"
         alt=""

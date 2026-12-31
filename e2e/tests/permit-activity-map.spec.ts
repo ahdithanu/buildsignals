@@ -166,10 +166,10 @@ async function camera(map: Locator) {
   });
 }
 
-async function mainMapLink(page: Page, mobile: boolean) {
+async function mainMapLink(page: Page, _mobile: boolean) {
   await page.evaluate(() => window.scrollTo({ top: 257, behavior: 'instant' }));
-  await page.getByRole('navigation', { name: mobile ? 'Mobile navigation' : 'Primary navigation', exact: true })
-    .getByRole('link', { name: 'Map', exact: true }).click();
+  await page.getByRole('button', { name: 'More tools', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Map', exact: true }).click();
   await expect(page).toHaveURL(`${webOrigin}/map`);
   for (const control of [page.getByRole('heading', { name: 'Permit activity', exact: true }),
     page.getByRole('combobox', { name: 'Permit activity state', exact: true })]) {

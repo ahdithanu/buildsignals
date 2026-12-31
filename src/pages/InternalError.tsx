@@ -48,7 +48,7 @@ export default function InternalError({ onReset, error }: InternalErrorProps) {
               <Link to="/" onClick={event => {
                 if (event.button === 0 && !event.defaultPrevented
                   && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onReset?.();
-              }}>Back to dashboard</Link>
+              }}>Back to workspace</Link>
             </Button>
           </div>
         </CardContent>

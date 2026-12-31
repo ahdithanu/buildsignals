@@ -8,14 +8,14 @@ import { PASSWORD, uniqueEmail, registerAndLogin, signOut } from "./helpers";
  * fixed element ids (#email, #password, #fullName, #orgName) so these
  * selectors should survive restyling.
  *
- * ⚠️ Never executed yet — see e2e/README.md. Selectors were read from
- * src/pages/Login.tsx and Register.tsx.
+ * Existing authentication assertions are retained while the first private
+ * workspace destination is now guided setup rather than the coverage dashboard.
  */
 
-test("register lands on the authenticated dashboard", async ({ page }) => {
+test("register lands on authenticated workspace setup", async ({ page }) => {
   await registerAndLogin(page, uniqueEmail());
   await expect(
-    page.getByRole("heading", { name: "Dashboard" }).first(),
+    page.getByRole("heading", { name: "Set up your workspace" }).first(),
   ).toBeVisible();
 });
 
@@ -31,7 +31,7 @@ test("log out then log back in", async ({ page }) => {
 
   await expect(page).toHaveURL(`${webURL}/`);
   await expect(
-    page.getByRole("heading", { name: "Dashboard" }).first(),
+    page.getByRole("heading", { name: "Set up your workspace" }).first(),
   ).toBeVisible();
 });
 
@@ -64,14 +64,14 @@ test('unnamed workspace survives reload, duplicate signup and a new login', asyn
   const identity = await response.json();
   expect(identity.role).toBe('admin');
   await expect(page).toHaveURL(`${webURL}/`);
-  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Set up your workspace', exact: true })).toBeVisible();
 
   const restored = page.waitForResponse(response => response.url().endsWith('/v1/auth/refresh') && response.request().method() === 'POST');
   await page.reload();
   const refreshResponse = await restored;
   expect(refreshResponse.status()).toBe(200);
   expect(await refreshResponse.json()).toMatchObject({ user_id: identity.user_id, organization_id: identity.organization_id, role: 'admin' });
-  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Set up your workspace', exact: true })).toBeVisible();
   await signOut(page);
 
   await page.getByRole('link', { name: 'Create account', exact: true }).click();
@@ -91,6 +91,6 @@ test('unnamed workspace survives reload, duplicate signup and a new login', asyn
   const loginResponse = await signedIn;
   expect(loginResponse.status()).toBe(200);
   expect(await loginResponse.json()).toMatchObject({ user_id: identity.user_id, organization_id: identity.organization_id, role: 'admin' });
-  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Set up your workspace', exact: true })).toBeVisible();
   expect(pageErrors).toEqual([]);
 });

@@ -47,23 +47,25 @@ beforeEach(() => { auth.isInternalOperator = false; });
 it('hides operations navigation from ordinary customer admins', () => {
   render(<MemoryRouter><Layout><p>Customer workspace</p></Layout></MemoryRouter>);
   expect(screen.getByText('Customer workspace')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Coverage' })).toHaveAttribute('href', '/');
-  expect(screen.queryByRole('link', { name: 'Operations' })).not.toBeInTheDocument();
-  expect(screen.queryByRole('link', { name: /Source health/ })).not.toBeInTheDocument();
-  for (const link of screen.getAllByRole('link', { name: 'Map' })) expect(link).toHaveAttribute('href', '/map');
+  fireEvent.keyDown(screen.getByRole('button', { name: 'More tools' }), { key: 'Enter' });
+  expect(screen.getByRole('menuitem', { name: 'Coverage' })).toHaveAttribute('href', '/coverage');
+  expect(screen.queryByRole('menuitem', { name: /Operations/ })).not.toBeInTheDocument();
+  expect(screen.queryByRole('menuitem', { name: /Source health/ })).not.toBeInTheDocument();
+  for (const link of screen.getAllByRole('menuitem', { name: 'Map' })) expect(link).toHaveAttribute('href', '/map');
 });
 
 it('keeps operations navigation available to the explicit operator', () => {
   auth.isInternalOperator = true;
   render(<MemoryRouter><Layout><p>Operator workspace</p></Layout></MemoryRouter>);
-  expect(screen.getByRole('link', { name: 'Coverage' })).toHaveAttribute('href', '/');
-  expect(screen.getByRole('link', { name: 'Operations' })).toHaveAttribute('href', '/source-health');
-  expect(screen.getByRole('link', { name: /Source health/ })).toHaveAttribute('href', '/source-health');
+  fireEvent.keyDown(screen.getByRole('button', { name: 'More tools' }), { key: 'Enter' });
+  expect(screen.getByRole('menuitem', { name: 'Coverage' })).toHaveAttribute('href', '/coverage');
+  expect(screen.getByRole('menuitem', { name: /Operations/ })).toHaveAttribute('href', '/source-health');
+  expect(screen.getByRole('menuitem', { name: /Source health/ })).toHaveAttribute('href', '/source-health');
 });
 
 it('preserves tenant-admin AI product navigation without exposing source observability', () => {
   render(<MemoryRouter><Layout><p>Customer workspace</p></Layout></MemoryRouter>);
-  fireEvent.keyDown(screen.getByRole('button', { name: 'Admin' }), { key: 'Enter' });
+  fireEvent.keyDown(screen.getByRole('button', { name: 'More tools' }), { key: 'Enter' });
   expect(screen.getByRole('menuitem', { name: 'AI Evaluations' })).toHaveAttribute('href', '/admin/evals');
   expect(screen.getByRole('menuitem', { name: 'Prompt registry' })).toHaveAttribute('href', '/admin/prompts');
   expect(screen.queryByRole('menuitem', { name: 'Observability' })).not.toBeInTheDocument();
@@ -73,7 +75,7 @@ it.each([false, true])('keeps Coverage and operator-only Operations discoverable
   auth.isInternalOperator = operator;
   render(<MemoryRouter><Layout><p>Workspace</p></Layout></MemoryRouter>);
   fireEvent.keyDown(screen.getByRole('button', { name: 'Account menu' }), { key: 'Enter' });
-  expect(screen.getByRole('menuitem', { name: 'Coverage' })).toHaveAttribute('href', '/');
+  expect(screen.getByRole('menuitem', { name: 'Coverage' })).toHaveAttribute('href', '/coverage');
   if (operator) expect(screen.getByRole('menuitem', { name: 'Operations' })).toHaveAttribute('href', '/source-health');
   else expect(screen.queryByRole('menuitem', { name: 'Operations' })).not.toBeInTheDocument();
 });

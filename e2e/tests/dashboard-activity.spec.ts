@@ -17,6 +17,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await page.setViewportSize(viewport);
     await page.route('**/v1/planning/events?*', route => route.fulfill({ json: [planning] }));
     await registerAndLogin(page, uniqueEmail());
+    await page.getByRole('button', { name: 'More tools', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Coverage', exact: true }).click();
     const activity = page.getByRole('region', { name: 'Detected activity', exact: true });
     await expect(activity.getByRole('article', { name: planning.title })).toBeVisible();
     await expect(activity.getByRole('link', { name: 'Source evidence' })).toHaveAttribute('href', planning.source_url);
@@ -25,7 +27,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath('dashboard.png'), fullPage: true });
 
-    await page.getByRole('link', { name: /deal inbox/i }).click();
+    await page.getByRole('button', { name: 'More tools', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Deal Inbox', exact: true }).click();
     await expect(page.getByText('No saved deals yet.', { exact: true })).toBeVisible();
     await expect(activity.getByRole('article', { name: planning.title })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

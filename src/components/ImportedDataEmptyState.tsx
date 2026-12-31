@@ -39,7 +39,7 @@ export function ImportedDataEmptyState({ recordTypes, recordLabel, title, descri
           <div className="flex flex-wrap justify-center gap-2">
             {!unknown && inventory.data && action}
             <Button asChild variant="outline" size="sm">
-              <Link to={isInternalOperator === true ? sourceHealth : '/'}>{isInternalOperator === true ? 'Open Source Health' : 'View dashboard'}<ArrowRight className="h-3.5 w-3.5" /></Link>
+              <Link to={isInternalOperator === true ? sourceHealth : '/coverage'}>{isInternalOperator === true ? 'Open Source Health' : 'View dashboard'}<ArrowRight className="h-3.5 w-3.5" /></Link>
             </Button>
             <Button variant="ghost" size="sm" disabled={inventory.isFetching} onClick={() => void inventory.refetch()}>
               <RefreshCw className={`h-3.5 w-3.5 ${inventory.isFetching ? 'animate-spin' : ''}`} />

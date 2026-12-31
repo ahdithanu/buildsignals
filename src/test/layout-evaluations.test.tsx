@@ -7,7 +7,7 @@ const auth = vi.hoisted(() => ({ user: { full_name: 'Test User' }, role: 'admin'
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => auth }));
 afterEach(cleanup);
 
-it.each(['Admin', 'Account menu'])('offers evaluation navigation to admins through %s', async menu => {
+it.each(['More tools', 'Account menu'])('offers evaluation navigation to admins through %s', async menu => {
   auth.role = 'admin';
   render(<MemoryRouter><Layout>Workspace</Layout></MemoryRouter>);
   fireEvent.keyDown(screen.getByRole('button', { name: menu }), { key: 'ArrowDown' });
@@ -15,7 +15,7 @@ it.each(['Admin', 'Account menu'])('offers evaluation navigation to admins throu
 });
 
 it.each([
-  ['Admin', 'viewer'], ['Admin', 'analyst'], ['Admin', 'member'],
+  ['More tools', 'viewer'], ['More tools', 'analyst'], ['More tools', 'member'],
   ['Account menu', 'viewer'], ['Account menu', 'analyst'], ['Account menu', 'member'],
 ])('hides evaluation navigation in %s for %s', async (menu, role) => {
   auth.role = role;

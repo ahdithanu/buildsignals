@@ -16,11 +16,15 @@ import { uniqueEmail, registerAndLogin } from "./helpers";
 
 test("create a deal and see it in the inbox list", async ({ page }) => {
   await registerAndLogin(page, uniqueEmail());
+  await expect(page.getByRole('heading', { name: 'Set up your workspace', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'More tools', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Coverage', exact: true }).click();
   await expect(page.getByRole("region", { name: "Detected activity", exact: true })).toBeVisible();
 
   // Use client-side navigation so the intentionally memory-only access token
   // survives the route change.
-  await page.getByRole("link", { name: /deal inbox/i }).click();
+  await page.getByRole('button', { name: 'More tools', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Deal Inbox', exact: true }).click();
   await expect(page).toHaveURL(/\/inbox$/);
   await expect(page.getByText("No saved deals yet.", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "Detected activity", exact: true })).toBeVisible();
@@ -55,7 +59,8 @@ test("create a deal and see it in the inbox list", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Detected activity", exact: true })).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('cell', { name: dealName, exact: true })).toBeVisible();
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Coverage', exact: true }).click();
+  await page.getByRole('button', { name: 'More tools', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Coverage', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
   await expect(page.getByText('Total Deals', { exact: true })).toBeVisible();
   await expect(page.getByText('Not scored', { exact: true })).toBeVisible();

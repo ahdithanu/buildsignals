@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/sidebar";
 
 const navItems = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Coverage", url: "/coverage", icon: LayoutDashboard },
   { title: "Deal Inbox", url: "/inbox", icon: Inbox },
   { title: "Underwriting", url: "/underwriting", icon: Calculator },
   { title: "Memo Generator", url: "/memo", icon: FileEdit },
