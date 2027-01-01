@@ -33,4 +33,5 @@ resend==2.55.0
 redis==5.0.7
 openai==1.55.3
 # Pure-Python PDF text extraction for public planning agendas and minutes.
-pypdf>=6.19.0,<7
+# 7.2.0 clears CVE-2026-150312; 7.4.2 is the current patched release.
+pypdf>=7.4.2,<8
